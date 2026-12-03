@@ -686,3 +686,46 @@ Code: writeup/code/study/factor/rc16_lp.py. Matched N, no-LP vs 1LP (lp_bound=12
   the smooth-probability still decays as Dickman rho(u) -- the YIELD EXPONENT is unchanged. Large primes do not
   bend the curve. This is exactly the control that makes RC16c the real target: to beat subexponential you must
   make smooth-probability decay SLOWER than rho(u), which no relation-collection trick (incl. large primes) does.
+
+### RC16c -- THE EXPONENT ATTACK (the real frontier): can any cheap family beat rho(u)?
+The subexponential exponent (QS L[1/2], NFS L[1/3]) is set entirely by the SIZE Y of the numbers you test for
+smoothness: smooth-prob = rho(u), u = ln Y / ln B. QS tests Y~sqrt(N); NFS shrinks Y via number-field norms ->
+L[1/3]. Below L[1/3] is OPEN with no known approach. RC16c asks the sharp question in our own lab: does ANY
+cheaply-generatable, factor-relevant family beat rho at its own size, or produce usable values with Y < sqrt(N)
+cheaply? Test our round-12 NEAR-SQUARE family s_k = m_k^2 - 4kN (m_k=round(sqrt(4kN))), which gives valid
+relations m_k^2 == s_k (mod N) since 4kN == 0 (mod N).
+
+PRE-REGISTERED PREDICTIONS:
+ P16c-1 CONTROL: random integers of size Y are B-smooth with density rho(ln Y/ln B) (validates the measurement).
+ P16c-2 QS: QS values have |Y|~sqrt(N), smooth-density = rho(u_QS). L[1/2]. (baseline)
+ P16c-3 NEAR-SQUARE: s_k are valid relations; predict TYPICAL |s_k| ~ sqrt(kN) >= sqrt(N), smooth-density on the
+        rho(u) curve with u >= u_QS -> NO exponent gain (same L[1/2] class or worse; resonant small s_k too rare).
+ P16c-4 EXPONENT WALL: no cheap family beats rho at its own size; the exponent moves ONLY by shrinking Y, and the
+        only known cheap sub-sqrt(N) shrink is the NFS number-field norm. Nothing in rounds 1-16 touches L[1/3].
+ GATE (escalate / real signal): a family with smooth-density systematically ABOVE rho(u) at its size, OR usable
+        values with u < u_QS at comparable generation cost. Expected: WALL confirmed (honest likely-negative).
+
+### RC16c verdict -- the exponent wall is SIZE x SIEVEABILITY (sharper than "Dickman-governed")
+Code: writeup/code/study/factor/rc16c_exponent.py. N=60-bit, B=10000, 20k samples/family:
+  family       geomean|Y|   u     emp_density   rho(u)     emp/rho
+  CONTROL        2^30.0    2.26    1.77e-1      2.03e-1      0.87   (validates measurement)
+  QS (g=Q/a)     2^43.2    3.25    1.71e-2      3.23e-2      0.53   (on the rho curve)
+  QS (Q full)    2^58.8    4.42    1.71e-2      4.68e-3      3.66   (ABOVE rho: forced-smooth factor a; QS
+                                                                     already exploits this by using g=Q/a)
+  NEARSQ (r12)   2^35.8    2.69    9.26e-2      9.47e-2      0.98   (on the rho curve)
+- P16c-1 CONTROL **PASS** (emp/rho=0.87). P16c-2 QS **PASS** (on curve).
+- P16c-3 NEARSQ -- PREDICTION WRONG, HONESTLY RECORDED: I predicted |s_k|>=sqrt(N) (worse than QS). FALSE --
+  the round-12 near-squares are genuinely SMALLER than QS's interval values (2^35.8 vs 2^43.2) and SMOOTHER
+  (9.3% vs 1.7% density), both sitting exactly on rho(u). So on value-size alone NEARSQ beats QS.
+- THE REAL WALL (P16c-4, confirmed by a sharper mechanism): every family sits ON rho(u) at its own size
+  (emp/rho in [0.5,2]); none beats rho. The exponent is governed by TWO coupled quantities: value SIZE *and*
+  SIEVEABILITY. QS values x->x+1 make "p | g(x)" periodic in x (an AP), so smoothness is tested by a SIEVE at
+  ~O(loglog B) per candidate. NEARSQ s_k has NO arithmetic structure in k (m_k=round(sqrt(4kN)) jumps
+  irregularly) -> it CANNOT be sieved -> each candidate costs a full trial division ~pi(B). Accounting at
+  B=1e4: NEARSQ needs 5.4x fewer candidates (denser) but pays ~554x more per candidate (no sieve) = ~100x
+  NET WORSE. Same L[1/2] exponent, worse constant. This is EXACTLY why CFRAC (small residues, no sieve) was
+  superseded by QS (bigger residues, sieve), and why our round-12 resonance is a dead end for factoring.
+- CONSEQUENCE: beating the exponent needs a family that is simultaneously (a) small-valued AND (b) sieveable,
+  better than the NFS number-field norm (which achieves both -> L[1/3]). Nothing in rounds 1-16 does. Below
+  L[1/3] remains open with no known approach. The honest true-goal frontier, stated precisely: find a
+  factor-relevant family that beats the number-field norm on SIZE x SIEVEABILITY jointly -- or prove none exists.
