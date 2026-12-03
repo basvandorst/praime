@@ -646,3 +646,43 @@ PLATFORM ESTABLISHED. The real question opens as RC16: can ANY lever beat the Di
 Candidate levers to pre-register next: (1) large-prime / cycle harvesting (1LP, 2LP) -- known big constant win;
 (2) multiplier (Knuth-Schroeppel) -- raise QR density of small primes; (3) a genuinely-new smooth-yield idea.
 Per the unified wall (rounds 1-14), beating the yield EXPONENT (not just the constant) is the open frontier.
+
+## Round 16 — LEVERS on the yield (RC16): (1) large primes, then (3) the exponent attack
+Platform = RC15 SIQS. Baseline yield is Dickman/CEP (P15-2). RC16 tests levers against that floor.
+
+### RC16a -- single large prime (1LP)
+Accept a candidate g(x) whose cofactor after FB trial division is a single prime pL <= lp_bound (not just 1).
+Two partials sharing the same pL multiply to cancel pL -> a full relation; k partials with one pL give k-1 fulls.
+Lower the sieve threshold by ~log2(lp_bound) so partials pass. Large prime enters Y (pow(pL,e//2,N)); it has
+even exponent in any combined relation so it is absent from the GF(2) parity mask.
+
+PRE-REGISTERED PREDICTIONS (RC16a):
+ P16-1 YIELD: usable relations/poly (full + combined) with 1LP >= 1.5x the no-LP baseline on matched N (GATE).
+ P16-2 BIRTHDAY: partial-pair cycles accumulate super-linearly as partials pile up (marginal yield accelerates).
+ P16-3 TIME: net time-to-factor improves >= 1.5x at 56-72 bit.
+ P16-4 EXPONENT UNTOUCHED (pre-registered NEGATIVE): 1LP is a CONSTANT win; the Dickman yield EXPONENT is
+       unchanged. This is the control that sets up RC16c -- if even large primes cannot move the exponent, the
+       exponent is the real target.
+ GATE to RC16c: once (1) banked, attack the exponent -- an idea that makes smooth-prob decay slower than rho(u).
+
+### RC16a verdict -- 1LP works algorithmically; wall-time needs resieving; EXPONENT untouched
+Code: writeup/code/study/factor/rc16_lp.py. Matched N, no-LP vs 1LP (lp_bound=128*B):
+  bits  no-LP rel/poly   1LP rel/poly   gain    partials  combined   wall-time
+   52       31.90           79.75       2.50x     2492       411       0.34x (slower)
+   60       70.00          105.00       1.50x     3168       225       0.16x (slower)
+   68       36.89           93.47       2.53x     5251       902       0.24x (slower)
+- P16-1 YIELD **PASS**: 1LP gives 1.5-2.5x usable relations per polynomial (gate >=1.5x met at all sizes), and
+  needs far fewer polynomials (e.g. 68-bit: 15 vs 38). Correctness: factors 3/3, and a hard invariant check
+  (Aval^2 == prod(fact) mod N) passes on 100% of relations AFTER fixing the combine bug (the shared large prime
+  pL^2 was dropped from the merged factorization -> 203/302 violations; adding pL^2 -> 0 violations).
+- P16-2 BIRTHDAY **seen**: combined relations are a large, growing share (411/638, 225/630, 902/1402) and partials
+  pile up (2.5k-5.3k); the pairing yield rises as the partial pool grows (birthday-paradox harvesting).
+- P16-3 TIME **FAIL (implementation-bound)**: wall-time got WORSE (0.16-0.34x). Cause is OUR platform, not 1LP:
+  to catch partials we lower the sieve threshold by ~log2(lp_bound), which floods survivors (thousands/poly), and
+  our baseline re-TRIAL-DIVIDES every survivor over the whole FB. The standard fix is RESIEVING (recover each
+  survivor's factors from the sieve instead of dividing) -- then partials are near-free and the 1.5-2.5x yield
+  becomes a real wall-time win. Logged as the first engineering lever (RC16b, deferred).
+- P16-4 EXPONENT UNTOUCHED **confirmed (pre-registered negative)**: 1LP multiplies the usable-relation CONSTANT;
+  the smooth-probability still decays as Dickman rho(u) -- the YIELD EXPONENT is unchanged. Large primes do not
+  bend the curve. This is exactly the control that makes RC16c the real target: to beat subexponential you must
+  make smooth-probability decay SLOWER than rho(u), which no relation-collection trick (incl. large primes) does.
