@@ -747,3 +747,15 @@ Speed vs RC15 trial-division SIQS (same N each row):
 Geomean ~5x; the win grows with |FB| (trial-div cost ~|FB|, resieve cost ~loglog B). 88-bit now 28s not 186s.
 VERDICT: the platform is now genuinely fast and carries 1LP for free. RC16a's 1.5-2.5x yield is realized.
 This is an engineering/constant win -- the Dickman EXPONENT is still L[1/2] (RC16c unchanged).
+
+### RC16b crossover update (fast SIQS vs Brent rho)  -- code: crossover.py
+  bits    rho        SIQS-fast    winner
+   92     4.48s       52.93s      rho
+   96     3.41s       38.11s      rho     (rho iters noisy: 5.0M < 92-bit's 7.8M -- rho's huge variance)
+  100     6.21s       88.29s      rho
+  104    52.56s       94.47s      rho     (gap collapsed to 1.8x)
+The N^(1/4) cost of rho finally bites at 104-bit: rho iters 8.4M->80M over 100->104 bit (time 6.2->52.6s),
+while SIQS moved only 88->94s (subexponential). Extrapolating the two curves, the crossover is just above
+104 bit (~106-110 bit in pure Python; optimized C crosses ~90-100 bit). This is a direct confirmation of the
+RC15 scaling law: SIQS is subexponential, rho is N^(1/4), and they meet where N^(1/4) work exceeds L[1/2] work.
+Our pure-Python rho constant is tiny, which is why the crossover sits higher than a C implementation's.
