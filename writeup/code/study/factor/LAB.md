@@ -943,3 +943,48 @@ budget:
   the best practical lever we found, and strictly better than active descent (RC19). But like every lever in
   rounds 15-20 it leaves the smoothness EXPONENT (QS L[1/2], NFS L[1/3]) untouched, exactly as RC18 predicts.
   The large-prime / descent / cycle family is now fully mapped: powerful constants, no exponent breach.
+
+## Round 21 — BEAT THE SIEVE: find smooth relations by LATTICE REDUCTION (Schnorr-style), tested to the limit
+Not a wall-narration round. Direct attack on the one classical idea that aspires to beat sieving: use LLL/CVP to
+FIND smooth relations instead of sieving for them. If the per-reduction yield scales, it breaks the SIZE x
+SIEVEABILITY lens (which claims you must sieve) and is a genuine exponent-relevant lead.
+Mechanism: LLL the prime-log lattice (rows [C*round(ln p_i)] + identity). CVP toward target C*ln(kN) returns small
+signed exponents a_i with prod p_i^{a_i} ~ kN. Then u=prod_{a_i>0} p^{a_i} is FB-smooth and u == e (mod N) with
+e=u-kN SMALL -> test e smooth. Relation: prod p^{(u_exp - e_exp)} == 1 (mod N); a subset with all-even exponents
+gives x^2==1 (mod N) -> gcd. No sieve anywhere.
+
+PRE-REGISTERED PREDICTIONS:
+ P21-1 It PRODUCES relations: some CVP targets yield e that is B-smooth; collect enough -> actually factor small N
+       (VERIFY gcd). Gate: must factor >=1 N or the construction is broken.
+ P21-2 YIELD vs sieve (the real test): relations per unit work (LLL+CVP+smoothness test) does NOT beat sieving as
+       N grows -- the known Schnorr negative (Ducas et al. 2021). Measure relations/CVP-call and the size of e;
+       predict e ~ too large (u-kN not small enough with small a_i) so smooth-rate collapses with N.
+ P21-3 WHY (lens check): the lattice gives small a_i but e=u-kN is still ~N-sized unless a_i are large (then u
+       astronomically large and the construction is self-defeating). So "no sieve" costs a value-size blowup --
+       the SIZE x SIEVEABILITY tradeoff reappears in a new guise. If FALSE (e stays small with small a_i at scale)
+       -> ESCALATE HARD, this is a real lead.
+ GATE: relations/work GROWS or holds vs sieve as N scales -> breakthrough; else honest negative with the data.
+
+### RC21 verdict -- lattice relation-finding WORKS but its values are ~N-sized; it loses to the sieve (lens vindicated)
+Code: writeup/code/study/factor/rc21_lattice.py (own LLL + Babai CVP + GF(2) solve). Schnorr-style: LLL the
+prime-log lattice, CVP toward C*ln(kN), read small signed exponents a_i, form u=prod_{a_i>0}p^{a_i}, e=u mod N,
+relation u==e (mod N) when e is smooth. No sieve.
+  bits  yield(smooth-e/CVP)  median log2|e|  log2 N   factors?
+   24       6.37%                20.3          23.0    YES (2293, verified)
+   32       2.23%                27.9          30.9    no
+   40       0.00%                35.2          38.7    no
+   48       0.00%                42.0          46.2    no
+   56       0.00%                51.0          55.2    no
+- P21-1 **PASS**: the construction is correct and ACTUALLY FACTORS (24-bit, verified end-to-end). Lattice
+  reduction really does produce usable smooth relations with no sieve.
+- P21-2/P21-3 **CONFIRMED (honest negative, lens vindicated)**: the relation value |e| sits ~4 bits below N at
+  EVERY size (e ~ N/16), never near the sieve's sqrt(N). So the smoothness exponent is ~2x worse than sieving,
+  and the yield collapses to 0% by 40-bit. Avoiding the sieve costs a VALUE-SIZE BLOWUP (e~N vs sieve ~sqrt N):
+  to shrink e you need large exponents a_i, but that makes u astronomically large / the small-coeff LLL won't
+  give them -- self-defeating, exactly as the SIZE x SIEVEABILITY lens predicts. Matches the real-world Schnorr
+  debunking (Ducas et al. 2021): lattice relation-finding does not beat sieving.
+- CONCLUSION: we took the boldest classical "beat the sieve" swing, built it from scratch (own LLL), verified it
+  factors, and pushed it to its limit. It breaks precisely where the lens says. Not a 100x -- but a clean,
+  data-backed negative that STRENGTHENS the map: the sieve's periodicity is not a convenience, it is load-bearing;
+  trading it away doubles the smoothness exponent. (Open lever if ever revisited: BKZ + much larger C to force e
+  small -- theory says the needed smallness is unreachable with small coeffs at scale.)
