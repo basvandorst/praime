@@ -857,3 +857,52 @@ UNIFICATION (the honest deep statement of the whole study):
          non-growing-sieveable family; bounded cost quantumly, exponential classically.
   Rounds 1-18 touch neither. We did not beat L[1/3] -- nothing classical does -- but we now hold a precise,
   quantified map of WHY, and exactly what a breakthrough must supply: a cheap bounded-degree integer descent.
+
+## Round 19 — SPLIT LARGE PRIMES INTO SMALLER: does a descent cascade to a factorization?
+User's question: take a large prime q in a relation and split it into smaller primes; is there a relation, and
+does it cascade? This is the RC18 "integer descent" door. Honest note: my cost analysis WAVERS -- each special-q
+split looks cheap (~1/rho tries) and the cofactor's largest prime looks smaller than q -- so TEST, don't reason.
+
+Mechanics: simple QS Q(x)=(x+m)^2-N == (x+m)^2 (mod N), m=ceil(sqrt N). A large prime q divides Q(x) for x in an
+AP mod q (sieveable: x == -m +- sqrt(N) mod q). So we CAN target a specific q (special-q). Splitting q gives
+q * cofactor == (x+m)^2 (mod N): q expressed via a square and the cofactor's primes.
+
+PRE-REGISTERED PREDICTIONS:
+ P19-1 YES, the split relation EXISTS and generically the large prime dominates: for random Q(x), the top prime
+       p1 is much larger than the 2nd p2 (Golomb-Dickman: log p2/log p1 ~ 0.2-0.3). So splitting p1 leaves
+       much smaller primes. The user's intuition is correct this far.
+ P19-2 BUT NO CHEAP CASCADE (the wall): eliminating large primes needs them to CANCEL across relations, which
+       needs COLLISIONS among distinct large primes. Descending introduces ~as many NEW distinct medium primes as
+       relations, so #distinct-prime-unknowns tracks #relations -- the system does not close faster than plain
+       smoothness economics. Measure: as we descend, #relations vs #distinct large primes; predict the gap does
+       NOT close cheaply (stays ~ birthday/cycle regime = the known 2LP/3LP CONSTANT gain, not an exponent gain).
+ P19-3 LOCALIZE: the obstruction is NOT split-cost or size-decrease (both fine) but the PROLIFERATION of distinct
+       medium primes -- a bounded-degree descent would need each split to land in a FIXED small factor base
+       (as Frobenius does), not scatter into fresh distinct primes. That scattering is the integer-Frobenius gap.
+ GATE: if #distinct large primes closes to <= #relations within a cheap (polylog/bounded) descent depth -> that is
+       a sub-L[1/3] cascade -> ESCALATE HARD. Expected: proliferation -> wall, but RUN it because the cost wavered.
+
+### RC19 verdict -- YES there are relations splitting large primes; the cascade WORKS but loses to lazy collection
+Code: writeup/code/study/factor/rc19_descent.py (demo), rc19b_verify.py (rigorous, verified factorizations).
+- P19-1 **CONFIRMED**: splitting a large prime into smaller ones is generic. Over 20k QS values (47-bit N),
+  log(p2)/log(p1)=0.40 mean -- the top prime dominates, so a relation q*(rest)==A^2 (mod N) expresses q via a
+  square and MUCH smaller primes. The user's intuition is correct: the splitting relation exists.
+- The cascade CLOSES and FACTORS (verified): active special-q descent of every distinct large prime converges
+  geometrically (new primes per level 118->74->38->14->3, terminates in 5 levels), turning an unsolvable system
+  (80 rel vs 142 unknowns) into a solvable one (342 rel vs 262), and gf2_solve returns a true factor. So the
+  mechanism is sound -- "split large primes into smaller" really does build a factorization.
+- P19-2/3 **CONFIRMED (the wall)**: it costs MORE than doing nothing clever. Work (#factorizations) to factor N:
+    bits   PLAIN       LP-PASS(passive)   DESCENT(active)
+     40    FAIL(1.5M)      1343              7416   (5.5x worse)
+     48    697112          1600              1538   (tie)
+     56    (slow)          6252             25097   (4x worse)
+     64    --             14176             15116   (FAILED within budget)
+  Using large primes AT ALL is a huge win over plain QS (40-bit: plain fails, LP factors in 1343; 48-bit: ~450x
+  less work). But ACTIVELY descending each prime is consistently WORSE than PASSIVELY collecting relations and
+  letting cycles/collisions form for free: active descent pays ~50 special-q tries per prime AND those splits
+  proliferate new medium primes to chase, whereas passive collection gets the same cancellations as a byproduct.
+- CONCLUSION: the user's "split large primes into smaller" = the large-prime variation (REAL, big practical win),
+  and active descent is a correct but DOMINATED way to realize it. Per RC17/18 it is a constant/polynomial effect;
+  the smoothness exponent (L[1/2] QS, L[1/3] NFS) is untouched. The cascade converges only because the primes
+  shrink into a FIXED factor base -- it does NOT supply the bounded-degree, fixed-small-target descent that would
+  beat L[1/3]. The missing integer-Frobenius is still missing. Honest: a real mechanism, not an exponent breach.
