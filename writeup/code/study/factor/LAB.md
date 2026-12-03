@@ -729,3 +729,21 @@ Code: writeup/code/study/factor/rc16c_exponent.py. N=60-bit, B=10000, 20k sample
   better than the NFS number-field norm (which achieves both -> L[1/3]). Nothing in rounds 1-16 does. Below
   L[1/3] remains open with no known approach. The honest true-goal frontier, stated precisely: find a
   factor-relevant family that beats the number-field norm on SIZE x SIEVEABILITY jointly -- or prove none exists.
+
+### RC16b -- FAST SIQS via resieving (banks the 1LP yield into real wall-time)
+Code: writeup/code/study/factor/rc16b_fast.py. The RC15/RC16a bottleneck was re-trial-dividing every sieve
+survivor over the whole FB: O(#surv * |FB|). RESIEVING replaces it: a second pass walks each prime's two
+root-APs and, at survivor positions, records that the prime divides g(x). Recovering a survivor's factorization
+then costs ~(its #prime-factors), and the pass costs ~2M loglog B like the sieve itself. 1LP partials (which
+flood the survivor list) become cheap, so the RC16a yield win finally shows up in wall-time.
+Correctness: invariant Aval^2==prod(fact) mod N holds 0 violations; factors 5/5 (56-88 bit).
+Speed vs RC15 trial-division SIQS (same N each row):
+  bits   slow(trialdiv)   fast(resieve+1LP)   speedup
+   56        4.40s            1.39s            3.16x
+   64        8.68s            1.51s            5.73x
+   72       87.66s            8.15s           10.75x   (hard N for both -> trial-div dominates -> biggest win)
+   80        3.60s            1.60s            2.25x   (easy N: single-sample SIQS timing is noisy)
+   88      186.48s           27.87s            6.69x
+Geomean ~5x; the win grows with |FB| (trial-div cost ~|FB|, resieve cost ~loglog B). 88-bit now 28s not 186s.
+VERDICT: the platform is now genuinely fast and carries 1LP for free. RC16a's 1.5-2.5x yield is realized.
+This is an engineering/constant win -- the Dickman EXPONENT is still L[1/2] (RC16c unchanged).
