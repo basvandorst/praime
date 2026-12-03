@@ -759,3 +759,50 @@ while SIQS moved only 88->94s (subexponential). Extrapolating the two curves, th
 104 bit (~106-110 bit in pure Python; optimized C crosses ~90-100 bit). This is a direct confirmation of the
 RC15 scaling law: SIQS is subexponential, rho is N^(1/4), and they meet where N^(1/4) work exceeds L[1/2] work.
 Our pure-Python rho constant is tiny, which is why the crossover sits higher than a C implementation's.
+
+## Round 17 — THE L[1/3] BARRIER, quantified by SIZE x SIEVEABILITY
+Make the RC16c lens a cost model. For a relation source with per-candidate smoothness-target ln-size y and
+sieveability (cheap test, cost~1, or expensive, cost~pi(B)), and r smooth tests needed per relation:
+  ln(cost) = ln(#candidates) + ln(cost/candidate),  #candidates ~ (B needed) / prod_j rho(u_j),  u_j=y_j/ln B,
+  using Dickman ln(1/rho(u)) ~ u ln u. Minimize over B (and for NFS over sieve region E and degree d).
+Read the exponent s in ln(cost) ~ C (ln N)^s (ln ln N)^(1-s). QS should give s=1/2; NFS(d) optimized s=1/3.
+
+PRE-REGISTERED PREDICTIONS:
+ P17-1 LENS RECOVERS KNOWN EXPONENTS: QS cost model -> s=1/2; NFS(d) -> s=1/3 (constant ~ (64/9)^(1/3)=1.92).
+       Validates the model quantitatively.
+ P17-2 LOCALIZE THE BARRIER: a diagnostic "NFS-1side" (identical geometry/degree, but only ONE side must be
+       smooth) gives s<1/3. If so, the 1/3 is pinned by TWO-SIDEDNESS (needing BOTH ring-images smooth), not by
+       value-size alone -> the precise breakthrough target is a SIEVEABLE family giving a relation from a SINGLE
+       smooth test at sub-sqrt(N) size.
+ P17-3 THE WALL: no known INTEGER family is single-side AND sub-sqrt(N) AND sieveable simultaneously (NFS needs
+       two ring-images; CFRAC/near-squares are single-side but unsieveable; QS single-side but sqrt(N)-sized).
+       So below L[1/3] stays open. Honest expected verdict.
+ GATE: any concretely-constructible (not fictitious) family landing at s<1/3 -> escalate hard (breakthrough lead).
+
+### RC17 verdict -- the lens recovers L[1/3]; the barrier is CANDIDATE-COUNT vs VALUE-SIZE (P17-2 REFUTED)
+Code: writeup/code/study/factor/rc17_frontier.py. Asymptotic cost model (ln N = e^6..e^12), exponent s in
+ln(cost) ~ C (ln N)^s (ln ln N)^(1-s):
+  method           s        expected
+  QS             0.510       0.500     (L[1/2], sieveable, value ~sqrt(N))
+  CFRAC(unsiev)  0.504       0.500     (L[1/2]: unsieveability is a CONSTANT, not exponent -- matches RC16c)
+  NFS(d opt)     0.340       0.333     (L[1/3] RECOVERED from the lens; constant C=1.82 vs (64/9)^1/3=1.92;
+                                        optimal degree d grows 5->30 with N as (ln N/ln ln N)^(1/3) predicts)
+  NFS-1side      0.341       <0.333?   (SAME as two-sided -> P17-2 REFUTED: two-sidedness is NOT the pin)
+  DREAM(no-grow) 0.000       ->0       (if the norm did NOT grow with the sieve region, d->inf => polynomial)
+
+- P17-1 **CONFIRMED**: the SIZE x SIEVEABILITY cost model reproduces QS=1/2 and NFS=1/3 from first principles,
+  with the right NFS constant and the right optimal-degree growth. The lens is quantitatively correct.
+- P17-2 **REFUTED (pre-registered hypothesis wrong, recorded honestly)**: requiring only ONE smooth side instead
+  of two leaves the exponent at 1/3 (0.341 vs 0.340). Two-sidedness costs only a constant. I was wrong that it
+  pins the exponent.
+- THE REAL PIN (what the model actually shows, via DREAM -> s=0): the L[1/3] barrier is the coupling between
+  CANDIDATE COUNT and VALUE SIZE. Any FIXED algebraic structure of degree d has norms growing as E^d across a
+  sieve region of E candidates -- "more candidates necessarily means bigger numbers to factor." That single
+  growth law forces the degree<->region tradeoff whose optimum is 1/3. Kill the growth (DREAM) and the exponent
+  collapses to 0; keep it and no choice of d/region beats 1/3.
+- THE WALL (P17-3, now stated precisely): beating L[1/3] requires a SIEVEABLE family that yields many candidates
+  whose smoothness-targets do NOT grow (polynomially) with the candidate count. The two known mechanisms for
+  small values are mutually exclusive with this: ALGEBRAIC norms are sieveable but grow as E^d (NFS -> 1/3);
+  SEARCH families (near-squares, CFRAC) keep values non-growing & small but are unsieveable (each candidate a
+  fresh modulus, no shared periodicity). No integer family is known that is simultaneously sieveable AND
+  value-non-growing. That -- not two-sidedness, not value-size alone -- is the exact open problem below L[1/3].
