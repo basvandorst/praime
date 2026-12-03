@@ -806,3 +806,54 @@ ln(cost) ~ C (ln N)^s (ln ln N)^(1-s):
   SEARCH families (near-squares, CFRAC) keep values non-growing & small but are unsieveable (each candidate a
   fresh modulus, no shared periodicity). No integer family is known that is simultaneously sieveable AND
   value-non-growing. That -- not two-sidedness, not value-size alone -- is the exact open problem below L[1/3].
+
+## Round 18 — THE HUNT (reason 10x harder): is L[1/3] the floor of ALL sieveable-polynomial families?
+RC17 criterion to beat L[1/3]: a SIEVEABLE family whose smoothness-targets do NOT grow with candidate count.
+Reasoning chain:
+ (A) SIEVEABLE => periodic "p|V(i)" => V is a POLYNOMIAL in the index (explicit roots mod p). Any deg>=1 poly
+     grows. The near-square/CFRAC family is non-growing ONLY because it is a RECURRENCE with no closed-form root
+     (CF of sqrt N) -> genuinely unsieveable, not an implementation gap.
+ (B) The only escape inside polynomials is DIMENSION: a degree-d form in k variables over range E gives E^k
+     candidates but values ~ E^d * coeff. Candidate-count outruns value-growth when k>d. This is exactly NFS
+     (k=2) and the same trick as small-characteristic DLOG (bounded-degree descent via Frobenius x->x^q).
+ (C) Integer analog of Frobenius/descent is the missing piece; Shor escapes via superposition (all candidates at
+     once), the ultimate non-growing-sieveable family, classically unavailable.
+
+PRE-REGISTERED PREDICTIONS:
+ P18-1 Over the FULL class (dimension k>=2, degree d>=1, coeff size N^gamma with the base-m floor gamma>=1/(d+1)),
+       the minimum exponent is 1/3, achieved near k=2 (NFS is exponent-optimal within explicit-polynomial sieveable
+       families). GATE: if any (k,d,gamma) in the physical region gives s<1/3 robustly -> escalate hard.
+ P18-2 SENSITIVITY: relaxing the coeff floor gamma below 1/(d+1) DOES lower the exponent (gamma->0 => s->0). So the
+       ONLY polynomial-world lever that could beat 1/3 is smaller coefficients than the base-m construction allows
+       -- which is the polynomial-selection problem, known to give only constant gains. Quantify the gamma->s map.
+ P18-3 DESCENT PRIZE: a family with BOUNDED value-degree plus a per-relation descent of cost L[a] gives s<1/3 when
+       a<1/3 -- modelling what an integer-Frobenius would buy (and what small-char DLOG actually gets). Confirms the
+       prize is real and localizes it to "a bounded-degree integer descent", which is not known to exist.
+ Expected: P18-1 wall holds (1/3 optimal in-class); P18-2/3 show the only exits are smaller coeffs (poly selection,
+       constant-only) or a bounded-degree descent (the missing integer-Frobenius). Honest: no sub-L[1/3] in reach.
+
+### RC18 verdict -- L[1/3] is the floor of the realizable sieveable-polynomial class; two honest corrections
+Code: writeup/code/study/factor/rc18_hunt.py.
+- P18-1 **CONFIRMED**: the physical NFS class (k=2 -- forced by a single root mod N; gamma=1/(d+1); optimize d)
+  gives exponent s=0.351 (finite-x bias off 1/3, like RC17's 0.340), optimal degree growing 3->20 with N.
+  NFS is the exponent-OPTIMUM of this class. Opening dimension to unphysical k<=12 gives s=0.360 >= 1/3 -- more
+  dimensions do NOT break below 1/3 (k>2 would need richer structure than one root mod N provides).
+- P18-2 **PREDICTION WRONG, corrected (and the wall is STRONGER than predicted)**: I expected smaller polynomial
+  coefficients to lower the exponent. FALSE -- coefficients below the base-m floor N^(1/(d+1)) CANNOT ENCODE N
+  (no such polynomial with a root mod N exists). So there is NO coefficient-size lever below the floor; polynomial
+  selection gives only constant gains (rho_c ~ O(1)). The floor gamma>=1/(d+1) is physical and pins 1/3.
+- P18-3 **DESCENT PRIZE**: a bounded-value-degree sieveable family with a per-relation descent of cost L[a] beats
+  1/3 iff a<1/3. This is exactly what small-characteristic DLOG achieves (quasi-polynomial, via Frobenius x->x^q
+  giving a bounded-degree descent over a linear factor base). For INTEGERS the analog is absent: Z has no small
+  automorphism / no cheap bounded-degree descent relating a prime to smaller ones.
+
+UNIFICATION (the honest deep statement of the whole study):
+  The classical factoring exponent is set by CANDIDATE-COUNT vs VALUE-SIZE under a SIEVEABILITY (periodicity)
+  constraint. Sieveability forces the relation values to be a polynomial of the index => they grow with the
+  candidate count; the base-m floor pins how slowly (=> L[1/3], NFS optimal). The two ways to escape:
+    (i)  a bounded-degree DESCENT (integer-Frobenius) -- structurally absent in Z; present in F_{q^k} (=> quasi-poly
+         DLOG). This is the exact missing ingredient for sub-L[1/3] classical factoring, and a famous open problem.
+    (ii) QUANTUM superposition (Shor): evaluate ALL candidates at once (period finding), the ultimate
+         non-growing-sieveable family; bounded cost quantumly, exponential classically.
+  Rounds 1-18 touch neither. We did not beat L[1/3] -- nothing classical does -- but we now hold a precise,
+  quantified map of WHY, and exactly what a breakthrough must supply: a cheap bounded-degree integer descent.
