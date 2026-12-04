@@ -22,8 +22,8 @@ CHAINS = [
     (7349, 74509, 944309, 14563403, 267125549),
     (9103, 94397, 1220729, 19162607, 357070619),
     (13499, 145903, 1955711, 31687561, 607330747),
-    (95791, 1240691, 19497677, 363674681, 7906341811),
-    (97327, 1262083, 19856899, 370762991, 8067937303),
+    (95791, 1240691, 19497677, 363674681, 7906341809),
+    (97327, 1262083, 19856899, 370762991, 8067937279),
 ]
 
 
@@ -37,8 +37,8 @@ def nth_primes(indices):
     segmented sieve pass up to a bound large enough for the largest index."""
     need = sorted(set(indices))
     maxidx = need[-1]
-    # bound > p(maxidx); p(n) ~ n(ln n + ln ln n). maxidx ~ 3.7e8 -> ~8.1e9.
-    bound = 8_300_000_000
+    # bound > p(maxidx); p(n) ~ n(ln n + ln ln n). maxidx ~ 3.71e8 -> p ~ 8.07e9.
+    bound = 10_000_000_000
     sq = int(bound**0.5) + 1
     base = np.ones(sq + 1, dtype=bool); base[:2] = False
     for i in range(2, int(sq**0.5) + 1):
