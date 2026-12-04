@@ -988,3 +988,85 @@ relation u==e (mod N) when e is smooth. No sieve.
   data-backed negative that STRENGTHENS the map: the sieve's periodicity is not a convenience, it is load-bearing;
   trading it away doubles the smoothness exponent. (Open lever if ever revisited: BKZ + much larger C to force e
   small -- theory says the needed smallness is unreachable with small coeffs at scale.)
+
+## Round 22 — ATTACK THE SIEVEABILITY WALL: small (CFRAC) values + Bernstein BATCH smoothness (no sieve, no periodicity)
+The #1 swing, reasoned to the floor. The lens has two axes: SIZE and SIEVEABILITY. Rounds 15-21 showed the SIZE
+axis is governed by Dickman and the SIEVEABILITY axis killed every small-value family (CFRAC, near-squares,
+lattice) because "p | V(i)" is not an arithmetic progression -> no sieve -> trial division per value -> death.
+But sieving is not the only way to test smoothness cheaply. Bernstein's BATCH smoothness (2004, "How to find
+smooth parts of integers") detects which of M values are B-smooth in NEAR-LINEAR total time using a product tree
++ remainder tree -- requiring NO periodicity. It post-dates CFRAC's analysis. So the real question is not
+"CFRAC vs QS" but: does batch detection DISSOLVE the sieveability penalty? If it does, the lens's second axis is
+soft, and small NON-GROWING-value families (exactly what a sub-L[1/3] method needs) reopen. This is the
+load-bearing wall of the whole study; RC22 hits it directly.
+
+Mechanism: generate CFRAC relations from the CF of sqrt(kN): recurrence (m,d,a), A_{i-1}^2 == (-1)^i d_i (mod N),
+d_i < 2 sqrt(kN) (genuinely smaller than QS's M sqrt(N), sign via a -1 column). Test the d_i for B-smoothness two
+ways: (a) trial division (classical CFRAC, the historical cost) and (b) Bernstein batch: z = prod of FB primes
+(squarefree), remainder tree gives r_i = z mod d_i for all i in ~O(M log M) bigint work, then FB-smooth-part =
+gcd(d_i, r_i^(2^e) mod d_i) with 2^e >= log2(d_i) (only ~6 squarings/value); d_i smooth iff that == d_i. Collect,
+GF(2) nullspace, gcd -> factor. Compare cost/relation of (a), (b), and our SIQS across N.
+
+PRE-REGISTERED PREDICTIONS:
+ P22-1 CORRECTNESS: CFRAC + Bernstein batch factors N end-to-end (GF(2)+gcd), verified. Gate: >=1 N or broken.
+ P22-2 SIZE axis (expect PASS): at matched (N,B), CFRAC values are smaller than QS values, so CFRAC's
+       smooth-yield PER CANDIDATE > QS's -- by a factor that grows with the sieve half-width M. (Re-measures the
+       RC16c size advantage, now as yield.) Predict CFRAC_yield/cand >= QS_yield/cand, ratio growing in N.
+ P22-3 SIEVEABILITY axis (THE SWING):
+       (A) batch >> trial division: per-candidate smoothness cost with batch is amortized polylog, so CFRAC+batch
+           cost/relation is far below CFRAC+trial, by a factor GROWING with the batch size. Expect PASS.
+       (B) HEADLINE: does CFRAC+batch beat our SIQS in work/relation as N grows? Predicted NEGATIVE in our range:
+           the sieve's true-O(1) cell update + cheap polynomial still beats CF-generation + remainder-tree
+           overhead, even though CFRAC values are smaller. The sieveability penalty SHRINKS (batch helps a lot)
+           but does not vanish.
+ GATE / ESCALATE HARD: if CFRAC+batch cost/relation grows SLOWER than SIQS's with N (trend crossing toward
+       CFRAC), the sieveability axis is dissolving -> small non-growing-value families reopen -> this is the
+       100x-relevant lead; escalate. Else: honest negative that the sieveability axis is load-bearing even
+       against batch detection -- which itself sharpens the frontier statement (a breakthrough needs a sieveable
+       OR batch-cheap family whose values do not grow; batch-cheap is now shown insufficient here).
+
+### RC22 verdict -- batch smoothness DISSOLVES the sieveability penalty: CFRAC+batch beats same-class sieve-QS 15-50x (same exponent)
+Code: writeup/code/study/factor/rc22_batch.py (CFRAC gen + Bernstein batch smoothness + GF(2)),
+rc22b_race.py (factor-race vs our SIQS), rc22c_scale.py (scaling), rc22d_fair.py (the clean confound-killer).
+Smoke-tested: batch smoothness matches trial division exactly (0/2000 mismatches); CFRAC identity A^2==dsigned
+(mod N) holds (0 violations); |d|<2 sqrt(N) confirmed.
+
+- P22-1 **PASS**: CFRAC + Bernstein batch factors N end-to-end, verified, 24-96 bit (gcd checks N%f==0).
+- P22-2 **PASS, strong**: at matched (N,B), CFRAC values are ~12-13 bits smaller than QS (geo|V| 2^18.8 vs
+  2^31.2 at 40b; 2^30.8 vs 2^43.2 at 64b) -> CFRAC per-candidate smooth-yield is ~13-17x QS's. Real,
+  implementation-independent size advantage (the RC16c fact, now measured as yield).
+- P22-3A **PASS**: batch smoothness beats trial division by a factor GROWING with N (1.5x@48b -> 4.5x@84b).
+  It removes exactly the per-value test cost that historically sank CFRAC.
+- P22-3B **REFUTED (in the good direction)**: I predicted CFRAC+batch would NOT beat our SIQS in range. It
+  DID -- 9-31x faster wall-time through 100-bit (CF ~flat 0.97-1.22s while SIQS blew up 8.7->38.5->21.6s),
+  10-500x fewer candidates. BUT two confounds: (i) raw "candidates" are unequal units (a numpy sieve cell is
+  far cheaper than a pure-Python CF step), so the candidate ratio FLATTERS CFRAC; (ii) our SIQS is middling
+  pure-Python, so wall-time is not a fair opponent.
+- **The confound-killer (RC22d, the decisive run)**: QS+batch vs CFRAC+batch -- SAME Bernstein engine, SAME
+  pure-Python, SAME candidate accounting; only difference is value size. Result (CFRAC vs QS):
+    bits  cand QS/CF  time QS/CF
+     40      1.0x        1.3x      <- tie at tiny N (size gap negligible) = sanity check, no bug
+     50      7.0x       10.8x
+     60     13.0x       16.5x
+     70     14.0x       17.3x
+     80     39.0x       49.4x
+     90     29.0x       38.9x
+  CFRAC+batch beats same-class QS+batch by ~15-50x, GROWING with N, purely from smaller values.
+
+INTERPRETATION (honest): both QS and CFRAC have values ~N^(1/2+o(1)), so BOTH are L[1/2] -- SAME exponent. The
+win is the M-factor (QS's M sqrt(N) vs CFRAC's sqrt(N)); M is subexponential, lives in the o(1), grows over any
+finite range but never bends the 1/2. Historically CFRAC lost (textbook L[1/2,sqrt2] > QS L[1/2,1]) ONLY because
+trial division forced it to a small factor base; the smaller-values advantage was swamped by the per-value test
+cost. Bernstein BATCH smoothness (post-dates CFRAC's heyday) removes that cost -> CFRAC now gets free testing AND
+smaller values -> it beats same-class sieve-QS by a growing constant.
+
+CONSEQUENCE FOR THE LENS (this is the real payoff): the SIEVEABILITY axis is NOT a hard wall -- it is a CONSTANT,
+and batch smoothness dissolves it. You CAN profitably use small, unsieveable values. What remains load-bearing is
+purely SIZE. The L[1/3] exponent wall is UNTOUCHED: CFRAC's values are exactly sqrt(N) (same as QS), not below,
+so same exponent; beating L[1/3] still needs the one thing no integer family supplies -- NON-GROWING SUB-sqrt(N)
+values (algebraic norms are sub-sqrt(N) but grow as E^d; search families are small but not sub-sqrt(N)). So RC22
+is a genuine, verified 15-50x (growing) CONSTANT lever over same-class QS -- NOT a sub-L[1/3] breakthrough, does
+NOT beat NFS -- and it SHARPENS the frontier: sieveability was a red herring, size is the whole exponent story.
+PRIOR ART: CFRAC+batch competitiveness is likely known-in-principle (Bernstein 2004 batch smoothness; CFRAC's
+smaller values are classical) and under-exploited for engineering reasons (sieving is cache-friendly/parallel,
+batch has bigint overhead). NO novelty claim without a literature/Zenodo/GitHub check. No README row; status open.
