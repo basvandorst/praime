@@ -339,3 +339,18 @@ the LARGEST n above 50% -- none larger exists (scan to 3e5 confirms). Wrote
 writeup/1204.md, README row. GENERAL TRICK: "2n-p more often prime" <=> 2n rich in
 small prime factors (primorial); the enhancement is prod_{q|2n} q/(q-1). This is
 the same Hardy-Littlewood singular-series boost used for Goldbach/de Polignac.
+
+--- Puzzle 763 reduction (5 December 2026, NOT a solve) ---
+763 asks to EXPLAIN why equation (A) p_n = p_n^{p_{n+1}} mod (p_n+p_{n+1}) holds
+for at most ~3-4 consecutive primes, while (B) p_{n+1} = p_{n+1}^{p_n} mod
+(p_n+p_{n+1}) reaches ~7. Clean reduction (VERIFIED, 0 mismatches to 2e5): with
+s=a+b (a=p_n,b=p_{n+1}), a==-b mod s and a,b odd, so
+   (A)  a^b == a (mod s)  <=>  b^{b-1} == 1 (mod a+b)
+   (B)  b^a == b (mod s)  <=>  a^{a-1} == 1 (mod a+b)
+i.e. (A) is "ord of the LARGER prime b divides b-1 mod (a+b)" and (B) is "ord of
+the SMALLER prime a divides a-1 mod (a+b)". Chains qualitatively reproduce the
+puzzle (A maxes ~3-4 primes, B ~7-8; my chains run 1 prime longer than Rivera's,
+a small-prime boundary convention -- Vantieghem already flagged Rivera's k=0
+counts as erroneous). The actual QUESTION (why the count asymmetry) is NOT
+answered by the reduction alone and stays open. Useful starting point for anyone
+attacking it: the asymmetry is between ord_s(b)|(b-1) vs ord_s(a)|(a-1), s=a+b.
