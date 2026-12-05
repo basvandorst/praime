@@ -261,3 +261,38 @@ Triage notes (9 November 2026)
 - Positivity with the primes given (27 November 2026; writeup/code/study/bootstrap/maass/maass.md, rounds 165-169). Take the primes as known and make the local data the unknown: one probability measure per prime (on chi(p), on the Satake angle, on a conjugacy class of SU(3)), the same measure for every power of the prime and for every L-function of the object (L(f) and Sym^2 f share it). The smallest admissible conductor, weight or eigenvalue is then a convex problem (cutting planes + LP), and it comes out exact for the first object of each archimedean type: conductors 3 and 5 with the character values, weights 12 and 18 with the Hecke eigenvalues, the first Maass eigenvalue of each parity (9.5337 to seven digits from four primes, by the review's own code). Tricks: (1) the unstructured relaxation (free positions, a pole, any positive measure) loses 0.6 %; with the primes given and bounded weights there is no loss (the second review showed that coupling the powers of a prime is NOT what matters: with p, p^2, ... decoupled the values are still 3 and 5); (2) put in every piece of archimedean data: the root number (-1 means a zero at 1/2, so Q(phi) >= |int phi|^2) cut the feasible stretch of the odd Maass problem down to islands, and a reviewer found it, not the author; (3) where the convex problem stays feasible the optimal measures are mixtures: branch and bound over windows of angles (convex problem on a box as upper bound) forces Euler products; (4) a cusp of t*(r) is narrower than any grid: register decisions on local maxima or on the exact answer-key points, not on "a grid point within 0.05 is feasible"; (5) for a form that is not self-dual use complex test functions (Hermitian matrix); the true forms failing with conjugated coefficients is a free check of the key's orientation. Open: a proof for conductor 3 (a magic function for chi_-3); levels 11 and 37; SL(3,Z) with genuine classes.
 
 Puzzle triage (4 December 2026). Swept every unsolved puzzle/conjecture/problem page for tractable open sub-questions. Lessons: (a) the "no contribution" heuristic (grep for 'wrote:/contributions came') is unreliable -- many pages phrase solutions as 'Solution:' or cite named solvers inline (e.g. 294, 123, 116, 318, 335, 343, 349, 183 are all solved on-page). (b) Puzzle 967 Q1 ("product minus product = product with first n primes") is identical to puzzle 116 Q2; van Delden found NO solution for 14<=n<=35, matching our independent search to n=22, so 967 is NOT a new target. Always grep BOTH puzzle numbers of a known object. (c) Finite-domain wins: puzzle 698 (distinct nonzero digits => D<=9) solved by exhaustion -- the key was that the pairwise-difference sum S depends only on the digit SET, not on N, so one S per set. Look for other "distinct-digit / bounded-parameter" puzzles with a quantity that is set-invariant. (d) The genuinely-open pages with NO on-page answer are ~15: 366, 372(Dr Matrix program, not math), 428/886(runs of k-almost-primes, heavy CRT search), 440(=almost-perfect numbers, open; partial written), 518(emirp chains Pi=prime(Pi-1); no 5-chain for P1<1e5, partial written), 543(sum of squares AND cubes of consecutive primes, first prime ~1e30, unreachable), 729(consecutive Hoax numbers, heavy), 730(trio of consecutive Achilles = three consecutive powerful numbers, open Erdos-Mollin-Walsh; partial written), 743(empty page), 752(palindromic prime-sum A038583, next term needs primes to ~1e12; C sieve running), 832(primes p ending in 7 with no valid continuation q -- digit-tree never dies for p<2e6, so likely none exist, but unprovable), 972/973(primeval / twin&emirp records, heavy PRP), 1286(crescendo serpents, needs factoring 150-digit). (e) Reductions worth writing as partials: 730->three consecutive powerful (none<1e12), 440->almost perfect (only 2^k <1e10). (f) Several "find next" sub-questions reduce to famous conjectures: 318/335-Q3 = Goormaghtigh (31 and 8191 only known), 559 = Fermat-Catalan/Beal, 517 Q1/Q2 = 440 (almost perfect, via p+1). (g) Bernstein's $100 problem 10 needs discrete log mod a 500-digit prime, infeasible without a special construction.
+
+--- Puzzle 752 resolved as not-extendable here (5 December 2026) ---
+752 asks for the next term of A038583 (palindromic sum of first k primes) beyond
+the 2012 page's k=7167375533 (= OEIS a(12), S=625179415050514971526).
+Checked local OEIS: a(13) and a(14) are ALREADY published (Giovanni Resta,
+Aug 2018), with full triples in A038582/A038584:
+  a(13): k=226095996998,  p=6433462703963,   S=714014821826628128410417
+  a(14): k=435966708249,  p=12702232868389,  S=2719564270866680724659172
+  a(15): S > 1.22*10^26 (Resta comment).
+So the puzzle's requested "next term" is a lookup from OEIS, not a new result;
+computing a(13) ourselves (sieve+sum of primes to p~6.4e12) only reproduces Resta.
+The first genuinely-unknown term a(15) needs summing primes to p~10^13-10^14 with
+S>1.22e26 -- far beyond elementary sieving on 2 cores. NOT a viable record target.
+Our overnight C sieve+sum to prime<=1.5e12 reproduced all 12 terms below its bound
+(validates the code) but reached only a(12). Lesson: before a heavy sieve on an
+"extend-OEIS" puzzle, check all companion OEIS seqs (here A038582/A038584) for
+later b-file/comment extensions -- the page may be years behind OEIS.
+
+--- Puzzle 543 partial + 729 triage (5 December 2026) ---
+543 (primes as sum of powered consecutive primes): Q1 wants the smallest prime
+that is both a sum of >=2 consecutive primes^2 AND a sum of >=2 consecutive
+primes^3; Q2 adds a power-1 run. Key finding: the set S2 (consecutive
+prime-square sums) and S3 (cube sums) almost never intersect. Up to 10^12 the
+ONLY common value is 23939 = 23^2+..+67^2 = 17^3+19^3+23^3 = 37*647 (composite).
+Empirically |S2|~X^0.61, |S3|~X^0.44, so common values ~ X^0.05 (flat): the next
+coincidence is far past 10^12 and a prime one further still -> out of reach.
+Wrote writeup/543.md as an honest partial (status open, no README row).
+Lesson: "sum of consecutive k-th powers" sets are sparse with k-dependent
+residue structure; cross-power coincidences are near-accidents, not enumerable.
+
+729 (consecutive Hoax numbers, extend A235766): OEIS is NOT extended beyond the
+page's 8 terms (a(8)=253282144742). Finding a(9) = first run of 9 consecutive
+hoax numbers needs full factorisations across ~10^12-10^13 integers (SPF sieve
+of that range is infeasible on 2 cores in reachable time). Same wall as 752/972:
+heavy factoring/primality searches, not reasoning-crackable here. Left open.
