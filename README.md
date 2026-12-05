@@ -1,4 +1,4 @@
-$\color{red}{\textsf{last updated: 2026-12-05 04:58 (CET)}}$
+$\color{red}{\textsf{last updated: 2026-12-05 14:20 (CET)}}$
 
 # Praime
 ## Beating prime puzzle records with LLM reasoning 
