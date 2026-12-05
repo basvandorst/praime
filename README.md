@@ -1,4 +1,4 @@
-$\color{red}{\textsf{last updated: 2026-12-05 04:40 (CET)}}$
+$\color{red}{\textsf{last updated: 2026-12-05 04:44 (CET)}}$
 
 # Praime
 ## Beating prime puzzle records with LLM reasoning 
@@ -36,9 +36,10 @@ Submissions:
 | [1276](https://www.primepuzzles.net/puzzles/puzz_1276.htm) | Most distinct primes from k copies of each digit 0–9 (also puzzle 49) | k = 20000, 30000, 40000: 35168, 51515, 67251 (Kalogeropoulos, 2026) | [35169, 51519, 67254; all 41 values on the page proved optimal](writeup/1276.md) | n/a |
 | [1277](https://www.primepuzzles.net/puzzles/puzz_1277.htm) | Q3: fewest coprime neighbour pairs with 1..10000 in a 100 × 100 grid | 2075 (Hürter, 2026) | [1452](writeup/1277.md) | n/a |
 
-#### Puzzles solved/answered (88)
+#### Puzzles solved/answered (89)
 | # | Open question | Status on the page | Our answer | Status |
 |---|---|---|---|---|
+| [1204](https://www.primepuzzles.net/puzzles/puzz_1204.htm) | Why do ≈51.6% of primes p < 15015 have 30030 − p prime, and is any n > 15015 like this? | observation only; Q1, Q2 open | [primorial-sieve boost: 30030 = 13#, so 30030 − p is coprime to all primes ≤ 13, multiplying its prime-chance by ∏_{q≤13} q/(q−1) ≈ 5.214; 5.214/ln(30030) ≈ 0.506 ≈ 51.6%. The percentage peaks at 2n = 30030 and falls for larger primorials, so 15015 is the largest n above 50%](writeup/1204.md) | n/a |
 | [698](https://www.primepuzzles.net/puzzles/puzz_698.htm) | Q2: can N be prime, where N has distinct nonzero digits and divides the sum S of all pairwise differences of its digit-permutations? | table given for D = 3, 4, 6, 7; Q2 unanswered | [no: distinct nonzero digits force D ≤ 9 and S depends only on the digit set, so exhaustion gives the complete list of ten solutions (D = 3, 4, 6, 7), every one divisible by 2 or 3](writeup/698.md) | n/a |
 | [665](https://www.primepuzzles.net/puzzles/puzz_665.htm) | Is (p + q)(q + r) a perfect power for consecutive primes other than 5, 7, 11? | no other solution for p < 10¹⁰ (Vantieghem) | [no other below 4·10¹⁸, any exponent, proved given the published gap list: A(A + g) = mⁿ splits into equations βyⁿ − αxⁿ = g/d, solved by continued fractions for all g ≤ 3000 up to 10¹⁰⁰; the largest solution is A = 990100714252](writeup/665.md) | n/a |
 | [582](https://www.primepuzzles.net/puzzles/puzz_582.htm) | Is there a composite m = a² + k² whose prime divisors are all of the form c² + k², for k = 7, 8, 9? | smallest m given for k = 1 … 6; none found for k = 7, 8, 9 | [yes: smallest m = 2616657418865507043448949 (k = 7), 35674738337880689 (k = 8), 36017834208277 (k = 9), and m for every k ≤ 20 (a product of Gaussian integers c + ki must have imaginary part ±k, linear in each c; k = 7 needs five primes: even counts fail by parity, three fail modulo 20)](writeup/582.md) | n/a |

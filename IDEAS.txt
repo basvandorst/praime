@@ -311,15 +311,31 @@ all solutions below 2e5 are exactly the Mersenne primes 3,7,31,127,8191,131071.
 No non-Mersenne counterexample found -> supports conjecture; proving it is open.
 Bottleneck to extend: factoring sigma(x) for each x. Not solved.
 
-458 (find n with primefactors(sigma(n)) ⊊ primefactors(n) ⊊ primefactors(phi(n))):
-NO example below 2e5. A "find one" that needs a large/constructed n; condition 1
-(all primes of sigma(n) divide n) is very restrictive. Needs a construction, not
-a small search. Open.
+CAUTION: 458, 516, 443, 631, 639, 870 are ALREADY SOLVED in this repo (writeups
+exist, listed under "Solved" in README "## Status"). I wasted time re-probing them
+before checking. LESSON: before investigating any puzzle, check README "## Status"
+(or test -f writeup/NNN.md) FIRST -- a bare data/puzzles page only means the SITE
+has no answer, not that WE don't. The short-file heuristic (few lines) finds bare
+SITE pages, many of which we have already solved.
+  - 458: SOLVED (writeup/458.md). Construction n = 678395112906914180368298499070649370
+    from a puzzle-451 base times 47^3 (sigma(47^3) adds no new prime; 47-1=2*23 adds
+    23 to phi). My "no example below 2e5" is consistent -- the answer is huge/built.
+  - 516: SOLVED (writeup/516.md). Clean proof: no zero digit; n >= a*10^(d-1) while
+    n < 2P <= 2a*9^(d-1) (a = leading digit), so (10/9)^(d-1) < 2 => d <= 7; brute
+    force < 1e7 leaves only 59. (This a*9^(d-1) bound is far tighter than my 1e21.)
+  - 443: SOLVED (writeup/443.md). Sum of consec prime cubes a cube: 2 primes never
+    (Fermat n=3); none for sums <= 1e22; heuristic expects ~5e-6 beyond -> "probably
+    never". [Relevant to my 543 work: same "sum-of-prime-powers is rarely special".]
 
-516 (prove 59 is the only n>1 with n = digitprod(n) + pi(digitprod(n))): PROVABLE
-in principle -- any solution has <=21 digits (since digitprod(n)<=9^d has ~0.954d
-digits but n has d digits, forcing d<=21 via pi(x)<1.26x/lnx), and near-threshold
-the only big-enough digit products are near-all-nines whose n=P+pi(P) lands in a
-lower digit-count (contradiction). 59 unique below 2e6. Full closure of the
-9..21-digit tail needs a fast prime-counting pi(x) for x~1e21 (primecount tool);
-not available here, so left as strong partial (not written up).
+--- Puzzle 1204 ANSWERED (5 December 2026) ---
+1204 (Kamenetsky, Dec 2024): why do ~51.6% of primes p<15015 have 30030-p prime?
+Answer: 30030=13# primorial, so for prime p>13, 30030-p is coprime to all primes
+<=13 (30030==0, p!=0 mod each q). This passes the small-prime sieve, boosting the
+prime-chance by B13=prod_{q<=13} q/(q-1)=5.2135; B13/ln(30030)=0.506 ~ 51.6%. The
+heuristic B(q#)/ln(2n) tracks empirics across the whole primorial family
+(11#->60%, 13#->52%, 17#->42%, 19#->37%). Q2: percentage PEAKS at 2n=30030 and
+falls afterwards (next prime multiplies B by ~1 while ln(2n) grows), so 15015 is
+the LARGEST n above 50% -- none larger exists (scan to 3e5 confirms). Wrote
+writeup/1204.md, README row. GENERAL TRICK: "2n-p more often prime" <=> 2n rich in
+small prime factors (primorial); the enhancement is prod_{q|2n} q/(q-1). This is
+the same Hardy-Littlewood singular-series boost used for Goldbach/de Polignac.
