@@ -53,8 +53,35 @@ def covers5(ps):
         if c is None: return False
         m[c[1]::c[0]] = True
     return m.all()
-sets5 = [(3, 5, 7, 13, 17, 241), (3, 5, 7, 13, 97, 241, 257), (3, 5, 7, 13, 19, 37, 73), (3, 5, 7, 13, 19, 37, 109), (3, 5, 7, 13, 11, 31, 41, 151, 331)]
+sets5 = [(3, 5, 7, 13, 17, 241), (3, 5, 7, 13, 97, 241, 257), (3, 5, 7, 13, 19, 37, 73), (3, 5, 7, 13, 19, 37, 109), (3, 5, 7, 13, 11, 31, 41, 151, 331), (3, 5, 7, 11, 13, 31, 41, 61, 151)]
 assert all(covers5(S) and all(not covers5([q for q in S if q != p]) for p in S) for S in sets5)
 assert all(any((k5 * 2**n + 1) % p == 0 for p in sets5[0]) for n in range(1, 3000))
-print("k5 =", k5, "has 5 distinct minimal covering sets")
+# completeness: all minimal covering sets of k5 over the 97 primes p < 2^32 with ord_p(2) | 10080 (list checked in p1279_validate.py)
+import os
+L6 = 10080; FULL = (1 << L6) - 1
+lam = [tuple(map(int, l.split())) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'p1279_primes.txt'))]
+used = []
+for p, m in lam:
+    a = [a for a in range(m) if (k5 * pow(2, a, p) + 1) % p == 0]
+    if a:
+        x = 0
+        for n in range(a[0], L6, m): x |= 1 << n
+        used.append((p, x))
+found = set()
+def rec(i, chosen, cov):
+    if cov == FULL:
+        for j in chosen:
+            o = 0
+            for t in chosen:
+                if t != j: o |= used[t][1]
+            if o == FULL: return
+        found.add(tuple(sorted(used[j][0] for j in chosen))); return
+    if len(chosen) >= 20 or i == len(used): return
+    if used[i][1] & ~cov: rec(i + 1, chosen + [i], cov | used[i][1])
+    rest = cov
+    for t in range(i + 1, len(used)): rest |= used[t][1]
+    if rest == FULL: rec(i + 1, chosen, cov)
+rec(0, [], 0)
+assert found == {tuple(sorted(S)) for S in sets5}, sorted(found)
+print("k5 =", k5, "has exactly 6 distinct minimal covering sets (97 primes with ord_p(2) | 10080)")
 print("all claims verified")
