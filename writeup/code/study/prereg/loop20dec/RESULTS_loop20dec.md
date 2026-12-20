@@ -112,3 +112,23 @@ The primes follow the null's density curve at every k within the single-window s
 - Lesson: a within-window ratio removes the weight scaling but not the density dependence of the higher-order terms; a null at matched density is needed before any class statistic is read as an anomaly. The registered threshold P1 was set from two octaves and the directional clauses P2–P4 were satisfiable by the density trend alone; the registration should have included the density-matched null as the comparison.
 
 Status: computed, not blind (sections 1–3, 5); section 4's blind test is registered, run, and failed on its threshold clause. All numbers come from the scripts in this folder.
+
+## 7. A random sieve as empirical reference, and the sieve-depth hypothesis (varsieve.py, varsieve2.py, varsieve3.py)
+
+Idea: a random sieve whose depth grows with position like the primes' own (p acts on integers n ≥ p^{1/θ}), weight 1/ρ(n) with the exact expected density ρ(n) = ½∏_{p ≤ n^θ}(1 − 1/p), through the same pipeline, as a model-free HL reference for the origin window. Nested origin windows j = 14..20, 40 realisations (se of the mean after ±); far window [2^28, 2^28 + 2^20], 16 realisations.
+
+| reference | origin 2^14 | 2^16 | 2^18 | 2^20 | far 2^20 |
+|---|---|---|---|---|---|
+| e primes | 0.1447 | 0.1733 | 0.2056 | 0.2280 | 0.5093 |
+| depth n^0.5 (density 1.12/ln n) | 0.1545 | 0.1663 | 0.1888 | 0.2106 | 0.4616 |
+| primes − sieve, % | −6.4 ± 0.8 | +4.2 ± 0.8 | +8.9 ± 0.5 | +8.3 ± 0.4 | +10.3 ± 0.6 |
+| depth n^0.5615 (density 1/ln n) | 0.2076 | 0.2304 | 0.2600 | 0.2836 | 0.5336 |
+| primes − sieve, % | −30.3 ± 1.1 | −24.8 ± 0.6 | −20.9 ± 0.7 | −19.6 ± 0.5 | −4.6 ± 0.9 |
+| depth n^0.5 thinned to 1/ln n, weight ln n | 0.2169 | 0.2443 | 0.2714 | 0.3036 | 0.5305 |
+| primes − sieve, % | −33.3 ± 1.5 | −29.1 ± 1.0 | −24.3 ± 0.6 | −24.9 ± 0.8 | −4.0 ± 0.8 |
+
+No random sieve reproduces the primes: the residual energy of a random sieve rises steeply with its depth (0.21 → 0.28 at 2^20 between θ = 0.5 and 0.5615) and with Poisson thinning, so density and depth cannot be matched at once. The one robust contrast: against the density-matched references the primes are 20–25 % below at the origin and 4–5 % below in the far window. This is a property of the references, not a measurement of the deficit (blocks 4–7 compare with the full singular series, where far windows agree to 0.1 %).
+
+Why the depth matters, and a mechanism for the origin deficit (hypothesis, not tested). For a random sieve the pair count over a full period is independent of the chosen classes, so the four-point covariances cancel over a full period; what survives in a window of length x are the incomplete periods of the primes p between √x and x. A prime p does independent sieving in a window only if the window reaches p², i.e. p ≤ √(max n). In [1, x] the primes p ∈ (√x, x) are redundant: every multiple of p below x is already composite. In a far window [y, y+x] the primes up to √y act independently. The HL model with the full singular series assigns the incomplete-period covariance of every prime to every window; at the origin the primes above √x contribute none. The deficit of 1.0–1.4 % of D would then be the four-point energy that HL attributes to primes p > √x. X35 cycle 3 measured this very quantity at x = 8192: the formal HL reference moves by 0.4–0.6 % of D (W = 210, 2310) between a sieve cut at x^0.56 and the full product. The profile in k follows from the effective depth √((k+1)x) of the window [kx, (k+1)x], which grows slowly; whether that reproduces block 7's fall between k = 1 and k = 4 depends on how fast the per-prime contribution falls with p, which is the thing to compute.
+
+Next loop (concrete): with the block-4 engines (x34, x35), evaluate the HL prediction D(1 + T3 + T4) + K W1 at x = 10^8 with the singular series cut at z = √x and at z = ∞; register the prediction that the difference is 1.0–1.4 % of D with the sign of the deficit, and that for the window [kx, (k+1)x] the cut √((k+1)x) gives block 7's profile. If it does, the "origin deficit" is the redundancy of the primes above √x in the window [1, x], an exact statement about the sieve, not an anomaly of the primes.
