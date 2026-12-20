@@ -134,3 +134,41 @@ Why no finite-depth random sieve is the HL model: the singular series is the ren
 A mechanism that the sign refutes. One might hope the deficit is the redundancy of the primes above √x: in [1, x] every multiple of p > √x is already composite, so these primes do no independent sieving there, while in a far window the primes up to √y do; HL with the full product would then assign the origin window four-point energy that is not there. X35 cycle 3 measured the reference with the product cut at z against the full product (x = 8192): cut minus full = +0.40 (W = 2310), +0.57 (W = 210), +4.4 (W = 2) percent of D. The cut reference is higher. Against a reference that leaves out the primes above √x the primes' deficit would be larger (about 1.6–1.8 % of D), not zero. My random sieves say the same: at equal density the deeper sieve (θ = 0.5615) has less residual energy (0.284) than the shallow one thinned to that density (0.304); more sieve structure means less energy. The origin deficit therefore has the sign of more correlation than HL, not of missing sieve depth. The redundancy idea is dead as a mechanism for the deficit.
 
 What this leaves for the next loop: the deficit is a 1 % shortfall of four-point energy relative to the full singular series, present only when the window includes [1, ~x/2], not concentrated in the classes p | h, not carried by class counts, with the sign of extra rigidity. The remaining candidates are the lower-order terms of the four-point Hardy–Littlewood asymptotics themselves (the conjecture is an asymptotic; its error at the origin, where the window's n range from 1 to x and the local factors for n < p are not those of a uniform residue, need not match the far-window error), and these are a derivation task, not a measurement one.
+
+## 8. A deterministic toy with the same deficit: the pinned sieve in the origin window (rough1.py–rough4.py)
+
+Object: the z-rough numbers {n ≤ x : n odd, gcd(n, P_z) = 1}, i.e. the sieve with every class pinned at 0 (this is what the primes are, with z = √n). Three references through the same pipeline: translates [y, y+x] with y ∈ [2^28, 2^30] (12 windows), the sieve with one random class per prime in the origin window (12 realisations), and the main term S_z. Density gradient (Buchstab) removed by weights 1/d(n) in two independent ways: d(n) = ω(ln n/ln z)/ln z (Buchstab's function, integrated numerically) and the block density over 2^15 numbers (interpolated). The two agree to 1 %; with constant weight the gradient dominates (e = 0.21 against 0.06 at z = 128), which is the artefact behind the constant-weight controls of section 4.
+
+e = Σ E_W²/Σ D (block weights); d = (pinned − translates)/translates; u = ln x/ln z:
+
+| x | z | u | pinned | translates | random classes | d |
+|---|---|---|---|---|---|---|
+| 2^16 | 32 | 3.20 | 0.0209 | 0.0208 ± 0.0005 | 0.0208 ± 0.0003 | 0 % |
+| 2^16 | 64 | 2.67 | 0.0586 | 0.0642 ± 0.0010 | 0.0655 ± 0.0013 | −8.7 % |
+| 2^20 | 32 | 4.00 | 0.0038 | 0.0037 ± 0.0000 | 0.0037 ± 0.0001 | +3 % |
+| 2^20 | 64 | 3.33 | 0.0173 | 0.0204 ± 0.0001 | 0.0205 ± 0.0001 | −15 % |
+| 2^20 | 128 | 2.86 | 0.0490 | 0.0597 ± 0.0004 | 0.0599 ± 0.0004 | −18 % |
+| 2^20 | 256 | 2.50 | 0.1045 | 0.1147 ± 0.0010 | 0.1167 ± 0.0011 | −9 % |
+| 2^20 | 512 | 2.22 | 0.1850 | 0.1807 ± 0.0016 | 0.1837 ± 0.0017 | +2 % |
+| 2^20 | 1024 | 2.00 | 0.2315 | 0.2393 ± 0.0021 | 0.2458 ± 0.0032 | −3.3 % |
+| 2^22 | 128 | 3.14 | 0.0289 | 0.0381 ± 0.0002 | 0.0380 ± 0.0002 | −24 % |
+| 2^22 | 256 | 2.75 | 0.0641 | 0.0828 ± 0.0003 | 0.0823 ± 0.0006 | −23 % |
+| 2^22 | 512 | 2.44 | 0.1265 | 0.1395 ± 0.0008 | 0.1405 ± 0.0020 | −9 % |
+| 2^22 | 2048 | 2.00 | 0.2479 | 0.2511 ± 0.0014 | 0.2583 ± 0.0015 | −1.3 % |
+
+(2^16 with z ≥ 128 is excluded: z² ≥ x/4 and two blocks cannot remove the gradient.) The pinned sieve has less energy than both references, by 9–24 % for 2.4 ≤ u ≤ 3.3 at x ≥ 2^20, by 1–3 % at u = 2 (where the pinned set is the primes above z; blocks 4–7 measured 1.0–1.4 % against the full singular series), and nothing at u ≥ 3.2 with z = 32. At fixed u the deficit grows with x (u ≈ 3.2: 0 %, −15 %, −24 % at 2^16, 2^20, 2^22). X35's pinned-sieve result (0.81–0.88 of a translate, constant weight) is confirmed and is not a gradient artefact.
+
+Profile in the shift k (window [kx+1, (k+1)x], d against the far value):
+
+| k | 0 | 1/8 | 1/4 | 1/2 | 1 | 2 | 4 | 16 | 256 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2^20, z = 128 | −18 % | −22 % | −22 % | −18 % | −13 % | −11 % | +3 % | +2 % | −1 % |
+| 2^22, z = 256 | −23 % | −22 % | −22 % | −18 % | −15 % | −15 % | −9 % | −4 % | +1 % |
+
+Intact to k = 1/4, falling through k = 1/2–2, gone by k = 4–16: the shape of block 7's profile for the primes (intact to 1/4, 0.74 at 1/2, 0.77 at 1, 0 at 2–3), a little slower. The symmetric window [−x/2, x/2) has e = 0.1127 (z = 128) and 0.1480 (z = 256): 1.8–1.9 times the far value. The pinned pattern is mirror-symmetric about 0 (every class is 0), so the pairs of the two halves coincide; the ray from the symmetry point has a deficit, the interval centred on it nearly double.
+
+Not additive over primes (rough4.py, x = 2^20, z = 128, 12-class samples for p > 23): with all other classes at 0 and one class a_p varied, e(a_p = 0) − mean_a e(a_p) is negative for every p: −0.011 (p = 3), −0.009, −0.009, −0.004 (5, 7, 11), −0.026 (13), −0.016, −0.015, −0.009 (17, 19, 23), then −0.005 … −0.0003 for 29 … 127. The sum, −0.134, is eleven times the whole deficit (−0.012): the deficit needs every class at 0 at once. Moving the class of p = 13, 17 or 19 alone puts e above the random mean (0.075, 0.065, 0.064 against 0.061); moving p = 3, 5, 7, 11 alone (inside W = 2310) gives the random mean.
+
+Reading. 1_{gcd(n, P) = 1} = Σ_{d | P} μ(d) 1_{d | n}: a Möbius sum of lattices that all pass through 0. In a window starting at the anchor every lattice's counting error has the same sign structure (the anchor itself lies just outside), and the errors of different (d₁, d₂) add coherently in E(h) = Σ μ(d₁)μ(d₂)·[error of counting n ≡ 0 (d₁), n ≡ −h (d₂)]; a random-class sieve has the same lattices with independent offsets, incoherent errors, and the mean energy. Σ_h E² for the anchored configuration is a specific value of an explicit function on the torus ∏ Z/p (the class vector), and the deficit is the sum of its non-trivial Fourier modes, which all take the value 1 at the all-zero vector. That sum is computable prime by prime and in closed form; the single-prime table says the low modes alone do not give it (the sum of single-prime responses overshoots eleven-fold), so the mixed modes (several primes) carry it with the opposite sign. This is the derivation for the next loop: an exact finite computation on a deterministic set, no primes involved, whose u = 2 case is the primes' origin deficit.
+
+Status: computed, not blind; three x, two normalisations, two references, all from the scripts in this folder (rough1.py constant/Buchstab weights, rough2.py block weights and references, rough3.py profile and symmetric window, rough4.py single-prime responses).
