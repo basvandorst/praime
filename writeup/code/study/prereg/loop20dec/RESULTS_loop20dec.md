@@ -4,7 +4,9 @@ Question (EXPERIMENTS.md, open question 1): the four-point energy of the primes 
 
 Pipeline (own code, `origin2.py`): f = Λ on [y+1, y+x]; R(h) = Σ f(n)f(n+h) by FFT; main term conditioned on the residues mod W = 2310,
 main_W(h) = Σ_a N_a N_{a+h} (W/x)(1 − h/x) S_{>11}(h), N_a = Σ_{n≡a} f(n); E_W = R − main_W; D(h) = Σ f(n)²f(n+h)²; h ≤ H = x/2.
-e = Σ_h E_W²/Σ_h D. No three- or four-point terms are subtracted. Machine: 2 cores, each window at 2^20 takes a few seconds.
+e = Σ_h E_W²/Σ_h D. No three- or four-point terms are subtracted. Null: random sieve (one random class per odd prime ≤ z, weight 1 on odd survivors, truncated S_z), same pipeline. Machine: 2 cores, each window at 2^20 takes a few seconds.
+
+Answer in one line: no. Every model-free statistic tried tonight either cannot resolve 1 % of D or is reproduced by the random sieve at matched density. The one that looked like a fingerprint (section 4) was the sieve model's density dependence (section 5). What stands is a constraint (section 6).
 
 ## 1. Raw residual energy: the origin is on the trend (origin2.py, origin3.py, data origin3_rows.tsv)
 
@@ -16,7 +18,7 @@ e of the window [kx, (k+1)x] divided by the mean of 12 far windows (k random in 
 | 2^16 | 0.299 | 0.455 | 0.589 | 0.561 | 0.636 | 0.666 | 0.690 | 0.800 |
 | 2^18 | 0.364 | 0.514 | 0.585 | 0.613 | 0.621 | 0.711 | 0.769 | 0.862 |
 
-This factor-3 movement is the ln-weight scaling of the off-diagonal terms (W1/D ∝ 1/ln²; the review in BLOK4_5_6 saw the same: 0.197 at the origin, 0.455 far). Against the regressor u = Hx/D the shifted windows (22 values of k from 1 to 2048, five octaves) follow a smooth curve; extrapolating it to the origin gives a residual between −2.5 and +5.6 % of D depending on the fit form (linear or quadratic in u), with per-window scatter 1.3–2.4 %. Conclusion: without the exact higher-order model the origin cannot be resolved below about 3 % of D. The 1.2 % deficit is not visible this way.
+This factor-3 movement is the ln-weight scaling of the off-diagonal terms (W1/D ∝ 1/ln²; the review in BLOK4_5_6 saw the same: 0.197 at the origin, 0.455 far). Against the regressor u = Hx/D the shifted windows (22 values of k from 1 to 2048, five octaves) follow a smooth curve; extrapolating it to the origin gives a residual between −2.5 and +5.6 % of D depending on the fit form (linear or quadratic in u), with per-window scatter 1.3–2.4 %. Without the exact higher-order model the origin cannot be resolved below about 3 % of D.
 
 ## 2. Count rigidity per class has no step at k = 2 (rigid1.py)
 
@@ -26,36 +28,29 @@ R(k) = mean over the 480 coprime classes a mod 2310 of (N_a − x/φ(W))² divid
 |---|---|---|---|---|---|---|---|---|---|---|
 | R | 0.115 | 0.118 | 0.124 | 0.128 | 0.135 | 0.140 | 0.141 | 0.153 | 0.160 | 0.176 |
 
-(se 0.01 each.) The primes' class counts are 6–9 times more rigid than the independent model everywhere; the profile is a slow ln k, not the deficit's step between k = 1 and k = 2. A derivation also shows class counts enter E_W only at order ln y per h, so count rigidity is not the mechanism.
+(se 0.01 each.) The primes' class counts are 6–9 times more rigid than the independent model everywhere; the profile is a slow ln k, not the deficit's step between k = 1 and k = 2. Class counts enter E_W only at order ln y per h (the linear part is conditioned away, the quadratic part is Σ_a δ_a δ_{a+h}·q/x = O(ln y)), so count rigidity is not the mechanism.
 
 ## 3. Smoothness across octaves (nest1.py, nullnest.py)
 
 rms deviation of e from a quadratic in j over the nested windows [y0+1, y0+2^j], j = 14..20, in % of mean e:
 origin 1.26; y0 = 2^20: 1.24; 2^22: 2.67; 2^24: 2.49; 2^26: 3.34; 2^28: 1.28; 10^9: 3.12; 4·10^9: 2.98.
-Random sieve (random class per odd prime ≤ 1024, constant weight, same pipeline, 40 realisations): median 3.42, 10th percentile 2.00, minimum 0.69; adjacent nested octaves correlate only 0.0–0.4.
-The origin is at about the 3rd percentile of the null, but so is the family anchored at 2^20 and at 2^28: nested prime windows are somewhat smoother than the null everywhere. No origin-specific rigidity in this statistic.
+Random sieve (z = 1024, 40 realisations): median 3.42, 10th percentile 2.00, minimum 0.69; adjacent nested octaves correlate only 0.0–0.4.
+The origin is at about the 3rd percentile of the null, but so are the families anchored at 2^20 and 2^28. No origin-specific rigidity in this statistic.
 
-## 4. The fingerprint: residual variance by class of h (hclass.py, hclass2.py, hclass3.py)
+## 4. Residual variance by class of h (hclass.py, hclass2.py, hclass3.py)
 
-Within one window the ratio r_p = v(p | h)/v(p ∤ h), v = Σ_{h in class, even} (E_W − mean)²/Σ D, shares the window's weight structure, so the ln confound cancels at first order.
+Within one window, r_p = v(p | h)/v(p ∤ h), v = Σ_{h in class, even} (E_W − mean)²/Σ D, cancels the window's weight scaling at first order.
 
 r3 along the shift profile y0 = kx (not blind):
 
 | x | k = 0 | 1/8 | 1/4 | 1/2 | 1 | 2 | 4 | 16 | 64 | 256 | 1024 | 4096 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2^18 | 0.870 | 0.889 | 0.894 | 0.903 | 0.919 | 0.961 | 0.965 | 0.966 | 0.882 | 0.967 | 0.968 | 0.971 |
-| 2^20 | 0.865 | — | 0.901 | 0.914 | 0.943 | 0.900 | 0.935 | 0.912 | 0.965 | 0.974 | 0.949 | 1.007 |
+| 2^20 | 0.865 | 0.899 | 0.914 | 0.914 | 0.942 | 0.899 | 0.932 | 0.910 | 0.963 | 0.974 | 0.938 | 1.007 |
 
-24 random far windows at 2^20 (y0 in [2^21, 2^33]): mean 0.941, sd 0.045, 5th percentile 0.871. Random-sieve null at 2^20 (20 realisations): r3 = 0.911 ± 0.047, r5 = 0.944 ± 0.022, r7 = 0.957 ± 0.013.
-At the origin all three ratios are low: (r3, r5, r7) = (0.870, 0.920, 0.952) at 2^18 and (0.865, 0.914, 0.926) at 2^20, against far windows (0.94–0.99, 0.97–1.0, 0.98–1.01).
+24 random far windows at 2^20 (y0 in [2^21, 2^33]): mean 0.941, sd 0.045. The same ordering holds for r5 and r7. The effect is in the variance, not in a class offset; it survives without prime powers (origin r3 = 0.848); it is spread over all h (origin below the far window in 15 of 16 bins of h). Controls: r4 = v(4 | h)/v(h ≡ 2 mod 4) and r9 = v(9 | h)/v(3 ∥ h), where S(h) does not change, are 0.99–1.01 in every window.
 
-Decomposition (hclass2.py, 2^20): the effect is in the variance, not in a class offset (z-scores of the class means are equal for 3 | h and 3 ∤ h in every window); it survives without prime powers (origin r3 = 0.848); the regression slope of E/√D on S(h) is small and of varying sign. Binned in h (hclass3.py bins): the origin's ratio is below the far window's in 15 of 16 bins of h, so the loss is spread over all h, not localised at small or large h.
-
-Size check: the class 3 | h carries 46 % of e at the origin; a 9 % relative loss there is 4 % of e ≈ 0.9 % of D; with 5 | h and 7 | h the total is about 1.3 % of D, the size of the deficit measured in blocks 4–7.
-
-Controls that fail for a known reason: with constant weight (prime indicator) the origin gives r3 = 1.43, and the pinned sieve (z-rough numbers, z = x^0.56, whose origin window is the primes above z) gives 1.38. Both come from the density gradient 1/ln n across [1, x], which the class-conditioned main term does not model and which enters E as an offset ∝ S(h). Λ-weights remove the gradient. A pinned sieve with z ≪ √x cannot show an origin effect over the whole window, because a fixed point acts only to the scale of the moduli; with z ≈ √x the pinned sieve is the primes.
-
-## 5. Blind test at x = 2^22 (REG_r3_2e22.md, sha256 70c8eeab…, blind22.py)
+Blind test at x = 2^22 (REG_r3_2e22.md, sha256 70c8eeab…, blind22.py):
 
 | window | r3 | r5 | r7 |
 |---|---|---|---|
@@ -71,13 +66,49 @@ Controls that fail for a known reason: with constant weight (prime indicator) th
 | y0 = 3·10^9 | 0.9404 | 0.9903 | 0.9820 |
 | y0 = 5·10^9 | 0.9965 | 0.9801 | 0.9746 |
 
-P1 (origin r3 < 0.90): FAIL (0.907). P2 (origin below k = 1/8, 1/4, 1/2, 1): 3 of 4, pass. P3 (origin below all six far windows): 6 of 6, pass. P4 (r5 < 0.95, r7 < 0.97, both below the far means 0.977 and 0.975): pass.
-Registered verdict: FAIL (P1). What stands: at 2^18, 2^20 and 2^22 every window with k ≤ 1 has r3 in 0.86–0.92 and every far window has 0.94–1.00; the same ordering holds for r5 and r7. The threshold 0.90 was set from two octaves and was too tight; the origin is not the unique minimum (k = 1/4 is equal within noise).
+P1 (origin r3 < 0.90): FAIL (0.907). P2 (origin below k = 1/8, 1/4, 1/2, 1): 3 of 4. P3 (origin below all six far windows): 6 of 6. P4 (r5 < 0.95, r7 < 0.97, both below the far means 0.977, 0.975): pass. Registered verdict: FAIL on P1. The ordering near < far is real at 2^18, 2^20, 2^22; what it means is in the next section.
 
-## 6. What this says
+Two controls that fail for a known reason: constant weight (prime indicator) gives r3 = 1.43 at the origin, and the pinned sieve (z-rough numbers, z = x^0.56, whose origin window is the primes above z) gives 1.38; both from the density gradient 1/ln n across [1, x], which the class-conditioned main term does not model and which enters E as an offset ∝ S(h). Λ-weights remove the gradient.
 
-- The origin deficit of blocks 4–7 has a model-free counterpart: in windows at or near the origin (k ≲ 1) the residual pair-count fluctuations E(h) lose variance in the classes h ≡ 0 mod 3, 5, 7 relative to the other classes, by 5–10 %, spread over all h. Far windows and random sieves do not show this. Its size accounts for the measured 1.0–1.4 % of D.
-- Not the mechanism: per-class count rigidity (smooth in k, enters at order ln y), prime powers, the density gradient (removed by Λ), an offset of E proportional to S(h).
-- Open: why the four-point correlations of primes at distance h with 3 | h are weaker near the origin. The classes with p | h are those where both members of a pair lie in the same class mod p. A derivation should start from the two-class decomposition R(h) = R_11 + R_22 (3 | h) against R_12 + R_21 (3 ∤ h) and ask what the explicit formula for L(s, χ_3) does to the variance of R_11 over h in a window that starts at 0.
+## 5. The class ratio is the sieve model's density dependence (hclass4.py)
 
-Status: computed (sections 1–4 not blind); section 5 registered and run blind, verdict FAIL on the threshold clause, directional clauses passed. All numbers from the scripts in this folder.
+Random sieve at x = 2^20, 8 realisations per z (sd of one realisation after ±):
+
+| z | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1/ρ | 6.3 | 8.8 | 10.0 | 11.2 | 12.4 | 13.6 | 14.9 | 16.1 | 17.3 |
+| r3 | 0.793 ± 0.031 | 0.854 ± 0.018 | 0.873 ± 0.019 | 0.895 ± 0.019 | 0.895 ± 0.040 | 0.919 ± 0.054 | 0.908 ± 0.046 | 0.950 ± 0.020 | 0.944 ± 0.020 |
+| r11 | 0.862 | 0.903 | 0.942 | 0.959 | 0.969 | 0.981 | 0.983 | 0.988 | 0.988 |
+| r13 | 0.825 | 0.875 | 0.911 | 0.918 | 0.938 | 0.954 | 0.955 | 0.958 | 0.971 |
+| r4 | 0.999 | 0.999 | 1.000 | 1.001 | 1.002 | 0.998 | 0.997 | 0.999 | 0.998 |
+
+(ρ = ½ ∏_{3≤p≤z}(1 − 1/p) is the survivor density; 1/ρ for z = 1024 was read from the z = 512 and 2048 rows.) The class ratios of the random sieve rise steadily with the sieve depth, i.e. fall with the density, while the controls r4, r9 stay at 1.
+
+Prime windows at 2^20 with their effective density ρ_eff = (Hx/D)^{1/2} = 1/⟨ln n⟩:
+
+| window | 1/ρ_eff | r3 | r11 | r13 | null r3 at this 1/ρ |
+|---|---|---|---|---|---|
+| k = 0 | 11.2 | 0.865 | 0.962 | 0.926 | 0.895 |
+| k = 1/8 | 11.5 | 0.899 | 0.953 | 0.932 | 0.90 |
+| k = 1/4 | 11.7 | 0.914 | 0.971 | 0.935 | 0.90 |
+| k = 1/2 | 12.0 | 0.914 | 0.980 | 0.929 | 0.90 |
+| k = 1 | 12.3 | 0.942 | 0.982 | 0.963 | 0.91 |
+| k = 2 | 12.8 | 0.899 | 0.987 | 0.954 | 0.91 |
+| k = 4 | 13.3 | 0.932 | 0.974 | 0.947 | 0.92 |
+| k = 16 | 14.5 | 0.910 | 0.997 | 0.960 | 0.92 |
+| k = 64 | 15.6 | 0.963 | 0.987 | 0.977 | 0.94 |
+| k = 256 | 16.9 | 0.974 | 1.002 | 0.938 | 0.95 |
+| k = 1024 | 18.0 | 0.938 | 0.981 | 0.981 | 0.95 |
+| y0 = 10^9 | 17.9 | 0.965 | 1.009 | 0.954 | 0.95 |
+| y0 = 4·10^9 | 19.1 | 0.959 | 0.993 | 0.961 | 0.95 |
+
+The primes follow the null's density curve at every k within the single-window scatter (0.02–0.05), the origin included: origin 0.865 against 0.895 ± 0.019; across octaves the origin minus the density-matched null is −0.03 (2^20), −0.01 (2^18, 1/ρ = 11.5), +0.01 (2^22, 1/ρ = 14.3). The slope of the null, about 0.034 in r3 per unit of ln y, predicts the rise from k = 0 to k = 1 (Δ ln y ≈ 1.4) as +0.048; measured +0.049 at 2^18 and +0.077 at 2^20. The profile of section 4 is the window's prime density, which is 1/ln x near the origin and 1/ln y far away. Nothing in the class ratios is specific to the origin.
+
+## 6. What stands
+
+- Negative: the origin deficit of blocks 4–7 has no counterpart in the raw residual energy (resolution 3 % of D), in count rigidity, in nested-octave smoothness, or in the residual variance by class of h. Each of these is either dominated by the 1/ln scaling or reproduced by the random sieve at matched density.
+- A constraint: at the origin the class 3 | h has, relative to the model at matched density, −0.01 ± 0.015 in r3 (mean of three octaves). A deficit of 1.2 % of D (about 6 % of e at the origin) concentrated in the 3 | h class would show as −0.09. So the deficit is not concentrated in the classes p | h for small p; it is spread over classes or sits in the classes p ∤ h.
+- A tool: r_p is a sensitive, weight-free measure of the effective sieve depth of a window; it reads 1/ρ to about ±1 from a single window at 2^20.
+- Lesson: a within-window ratio removes the weight scaling but not the density dependence of the higher-order terms; a null at matched density is needed before any class statistic is read as an anomaly. The registered threshold P1 was set from two octaves and the directional clauses P2–P4 were satisfiable by the density trend alone; the registration should have included the density-matched null as the comparison.
+
+Status: computed, not blind (sections 1–3, 5); section 4's blind test is registered, run, and failed on its threshold clause. All numbers come from the scripts in this folder.
