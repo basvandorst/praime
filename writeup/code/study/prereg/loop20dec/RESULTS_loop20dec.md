@@ -327,6 +327,8 @@ With 8h (x = 2^20): the maximum is 1.17 % of D at u ≈ 2.8–2.9 (2^18), 1.5 at
 
 Lag range (x = 2^20, z = 128, block weights): H = x/2: Δ_D = 1.04 ± 0.04 (−17.5 %); x/4: 1.12 ± 0.03 (−20.3 %); x/8: 1.08 ± 0.03 (−20.4 %); x/16: 0.91 ± 0.03 (−17.4 %). In units of D the deficit is independent of the lag range to 10–20 %: it is spread over h in proportion to D, as 8b's bins showed.
 
+At fixed u = 3.24 the relative deficit over x (block weights, 12 translates): 2^16 (z = 31): +4 ± 3 % (none; two blocks of 2^15 and e = 0.02); 2^18 (47): −20 %; 2^20 (73): −18 %; 2^22 (109): −23 %; 2^23 (137): −25 % (Δ_D = 0.84 ± 0.02 % of D). The relative deficit grows slowly with x at fixed u.
+
 Two-class symmetric sieve (8c) in these units: Δ_D = 1.46 % of D (z = 64) and 2.07 (z = 128) at x = 2^20, larger than the one-class pinned sieve at the same z (0.31, 1.07).
 
 ## 9. Summary of the night of 20 December (sections 8–8k)
