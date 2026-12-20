@@ -1,0 +1,72 @@
+# Ronde 28 idee 6: kruiscovariantie tussen lagen — rechtstreeks uit priemtellingen (geen semipriemzeef), drie detrendings, verschoven vensters
+# bereik [1e+08, 5e+08), H₀ = 1000, 400000 vensters; lagen [3, 5, 7, 11, 13, 17, 19, 23]; totalen 7276059, 4490848, 3269674, 2135989, 1825113, 1418355, 1277437, 1067826
+
+=== H = 1000: 400000 vensters; detrendings li / lokaal(±200) / kwadratisch ===
+  var/gem per laag: p=3: 0.608/0.607/0.608 p=5: 0.624/0.624/0.624 p=7: 0.636/0.635/0.636 p=11: 0.648/0.648/0.648 p=13: 0.658/0.658/0.658 p=17: 0.667/0.666/0.667 p=19: 0.675/0.675/0.675 p=23: 0.682/0.681/0.682
+  [  li] var/gem Σlagen (3..23): totaal 0.6342, som van laagvarianties 0.6339, kruisterm +0.0003;  corr(lag 0): (3,5) +0.000, (3,7) -0.001, (5,7) +0.000, (3,13) +0.001, (7,23) -0.001, (3,23) -0.003
+  [ lok] var/gem Σlagen (3..23): totaal 0.6335, som van laagvarianties 0.6332, kruisterm +0.0003;  corr(lag 0): (3,5) +0.001, (3,7) -0.001, (5,7) +0.000, (3,13) +0.001, (7,23) -0.001, (3,23) -0.003
+  [kwad] var/gem Σlagen (3..23): totaal 0.6343, som van laagvarianties 0.6339, kruisterm +0.0004;  corr(lag 0): (3,5) +0.000, (3,7) -0.001, (5,7) +0.000, (3,13) +0.001, (7,23) -0.001, (3,23) -0.003
+  [  li] corr(3,5) per lag k (vensters): k=0: +0.000 k=1: +0.000 k=2: -0.000 k=3: +0.001 k=5: +0.000 k=10: -0.004 k=20: -0.004 k=50: -0.003 k=100: -0.002 k=200: -0.000 k=500: -0.000
+  [  li] corr(3,Σrest 5..23) per lag k:  k=0: -0.001 k=1: +0.002 k=2: -0.000 k=3: -0.000 k=5: +0.005 k=10: -0.006 k=20: -0.000 k=50: -0.001 k=100: -0.002 k=200: -0.001 k=500: -0.000
+  [kwad] corr(3,5) per lag k (vensters): k=0: +0.000 k=1: +0.000 k=2: -0.000 k=3: +0.001 k=5: +0.001 k=10: -0.004 k=20: -0.004 k=50: -0.003 k=100: -0.002 k=200: -0.000 k=500: +0.000
+  [kwad] corr(3,Σrest 5..23) per lag k:  k=0: -0.001 k=1: +0.002 k=2: -0.000 k=3: -0.000 k=5: +0.005 k=10: -0.006 k=20: -0.000 k=50: -0.001 k=100: -0.002 k=200: -0.001 k=500: -0.000
+  [  li] gemiddelde kruiscorrelatie over 28 paren: lag 0 +0.0003 (min -0.003, max +0.005), lag 1 -0.0006; standaardfout per paar ≈ 0.0016
+
+=== H = 10000: 40000 vensters; detrendings li / lokaal(±200) / kwadratisch ===
+  var/gem per laag: p=3: 0.485/0.485/0.486 p=5: 0.496/0.496/0.496 p=7: 0.502/0.502/0.503 p=11: 0.510/0.510/0.510 p=13: 0.520/0.520/0.521 p=17: 0.531/0.531/0.531 p=19: 0.529/0.528/0.529 p=23: 0.535/0.535/0.535
+  [  li] var/gem Σlagen (3..23): totaal 0.5071, som van laagvarianties 0.5027, kruisterm +0.0044;  corr(lag 0): (3,5) +0.007, (3,7) +0.001, (5,7) -0.005, (3,13) +0.008, (7,23) -0.001, (3,23) -0.007
+  [ lok] var/gem Σlagen (3..23): totaal 0.5067, som van laagvarianties 0.5024, kruisterm +0.0043;  corr(lag 0): (3,5) +0.007, (3,7) +0.002, (5,7) -0.005, (3,13) +0.009, (7,23) -0.001, (3,23) -0.007
+  [kwad] var/gem Σlagen (3..23): totaal 0.5083, som van laagvarianties 0.5029, kruisterm +0.0054;  corr(lag 0): (3,5) +0.008, (3,7) +0.002, (5,7) -0.004, (3,13) +0.009, (7,23) -0.001, (3,23) -0.006
+  [  li] corr(3,5) per lag k (vensters): k=0: +0.007 k=1: +0.001 k=2: -0.002 k=3: +0.005 k=5: +0.004 k=10: +0.002 k=20: -0.002 k=50: +0.002 k=100: -0.002 k=200: +0.010 k=500: +0.007
+  [  li] corr(3,Σrest 5..23) per lag k:  k=0: +0.012 k=1: -0.004 k=2: +0.005 k=3: -0.005 k=5: +0.004 k=10: +0.002 k=20: +0.004 k=50: -0.003 k=100: -0.004 k=200: +0.002 k=500: +0.001
+  [kwad] corr(3,5) per lag k (vensters): k=0: +0.008 k=1: +0.002 k=2: -0.002 k=3: +0.005 k=5: +0.005 k=10: +0.002 k=20: -0.002 k=50: +0.002 k=100: -0.002 k=200: +0.011 k=500: +0.008
+  [kwad] corr(3,Σrest 5..23) per lag k:  k=0: +0.013 k=1: -0.003 k=2: +0.006 k=3: -0.004 k=5: +0.005 k=10: +0.003 k=20: +0.005 k=50: -0.002 k=100: -0.003 k=200: +0.003 k=500: +0.002
+  [  li] gemiddelde kruiscorrelatie over 28 paren: lag 0 +0.0006 (min -0.013, max +0.013), lag 1 +0.0004; standaardfout per paar ≈ 0.0050
+
+=== H = 100000: 4000 vensters; detrendings li / lokaal(±100) / kwadratisch ===
+  var/gem per laag: p=3: 0.361/0.360/0.364 p=5: 0.383/0.383/0.385 p=7: 0.382/0.382/0.384 p=11: 0.378/0.377/0.379 p=13: 0.373/0.372/0.374 p=17: 0.377/0.377/0.378 p=19: 0.384/0.384/0.385 p=23: 0.375/0.375/0.376
+  [  li] var/gem Σlagen (3..23): totaal 0.3817, som van laagvarianties 0.3737, kruisterm +0.0080;  corr(lag 0): (3,5) -0.005, (3,7) -0.017, (5,7) +0.018, (3,13) +0.013, (7,23) -0.010, (3,23) -0.020
+  [ lok] var/gem Σlagen (3..23): totaal 0.3817, som van laagvarianties 0.3734, kruisterm +0.0083;  corr(lag 0): (3,5) -0.004, (3,7) -0.016, (5,7) +0.018, (3,13) +0.013, (7,23) -0.009, (3,23) -0.020
+  [kwad] var/gem Σlagen (3..23): totaal 0.3943, som van laagvarianties 0.3758, kruisterm +0.0184;  corr(lag 0): (3,5) +0.003, (3,7) -0.010, (5,7) +0.023, (3,13) +0.018, (7,23) -0.007, (3,23) -0.015
+  [  li] corr(3,5) per lag k (vensters): k=0: -0.005 k=1: +0.005 k=2: +0.009 k=3: +0.013 k=5: +0.014 k=10: +0.008 k=20: +0.025 k=50: +0.011 k=100: -0.008 k=200: +0.006 k=500: -0.003
+  [  li] corr(3,Σrest 5..23) per lag k:  k=0: -0.004 k=1: -0.000 k=2: +0.009 k=3: +0.007 k=5: +0.030 k=10: +0.006 k=20: +0.009 k=50: -0.002 k=100: -0.019 k=200: -0.016 k=500: -0.014
+  [kwad] corr(3,5) per lag k (vensters): k=0: +0.003 k=1: +0.013 k=2: +0.016 k=3: +0.021 k=5: +0.021 k=10: +0.016 k=20: +0.033 k=50: +0.018 k=100: -0.002 k=200: +0.011 k=500: -0.002
+  [kwad] corr(3,Σrest 5..23) per lag k:  k=0: +0.011 k=1: +0.014 k=2: +0.023 k=3: +0.022 k=5: +0.044 k=10: +0.020 k=20: +0.023 k=50: +0.011 k=100: -0.007 k=200: -0.006 k=500: -0.011
+  [  li] gemiddelde kruiscorrelatie over 28 paren: lag 0 +0.0042 (min -0.020, max +0.027), lag 1 -0.0005; standaardfout per paar ≈ 0.0158
+
+=== H = 1000000: 400 vensters; detrendings li / lokaal(±10) / kwadratisch ===
+  var/gem per laag: p=3: 0.233/0.231/0.267 p=5: 0.235/0.234/0.260 p=7: 0.229/0.226/0.248 p=11: 0.269/0.266/0.280 p=13: 0.253/0.247/0.263 p=17: 0.239/0.237/0.250 p=19: 0.249/0.250/0.257 p=23: 0.229/0.224/0.238
+  [  li] var/gem Σlagen (3..23): totaal 0.2493, som van laagvarianties 0.2390, kruisterm +0.0103;  corr(lag 0): (3,5) -0.016, (3,7) -0.034, (5,7) -0.041, (3,13) -0.018, (7,23) -0.032, (3,23) +0.120
+  [ lok] var/gem Σlagen (3..23): totaal 0.2499, som van laagvarianties 0.2364, kruisterm +0.0135;  corr(lag 0): (3,5) -0.015, (3,7) -0.035, (5,7) -0.018, (3,13) -0.028, (7,23) -0.021, (3,23) +0.122
+  [kwad] var/gem Σlagen (3..23): totaal 0.3754, som van laagvarianties 0.2608, kruisterm +0.1146;  corr(lag 0): (3,5) +0.095, (3,7) +0.068, (5,7) +0.047, (3,13) +0.055, (7,23) +0.023, (3,23) +0.180
+  [  li] corr(3,5) per lag k (vensters): k=0: -0.016 k=1: +0.076 k=2: +0.004 k=3: +0.017 k=5: +0.025 k=10: +0.019 k=20: +0.004 k=50: +0.002
+  [  li] corr(3,Σrest 5..23) per lag k:  k=0: +0.062 k=1: +0.024 k=2: -0.026 k=3: +0.014 k=5: +0.009 k=10: +0.060 k=20: -0.035 k=50: -0.066
+  [kwad] corr(3,5) per lag k (vensters): k=0: +0.095 k=1: +0.176 k=2: +0.113 k=3: +0.123 k=5: +0.124 k=10: +0.103 k=20: +0.078 k=50: +0.017
+  [kwad] corr(3,Σrest 5..23) per lag k:  k=0: +0.238 k=1: +0.207 k=2: +0.164 k=3: +0.191 k=5: +0.178 k=10: +0.208 k=20: +0.090 k=50: -0.026
+  [  li] gemiddelde kruiscorrelatie over 28 paren: lag 0 +0.0090 (min -0.076, max +0.120), lag 1 -0.0070; standaardfout per paar ≈ 0.0500
+
+Lezing: zie r28_p06.md.
+
+rekentijd 33.0 s
+
+=== 24 lagen p = 3 … 97 (zoals 27.10, maar rechtstreeks uit priemen en met li-detrending) ===
+  H =   10000 [  li] var/gem Σ(3..97) 0.5246, Σ laagvarianties 0.5189, kruisterm +0.0058 (+1.1% van de variantie); corr(Σ3..23, Σ29..97) lag 0 +0.003 (se 0.005); lags k=1: -0.003 k=2: +0.009 k=5: +0.005 k=10: +0.007 k=20: +0.006
+  H =   10000 [kwad] var/gem Σ(3..97) 0.5265, Σ laagvarianties 0.5190, kruisterm +0.0074 (+1.4% van de variantie); corr(Σ3..23, Σ29..97) lag 0 +0.004 (se 0.005); lags k=1: -0.001 k=2: +0.010 k=5: +0.007 k=10: +0.009 k=20: +0.008
+  H =  100000 [  li] var/gem Σ(3..97) 0.3998, Σ laagvarianties 0.3837, kruisterm +0.0160 (+4.0% van de variantie); corr(Σ3..23, Σ29..97) lag 0 +0.021 (se 0.016); lags k=1: +0.001 k=2: +0.005 k=5: -0.016 k=10: -0.003 k=20: -0.016
+  H =  100000 [kwad] var/gem Σ(3..97) 0.4181, Σ laagvarianties 0.3855, kruisterm +0.0326 (+7.8% van de variantie); corr(Σ3..23, Σ29..97) lag 0 +0.041 (se 0.016); lags k=1: +0.022 k=2: +0.025 k=5: +0.005 k=10: +0.018 k=20: +0.005
+  H = 1000000 [  li] var/gem Σ(3..97) 0.2695, Σ laagvarianties 0.2438, kruisterm +0.0257 (+9.5% van de variantie); corr(Σ3..23, Σ29..97) lag 0 +0.064 (se 0.050); lags k=1: -0.009 k=2: +0.049 k=5: -0.048 k=10: +0.049 k=20: -0.024
+  H = 1000000 [kwad] var/gem Σ(3..97) 0.4529, Σ laagvarianties 0.2610, kruisterm +0.1919 (+42.4% van de variantie); corr(Σ3..23, Σ29..97) lag 0 +0.291 (se 0.050); lags k=1: +0.238 k=2: +0.279 k=5: +0.196 k=10: +0.251 k=20: +0.145
+  27.10 (kwadratisch gedetrend, met semipriemzeef) gaf voor lagen 3..97 onderling: +0,0042 (H = 10³), +0,0185 (10⁵), +0,1092 (10⁶) van var/gem.
+
+=== 24 lagen + restlaag (p > 97): totaal = alle oneven semipriemen p<q; detrending lokaal gemiddelde (±K) en kwadratisch ===
+  totalen: Σ lagen 3..97 = 30592786, rest = 23602615, alles = 54195401
+  H =    1000 [ lok] var/gem alles 0.5378 | Σ laagvarianties 0.6173, kruisterm -0.0795 (-14.8%) | lagen 3..97 0.6626, rest 0.5680 | corr(Σ3..97, rest) lag 0 -0.137 (se 0.002); lags k=1: +0.036 k=2: +0.012 k=5: +0.004 k=10: +0.004 k=20: +0.001 k=50: +0.002
+  H =   10000 [ lok] var/gem alles 0.5028 | Σ laagvarianties 0.5159, kruisterm -0.0130 (-2.6%) | lagen 3..97 0.5242, rest 0.5124 | corr(Σ3..97, rest) lag 0 -0.032 (se 0.005); lags k=1: +0.039 k=2: +0.022 k=5: +0.008 k=10: +0.006 k=20: -0.005 k=50: +0.003
+  H =   10000 [kwad] var/gem alles 0.5043 | Σ laagvarianties 0.5163, kruisterm -0.0121 (-2.4%) | lagen 3..97 0.5265, rest 0.5128 | corr(Σ3..97, rest) lag 0 -0.032 (se 0.005); lags k=1: +0.039 k=2: +0.022 k=5: +0.007 k=10: +0.006 k=20: -0.005 k=50: +0.002
+  H =  100000 [ lok] var/gem alles 0.4702 | Σ laagvarianties 0.4067, kruisterm +0.0635 (+13.5%) | lagen 3..97 0.3999, rest 0.4367 | corr(Σ3..97, rest) lag 0 +0.131 (se 0.016); lags k=1: +0.034 k=2: +0.010 k=5: -0.014 k=10: -0.011 k=20: +0.004 k=50: +0.000
+  H =  100000 [kwad] var/gem alles 0.4769 | Σ laagvarianties 0.4080, kruisterm +0.0689 (+14.4%) | lagen 3..97 0.4181, rest 0.4372 | corr(Σ3..97, rest) lag 0 +0.119 (se 0.016); lags k=1: +0.024 k=2: +0.001 k=5: -0.022 k=10: -0.019 k=20: -0.005 k=50: -0.006
+  H = 1000000 [ lok] var/gem alles 0.4097 | Σ laagvarianties 0.2812, kruisterm +0.1285 (+31.4%) | lagen 3..97 0.2733, rest 0.3329 | corr(Σ3..97, rest) lag 0 +0.369 (se 0.050); lags k=1: +0.018 k=2: -0.064 k=5: -0.020 k=10: -0.043 k=20: +0.055 k=50: -0.012
+  H = 1000000 [kwad] var/gem alles 0.4758 | Σ laagvarianties 0.2958, kruisterm +0.1800 (+37.8%) | lagen 3..97 0.4529, rest 0.3408 | corr(Σ3..97, rest) lag 0 +0.184 (se 0.050); lags k=1: -0.086 k=2: -0.134 k=5: -0.091 k=10: -0.084 k=20: -0.028 k=50: -0.033
+  27.10 (kwadratisch, semipriemzeef, bereik a): var/gem totaal 0,539 / 0,504 / 0,478 / 0,480 en kruisterm −0,079 / −0,012 / +0,069 / +0,180 bij H = 10³ / 10⁴ / 10⁵ / 10⁶.
+
+Vervolgtoetsen (per laag, rest in delen, Cramér-model, vensterfase, zeeffluctuatie-mechanisme): code/r28_06b_kruiscov.py, results/r28_06b.txt.

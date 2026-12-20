@@ -1,0 +1,65 @@
+# Ronde 20 idee 4: ECM-licht (Montgomery/Suyama, stage 1 + standaard stage 2) tegen Pollard-Brent-rho, zelfde 128-bit Montgomery-rekenkunde
+# q = nextprime(10 p (1+jitter)); 3 getallen per grootte; rho cap 5e8 iteraties; ECM: beste (B1, B2 = 50 B1) uit een klein raster, max 300 krommen
+
+ijking: 128-bit Montgomery-vermenigvuldiging + optelling 13.1 ns per paar (controlewaarde 706717754)
+
+Per grootte: B1 gekozen als de waarde met de laagste totaaltijd over de 6 getallen (B2 = 50 B1, D = 210/2310, max 300 krommen); rho met c = 1 (c = 3 als c = 1 faalt).
+p      N cijf.  | rho: iteraties / s (gem.) | ECM: B1 / krommen (gem.) / s (gem.) / ms per kromme | ECM/rho  | winnaar
+    p=1e+07 B1=50    : 6/6 geslaagd, totaal 1.241e-03 s, gem. krommen 2.5
+    p=1e+07 B1=100   : 6/6 geslaagd, totaal 1.927e-03 s, gem. krommen 3.0
+    p=1e+07 B1=300   : 6/6 geslaagd, totaal 3.366e-03 s, gem. krommen 2.7
+    p=1e+07 B1=1000  : 6/6 geslaagd, totaal 5.430e-03 s, gem. krommen 1.7
+    p=1e+07 B1=3000  : 6/6 geslaagd, totaal 8.370e-03 s, gem. krommen 1.2
+    p=1e+07 B1=10000 : 6/6 geslaagd, totaal 2.806e-02 s, gem. krommen 2.0
+    p=1e+07 B1=30000 : 6/6 geslaagd, totaal 6.485e-02 s, gem. krommen 1.5
+1e+07  16       |   3.65e+03 /  1.48e-04           | B1=50         2.5 krommen   2.07e-04    0.083 ms  |    1.397 | rho
+    p=1e+08 B1=50    : 6/6 geslaagd, totaal 3.942e-03 s, gem. krommen 8.0
+    p=1e+08 B1=100   : 6/6 geslaagd, totaal 2.586e-03 s, gem. krommen 3.8
+    p=1e+08 B1=300   : 6/6 geslaagd, totaal 3.637e-03 s, gem. krommen 2.8
+    p=1e+08 B1=1000  : 6/6 geslaagd, totaal 6.040e-03 s, gem. krommen 1.7
+    p=1e+08 B1=3000  : 6/6 geslaagd, totaal 9.861e-03 s, gem. krommen 1.5
+    p=1e+08 B1=10000 : 6/6 geslaagd, totaal 3.301e-02 s, gem. krommen 1.5
+    p=1e+08 B1=30000 : 6/6 geslaagd, totaal 9.867e-02 s, gem. krommen 1.8
+1e+08  18       |   7.76e+03 /  3.24e-04           | B1=100        3.8 krommen   4.31e-04    0.113 ms  |    1.331 | rho
+    p=1e+09 B1=50    : 6/6 geslaagd, totaal 2.958e-02 s, gem. krommen 58.5
+    p=1e+09 B1=100   : 6/6 geslaagd, totaal 3.383e-03 s, gem. krommen 5.0
+    p=1e+09 B1=300   : 6/6 geslaagd, totaal 5.228e-03 s, gem. krommen 3.8
+    p=1e+09 B1=1000  : 6/6 geslaagd, totaal 6.050e-03 s, gem. krommen 1.7
+    p=1e+09 B1=3000  : 6/6 geslaagd, totaal 1.441e-02 s, gem. krommen 1.8
+    p=1e+09 B1=10000 : 6/6 geslaagd, totaal 4.854e-02 s, gem. krommen 1.8
+    p=1e+09 B1=30000 : 6/6 geslaagd, totaal 6.842e-02 s, gem. krommen 1.2
+1e+09  20       |   2.72e+04 /  1.15e-03           | B1=100        5.0 krommen   5.64e-04    0.112 ms  |    0.491 | ECM
+    p=1e+10 B1=50    : 5/6 geslaagd, totaal 5.990e-02 s, gem. krommen 71.7
+    p=1e+10 B1=100   : 6/6 geslaagd, totaal 1.791e-02 s, gem. krommen 26.8
+    p=1e+10 B1=300   : 6/6 geslaagd, totaal 3.610e-03 s, gem. krommen 2.7
+    p=1e+10 B1=1000  : 6/6 geslaagd, totaal 7.043e-03 s, gem. krommen 1.8
+    p=1e+10 B1=3000  : 6/6 geslaagd, totaal 1.852e-02 s, gem. krommen 1.8
+    p=1e+10 B1=10000 : 6/6 geslaagd, totaal 7.198e-02 s, gem. krommen 2.2
+    p=1e+10 B1=30000 : 6/6 geslaagd, totaal 1.219e-01 s, gem. krommen 1.5
+1e+10  22       |   1.07e+05 /  4.58e-03           | B1=300        2.7 krommen   6.02e-04    0.233 ms  |    0.131 | ECM
+    p=1e+11 B1=50    : 3/6 geslaagd, totaal 1.042e-01 s, gem. krommen 55.8
+    p=1e+11 B1=100   : 6/6 geslaagd, totaal 6.344e-02 s, gem. krommen 93.7
+    p=1e+11 B1=300   : 6/6 geslaagd, totaal 1.827e-02 s, gem. krommen 12.5
+    p=1e+11 B1=1000  : 6/6 geslaagd, totaal 1.128e-02 s, gem. krommen 3.0
+    p=1e+11 B1=3000  : 6/6 geslaagd, totaal 2.565e-02 s, gem. krommen 2.5
+    p=1e+11 B1=10000 : 6/6 geslaagd, totaal 6.234e-02 s, gem. krommen 2.0
+    p=1e+11 B1=30000 : 6/6 geslaagd, totaal 8.676e-02 s, gem. krommen 1.0
+1e+11  24       |   1.91e+05 /  7.55e-03           | B1=1000       3.0 krommen   1.88e-03    0.615 ms  |    0.249 | ECM
+    p=1e+13 B1=300   : 5/6 geslaagd, totaal 2.268e-01 s, gem. krommen 103.2
+    p=1e+13 B1=1000  : 6/6 geslaagd, totaal 4.062e-02 s, gem. krommen 10.3
+    p=1e+13 B1=3000  : 6/6 geslaagd, totaal 8.768e-02 s, gem. krommen 7.7
+    p=1e+13 B1=10000 : 6/6 geslaagd, totaal 6.252e-02 s, gem. krommen 1.8
+    p=1e+13 B1=30000 : 6/6 geslaagd, totaal 1.499e-01 s, gem. krommen 1.7
+1e+13  28       |   2.69e+06 /  1.12e-01           | B1=1000      10.3 krommen   6.77e-03    0.656 ms  |    0.060 | ECM
+    p=1e+15 B1=300   : 2/6 geslaagd, totaal 3.458e-01 s, gem. krommen 39.0
+    p=1e+15 B1=1000  : 6/6 geslaagd, totaal 1.255e-01 s, gem. krommen 30.7
+    p=1e+15 B1=3000  : 6/6 geslaagd, totaal 1.951e-01 s, gem. krommen 17.5
+    p=1e+15 B1=10000 : 6/6 geslaagd, totaal 1.507e-01 s, gem. krommen 4.2
+    p=1e+15 B1=30000 : 6/6 geslaagd, totaal 5.797e-01 s, gem. krommen 6.2
+1e+15  32       |   1.76e+07 /  7.21e-01           | B1=1000      30.7 krommen   2.09e-02    0.668 ms  |    0.029 | ECM
+
+Theorie: rho ~ sqrt(p) iteraties (gemeten ~ 4 sqrt(p) incl. mislukte c); ECM ~ exp(sqrt(2 ln p ln ln p)) krommes x ladderkosten; kruising is implementatie-afhankelijk.
+
+real	0m13.538s
+user	0m13.408s
+sys	0m0.016s

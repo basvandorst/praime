@@ -1,0 +1,30 @@
+# Ronde 25 idee 2: DLP met snelle cofactortest en compacte kandidaatlijst; 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607, 3000 polynomen per run, zelfde zaad; 1 kern naast de nice-10 RSA-100-run.
+# oud = pijplijn 23.3 (isprime 7-12 bases, Python loopt over alle kandidaten); MR = Montgomery-Miller-Rabin één basis op de cofactor; compact = Python ziet alleen geaccepteerde kandidaten.
+
+modusvariant       kand/poly  vol enkel dubbel  onbr. cykels  rel zeef ms verw ms us/kand  rel/s poly->3024 s->3024 factor
+A    siqs.py            0.61  325  1402      0    111     34  359   0.261   0.009    15.0  443.5      17380     4.7   1.00   (referentie)
+B    oud                4.90  329 13398      0    961    133  462   0.250   0.115     4.3  422.0      11068     4.0   1.16
+      C-kosten per kandidaat: Q 0.20 us, deling 1.21 us, priemtest 0.00 us (0.00 us per priem-cofactor, 0 stuks = 0 %), rho 0.00 us (0 splitsingen, 0 mislukt); resieve 0.094 ms/poly
+B    compact+MR         4.90  329 13398      0    961    133  462   0.264   0.123     4.5  397.4      11068     4.3   1.09
+      C-kosten per kandidaat: Q 0.36 us, deling 0.98 us, priemtest 0.00 us (0.00 us per priem-cofactor, 0 stuks = 0 %), rho 0.00 us (0 splitsingen, 0 mislukt); resieve 0.101 ms/poly
+C    oud               48.57  329  4799  16103 124476    247  576   0.272   0.344     4.9  311.6       8687     5.4   0.88
+      C-kosten per kandidaat: Q 0.11 us, deling 0.97 us, priemtest 1.39 us (1.95 us per priem-cofactor, 103445 stuks = 71 %), rho 1.78 us (28984 splitsingen, 0 mislukt); resieve 0.109 ms/poly
+C    compact           48.57  329  4799  16103 124476    247  576   0.256   0.342     4.9  321.1       8687     5.2   0.90
+      C-kosten per kandidaat: Q 0.11 us, deling 1.04 us, priemtest 1.34 us (1.88 us per priem-cofactor, 103445 stuks = 71 %), rho 1.84 us (28984 splitsingen, 0 mislukt); resieve 0.106 ms/poly
+C    compact+MR        48.57  329  4799  16103 124476    247  576   0.255   0.276     3.6  361.4       8687     4.6   1.02
+      C-kosten per kandidaat: Q 0.14 us, deling 1.01 us, priemtest 0.25 us (0.36 us per priem-cofactor, 103445 stuks = 71 %), rho 1.76 us (28984 splitsingen, 0 mislukt); resieve 0.100 ms/poly; MR 0.22 us per toets (132429 toetsen)
+C2   oud               13.99  329  4690   2879  34071    170  499   0.258   0.141     3.7  417.5      10079     4.0   1.17
+      C-kosten per kandidaat: Q 0.16 us, deling 1.09 us, priemtest 1.23 us (1.52 us per priem-cofactor, 33981 stuks = 81 %), rho 0.37 us (2969 splitsingen, 0 mislukt); resieve 0.089 ms/poly
+C2   compact           13.99  329  4690   2879  34071    170  499   0.255   0.149     3.6  411.2      10079     4.1   1.15
+      C-kosten per kandidaat: Q 0.11 us, deling 1.02 us, priemtest 1.19 us (1.47 us per priem-cofactor, 33981 stuks = 81 %), rho 0.42 us (2969 splitsingen, 0 mislukt); resieve 0.099 ms/poly
+C2   compact+MR        13.99  329  4690   2879  34071    170  499   0.247   0.134     2.7  436.2      10079     3.8   1.22
+      C-kosten per kandidaat: Q 0.17 us, deling 1.08 us, priemtest 0.23 us (0.28 us per priem-cofactor, 33981 stuks = 81 %), rho 0.38 us (2969 splitsingen, 0 mislukt); resieve 0.096 ms/poly; MR 0.17 us per toets (36950 toetsen)
+
+Beste variant: C2 compact+MR: zeeffase-factor 1.22 t.o.v. siqs.py; 84 cijfers zeef 1310 s -> 1073 s; RSA-100 zeef 11,5 u -> 9.4 u (+ 2,6-4 min algebra).
+Modus C: verwerking per polynoom 0.344 -> 0.276 ms; per kandidaat 4.9 -> 3.6 us; rel/s 312 -> 361.
+C: compact alleen: 4.9 -> 4.9 us/kandidaat; MR erbij: priemtest 1.34 -> 0.25 us/kandidaat, totaal 3.6 us; rel/s 312 -> 321 -> 361.
+C2: compact alleen: 3.7 -> 3.6 us/kandidaat; MR erbij: priemtest 1.19 -> 0.23 us/kandidaat, totaal 2.7 us; rel/s 417 -> 411 -> 436.
+Vloer die blijft: per kandidaat ~1 us proefdeling (p < 1024) + treffers, en rho ~9 us per splitsing (28 984 van 145 700 kandidaten in C): de 71 % priem-cofactoren kosten nu 1,3 i.p.v. 2,5 us, maar het aantal kandidaten (48,6 per polynoom tegen 4,9 in B) blijft de prijs van DLP.
+Kanttekening: een getal, 3000 polynomen per run, timing +-20 % naast de nice-run; cykels groeien kwadratisch, dus bij een volledige run is C relatief beter dan hier.
+
+tijd 14.3 s

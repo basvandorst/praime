@@ -1,0 +1,25 @@
+# Ronde 29 idee 6: DLP met de C-pijplijn op 66 cijfers, N = 351792645515940581537520500217981614226573975729314640143763441961; 10000 polynomen per modus, zelfde zaad; 1 kern naast de nice-10 RSA-100-run en agent A.
+# Pijplijn 23.3 + 25.2: resieve, kandidaatverwerking, compacte lijst en Montgomery-Miller-Rabin (één basis) in C; Python ziet alleen geaccepteerde kandidaten.
+# Modi: A = siqs.py-verwerking (LP = 100 pmax, referentie); B = één grote priem tot pmax²; C = cofactor < LP² (DLP); C2 = C met zeefdrempel LP·pmax. Relaties = vol + cykels (union-find).
+
+F = 4600, M = 131072, pmax = 93529, LP = 9352900; doel 4624 relaties.
+
+modus kand/poly  vol enkel dubbel  onbr. cykels  rel zeef ms verw ms us/kand  rel/s poly->doel s->doel factor
+A          0.34  556  2645      0    230     63  619   0.334   0.007    20.1  181.6      52241    17.8   1.00   (siqs.py-referentie)
+B          2.72  561 25343      0   1294    250  811   0.333   0.131     5.3  175.0      33226    15.4   1.16
+      C-kosten per kandidaat: Q 0.14 us, deling 1.10 us, priemtest 0.00 us (0 priem-cofactoren = 0 %), rho 0.00 us (0 splitsingen, 0 mislukt); resieve 0.116 ms/poly; controle 200 relaties, fout 0
+C         25.69  562  8623  27641 220059    569 1131   0.336   0.224     3.9  202.1      23993    13.4   1.33
+      C-kosten per kandidaat: Q 0.12 us, deling 1.06 us, priemtest 0.22 us (188910 priem-cofactoren = 74 %), rho 1.86 us (47751 splitsingen, 0 mislukt); resieve 0.125 ms/poly; MR 0.20 us per toets (236661 toetsen); controle 200 relaties, fout 0
+C2         7.57  561  8474   4330  62307    334  895   0.342   0.146     3.0  183.2      29746    14.5   1.23
+      C-kosten per kandidaat: Q 0.12 us, deling 1.08 us, priemtest 0.22 us (62178 priem-cofactoren = 82 %), rho 0.38 us (4459 splitsingen, 0 mislukt); resieve 0.123 ms/poly; MR 0.21 us per toets (66637 toetsen); controle 200 relaties, fout 0
+
+Break-even voor C tegen B: B haalt 4624 relaties in 15.4 s; C heeft daarvoor 23993 polynomen nodig met zeef+resieve 0.460 ms/polynoom en 3.86 us per kandidaat;
+  C wint pas als het aantal kandidaten per polynoom onder 46.9 ligt (gemeten 25.7); bij C2 (strengere drempel) 7.6 kandidaten.
+  B: vol/polynoom 0.0561, cykels/polynoom² 2.500e-06, verwerking 0.131 ms/polynoom van 0.463 ms
+  C: vol/polynoom 0.0562, cykels/polynoom² 5.690e-06, verwerking 0.224 ms/polynoom van 0.560 ms
+  C2: vol/polynoom 0.0561, cykels/polynoom² 3.340e-06, verwerking 0.146 ms/polynoom van 0.488 ms
+
+Beste modus: C met zeeffase-factor 1.33 t.o.v. siqs.py-verwerking (A); RSA-100: alleen de verhouding C/B is hier relevant: 1.15 (C2: 1.06).
+Kanttekeningen: één getal, 10 000 polynomen per modus, 1 kern gedeeld met de nice-run en agent A (±20 %); cykels groeien kwadratisch, dus bij de volledige run (~10× meer polynomen) wegen de cykels van C zwaarder dan hier; dit is de bekende afweging van Lenstra–Manasse (1994).
+
+tijd 21.5 s

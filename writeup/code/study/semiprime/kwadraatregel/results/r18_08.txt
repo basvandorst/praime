@@ -1,0 +1,37 @@
+Ronde 18, idee 8: Fermat-wiel / kwadraatresten-zeef op y = x + m (x = b^2, y = a^2). Bekende techniek (Fermat-zeef), hier gemeten.
+ modulus   gem. fractie toegestane x (m mod l != 0)  (l+1)/(2l)    min    max
+      16                                     0.0625         nan  0.062  0.062
+       3                                     0.3333      0.6667  0.333  0.333
+       5                                     0.3000      0.6000  0.200  0.400
+       7                                     0.2857      0.5714  0.286  0.286
+      11                                     0.2727      0.5455  0.273  0.273
+      13                                     0.2692      0.5385  0.231  0.308
+      17                                     0.2647      0.5294  0.235  0.294
+      19                                     0.2632      0.5263  0.263  0.263
+      23                                     0.2609      0.5217  0.261  0.261
+      29                                     0.2586      0.5172  0.241  0.276
+      31                                     0.2581      0.5161  0.258  0.258
+      37                                     0.2568      0.5135  0.243  0.270
+      41                                     0.2561      0.5122  0.244  0.268
+      43                                     0.2558      0.5116  0.256  0.256
+      47                                     0.2553      0.5106  0.255  0.255
+product over 16 en priemen 3..47: overlevingsfractie 6.830e-10 (winstfactor 1.46e+09); de planformule prod (l+1)/(2l) geldt voor EEN kwadraatrest-eis en geeft 1.790e-04; voor twee eisen (x en x+m) is de juiste gemiddelde fractie (l+1)/(4l): product 6.830e-10 = exact de gemeten waarde.
+meting op 60 echte semipriemen (moduli 16,3,5,7,11,13): gemiddelde overlevingsfractie 1.4194e-04 (spreiding 7.49e-05 .. 3.00e-04); theorie 1.3112e-04; prod (l+1)/(2l) over 3..13 maal 16-factor: 4.1958e-03
+puzzelrijen: aantal a-kandidaten van ceil(sqrt m) t/m ware a, en hoeveel daarvan de zeef mod 16,3,5,7 doorstaan (de ware altijd):
+  m=15: 1 kandidaten, 1 door de zeef
+  m=21: 1 kandidaten, 1 door de zeef
+  m=39: 2 kandidaten, 1 door de zeef
+  m=65: 1 kandidaten, 1 door de zeef
+  m=91: 1 kandidaten, 1 door de zeef
+  m=115: 4 kandidaten, 1 door de zeef
+  m=209: 1 kandidaten, 1 door de zeef
+RSA-100: d = 10^46.16 hyperboolstappen; met zeef over 16 en priemen tot 47 blijft 1 op 1464215013 kandidaten over: 10^36.99 toetsen (elk toetsen is dan een kwadraattest op een getal van 100 cijfers).
+Wiel met periode W = 16*prod(l): kosten ~ S*d (doorlopen) + S*W (wielresiduen vooraf berekenen); optimaal bij W ~ d, daarna helpt een extra priem niet meer.
+  zeef tot 13 (5 oneven priemen): overleving 10^-3.9, wielperiode W = 10^5.4, wielresiduen S*W = 10^1.5, RSA-100 resterend S*d = 10^42.3 toetsen
+  zeef tot 23 (8 oneven priemen): overleving 10^-5.6, wielperiode W = 10^9.3, wielresiduen S*W = 10^3.6, RSA-100 resterend S*d = 10^40.5 toetsen
+  zeef tot 50 (14 oneven priemen): overleving 10^-9.2, wielperiode W = 10^18.7, wielresiduen S*W = 10^9.5, RSA-100 resterend S*d = 10^37.0 toetsen
+  zeef tot 100 (24 oneven priemen): overleving 10^-15.1, wielperiode W = 10^37.3, wielresiduen S*W = 10^22.1, RSA-100 resterend S*d = 10^31.0 toetsen
+  zeef tot 110 (28 oneven priemen): overleving 10^-17.5, wielperiode W = 10^45.3, wielresiduen S*W = 10^27.8, RSA-100 resterend S*d = 10^28.6 toetsen
+  zeef tot 150 (34 oneven priemen): overleving 10^-21.1, wielperiode W = 10^58.1, wielresiduen S*W = 10^37.0, RSA-100 resterend S*d = 10^25.1 toetsen  <- W > d: niet meer zinvol
+Conclusie: het theoretische optimum (W ~ d, priemen tot ~110) wint ~10^17 en laat 10^29 toetsen over; praktisch (W <= 10^9, priemen tot 23) wint ~10^6 en laat 10^40 over. De zeef verandert de exponent niet.
+rekentijd 0.0 s

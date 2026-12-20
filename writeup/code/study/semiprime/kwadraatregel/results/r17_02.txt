@@ -1,0 +1,21 @@
+=== Idee 2: hint-economie (ronde 17) ===
+Coppersmith/Howgrave-Graham, pure-Python LLL (Fractions).
+Theoretische X-grens (Howgrave): h=2,t=1 (dim 4): X < m^(1/6); h=3,t=2 (dim 6): X < m^(1/5); h=4,t=3 (dim 8): X < m^(3/14).
+Algemeen (t=h-1, dim 2h): X < m^((h-1)/(2(2h-1))) -> 1/4 voor h->oo. Met dim<=8 is ~57 % van p's topbits nodig; 55 % vraagt h>=6 (dim 12), 50 % de limiet h->oo.
+p,q 40 cijfers (133 bits), 80/133 = 60.2 % topbits van p bekend, h=3 (dim 6): 12/12 gevonden, 3.9 s
+p,q 40 cijfers (133 bits), 76/133 = 57.1 % topbits van p bekend, h=4 (dim 8): 4/4 gevonden, 16.5 s
+RSA-100 (p 165 bits), 60 % topbits bekend (99 bits, 66 onbekend): p gevonden in 0.44 s, dim 6
+
+Bits nodig per hinttype om onder 10^9 resterende stappen te komen (W <= 1e9):
+  b-bits: W_b(k) = b^2/(f 2^k);  d-bits: W_d(k) = d/2^k, d = f - ceil(sqrt(m));  p-bits brute: 2^(log2 p - k);  Coppersmith: ceil(0.5*log2 p)+marge (h->oo), praktisch 0.57*log2 p bij dim 8.
+regime   log2 m  log2 b  log2 d  b-bits  d-bits  p-brute  Copp.50%  Copp.57% 
+A             50      17       8       0       0        0        13        15
+D             50      26      25       0       0        0        12        14
+B             50      29      29       0       0        0        10        12
+C             50      39      39       9       9        0         5         6
+RSA-100      330     160     154     125     124      135        83        95
+
+Lezing: d-bits zijn per bit het meest waard (d = b^2/(2 sqrt m) heeft minder onbekende bits dan b, en elke d-bit halveert de hyperbool in f);
+b-bits en d-bits verschillen slechts ~1 bit (W_b = b^2/f ~ 2d); p-bits brute zijn het minst waard, maar p-bits zijn de enige die een polynomiaal algoritme toelaten:
+vanaf ~57 % (dim 8) resp. 50 % (grote roosters) van p's bits is de rest gratis. Voor RSA-100: 125 b-bits of 123 d-bits tegenover 83-95 p-bits.
+Totale looptijd 20.9 s

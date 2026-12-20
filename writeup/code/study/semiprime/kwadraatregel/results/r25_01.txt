@@ -1,0 +1,43 @@
+# Ronde 25 idee 1: MDL van de eerste N stippen (volgorde m). Code = log2 C(K, N) bits voor 'N roosterpunten uit K kandidaten' (+ modelkosten);
+# K_doos = roosterpunten (a+b oneven, a-b >= 3) in de omhullende doos; K_strook = daarvan binnen de kleinste-kwadratenstrook van het as-paar;
+# K_band = binnen de exacte hyperboolband m_min <= a^2-b^2 <= m_max (model 'ken het m-venster'). Modelkosten: strook 3 getallen, band 2 getallen, elk log2(K_doos) bits.
+
+     N  M_max    K_doos bits/stip | model                  K bits/stip winst/stip K/K_band
+     7    209        45     3.634 | hyperboolband         42     5.096     -1.462    1.000
+                                  | (b, a)                33     5.500     -1.867    0.786   vaste helling 1: K = 41 (0.976 K_band), 5.843 bits/stip; LS-helling 1.150000
+                                  | (b^2, a^2)            39     5.764     -2.131    0.929   vaste helling 1: K = 42 (1.000 K_band), 5.880 bits/stip; LS-helling 1.787594
+                                  | (ln p, ln q)          33     5.500     -1.867    0.786   vaste helling -1: K = 42 (1.000 K_band), 5.880 bits/stip (niet monotoon: bruut geteld); LS-helling 0.714315
+                                  | Pythagoras            38     5.724     -2.090    0.905   vaste helling 1: K = 42 (1.000 K_band), 5.880 bits/stip; LS-helling 1.186791
+                                  | geordend: m                  6.615   (per stip m noemen = log2(W/2) = 6.61 bit; het delerpaar met a-b >= 3 is voor een semipriem uniek = 0 bit; de verzamelingscode is goedkoper omdat de stippen 17 % van de bandpunten zijn)
+                                    theorie: K_doos ~ a_max^2/4 = 56; K_band = som over oneven m van #delers d<sqrt(m), d>=3 = 42; winst/stip ~ log2(K_doos/K_band) = 0.10 bit
+   100    527      1892     5.600 | hyperboolband        256     2.646      2.954    1.000
+                                  | (b, a)               547     4.035      1.565    2.137   vaste helling 1: K = 702 (2.742 K_band), 4.427 bits/stip; LS-helling 0.905499
+                                  | (b^2, a^2)           292     2.990      2.609    1.141   vaste helling 1: K = 256 (1.000 K_band), 2.755 bits/stip; LS-helling 1.046369
+                                  | (ln p, ln q)         481     3.829      1.771    1.879   vaste helling -1: K = 256 (1.000 K_band), 2.755 bits/stip; LS-helling -0.561942
+                                  | Pythagoras           259     2.776      2.824    1.012   vaste helling 1: K = 256 (1.000 K_band), 2.755 bits/stip; LS-helling 1.000962
+                                  | geordend: m                  8.006   (per stip m noemen = log2(W/2) = 8.01 bit; het delerpaar met a-b >= 3 is voor een semipriem uniek = 0 bit; de verzamelingscode is goedkoper omdat de stippen 39 % van de bandpunten zijn)
+                                    theorie: K_doos ~ a_max^2/4 = 1936; K_band = som over oneven m van #delers d<sqrt(m), d>=3 = 256; winst/stip ~ log2(K_doos/K_band) = 2.89 bit
+  1000   5105    180625     8.929 | hyperboolband       3894     3.229      5.700    1.000
+                                  | (b, a)             21576     5.886      3.043    5.541   vaste helling 1: K = 26961 (6.924 K_band), 6.215 bits/stip; LS-helling 0.968364
+                                  | (b^2, a^2)          4296     3.409      5.520    1.103   vaste helling 1: K = 3894 (1.000 K_band), 3.247 bits/stip; LS-helling 1.004691
+                                  | (ln p, ln q)        6239     4.008      4.921    1.602   vaste helling -1: K = 3894 (1.000 K_band), 3.247 bits/stip; LS-helling -0.761963
+                                  | Pythagoras          3922     3.259      5.671    1.007   vaste helling 1: K = 3894 (1.000 K_band), 3.247 bits/stip; LS-helling 1.000010
+                                  | geordend: m                 11.314   (per stip m noemen = log2(W/2) = 11.31 bit; het delerpaar met a-b >= 3 is voor een semipriem uniek = 0 bit; de verzamelingscode is goedkoper omdat de stippen 26 % van de bandpunten zijn)
+                                    theorie: K_doos ~ a_max^2/4 = 181050; K_band = som over oneven m van #delers d<sqrt(m), d>=3 = 3894; winst/stip ~ log2(K_doos/K_band) = 5.54 bit
+ 10000  53905  20160100    12.419 | hyperboolband      56894     3.820      8.599    1.000
+                                  | (b, a)            840499     7.834      4.585   14.773   vaste helling 1: K = 1010724 (17.765 K_band), 8.101 bits/stip; LS-helling 0.991411
+                                  | (b^2, a^2)         61209     3.938      8.481    1.076   vaste helling 1: K = 56894 (1.000 K_band), 3.823 bits/stip; LS-helling 1.000431
+                                  | (ln p, ln q)       80638     4.367      8.052    1.417   vaste helling -1: K = 56894 (1.000 K_band), 3.823 bits/stip; LS-helling -0.861429
+                                  | Pythagoras         57328     3.835      8.584    1.008   vaste helling 1: K = 56894 (1.000 K_band), 3.823 bits/stip; LS-helling 1.000000
+                                  | geordend: m                 14.718   (per stip m noemen = log2(W/2) = 14.72 bit; het delerpaar met a-b >= 3 is voor een semipriem uniek = 0 bit; de verzamelingscode is goedkoper omdat de stippen 18 % van de bandpunten zijn)
+                                    theorie: K_doos ~ a_max^2/4 = 20164590; K_band = som over oneven m van #delers d<sqrt(m), d>=3 = 56894; winst/stip ~ log2(K_doos/K_band) = 8.47 bit
+
+Lezing: met de theoretische helling (1, 1, -1) is de strook van (b^2,a^2), (ln p, ln q) en Pythagoras exact dezelfde verzameling als de hyperboolband (Y - X = m, resp. m^2, ln m),
+dus K = K_band en identieke MDL; de kleine verschillen met de kleinste-kwadratenhelling zijn fit-ruis (de LS-rechte kantelt door de puntverdeling, het meest in log-assen).
+Elk as-paar dat de hyperboolband recht maakt ((b^2,a^2), (ln p, ln q), Pythagoras) codeert dezelfde kandidaatverzameling (de band zelf), dus MDL
+maakt tussen die paren geen onderscheid: de rechte is precies de informatie 'm ligt in het venster' en niets meer (24.2). (b, a) verliest omdat een rechte
+strook de gekromde band plus loze ruimte bevat. De winst van de rechte is log2(K_doos/K_band) ~ log2(M/(c ln M)) bit per stip en groeit dus met M;
+voor de zeven puzzelrijen is de doos al kleiner dan de band, zodat de rechte daar niets oplevert. MDL is daarmee wel het verzoenende criterium
+(het beloont geen dynamisch bereik en geen lokale rechtheid, alleen de verzameling kandidaten), maar het antwoord is: alle exact-rechte assen zijn gelijk.
+
+tijd 6.7 s

@@ -1,0 +1,2 @@
+#!/bin/bash
+for n in "$@"; do echo "=== $n"; curl -s -A "Mozilla/5.0" https://www.primepuzzles.net/puzzles/puzz_$n.htm | /home/bas/.claude/jobs/5b6f08f5/tmp/v/bin/python -I -c "import sys,re,html;t=sys.stdin.buffer.read().decode('latin-1');t=re.sub(r'(?is)<(script|style).*?</\1>','',t);t=re.sub(r'<[^>]+>',' ',t);t=html.unescape(t);t=re.sub(r'\s+',' ',t);t=t.split('Records |')[0];print(t[:1400]);print(' ... ',t[-900:] if len(t)>2300 else '')"; done

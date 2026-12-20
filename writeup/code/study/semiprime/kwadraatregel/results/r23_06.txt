@@ -1,0 +1,28 @@
+# Ronde 23 idee 6: de haarlijn van de hyperbool. Per m: t_stap (hyperbool met QR-zeef), t_rho (beste rho uit 22.5: p-1 B1=700 + twee ketens; 128-bit: Brent batch 128),
+# d* = t_rho/t_stap, a* = ceil(sqrt m) + d*, r* = exp(2 acosh(a*/sqrt m)); controle: semipriem met r ~ r* echt gemeten. 20 getallen per m (128-bit: 10, 10^30: 3), rho-tijd = gemiddelde van de methode over de getallen (per getal beste van 3 herhalingen). 1 kern naast de nice-10 RSA-100-run.
+
+k     bits   | t_stap ns  t_rho us   rho plain  | d*         d*/m^1/4    r*-1      theta*    14 m^-1/8  | controle r~r*: t_hyp / t_rho(gem.)
+12    64     | 1.758      10.22      8.37       | 5.81e+03   5.81        0.2405    0.1078    0.4427     | 5.32 us / 10.22 us gem. (verh. 0.52; rho op dit getal 16.35 us, r = 1.2406)
+14    64     | 1.304      20.75      29.72      | 1.59e+04   5.03        0.1194    0.0564    0.2490     | 12.70 us / 20.75 us gem. (verh. 0.61; rho op dit getal 4.21 us, r = 1.1194)
+16    64     | 0.782      47.99      76.69      | 6.14e+04   6.14        0.0726    0.0350    0.1400     | 45.06 us / 47.99 us gem. (verh. 0.94; rho op dit getal 215.61 us, r = 1.0726)
+18    64     | 1.176      291.19     323.44     | 2.48e+05   7.83        0.0455    0.0223    0.0787     | 210.49 us / 291.19 us gem. (verh. 0.72; rho op dit getal 324.88 us, r = 1.0455)
+20    128    | 1.581      2600.84    2600.84    | 1.64e+06   16.45       0.0369    0.0181    0.0443     | 2258.94 us / 2600.84 us gem. (verh. 0.87; rho op dit getal 2486.76 us, r = 1.0369)
+30    128    | 1.545      626587.28  626587.28  | 4.05e+08   12.82       0.0018    0.0009    0.0025     | 657858.97 us / 626587.28 us gem. (verh. 1.05; rho op dit getal 536017.44 us, r = 1.0018)
+
+fit r*-1 = C m^(-g): 64-bit (10^12..10^18): g = 0.1193, C = 6.07; alle zes: g = 0.1150, C = 5.51; theorie g = 1/8 (d* ~ m^1/4, r-1 ~ sqrt(8 d*/sqrt m)); ronde 16.6: 13,3 m^-0,1226
+128-bit springt omhoog: rho kost daar 4-5x meer per iteratie (u128 Montgomery) terwijl de hyperboolstap maar ~1,5x duurder wordt; r* hangt dus van de implementatiebreedte af, niet alleen van m.
+
+# Haarlijn-telling: N_h(X) = #{m = pq <= X, 3 <= p < q priem, d = f - ceil(sqrt m) <= K m^(1/4)} met K = 6.20 (64-bit gemiddelde); HL-som 4 C2 w(b)/(ln p ln q) over dezelfde (f, b).
+X        N_h exact  HL-som       verh.      #semipriem   aandeel    N0 (d=0)  
+1e+06    16929      18036        0.9386     168330       1.01e-01   1405      
+1e+07    93419      96723        0.9658     1555366      6.01e-02   5848      
+1e+08    534381     544383       0.9816     14424896     3.70e-02   25544     
+1e+09    3090397    3120154      0.9905     134429269    2.30e-02   111809    
+fit N_h(X) ~ X^e / ln^2 X: e = 0.8714 (heuristiek 7/8 = 0,875: b_max ~ f^(3/4)); aandeel van alle semipriemen daalt als X^(-1/8) ln X/ln ln X: bij X = 10^30 (RSA-formaat 15+15 cijfers) ~ 1.3e-04
+
+tijd 6.2 s
+
+# Veld (13 861 stippen, priemen < 1000): 10606 stippen (0.765) liggen in de haarlijn d ≤ 6.20·m^(1/4); buiten de haarlijn alleen stippen met kleine p: p-verdeling van de buitenstippen: p=3: 147, p=5: 143, p=7: 138, p=11: 133, p=13: 130
+# Puzzelrijen (m, d, d* = K m^1/4): 15: d=0, d*=12.2, 21: d=0, d*=13.3, 39: d=1, d*=15.5, 65: d=0, d*=17.6, 91: d=0, d*=19.1, 115: d=3, d*=20.3, 209: d=0, d*=23.6 — alle zeven ver binnen de haarlijn (op dit formaat is de hyperbool altijd goedkoper dan rho).
+
+rekentijd driver 6.2 s

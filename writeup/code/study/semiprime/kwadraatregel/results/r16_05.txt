@@ -1,0 +1,29 @@
+Idee 5: RSA-100 in puzzelcoordinaten
+p*q == RSA-100: True; p priem: True; q priem: True
+m = pq heeft 100 cijfers, n = m^2 heeft 199 cijfers
+f = 39034959443932277476746304024103548121890218181130
+b = 1059731506988603553937431268657920267324681542931
+r = q/p = 1.055812  (hyperboolfase: r < 4)
+d = f - ceil(sqrt m) = 14387588531011964456730684619177102985211280935  ~ 10^46.16 hyperboolstappen
+bits van b: 160; b/sqrt(m) = 0.02716
+W(0) = b^2/f = 10^46.46; hint-bits voor < 1e9 stappen: k = 125 (van 160 b-bits, dus 35 bits mogen onbekend blijven)
+rho ~ sqrt(p) = 10^24.79; proefdeling ~ p = 10^49.58
+controle: f^2 - b^2 == m: True
+
+50 RSA-achtige moduli met p, q van 256 bits (m 512 bits):
+  r = q/p: min 1.0182, mediaan 1.2836, max 1.7108; alle < 4: True; alle < 2: True
+  log10(hyperboolstappen d): min 72.5, mediaan 74.8, max 75.5
+  b/sqrt(m): min 0.0090, mediaan 0.1251, max 0.2717
+  hint-bits k voor < 1e9 stappen: min 212, mediaan 220, max 222 (b heeft ~256 bits)
+  rho ~ 10^38.5, proefdeling ~ 10^77.1
+
+50 RSA-achtige moduli met p, q van 512 bits (m 1024 bits):
+  r = q/p: min 1.0069, mediaan 1.2516, max 1.9843; alle < 4: True; alle < 2: True
+  log10(hyperboolstappen d): min 148.7, mediaan 151.8, max 152.7
+  b/sqrt(m): min 0.0034, mediaan 0.1125, max 0.3494
+  hint-bits k voor < 1e9 stappen: min 465, mediaan 476, max 479 (b heeft ~512 bits)
+  rho ~ 10^77.1, proefdeling ~ 10^154.1
+
+RSA-100: b^2/(2 sqrt m) / d = 1.000184 (verwacht ~1)
+Conclusie: elke RSA-rij ligt in de hyperboolfase (r < 2 < 4), maar d ~ (r-1)^2/(8 sqrt r) * sqrt(m) blijft exponentieel: fase zegt welke naieve methode wint, niet of iets haalbaar is.
+looptijd 3.67 s

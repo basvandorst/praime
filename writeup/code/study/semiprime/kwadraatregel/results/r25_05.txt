@@ -1,0 +1,31 @@
+# Ronde 25 idee 5: hoeveel hintbits zijn nodig om f = (p+q)/2 binnen een budget W hyperboolstappen te vinden, per hintsoort, voor RSA-1024 en RSA-2048.
+# waarde-hints: de k hoogste bits van d, b, theta of p (brute); gebeurtenis-hint: 'd < W' (de sleutel ligt in de haarlijn); Coppersmith: topbits van p, daarna polynomiaal (geen W nodig).
+# mediaan-sleutel: b = 2^(k-4,8), f = 2^(k-0,2), d = 2^(k-10,3), theta_max = 0,5 ln(4/3) = 0,144 (q/p < 4/3 door de twee topbits).
+
+=== RSA-1024: k = 512 bits per priem; mediaan log2 b = 507.2, log2 d = 501.7, log2 f = 511.8
+budget W (stappen)    d-bits  b-bits theta-bits p-bits brute* Coppersmith  gebeurtenis d<W residu-bits
+10^9                     472     473        475           489         292              237           0
+10^11                    465     466        468           482         292              233           0
+10^13                    459     459        461           475         292              230           0
+10^15                    452     453        455           469         292              227           0
+  * brute p-bits: per bit halveert de proefdeling, maar een kandidaat kost ~100 hyperboolstappen (bignum-deling), dus W/100 kandidaten; Coppersmith (limiet h->oo): 256 bits.
+  gebeurtenis-hint tegen d-waarde-hint: 237 tegen 472 bits bij W = 10^9 -> verhouding 0.50; formule: bits(d<W) = 0,5 bits_d(W) + 0,5 (10,3 - 8,2) ~ 0,5 bits_d + 1.
+
+=== RSA-2048: k = 1024 bits per priem; mediaan log2 b = 1019.2, log2 d = 1013.7, log2 f = 1023.8
+budget W (stappen)    d-bits  b-bits theta-bits p-bits brute* Coppersmith  gebeurtenis d<W residu-bits
+10^9                     984     985        987          1001         584              493           0
+10^11                    977     978        980           994         584              489           0
+10^13                    971     971        973           987         584              486           0
+10^15                    964     965        967           981         584              483           0
+  * brute p-bits: per bit halveert de proefdeling, maar een kandidaat kost ~100 hyperboolstappen (bignum-deling), dus W/100 kandidaten; Coppersmith (limiet h->oo): 512 bits.
+  gebeurtenis-hint tegen d-waarde-hint: 493 tegen 984 bits bij W = 10^9 -> verhouding 0.50; formule: bits(d<W) = 0,5 bits_d(W) + 0,5 (10,3 - 8,2) ~ 0,5 bits_d + 1.
+
+Rangorde per bit (goedkoopst eerst):
+  1. gebeurtenis 'd < W' (de sleutel ligt bovenaan de hyperbool): half zo veel bits als d-waardebits, omdat d ~ b^2 kwadratisch in b is bij de top: een b-interval van relatieve grootte 2^-j kost j bits maar laat 4^-j werk over. Dit is de makerrij-eigenschap (d = 0 bij 4 van 5 rijen, 17.10) en de Fermat-aanval van 2022 (17.5).
+  2. Coppersmith-p-bits: 0,5-0,57 k bits, onafhankelijk van W (polynomiaal), de enige hint met een klif (17.2).
+  3. d-, b- en theta-waardebits: binnen 2 bits gelijk (W_b = b^2/(f 2^k) ~ 2d/2^k; theta ~ b/f), elke bit halveert het werk lineair.
+  4. brute p-bits: duurst, want elke bit halveert een proefdeling die zelf ~100x duurder is dan een hyperboolstap; alleen via Coppersmith worden p-bits waardevol.
+  0. residu-/grootte-informatie (n mod l, laatste cijfers, delersommen): 0 bit over d of b (stelling 17.4: I(f mod l; m mod l) = 1 + log2(l/(l-1)) bit over f mod l, 0 over de grootte) -> maakt stappen goedkoper, niet minder.
+Waarom: de hyperbool f^2 - b^2 = m is in b vlak bij de top (df/db = b/f -> 0): informatie over 'hoe dicht bij de top' koopt kwadratisch, informatie over 'waar precies' lineair, en informatie over m's restklassen koopt niets; alles hier is herschikking van 17.2/17.4/24.5, geen nieuwe meting.
+
+tijd 0.00 s

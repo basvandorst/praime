@@ -1,0 +1,37 @@
+Ronde 17, idee 9: 26 ontbonden RSA-getallen (bron: wikitext en.wikipedia.org/wiki/RSA_numbers, 6 dec 2026), alle producten en priemheid gecontroleerd.
+Kolommen: cijfers, bits, bits(b), r-1 = (q-p)/p, b/sqrt(N), log10 d (hyperboolstappen d = f - ceil(sqrt N)), hint-bits van b en van d voor < 1e9 stappen, log10 rho (~sqrt p), log10 p (proefdeling), band 14 N^(-1/8)
+naam     cijf  bits b-bits        r-1   b/sqrtN  log10 d  hintb  hintd log rho   log p       band
+RSA-100   100   330    160    0.05581    0.0272    46.16    130    124   24.79   49.58   5.60e-12
+RSA-110   110   364    177    0.04721    0.0231    51.20    147    141   27.38   54.77   2.83e-13
+RSA-120   120   397    197    1.11763    0.3840    58.53    167    165   29.76   59.52   1.69e-14
+RSA-129   129   426    214    8.38801    1.3688    63.87    184    183   31.77   63.54   1.38e-15
+RSA-130   130   430    211    0.14737    0.0688    62.00    181    176   32.30   64.60   9.75e-16
+RSA-140   140   463    230    0.84311    0.3105    68.34    200    198   34.77   69.53   5.37e-17
+RSA-150   150   496    245    0.28056    0.1240    72.48    215    211   37.27   74.54   3.14e-18
+RSA-155   155   512    251    0.03862    0.0189    73.27    221    214   38.51   77.01   7.78e-19
+RSA-160   160   530    260    0.04315    0.0211    76.01    230    223   39.83   79.66   1.70e-19
+RSA-170   170   563    280    1.02626    0.3605    83.51    250    248   42.28   84.55   9.31e-21
+RSA-576   174   576    285    0.18765    0.0861    84.21    255    250   43.30   86.60   3.07e-21
+RSA-180   180   596    295    0.19003    0.0871    87.22    265    260   44.80   89.60   5.44e-22
+RSA-190   190   629    313    0.89684    0.3256    93.35    283    281   47.25   94.50   3.06e-23
+RSA-640   193   640    316    0.16280    0.0755    93.70    286    282   48.11   96.21   1.22e-23
+RSA-200   200   663    331    1.24372    0.4152    98.64    301    298   49.77   99.55   1.64e-24
+RSA-210   210   696    345    0.29037    0.1278   102.61    315    311   52.32  104.64   9.38e-26
+RSA-704   212   704    348    0.11633    0.0550   103.11    318    313   52.96  105.91   4.60e-26
+RSA-220   220   729    363    1.08438    0.3755   108.51    333    331   54.76  109.52   5.33e-27
+RSA-230   230   762    377    0.14120    0.0661   111.97    347    342   57.30  114.60   3.09e-28
+RSA-232   232   768    380    0.14726    0.0687   112.88    350    345   57.74  115.47   1.86e-28
+RSA-768   232   768    380    0.09762    0.0466   112.58    350    344   57.76  115.52   1.82e-28
+RSA-240   240   795    396    1.08252    0.3751   118.38    366    364   59.69  119.39   1.82e-29
+RSA-250   250   829    413    0.92183    0.3325   123.40    383    380   62.26  124.52   9.55e-31
+RSA-260   260   862    427    0.14358    0.0671   127.02    397    392   64.82  129.64   5.35e-32
+RSA-270   270   895    446    0.80516    0.2996   133.33    416    413   67.28  134.56   2.99e-33
+RSA-896   270   896    441    0.01667    0.0083   130.34    411    403   67.40  134.80   2.78e-33
+
+Dichtste priemen: RSA-896 met r-1 = 0.01667 (b heeft 441 bits, d = 10^130.34 stappen); verste: RSA-129 met r-1 = 8.38801 (d = 10^63.87).
+r-1 over alle 26: min 0.0167, mediaan 0.1900, max 8.3880; alle r < 2 (gelijke bitlengte van p en q), dus alle in de "hyperboolfase" r < 4 van ronde 15.
+Ronde-16-wet: hyperbool wint van rho alleen als r-1 < 14 N^(-1/8), hier 5.6e-12 (RSA-100) tot 2.8e-33 (RSA-896): geen enkel RSA-getal zit in die band; de factor is 10^10 tot 10^31 te groot.
+Wet d = f - ceil(sqrt N) = p (sqrt r - 1)^2 / 2 (exact tot op de afronding): maximale afwijking in log10 1.4e-14 over alle 26; de kleine-b-benadering b^2/(2 sqrt N) wijkt bij RSA-129 (r = 9,4) 26 % af.
+Hint-economie: om onder 10^9 hyperboolstappen te komen zijn 130-416 bits van b nodig als brute kandidaten (bits(b) - 30), of 124-413 bits van d (bits(d) - 30; in het W(k)-model van ronde 14/16, b^2/(f 2^k), is dat hintd + 1, bv. 125 voor RSA-100).
+Niet opgehaald/niet ontbonden: RSA-280 en hoger (behalve 576, 640, 704, 768, 896) staan op Wikipedia zonder factoren; RSA-270 en RSA-896 (2026) zijn wel meegenomen.
+Looptijd 0.10 s

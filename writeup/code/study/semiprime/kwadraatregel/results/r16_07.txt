@@ -1,0 +1,28 @@
+Zeven rijen, a = 2: m, f, b, g = ggd(p-1,q-1), lambda, ord_m(2), index I(2) = phi/ord, stappen tot f (moet = I)
+  n=   225 m=  15 f= 4 b=1 g= 2 lambda=   4 ord(2)=   4 I(2)=  2 stappen=2
+  n=   441 m=  21 f= 5 b=2 g= 2 lambda=   6 ord(2)=   6 I(2)=  2 stappen=2
+  n=  1521 m=  39 f= 8 b=5 g= 2 lambda=  12 ord(2)=  12 I(2)=  2 stappen=2
+  n=  4225 m=  65 f= 9 b=4 g= 4 lambda=  12 ord(2)=  12 I(2)=  4 stappen=4
+  n=  8281 m=  91 f=10 b=3 g= 6 lambda=  12 ord(2)=  12 I(2)=  6 stappen=6
+  n= 13225 m= 115 f=14 b=9 g= 2 lambda=  44 ord(2)=  44 I(2)=  2 stappen=2
+  n= 43681 m= 209 f=15 b=4 g= 2 lambda=  90 ord(2)=  90 I(2)=  2 stappen=2
+Validatie orde -> f op 98 getallen (1 willekeurige a elk): 98/98 exact, stappen = I(a) telkens
+98 getallen (7 rijen + 91 controles): 98 getallen x ~200 a: mediaan I = 6, gemiddeld I = 14.1, P(I<=2) = 0.252, P(I<=10) = 0.671, P(I = g, minimaal) = 0.406; g: mediaan 2, max 18, P(g=2) = 0.64
+30 semipriemen ~1e6: 30 getallen x ~200 a: mediaan I = 10, gemiddeld I = 67.0, P(I<=2) = 0.134, P(I<=10) = 0.520, P(I = g, minimaal) = 0.389; g: mediaan 4, max 18, P(g=2) = 0.37
+30 semipriemen ~1e9: 30 getallen x ~200 a: mediaan I = 8, gemiddeld I = 127.5, P(I<=2) = 0.199, P(I<=10) = 0.564, P(I = g, minimaal) = 0.429; g: mediaan 4, max 18, P(g=2) = 0.47
+I/g over alles: P(I/g = 1) = 0.407, P(I/g <= 2) = 0.607, P(I/g <= 4) = 0.761, mediaan I/g = 2
+g = ggd(p-1, 2b) per b (alle paren p<q<1000): b, aantal, gemiddeld g, P(g=2), P(g=2b) 
+  b= 1 n=   35 gem g= 2.00 P(g=2)=1.00 P(g=2b)=1.00
+  b= 2 n=   41 gem g= 2.88 P(g=2)=0.56 P(g=2b)=0.44
+  b= 3 n=   74 gem g= 3.78 P(g=2)=0.55 P(g=2b)=0.45
+  b= 4 n=   38 gem g= 3.84 P(g=2)=0.50 P(g=2b)=0.21
+  b= 5 n=   51 gem g= 3.57 P(g=2)=0.80 P(g=2b)=0.20
+  b= 6 n=   69 gem g= 5.28 P(g=2)=0.28 P(g=2b)=0.16
+  b= 9 n=   73 gem g= 5.40 P(g=2)=0.56 P(g=2b)=0.14
+  b=12 n=   78 gem g= 6.92 P(g=2)=0.26 P(g=2b)=0.06
+  b=15 n=   97 gem g= 7.53 P(g=2)=0.37 P(g=2b)=0.10
+
+Stellingen (gecontroleerd in de asserts): g = ggd(p-1,q-1) = ggd(p-1,2b) >= 2; lambda = (m-2f+1)/g; ord_m(a) | lambda, dus I(a) = phi/ord is een veelvoud van g
+en de orde-puzzel 'orde -> f' kost precies I(a) kandidaten (t = 1..I), dus minstens g >= 2 en nooit 1. Het ware f is de eerste t waarvoor f_t^2 - m een kwadraat is.
+Eerlijk: orde-vinden is het klassieke Shor-probleem (klassiek exponentieel); nieuw is de exacte telling I(a) en de koppeling g | 2b met de puzzelparameter b.
+looptijd 0.1 s

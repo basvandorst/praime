@@ -1,0 +1,30 @@
+# Ronde 26 idee 4: Python-bignum Montgomery-ECM (Suyama; stage 1 gebundelde priemmachten; stage 2 baby/giant D = 210/2310, B2 = 50 B1); 1 kern naast de nice-10 RSA-100-run.
+
+[1] ms per kromme (stage 1 + stage 2), gemiddeld over 3 krommen zonder vondst (q, p groot):
+ cijfers N |       B1=300     B1=1000     B1=3000    B1=10000    B1=30000
+        40 |          5.1        11.7        32.7       111.7       310.9
+        50 |          4.9        13.4        36.5       125.8       354.7
+        60 |          6.1        17.3        45.2       149.9       387.9
+
+[2] echte vondsten: krommen tot de factor (max 60), tijd; B1 per p-grootte: 1e10: 300, 1e12: 1000, 1e14: 3000 (B2 = 50 B1); 2 getallen per cel waar tijd is
+ cijfers       p     B1 |        krommen        tijd s   ok
+      40    1e10    300 |          26/12     0.10/0.05  2/2
+      50    1e10    300 |           31/3     0.18/0.01  2/2
+      60    1e10    300 |           6/10     0.03/0.06  2/2
+      40    1e12   1000 |            3/5     0.03/0.06  2/2
+      50    1e12   1000 |           12/8     0.16/0.09  2/2
+      60    1e12   1000 |            6/1     0.08/0.02  2/2
+      40    1e14   3000 |          41/20     1.33/0.52  2/2
+      50    1e14   3000 |           8/11     0.30/0.34  2/2
+      60    1e14   3000 |           34/7     1.20/0.25  2/2
+
+[3] verwachte ECM-tijd = krommen x ms/kromme (ms per kromme ~ B1 geinterpoleerd uit [1]) tegen SIQS (siqs_v2 nieuw, 26.2: 40 c. ~0,07 s, 50 c. ~0,45 s, 60 c. ~3,6 s):
+ cijfers |      p=1e10     p=1e12     p=1e13     p=1e14     p=1e15     p=1e16     p=1e17     p=1e18     p=1e20 | kruising ECM/SIQS (log10 p)
+      40 |      0.097*     0.047*     0.129     0.998*     1.014     4.883     7.325    10.987    77.736 | 12.4
+      50 |      0.083*     0.134*     0.147     0.347*     1.132     5.506     8.259    12.389    88.681 | 14.2
+      60 |      0.049*     0.061*     0.190     0.927*     1.402     6.512     9.767    14.651    96.986 | 15.6
+  (* = krommen echt gemeten in [2]; overige uit TAB: eigen C-metingen 20.4 voor 1e13/1e15, GMP-ECM-tabel voor 15/20/25 cijfers, geinterpoleerd)
+Vergelijk fasediagram 20.5/22.6: grens ECM/SIQS bij 40 cijfers log10 p ~ 15,6 (theta 8,9), 50 cijfers ~ 17,8 (theta 15,3), 60 cijfers ~ 19,9 (theta 17,2).
+Bekend: ECM (Lenstra 1987), Montgomery-ladder, Suyama, stage 2 (Brent/Montgomery); nieuw is alleen de Python-meting en de kruising op deze machine.
+
+tijd 7.6 s

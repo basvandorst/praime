@@ -1,0 +1,37 @@
+# Ronde 24 idee 4: bucket-zeef (grote priemen per 64 KB-blok via lijsten (offset, log)) tegen directe zeef over het hele interval [0, 2M).
+# Synthetische factorbasis: echte priemen, ~helft behouden (kwadraatresten) zodat pmax overeenkomt met de echte run (RSA-100: F = 30 000, pmax = 743 819), willekeurige wortels,
+# per polynoom een wortelupdate; beide methoden geven dezelfde zeefbytes (controlesom). Machine: AMD EPYC-Genoa VM, L1d 32 KB/kern, L2 2 MB/kern, L3 32 MB; 1 kern naast de nice-10 RSA-100-run.
+
+instelling                       F       M  L (KB)   BLK PSPLIT direct ms  Mpos/s bucket ms vullen blokken  Mpos/s  winst controle
+60 cijfers                    3000   98304     192 65536  16384     0.171    1147     0.205  0.048   0.157     958   0.83       ok
+60 cijfers                    3000   98304     192 32768  16384     0.162    1216     0.194  0.046   0.148    1015   0.83       ok
+60 cijfers                    3000   98304     192 65536  65536     0.161    1222     0.192  0.000   0.192    1021   0.84       ok
+84 cijfers                   13000  327680     640 65536  16384     0.673     973     0.905  0.331   0.573     724   0.74       ok
+84 cijfers                   13000  327680     640 32768  16384     0.634    1034     0.861  0.322   0.539     761   0.74       ok
+84 cijfers                   13000  327680     640 65536  65536     0.635    1033     0.844  0.163   0.681     776   0.75       ok
+RSA-100 (echte run)          30000  524288    1024 65536  16384     1.161     903     1.641  0.687   0.954     639   0.71       ok
+RSA-100 (echte run)          30000  524288    1024 32768  16384     1.165     900     1.550  0.674   0.877     676   0.75       ok
+RSA-100 (echte run)          30000  524288    1024 65536  65536     1.227     855     1.560  0.435   1.125     672   0.79       ok
+F=30000, M=2^20              30000 1048576    2048 65536  16384     2.446     857     3.191  1.312   1.878     657   0.77       ok
+F=30000, M=2^20              30000 1048576    2048 32768  16384     2.506     837     3.202  1.358   1.843     655   0.78       ok
+F=30000, M=2^20              30000 1048576    2048 32768   4096     2.566     817     3.616  1.996   1.620     580   0.71       ok
+F=30000, M=2^20              30000 1048576    2048 65536  65536     2.570     816     3.182  0.819   2.363     659   0.81       ok
+F=30000, M=2^21              30000 2097152    4096 65536  16384     5.365     782     6.559  2.676   3.883     639   0.82       ok
+F=30000, M=2^21              30000 2097152    4096 32768  16384     5.260     797     6.326  2.680   3.647     663   0.83       ok
+F=30000, M=2^21              30000 2097152    4096 32768   4096     5.224     803     7.213  4.009   3.204     582   0.72       ok
+F=30000, M=2^21              30000 2097152    4096 65536  65536     5.746     730     6.749  1.731   5.018     621   0.85       ok
+F=30000, M=2^22              30000 4194304    8192 65536  16384    11.219     748    13.422  5.627   7.795     625   0.84       ok
+F=30000, M=2^22              30000 4194304    8192 32768  16384    11.383     737    13.344  5.759   7.585     629   0.85       ok
+F=30000, M=2^22              30000 4194304    8192 32768   4096    11.580     724    15.200  8.320   6.879     552   0.76       ok
+F=30000, M=2^22              30000 4194304    8192 65536  65536    12.080     694    13.356  3.827   9.529     628   0.90       ok
+
+RSA-100-instelling: beste bucketvariant BLK = 65536, PSPLIT = 65536: winst 0.79x; de zeef is 82 % van de kerntijd per polynoom (20.6: 1,48 van 2,00 ms),
+dus de kerntijd zou 1.22x worden (verlies 22 %); zeefeinde RSA-100 ~12 u -> 14.6 u.
+Cache-grens: L = 2 MB, BLK 65536: 0.77x; L = 2 MB, BLK 32768: 0.78x; L = 2 MB, BLK 32768: 0.71x; L = 2 MB, BLK 65536: 0.81x; L = 4 MB, BLK 65536: 0.82x; L = 4 MB, BLK 32768: 0.83x; L = 4 MB, BLK 32768: 0.72x; L = 4 MB, BLK 65536: 0.85x; L = 8 MB, BLK 65536: 0.84x; L = 8 MB, BLK 32768: 0.85x; L = 8 MB, BLK 32768: 0.76x; L = 8 MB, BLK 65536: 0.90x
+Lezing: op deze machine verliest de bucket-zeef overal (0,68-0,89x), ook bij 8 MB: de directe zeef zakt van 850 naar 640 Mpos/s omdat L2 (2 MB) en L3 (32 MB) de willekeurige stores opvangen,
+terwijl het bucket-vullen per treffer ~2 ns kost (deling pos/BLK, store) en de geblokte kleine priemen per blok een lus over ~940 priemen met wijzerupdates vragen (0,94-1,17 ms, bijna de hele directe zeef).
+De winstverhouding stijgt wel met het interval (0,76 bij 1 MB -> 0,89 bij 8 MB), dus buckets gaan pas lonen voorbij de L3 of met een goedkopere vulling (geen deling: BLK = 2^16 schuiven, radix-sortering).
+Bekende techniek (Wambach-Wettig 1995, Kleinjung; standaard in YAFU/msieve voor pmax >> L1), hier gemeten op deze cache-hierarchie; de planclaim 'verwachte winst op de 82 %' valt negatief uit: de zeef van de RSA-100-run is op deze VM niet geheugengebonden,
+en de 18 % niet-zeeftijd (polynoomwissel 0,12 ms + scan 0,06 ms) plus de kandidaatverwerking (23.3) zijn de echte hefbomen, niet de zeefkern.
+
+tijd 8.6 s

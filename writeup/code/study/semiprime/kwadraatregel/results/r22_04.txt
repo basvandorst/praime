@@ -1,0 +1,40 @@
+# Ronde 22 idee 4: C-scan voor kandidaten tegen Python-verwerking; 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607; worker in-proces (1 kern), zelfde zaad per modus; naast de nice-10 RSA-100-run
+# modus A: LP = 100 pmax; B: enkelvoudig tot pmax^2; C: cofactor < LP^2 (twee grote priemen). 'py' = verwerking als siqs.py + Python-rho-split; 'c' = korte deling + Miller-Rabin + 64-bit rho in C
+
+=== modus A / py: F=3000 pmax=60139 lp1=6013900 lp2=6013900; 3000 polynomen; zeef+scan 0.69 s, verwerking 0.03 s (13.7 us/kandidaat), totaal 0.72 s
+  kandidaten 1838 (0.61/polynoom): vol 325, enkel 1402, dubbel 0, onbruikbaar 111; relaties = vol + cykels = 325 + 34 = 359 -> 502.0 rel/s
+
+=== modus A / c: F=3000 pmax=60139 lp1=6013900 lp2=6013900; 3000 polynomen; zeef+scan 0.70 s, verwerking 0.03 s (16.7 us/kandidaat), totaal 0.73 s
+  kandidaten 1838 (0.61/polynoom): vol 325, enkel 1402, dubbel 0, onbruikbaar 111; relaties = vol + cykels = 325 + 34 = 359 -> 489.6 rel/s
+
+=== modus B / py: F=3000 pmax=60139 lp1=3616699321 lp2=3616699321; 3000 polynomen; zeef+scan 0.68 s, verwerking 0.17 s (11.4 us/kandidaat), totaal 0.85 s
+  kandidaten 14688 (4.90/polynoom): vol 329, enkel 13398, dubbel 0, onbruikbaar 961; relaties = vol + cykels = 329 + 133 = 462 -> 546.4 rel/s
+
+=== modus C / py: F=3000 pmax=60139 lp1=6013900 lp2=36166993210000; 3000 polynomen; zeef+scan 0.70 s, verwerking 12.34 s (84.7 us/kandidaat), totaal 13.03 s
+  kandidaten 145707 (48.57/polynoom): vol 329, enkel 4799, dubbel 16103, onbruikbaar 124476; relaties = vol + cykels = 329 + 247 = 576 -> 44.2 rel/s
+
+=== modus C / c: F=3000 pmax=60139 lp1=6013900 lp2=36166993210000; 3000 polynomen; zeef+scan 0.68 s, verwerking 2.43 s (16.7 us/kandidaat), totaal 3.11 s
+  kandidaten 145707 (48.57/polynoom): vol 329, enkel 4799, dubbel 16103, onbruikbaar 124476; relaties = vol + cykels = 329 + 247 = 576 -> 185.3 rel/s
+
+=== modus C2 / c: F=3000 pmax=60139 lp1=6013900 lp2=36166993210000; 3000 polynomen; zeef+scan 0.67 s, verwerking 0.64 s (15.2 us/kandidaat), totaal 1.31 s
+  kandidaten 41969 (13.99/polynoom): vol 329, enkel 4690, dubbel 2879, onbruikbaar 34071; relaties = vol + cykels = 329 + 170 = 499 -> 380.5 rel/s
+
+=== modus C2 / py: F=3000 pmax=60139 lp1=6013900 lp2=36166993210000; 3000 polynomen; zeef+scan 0.71 s, verwerking 2.06 s (49.0 us/kandidaat), totaal 2.77 s
+  kandidaten 41969 (13.99/polynoom): vol 329, enkel 4690, dubbel 2879, onbruikbaar 34071; relaties = vol + cykels = 329 + 170 = 499 -> 180.5 rel/s
+
+Kosten per kandidaat (modus C, 3000 kandidaten): Q als bignum 0.3 us, hits() in C over F = 3000 priemen 7.6 us, to_bytes+memmove 0.8 us; rest = Python-lus en ctypes-aanroep
+
+Samenvatting (relaties per seconde, 1 kern):
+  modus A: py 502.0 rel/s, c 489.6 rel/s -> C-scan factor 0.98; verwerking per kandidaat 13.7 -> 16.7 us
+  modus C: py 44.2 rel/s, c 185.3 rel/s -> C-scan factor 4.19; verwerking per kandidaat 84.7 -> 16.7 us
+  modus C2: py 180.5 rel/s, c 380.5 rel/s -> C-scan factor 2.11; verwerking per kandidaat 49.0 -> 15.2 us
+
+Tot 3024 relaties (vol lineair, cykels kwadratisch in polynomen): A/py tegen C/c: 17380 polynomen = 4.1 s; C/c 8687 polynomen = 9.0 s -> zeeffase factor 0.46 sneller
+Voorspelling (zeeftijd schaalt mee, algebra uit ronde 21.4 / 22.3): 84 cijfers zeef 1310 s -> 2846 s; RSA-100 zeef ~11,5 u -> 25.0 u, plus algebra 13 min (dicht) of ~4 min (gestructureerd, idee 3).
+Kanttekening: een getal, 3000 polynomen per modus, 1 kern naast een nice-run; DLP-cykels groeien kwadratisch, dus de C-winst in modus C is bij de volledige run groter dan hier gemeten.
+
+Tot 3024 relaties (vol lineair, cykels kwadratisch in polynomen): A/py tegen C2/c: 17380 polynomen = 4.1 s; C/c 10079 polynomen = 4.4 s -> zeeffase factor 0.94 sneller
+Voorspelling (zeeftijd schaalt mee, algebra uit ronde 21.4 / 22.3): 84 cijfers zeef 1310 s -> 1393 s; RSA-100 zeef ~11,5 u -> 12.2 u, plus algebra 13 min (dicht) of ~4 min (gestructureerd, idee 3).
+Kanttekening: een getal, 3000 polynomen per modus, 1 kern naast een nice-run; DLP-cykels groeien kwadratisch, dus de C-winst in modus C is bij de volledige run groter dan hier gemeten.
+
+tijd 24.3 s

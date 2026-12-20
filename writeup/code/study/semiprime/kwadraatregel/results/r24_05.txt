@@ -1,0 +1,81 @@
+# Ronde 24 idee 5: kans dat een willekeurige RSA-sleutel in de haarlijn valt (d = f - ceil(sqrt N) klein).
+# Trekgebied: p, q oneven in [3*2^(k-2), 2^k) (twee hoogste bits gezet, zoals FIPS 186 / OpenSSL / Go), k = nlen/2.
+# Formule: b = |p-q|/2, d ~ b^2/(2 sqrt N); P(|p-q| < t) = 2t/R - t^2/R^2 met R = 2^(k-2); dus P(d < D) ~ 4 sqrt(2 D sqrt N)/R.
+
+== nlen = 1024 (k = 512 bits per priem), 100000 trekkingen van oneven paren:
+  kwantielen van log2 d: 0,1 % 483.2, 1 % 489.9, 10 % 496.6, 50 % 501.7, 90 % 504.1, 99 % 504.9
+  theorie mediaan: |p-q| mediaan = R(1 - 1/sqrt2) -> b = 2^507.2, d = b^2/(2 sqrt N) = 2^501.6 (gemeten mediaan 2^501.7); d ~ 2^(k - 10,3) typisch
+  staart: P(d < D) gemeten tegen formule 4 sqrt(2 D sqrt N)/R:
+    D = 2^452: gemeten 0.0000, formule 0.0000 (0 van 1e5)
+    D = 2^472: gemeten 0.0000, formule 0.0000
+    D = 2^482: gemeten 0.0006, formule 0.0006
+    D = 2^492: gemeten 0.0202, formule 0.0207
+    D = 2^497: gemeten 0.1130, formule 0.1169
+  extrapolatie (formule), kans dat d < D:
+    d < 1 (eerste stap raak, Fermat-aanval)             : P = 2^ -251.6 = 10^  -75.7
+    d < 1e9 (hyperbool in seconden)                     : P = 2^ -236.6 = 10^  -71.2
+    d < 1e12 (hyperbool in een half uur)                : P = 2^ -231.7 = 10^  -69.7
+    d < 2^(k/2) = N^(1/4) (haarlijn K = 1)              : P = 2^ -123.6 = 10^  -37.2
+    FIPS-grens d ~ 2^(k-203) (|p-q| = 2^(k-100))        : P = 2^  -97.1 = 10^  -29.2
+  FIPS-controle: P(|p-q| <= 2^(k-100)) = 2*2^(k-100)/R = 2^-97 (Go-broncommentaar: 2^-97).
+  controle met 300 echte priemparen (18.0 s): kwartielen log2 d 499.6 / 501.6 / 503.1 tegen oneven getallen 499.4 / 501.7 / 503.2
+
+== nlen = 2048 (k = 1024 bits per priem), 100000 trekkingen van oneven paren:
+  kwantielen van log2 d: 0,1 % 995.6, 1 % 1002.1, 10 % 1008.6, 50 % 1013.6, 90 % 1016.1, 99 % 1016.9
+  theorie mediaan: |p-q| mediaan = R(1 - 1/sqrt2) -> b = 2^1019.2, d = b^2/(2 sqrt N) = 2^1013.6 (gemeten mediaan 2^1013.6); d ~ 2^(k - 10,3) typisch
+  staart: P(d < D) gemeten tegen formule 4 sqrt(2 D sqrt N)/R:
+    D = 2^964: gemeten 0.0000, formule 0.0000 (0 van 1e5)
+    D = 2^984: gemeten 0.0000, formule 0.0000
+    D = 2^994: gemeten 0.0006, formule 0.0006
+    D = 2^1004: gemeten 0.0200, formule 0.0207
+    D = 2^1009: gemeten 0.1132, formule 0.1169
+  extrapolatie (formule), kans dat d < D:
+    d < 1 (eerste stap raak, Fermat-aanval)             : P = 2^ -507.6 = 10^ -152.8
+    d < 1e9 (hyperbool in seconden)                     : P = 2^ -492.6 = 10^ -148.3
+    d < 1e12 (hyperbool in een half uur)                : P = 2^ -487.7 = 10^ -146.8
+    d < 2^(k/2) = N^(1/4) (haarlijn K = 1)              : P = 2^ -251.6 = 10^  -75.7
+    FIPS-grens d ~ 2^(k-203) (|p-q| = 2^(k-100))        : P = 2^  -97.1 = 10^  -29.2
+  FIPS-controle: P(|p-q| <= 2^(k-100)) = 2*2^(k-100)/R = 2^-97 (Go-broncommentaar: 2^-97).
+
+In puzzelcoördinaten (m = sqrt N = pq, p en q ~ sqrt m, R ~ sqrt(m)/3): P(d < D) ~ 4 sqrt(2 D m^(1/2)) * 3/m^(1/2) = 12 sqrt2 sqrt(D) m^(-1/4) ~ 17 sqrt(D)/m^(1/4).
+Haarlijn d <= K m^(1/4) (23.6): P ~ 17 sqrt(K) m^(-1/8) — dezelfde m^(-1/8) als de band r* - 1 van ronde 16.6/23.6, nu als kans voor gebalanceerde sleutels:
+  m met 30 cijfers (N 60 cijfers): P(haarlijn K=6) = 10^  -2.1, P(d < 1e9) = 10^  -1.8, P(d = 0) = 10^  -6.3
+  m met 50 cijfers (N 100 cijfers): P(haarlijn K=6) = 10^  -4.6, P(d < 1e9) = 10^  -6.8, P(d = 0) = 10^ -11.3
+  m met 100 cijfers (N 200 cijfers): P(haarlijn K=6) = 10^ -10.9, P(d < 1e9) = 10^ -19.3, P(d = 0) = 10^ -23.8
+  m met 155 cijfers (N 310 cijfers): P(haarlijn K=6) = 10^ -17.8, P(d < 1e9) = 10^ -33.0, P(d = 0) = 10^ -37.5
+  m met 232 cijfers (N 464 cijfers): P(haarlijn K=6) = 10^ -27.4, P(d < 1e9) = 10^ -52.3, P(d = 0) = 10^ -56.8
+  m met 309 cijfers (N 618 cijfers): P(haarlijn K=6) = 10^ -37.0, P(d < 1e9) = 10^ -71.5, P(d = 0) = 10^ -76.0
+  m met 617 cijfers (N 1234 cijfers): P(haarlijn K=6) = 10^ -75.5, P(d < 1e9) = 10^-148.5, P(d = 0) = 10^-153.0
+
+De 26 RSA-getallen: percentiel van hun d in de verdeling van willekeurige sleutels van dezelfde grootte, P(d_random < d_RSA) = 4 sqrt(2 d sqrt N)/R met R = 2^(bits/2 - 2), sqrt N = 2^(bits/2 - 0,2):
+  naam     bits log10 d     r-1  P(d_rand < d)  opmerking
+  RSA-100   330    46.2   0.056          0.371  typisch
+  RSA-110   364    51.2   0.047          0.339  typisch
+  RSA-120   397    58.5   1.118          1.000  
+  RSA-129   426    63.9   8.388          1.000  
+  RSA-130   430    62.0   0.147          0.920  
+  RSA-140   463    68.3   0.843          1.000  
+  RSA-150   496    72.5   0.281          1.000  
+  RSA-155   512    73.3   0.039          0.268  typisch
+  RSA-160   530    76.0   0.043          0.277  typisch
+  RSA-170   563    83.5   1.026          1.000  
+  RSA-576   576    84.2   0.188          1.000  
+  RSA-180   596    87.2   0.190          1.000  
+  RSA-190   629    93.3   0.897          1.000  
+  RSA-640   640    93.7   0.163          1.000  
+  RSA-200   663    98.6   1.244          1.000  
+  RSA-210   696   102.6   0.290          1.000  
+  RSA-704   704   103.1   0.116          0.791  typisch
+  RSA-220   729   108.5   1.084          1.000  
+  RSA-230   762   112.0   0.141          0.919  
+  RSA-232   768   112.9   0.147          0.926  
+  RSA-768   768   112.6   0.098          0.656  typisch
+  RSA-240   795   118.4   1.083          1.000  
+  RSA-250   829   123.4   0.922          1.000  
+  RSA-260   862   127.0   0.144          0.917  
+  RSA-270   895   133.3   0.805          1.000  
+  RSA-896   896   130.3   0.017          0.116  typisch
+  Lezing: willekeurige sleutels hebben mediaan r - 1 = |p-q|/p ~ 0,2; RSA-896 (0,017) en RSA-100/110/155/160 (0,04-0,06) zijn ongewoon dicht maar nog altijd 10^40+ hyperboolstappen van de haarlijn.
+  De 172 certificaten van 2022 (17.5) hadden d = 0: kans 10^-150 per willekeurige 2048-bit-sleutel, dus geen toeval maar een generatorfout (opeenvolgende priemen). Bekende theorie (Boeck 2022, FIPS 186); nieuw is alleen de formule P(d < D) ~ 17 sqrt(D)/m^(1/4) en het m^(-1/8)-verband met de haarlijn.
+
+tijd 19.3 s

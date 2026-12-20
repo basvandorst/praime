@@ -1,0 +1,39 @@
+Aantal getallen: 91 (7 rijen + 84 controles)
+Identiteit 1  ff' - bb' = (pq' + p'q)/2 : 4095/4095 paren
+Identiteit 2  (ff' - bb')^2 - mm' = ((pq' - p'q)/2)^2 : 4095/4095 paren
+Identiteit 3  gedeelde priem s in dezelfde rol (p = p' of q = q'): inproduct = s * f(andere twee) : 728/728 paren
+Identiteit 3' gedeelde priem s in verschillende rol (q = p'): inproduct = (s^2 + p q')/2 : 364/364 paren  (eerste versie van het plan vergat dit onderscheid)
+Bewijs: f = (p+q)/2, b = (q-p)/2 geeft ff' - bb' = [(p+q)(p'+q') - (q-p)(q'-p')]/4 = (pq' + p'q)/2; en ((pq'+p'q)/2)^2 - pqp'q' = ((pq'-p'q)/2)^2 (AM-GM-identiteit). Gedeelde priem p = p': (pq' + pq)/2 = p (q+q')/2; gedeelde priem q = p': (pq' + q^2)/2.
+Hyperbool X^2 - Y^2 = mm' met X = ff' - bb', Y = (pq' - p'q)/2: X - Y = p'q en X + Y = pq' (of omgekeerd):
+  m=15, m'=21: X=18, Y=3, X-Y=15 = 15, X+Y=21 = 21  (controle: True)
+  m=15, m'=91: X=37, Y=2, X-Y=35 = 35, X+Y=39 = 39  (controle: True)
+  m=39, m'=65: X=52, Y=13, X-Y=39 = 39, X+Y=65 = 65  (controle: True)
+Eerlijk: deze oplossing is precies de ontbinding mm' = (pq')(p'q), opgebouwd uit de al bekende p, q, p', q'; zij levert géén nieuwe informatie over een onopgeloste rij.
+Gram-matrix (Minkowski) van de 5 makerrijen (f,b) = (4,1),(5,2),(8,5),(9,4),(10,3):
+   [15, 18, 27, 32, 37]
+   [18, 21, 30, 37, 44]
+   [27, 30, 39, 52, 65]
+   [32, 37, 52, 65, 78]
+   [37, 44, 65, 78, 91]
+  determinant 0, rang 2 (vectoren in R^{1,1}: rang <= 2), eigenwaarden ≈ [-5.621, 0.0, 0.0, 0.0, 236.621]
+Gram 7 rijen: determinant 0, rang 2, eigenwaarden ≈ [-23.887, 0.0, 0.0, 0.0, 0.0, 0.0, 578.887] -> signatuur (1 positief, 1 negatief, rest 0): de Minkowski-vorm zelf
+Diagonaal = m (kwadraat van de 'massa' sqrt(m)); alle buitendiagonale elementen zijn gehele getallen (pq' + p'q)/2 omdat p, q, p', q' oneven zijn.
+Rapiditeit theta = artanh(b/f) = 1/2 ln(q/p):
+  n=225: theta = 0.255413, cosh = f/sqrt(m) = 1.032796, sinh = b/sqrt(m) = 0.258199
+  n=441: theta = 0.423649, cosh = f/sqrt(m) = 1.091089, sinh = b/sqrt(m) = 0.436436
+  n=1521: theta = 0.733169, cosh = f/sqrt(m) = 1.281025, sinh = b/sqrt(m) = 0.800641
+  n=4225: theta = 0.477756, cosh = f/sqrt(m) = 1.116313, sinh = b/sqrt(m) = 0.496139
+  n=8281: theta = 0.309520, cosh = f/sqrt(m) = 1.048285, sinh = b/sqrt(m) = 0.314485
+  n=13225: theta = 0.763028, cosh = f/sqrt(m) = 1.305507, sinh = b/sqrt(m) = 0.839254
+  n=43681: theta = 0.273272, cosh = f/sqrt(m) = 1.037572, sinh = b/sqrt(m) = 0.276686
+Verschil theta_i - theta_j = 1/2 ln(q_i p_j / (p_i q_j)); de hyperbolische rotatie (boost) met rapiditeit theta_j - theta_i stuurt (f_i, b_i) naar sqrt(m_i/m_j) * (f_j, b_j):
+  225->441: boost +0.168236 geeft (4.225771, 1.690309) = 0.845154 * (5, 2) -> controle True
+  225->8281: boost +0.054107 geeft (4.059990, 1.217997) = 0.405999 * (10, 3) -> controle True
+  441->4225: boost +0.054107 geeft (5.115587, 2.273594) = 0.568399 * (9, 4) -> controle True
+Bij gedeelde priem is de boost exact: theta(3,7) - theta(3,5) = 1/2 ln(7/5) = theta(5,7) (ronde 4-additiviteit in Lorentz-gedaante); exp(2 theta) = q/p is het fase-r van ronde 15.
+Lorentz-'afstand' (f-f')^2 - (b-b')^2 = m + m' - 2<r,s> = (p-p')(q-q') (want f-f' = ((p-p')+(q-q'))/2, b-b' = ((q-q')-(p-p'))/2); controle:
+  (f-f')^2 - (b-b')^2 = (p-p')(q-q') : 4095/4095  (dus 0 precies bij p = p' of q = q': een gedeelde priem in dezelfde rol legt de rijen op elkaars lichtkegel; gedeeld in verschillende rol (15 en 115 delen 5, 21 en 91 delen 7) is niet lichtachtig)
+  lichtachtig verbonden rijenparen onder de 7: [(225, 441), (225, 1521), (441, 1521), (1521, 4225), (1521, 8281), (4225, 8281), (4225, 13225)]
+  tijdachtig ((p-p')(q-q')>0, zelfde ordening) 12, ruimteachtig 2, lichtachtig 7 van 21 paren
+Nieuw: cross-rijstructuur (inproduct, Gram-matrix, lichtkegel) is een herverpakking van bekende identiteiten; lichtachtig => ggd(sqrt n, sqrt n') > 1 (ronde 15), maar niet omgekeerd (rol-verschil).
+looptijd 0.01 s

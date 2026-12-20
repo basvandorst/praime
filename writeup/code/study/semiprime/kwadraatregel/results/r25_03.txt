@@ -1,0 +1,31 @@
+# Ronde 25 idee 3: kleine-priem-variatie en tijdprofiel per polynoom; pijplijn 23.3 modus B (een grote priem tot pmax^2, resieve p >= 1024 in C); 1 kern naast de nice-10 RSA-100-run.
+# skip P: priemen < P niet gezeefd; frac: fractie van de verwachte overgeslagen logsom (sum 2 log2 p / p) waarmee de drempel wordt verlaagd. Relaties = vol + cykels; 'tot 3024/4624' = kwadratische extrapolatie (vol lineair, cykels kwadratisch).
+
+=== 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607, 3000 polynomen per run, zelfde zaad
+ skip P frac  rs>=  idx      init kand/poly  vol enkel cykels  rel | ms/polynoom:  zeef+scan resieve  verw. wortels   rest  totaal |   rel/s poly->F+24      s factor
+      2  1.0  1024    1    45->45      4.90  329 13398    133  462 |                   0.237   0.098  0.019   0.016  0.073   0.443 |   347.4      11068    4.9   1.00   (referentie: alles gezeefd)
+     32  1.0  1024    7    45->49      4.63  329 11344    111  440 |                   0.150   0.094  0.016   0.013  0.072   0.346 |   424.1      11832    4.1   1.20   (verwachte logsom overgeslagen priemen 3.7 op schaal 1.00)
+     64  2.0  1024   10    45->54      9.21  329 15638    124  453 |                   0.137   0.092  0.022   0.013  0.068   0.332 |   454.2      11360    3.8   1.30   (verwachte logsom overgeslagen priemen 4.4 op schaal 1.00)
+    256  1.0  1024   33    45->52      2.59  305  5693     34  339 |                   0.097   0.086  0.010   0.013  0.068   0.274 |   411.9      17874    4.9   1.00   (verwachte logsom overgeslagen priemen 6.9 op schaal 1.00)
+    256  2.0  1024   33    45->59      9.25  321 11736     73  394 |                   0.098   0.092  0.021   0.013  0.070   0.294 |   447.0      13808    4.1   1.21   (verwachte logsom overgeslagen priemen 6.9 op schaal 1.00)
+    256  2.5  1024   33    45->62     16.65  326 14635     94  420 |                   0.098   0.093  0.031   0.013  0.068   0.302 |   463.7      12591    3.8   1.29   (verwachte logsom overgeslagen priemen 6.9 op schaal 1.00)
+    256  3.0  1024   33    45->66     36.16  326 18386    119  445 |                   0.099   0.097  0.055   0.013  0.070   0.335 |   442.3      11562    3.9   1.27   (verwachte logsom overgeslagen priemen 6.9 op schaal 1.00)
+      2  1.0  4096    1    45->45      4.90  329 13398    133  462 |                   0.223   0.063  0.022   0.013  0.069   0.390 |   394.8      11068    4.3   1.14   (referentie: alles gezeefd)
+      2  1.0 16384    1    45->45      4.90  329 13398    133  462 |                   0.222   0.036  0.038   0.013  0.068   0.377 |   408.5      11068    4.2   1.18   (referentie: alles gezeefd)
+    256  2.5  4096   33    45->62     16.65  326 14635     94  420 |                   0.098   0.063  0.052   0.013  0.067   0.294 |   476.8      12591    3.7   1.33   (verwachte logsom overgeslagen priemen 6.9 op schaal 1.00)
+    256  2.5 16384   33    45->62     16.65  326 14635     94  420 |                   0.097   0.036  0.111   0.013  0.068   0.326 |   429.2      12591    4.1   1.19   (verwachte logsom overgeslagen priemen 6.9 op schaal 1.00)
+  F = 3000, M = 98304, L = 2M = 196608 posities, pmax = 60139; resieve-kosten ~ L*(ln ln pmax - ln ln P_rs) = 91k (P_rs=1024), 55k (4096), 25k (16384) byte-lezingen per polynoom
+
+=== 66 cijfers, N = 351792645515940581537520500217981614226573975729314640143763441961, 3000 polynomen per run, zelfde zaad
+ skip P frac  rs>=  idx      init kand/poly  vol enkel cykels  rel | ms/polynoom:  zeef+scan resieve  verw. wortels   rest  totaal |   rel/s poly->F+24      s factor
+      2  1.0  1024    1    37->37      2.70  151  7563     17  168 |                   0.324   0.121  0.012   0.019  0.066   0.543 |   103.1      37916   20.6   1.00   (referentie: alles gezeefd)
+    256  2.5  1024   30    37->52      7.62  150  8765     17  167 |                   0.147   0.134  0.019   0.020  0.073   0.392 |   141.9      37982   14.9   1.38   (verwachte logsom overgeslagen priemen 6.0 op schaal 1.00)
+    256  2.5  4096   30    37->52      7.62  150  8765     17  167 |                   0.148   0.097  0.030   0.019  0.067   0.361 |   154.1      37982   13.7   1.50   (verwachte logsom overgeslagen priemen 6.0 op schaal 1.00)
+      2  1.0  4096    1    37->37      2.70  151  7563     17  168 |                   0.337   0.094  0.016   0.020  0.067   0.533 |   105.0      37916   20.2   1.02   (referentie: alles gezeefd)
+  F = 4600, M = 131072, L = 2M = 262144 posities, pmax = 93529; resieve-kosten ~ L*(ln ln pmax - ln ln P_rs) = 131k (P_rs=1024), 84k (4096), 43k (16384) byte-lezingen per polynoom
+
+Lezing: 'rs>=' = ondergrens van de resieve-pas (priemen eronder via proefdeling in C per kandidaat); 'rest' = polynoomwissel + Python-lus (wall-tijd minus gemeten delen).
+De zeefkern (sieve_block) is ~50 % van de polynoomtijd, de resieve-pas ~20 % (vaste kost L*sum 1/p over p >= P_rs, ook bij 5 kandidaten), de rest ~18 %; de kleine priemen (< 256) kosten in de kern sum L/p ~ L*(ln ln 256 + c) ~ 2,3 L byte-updates tegen ~ 0,9 L voor alle priemen 256..pmax,
+dus overslaan kan de kern tot ~2,5x versnellen als de drempelverlaging niet te veel valse kandidaten maakt; de resieve-pas vangt die kandidaten tegen ~0,1 ms + 1,2 us per kandidaat op.
+
+tijd 16.6 s

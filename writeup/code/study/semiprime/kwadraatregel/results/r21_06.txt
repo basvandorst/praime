@@ -1,0 +1,52 @@
+N = 286108702098741403466724893009054797377586801413151624462607 (60 cijfers)
+M×1.0: M=98304 F=3000 pmax=60139 k=7  14.0 s, 46286 polynomen (0.30 ms/poly), vol 4754 (339.6/s, 0.1027/poly), partieel 22000 (1571.4/s)
+M×0.5: M=49152 F=3000 pmax=60139 k=7  14.0 s, 72128 polynomen (0.19 ms/poly), vol 4370 (312.1/s, 0.0606/poly), partieel 20544 (1467.4/s)
+M×2.0: M=196608 F=3000 pmax=60139 k=7  14.0 s, 26341 polynomen (0.53 ms/poly), vol 4329 (309.2/s, 0.1643/poly), partieel 20393 (1456.6/s)
+
+Profiel |x|/M (bakken van 0,1), M×1:
+  bak    vol  part   vol/verwacht(Dickman)   gem |g|/V
+  0.0-0.1    373  2243     1.03                 0.99
+  0.1-0.2    370  2378     1.01                 0.95
+  0.2-0.3    394  2351     1.05                 0.88
+  0.3-0.4    415  2409     1.06                 0.76
+  0.4-0.5    476  2341     1.13                 0.59
+  0.5-0.6    477  2293     1.00                 0.39
+  0.6-0.7    637  1804     0.94                 0.15
+  0.7-0.8    758  1505     0.91                 0.12
+  0.8-0.9    467  2331     1.01                 0.44
+  0.9-1.0    387  2345     1.00                 0.80
+  totaal vol 4754, Dickman-vorm genormaliseerd op totaal; piek verwacht bij |x|/M = 1/√2 = 0,71 (|g| → 0)
+
+Grote priemen (pmax=60139, LP<6013900): log-bakken van Lp/pmax, partiëlen, unieke Lp, combinaties (n−1 per Lp):
+    1.00–  1.78×pmax  part  3725  uniek  1708  comb 2017  comb/part 0.541
+    1.78–  3.16×pmax  part  3483  uniek  2168  comb 1315  comb/part 0.378
+    3.16–  5.62×pmax  part  3385  uniek  2551  comb  834  comb/part 0.246
+    5.62– 10.00×pmax  part  3042  uniek  2628  comb  414  comb/part 0.136
+   10.00– 17.78×pmax  part  2766  uniek  2552  comb  214  comb/part 0.077
+   17.78– 31.62×pmax  part  2212  uniek  2125  comb   87  comb/part 0.039
+   31.62– 56.23×pmax  part  1874  uniek  1834  comb   40  comb/part 0.021
+   56.23–100.00×pmax  part  1513  uniek  1500  comb   13  comb/part 0.009
+
+M-variatie (zelfde N, 14 s per run, 1 proces, nice-10 run + andere agent ernaast → timing ±20 %):
+  M×0.5: u=7.21 ρ=4.32e-07  vol/s 312.14  part/s 1467.4  vol/poly 0.0606  ms/poly 0.19
+  M×1.0: u=7.28 ρ=3.51e-07  vol/s 339.56  part/s 1571.4  vol/poly 0.1027  ms/poly 0.30
+  M×2.0: u=7.34 ρ=2.85e-07  vol/s 309.21  part/s 1456.6  vol/poly 0.1643  ms/poly 0.53
+  fit ms/poly = 0.080 + 2.294·M/10⁶  → vaste kost per polynoom 0.08 ms, zeef 2.29 ns/positie
+  model relaties/s ∝ 2M·ρ(u(M)) / (c0 + c1·M):
+    M=   8192  u=7.05  rel/s(model) 123.061
+    M=  16384  u=7.11  rel/s(model) 167.883
+    M=  32768  u=7.18  rel/s(model) 206.533
+    M=  65536  u=7.24  rel/s(model) 225.869
+    M= 131072  u=7.30  rel/s(model) 221.904
+    M= 262144  u=7.37  rel/s(model) 201.349
+    M= 524288  u=7.43  rel/s(model) 173.733
+  optimum model: M=65536 (huidig 98304); winst 1.00×
+
+RSA-100-run (results/siqs_rsa100.txt):
+  4 meetpunten, laatste t=14137 s rel 6000/30024; fit α=0.2761 β=1.065e-05 → zeefeinde 41694 s = 11.58 u ≈ 06:41 UTC (+12–27 min Gauss)
+    t=4830 echt 1500 fit 1582 (+5.5 %)
+    t=8134 echt 3000 fit 2950 (-1.7 %)
+    t=11264 echt 4500 fit 4461 (-0.9 %)
+    t=14137 echt 6000 fit 6032 (+0.5 %)
+
+rekentijd totaal 42 s zeef + setup

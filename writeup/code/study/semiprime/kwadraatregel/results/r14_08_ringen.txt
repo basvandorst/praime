@@ -1,0 +1,27 @@
+De puzzel in F_3[x]: invoer n = (pq)^2, uitvoer (p+q)/2 = 2(p+q). Zeven 'vertaalde' rijen:
+  p=x + 2, q=x^2 + 2x + 2 | n van graad 6 -> f = 2x^2 + 2  (juist)
+  p=x^2 + 1, q=x^2 + 2x + 2 | n van graad 8 -> f = x^2 + x  (juist)
+  p=x^2 + 1, q=x^3 + 2x^2 + x + 1 | n van graad 10 -> f = 2x^3 + 2x + 1  (juist)
+  p=x^3 + 2x^2 + x + 1, q=x^3 + 2x + 1 | n van graad 12 -> f = x^3 + x^2 + 1  (juist)
+  p=x^2 + x + 2, q=x^5 + x^3 + 2x^2 + 2x + 1 | n van graad 14 -> f = 2x^5 + 2x^3  (juist)
+  p=x^3 + 2x^2 + x + 1, q=x^4 + 2x^3 + x + 1 | n van graad 14 -> f = 2x^4 + x^2 + x + 1  (juist)
+  p=x^5 + x^4 + x + 2, q=x^5 + x^2 + x + 2 | n van graad 20 -> f = x^5 + 2x^4 + 2x^2 + x + 2  (juist)
+tijd versus graad (p en q beide van graad d; equivalent met een getal van ~d*1.58 bits):
+  graad  10 (~31 bits voor pq):   0.00s  [proefdeling op een getal van die grootte: ~3^10 stappen]
+  graad  20 (~63 bits voor pq):   0.01s  [proefdeling op een getal van die grootte: ~3^20 stappen]
+  graad  40 (~126 bits voor pq):   0.28s  [proefdeling op een getal van die grootte: ~3^40 stappen]
+  graad  80 (~253 bits voor pq):   0.81s  [proefdeling op een getal van die grootte: ~3^80 stappen]
+  graad 160 (~507 bits voor pq):  10.61s  [proefdeling op een getal van die grootte: ~3^160 stappen]
+
+De puzzel in Z[i] (Gaussische priemen): rij 4225 = (5·13)^2 met 5 = (2+i)(2-i), 13 = (3+2i)(3-2i).
+  pi·rho = (4, 7), n = (pi·rho)^2 = (-33, 56), norm(n) = 4225 = 65^2 = (5·13)^2: de gewone puzzel 4225 zit erin.
+  oplossing: ontbind norm 65 = 5·13 (de gewone puzzel), dan 5 = (1, 2)·conj, 13 = (2, 3)·conj; pi+rho = (5, 3), norm (p+q)... f_Z = (5+13)/2 = 9.
+  Elke oplossing in Z[i] levert via de norm een ontbinding van 65: de Z[i]-puzzel is minstens zo hard als de Z-puzzel (en omgekeerd, via het zoeken van a^2+b^2=p in O(sqrt p)).
+
+Stelling (afgeleide-obstructie). Zij D: Z->Z met D(ab) = aD(b) + bD(a) en D(p) = c != 0 voor elk priemgetal p.
+  Dan D(pq) = c(p+q) = 2c·f, dus f = D(sqrt n)/(2c); omgekeerd geeft f de waarde D(sqrt n). Het berekenen van D op
+  semipriemgetallen is dus equivalent met de puzzel. Over F_3[x] bestaat zo'n D in polynomiale tijd (ontbinden is makkelijk,
+  zie boven); over Z alleen als het ontbinden van semipriemgetallen makkelijk is. Controle op de 7 rijen met D(p)=1:
+  D(sqrt n) = p+q = 2f: 7/7.  Nevenopmerking: de gewone veeltermafgeleide N' = p'q + pq' is NIET deze D (D(irreducibel)=1), maar
+  beide zijn over F_3[x] in polynomiale tijd te berekenen, omdat ontbinden daar polynomiaal is.
+tijd 13.7s

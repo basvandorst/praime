@@ -1,0 +1,27 @@
+RSA-100-run om 23:12 UTC: 4 meetpunten, laatste t = 14137 s, rel 6000/30024
+  t=  4830.1  rel=  1500 vol= 1360 comb=  140 part= 12244 poly=  4318976  vol/t=0.2816  comb/part²=9.339e-07
+  t=  8133.9  rel=  3000 vol= 2523 comb=  477 part= 21905 poly=  7911712  vol/t=0.3102  comb/part²=9.941e-07
+  t= 11264.2  rel=  4500 vol= 3537 comb=  963 part= 30763 poly= 11230624  vol/t=0.3140  comb/part²=1.018e-06
+  t= 14137.3  rel=  6000 vol= 4470 comb= 1530 part= 38588 poly= 14115552  vol/t=0.3162  comb/part²=1.028e-06
+
+1. Fit rel = α·t + β·t²: eerste 3 punten α=0.2592 β=1.262e-05 → zeefeinde 39576 s = 10.99 u; alle 4 punten α=0.2761 β=1.065e-05 → 41694 s = 11.58 u
+    t=4830: fit3 1546, fitN 1582, echt 1500 (+5.5 %)
+    t=8134: fit3 2943, fitN 2950, echt 3000 (-1.7 %)
+    t=11264: fit3 4521, fitN 4461, echt 4500 (-0.9 %)
+    t=14137: fit3 6187, fitN 6032, echt 6000 (+0.5 %)
+   model vol+comb: vol=0.3126·t, part=2.713·t, comb=1.022e-06·part² → zeefeinde 45724 s = 12.70 u
+   kwadratisch, alle punten: zeef klaar ≈ 06:41 UTC, plus Gauss 12–27 min
+   vol+comb: zeef klaar ≈ 07:49 UTC, plus Gauss 12–27 min
+   ronde 19 (3 punten) voorspelde 11,0–12,8 u; nu 11.6–12.7 u
+
+2. Dickman: |g| ≤ V = M·√(kN/2) = 10^55.2, gemiddeld |g| = 0.609·V; u = ln|g|/ln pmax = 9.39 (max) / 9.36 (gem.)
+   ρ(u) = 2.45e-10 / 2.80e-10; verwachte volle relaties per polynoom 2M·ρ = 2.57e-04 / 2.93e-04; gemeten vol/poly = 3.17e-04 (incl. factorbasis op halve priemen, multiplier k=1, slack)
+   verhouding gemeten/Dickman(gem.) = 1.08
+   84 cijfers: u = 8.58, ρ = 4.42e-09, verwacht 2.90e-03, gemeten 3.94e-03, verhouding 1.36
+   (bekende theorie: Dickman/Canfield–Erdős–Pomerance; tabelwaarden ρ(k) log-lineair geïnterpoleerd; de rest-afwijking komt van de halve factorbasis (alleen (kN|p)=1), de multiplier en de |g|-verdeling)
+
+3. Tijd per polynoom (F=30000, 2M=1048576; gemeten los, met de SIQS-run op nice 10 ernaast): C-zeef 1.44 ms, scan 0.06 ms, wortelupdate 0.117 ms, kandidaten/polynoom 0
+   kern-tijd per polynoom in de run: 2.00 ms → zeef+scan+update = 80 %, rest (Python: kandidaten delen, relaties, nieuwe a elke 8192 polynomen) ≈ 20 %
+   zeefsnelheid: 0.73·10⁹ posities/s per kern (run: 0.52·10⁹ per kern alles inbegrepen)
+
+rekentijd 0.5 s

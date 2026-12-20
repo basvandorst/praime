@@ -1,0 +1,41 @@
+SIQS (zelf-initialiserende kwadratische zeef), hybride C (code/siqs_sieve.c -> code/libsiqs.so) + Python (code/siqs.py), 6 dec 2026.
+Machine: 2 cores, 3 GB RAM, geen GMP-headers, geen numpy/gmpy2. Alle bignum-werk in Python-ints; de byte-zeef, scan, treffer-detectie en Gray-code-wortelupdate in C.
+Ontwerp: Knuth–Schroeppel-multiplier; factorbasis p met (kN|p) in {0,1}; a = product van s priemen rond (sqrt(2kN)/M)^(1/s); 2^(s-1) b-waarden per a (Gray-code);
+zeef over [-M, M) met 128-bit-truc voor de drempel; enkele grote priem < 100*pmax; GF(2)-eliminatie met Python-ints als bitrijen; 2 werkprocessen.
+
+Schaalmeting (willekeurige semipriemen met gelijk grote priemen, zaad 7; tijden alleen op deze machine, ongedeeld; factor telkens gecontroleerd):
+cijfers  tijd(s)  zeef(s)  lin.alg.(s)  F(factorbasis)  M        s   relaties  polynomen
+30         0.11     0.04     0.00          180         20000    3     206         99
+36         0.04     0.02     0.01          350         30000    4     379         78
+42         0.09     0.05     0.03          650         40000    5     674        290
+48         0.42     0.21     0.12         1100         55000    6    1124       1344
+54         1.35     0.89     0.43         1900         65536    7    1926       6619
+60         4.85     3.19     1.55         3000         98304    8    3029      19487
+66        16.74    11.64     5.04         4600        131072    9    4627      54048
+72        73.7     55.7     17.8          6800        196608   10    6825     157568
+78       337.7    285.0     52.6          9500        262144   11    9524     648672
+84      1443.5   1310.2    132.9         13000        327680   12   13024    2148384   (deels met concurrentie van validatieruns; results/siqs_lang.txt)
+
+Fit log t = log C + c*sqrt(ln N * ln ln N)  (L_N[1/2, c]):
+  over 48–84 cijfers: t = 3.9e-10 s * L_N[1/2, 0.898]
+  over 66–84 cijfers: t = 4.9e-12 s * L_N[1/2, 1.044]   (lokale helling is op de theoretische c = 1 van de kwadratische zeef aangekomen; 84 lag 34 % boven de 48–78-fit,
+                                                        deels door concurrentie van validatieruns tijdens het eerste kwart)
+Extrapolatie naar RSA-100 (100 cijfers) op deze machine: 6,8 uur (c = 0,898) tot 15 uur (c = 1,044); realistisch een halve tot een hele dag, inclusief de Python-eliminatie
+  bij F ~ 30 000 (~30 min) en ruim binnen 3 GB. Niet binnen deze sessie uitgevoerd.
+  110 cijfers: 2–5 dagen. 129 cijfers (RSA-129): weken tot maanden. 155 cijfers (RSA-155): jaren: daar is de getallenlichaamzeef nodig.
+Ter vergelijking: RSA-100 werd in april 1991 ontbonden met MPQS in enkele dagen op honderden werkstations; een moderne SIQS (msieve/YAFU) doet het in ~1 uur op één kern.
+Puzzelfamilie op RSA-100: hyperbool 10^46 stappen, Lehman/Hart ~10^33, rho ~10^25; SIQS hier ~10^4–10^5 s. De zeef is de puzzel modulo N:
+  Fermat zoekt f^2 - b^2 = N exact, de zeef zoekt X^2 ≡ Y^2 (mod N) met X ≠ ±Y, en die relaxatie verlaagt de kosten van exp(c*ln N) naar exp(c*sqrt(ln N ln ln N)).
+
+Wat deze implementatie niet heeft (en wat voor RSA-100 in < 1 uur nodig zou zijn): dubbele-grote-priem-variatie (DLP), bucket sieving voor priemen > L1-cache,
+  blok-Lanczos in plaats van Gauss, wortelupdate volledig in C (nu Python voor de eerste b per a), resieving in plaats van hits()-lus, parameteroptimalisatie per grootte,
+  en meer kernen. Elk daarvan levert een factor 1,5–4; samen ongeveer de factor 10–20 tot msieve-niveau.
+
+Herstelde fouten: (1) a-keuze koos bij s >= 7 priemen uit het midden van de factorbasis waarvan het product de doelwaarde met factor 1000 overschreed (opbrengst
+  0,04 relatie/polynoom bij 54 cijfers); nu q ~ A^(1/s). (2) Bij 72 cijfers (k = 53) koos de 'dichtste priem'-fallback q = 53 = k, waardoor B_l = 0 werd en elke
+  b samen met -b voorkwam: identieke relaties met X en -X, 272 lege pariteitsrijen, 337 afhankelijkheden alle triviaal; nu zijn p | k en p <= 60 uitgesloten en worden
+  relaties op ±X gededupliceerd.
+
+Hervalidatie na de laatste fix (zaad 9, met de 84-run op de achtergrond): 30, 36, 42, 48, 54 cijfers alle correct ontbonden in 0,03 / 0,09 / 0,25 / 0,54 / 1,32 s zeef+LA
+  (de 30-cijferige run meldde 10 s totaal door het afsluiten van de werkprocessen, niet door rekenwerk). Derde herstelde fout: bij kleine getallen met grote multiplier k
+  (30 cijfers, k = 29) paste geen a binnen de factorbasis en bleef de a-keuze eindeloos zoeken; nu groeit s automatisch tot q <= pmax/2 en wordt anders de beste benadering genomen.

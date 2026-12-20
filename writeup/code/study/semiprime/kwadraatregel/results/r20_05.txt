@@ -1,0 +1,38 @@
+# Ronde 20 idee 5: fasediagram goedkoopste methode over (log10 m, theta)
+ECM-fit: ln t = -17.507 + 0.872 sqrt(2 ln p ln ln p)  (beta = 1 zou L_p[1/2, sqrt2] zijn; gemeten beta 0.87)
+SIQS-fit: ln t = -22.533 + 0.931 sqrt(ln m ln ln m)  (c = 0.931, theorie 1); vloer 0,03 s
+Voorbehoud: de ECM-fit komt uit p = 1e9..1e15 en extrapoleert optimistisch (beta 0,87 < 1, geen polynoomfactor); de ECM/SIQS-grens bij theta ~ 15 (p ~ 1e-6.5 * sqrt m) is daardoor bij > 60 cijfers te laag ingeschat; de ladder hyperbool -> rho -> ECM -> SIQS/proefdeling zelf is robuust.
+
+Per cijferlengte van m: goedkoopste methode langs theta (0 = gebalanceerd .. theta_max = 1/2 ln(m/9), p = 3), met tijd van de winnaar; grenzen = eerste theta waar de winnaar wisselt
+   10 cijfers (theta_max 10.41): theta>= 0.00: hyperbool (8.50e-10 s)  theta>= 0.49: rho (1.04e-05 s)  theta>= 0.53: proefdeling (1.02e-05 s)
+   15 cijfers (theta_max 16.17): theta>= 0.00: hyperbool (8.50e-10 s)  theta>= 0.11: ECM (1.38e-04 s)  theta>= 3.46: rho (4.19e-05 s)  theta>= 6.29: proefdeling (1.01e-05 s)
+   20 cijfers (theta_max 21.93): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.01: ECM (8.86e-04 s)  theta>= 9.22: proefdeling (1.36e-04 s)
+   25 cijfers (theta_max 27.68): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.01: ECM (4.60e-03 s)  theta>=14.98: proefdeling (1.36e-04 s)
+   30 cijfers (theta_max 33.44): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.02: ECM (2.09e-02 s)  theta>=20.73: proefdeling (1.36e-04 s)
+   40 cijfers (theta_max 44.95): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.02: SIQS (3.00e-02 s)  theta>=15.49: ECM (2.99e-02 s)  theta>=31.89: proefdeling (1.89e-04 s)
+   50 cijfers (theta_max 56.47): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.03: SIQS (4.60e-01 s)  theta>=16.04: ECM (4.60e-01 s)  theta>=43.39: proefdeling (1.91e-04 s)
+   60 cijfers (theta_max 67.98): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.03: SIQS (5.77e+00 s)  theta>=16.18: ECM (5.75e+00 s)  theta>=54.93: proefdeling (1.88e-04 s)
+   80 cijfers (theta_max 91.00): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.05: SIQS (5.54e+02 s)  theta>=15.79: ECM (5.51e+02 s)  theta>=77.95: proefdeling (1.89e-04 s)
+  100 cijfers (theta_max 114.03): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.06: SIQS (3.30e+04 s)  theta>=14.82: ECM (3.27e+04 s)  theta>=100.97: proefdeling (1.89e-04 s)
+  130 cijfers (theta_max 148.57): theta>= 0.00: hyperbool (2.50e-09 s)  theta>= 0.07: SIQS (8.17e+06 s)  theta>=12.63: ECM (8.09e+06 s)  theta>=135.57: proefdeling (1.79e-04 s)
+
+Aandeel van het theta-bereik per methode (uniform in theta):
+   15 cijfers: proefdeling 61.1 %, ECM 20.8 %, rho 17.5 %, hyperbool 0.6 %
+   20 cijfers: proefdeling 58.0 %, ECM 42.0 %
+   30 cijfers: ECM 62.0 %, proefdeling 38.0 %
+   40 cijfers: ECM 36.5 %, SIQS 34.4 %, proefdeling 29.1 %
+   60 cijfers: ECM 57.0 %, SIQS 23.8 %, proefdeling 19.2 %
+  100 cijfers: ECM 75.5 %, SIQS 13.0 %, proefdeling 11.5 %
+Legenda (de pixelfont kent alleen cijfers): 1 = hyperbool, 2 = rho, 3 = proefdeling, 4 = Hart, 5 = ECM, 6 = SIQS
+
+Beeld results/beelden/14_fasediagram.png: x = log10 m (1..130), y = theta (0..theta_max(130 cijfers)); kleur = goedkoopste methode; zwarte lijnen = iso-tijd van de winnaar (1 s, 1 u, 1 dag, 1 jaar); ringen = RSA-getallen <= 130 cijfers en de 7 puzzelrijen
+
+RSA-getallen (<= 130 cijfers) in het diagram: goedkoopste methode en modeltijd
+  RSA-100  theta=0.0272  SIQS: 3.30e+04 s = 1.05e-03 jaar   (hyperbool 9.2e+37 s, rho 1.6e+18, ECM 3.3e+05, SIQS 3.3e+04)
+  RSA-110  theta=0.0231  SIQS: 2.23e+05 s = 7.06e-03 jaar   (hyperbool 6.7e+42 s, rho 5.1e+20, ECM 1.8e+06, SIQS 2.2e+05)
+  RSA-120  theta=0.3751  SIQS: 1.39e+06 s = 4.42e-02 jaar   (hyperbool 1.8e+50 s, rho 1.4e+23, ECM 9.0e+06, SIQS 1.4e+06)
+  RSA-129  theta=1.1197  SIQS: 6.87e+06 s = 2.18e-01 jaar   (hyperbool 5.5e+55 s, rho 1.7e+25, ECM 3.4e+07, SIQS 6.9e+06)
+  RSA-130  theta=0.0687  SIQS: 8.17e+06 s = 2.59e-01 jaar   (hyperbool 5.9e+53 s, rho 5.0e+25, ECM 4.6e+07, SIQS 8.2e+06)
+Puzzelrijen: alle methoden in het microsecondengebied; het diagram geeft hier proefdeling/hyperbool volgens de kaart van ronde 19.4.
+
+tijd 1.2 s

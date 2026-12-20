@@ -1,0 +1,83 @@
+# Ronde 22 idee 6: kaart 30–38 cijfers gemeten (rho, ECM in C 128 bit; SIQS in Python/C) tegen het modelfasediagram van ronde 20.5
+
+[C-metingen, 24.2 s]
+# Ronde 22 idee 6: gemeten tijden rho (Brent, Montgomery 128 bit) en ECM (Montgomery/Suyama, stage 1+2) voor N = p·q van 30, 34, 38 cijfers
+# 2 getallen per cel (jitter op p), q = nextprime128(10^d / p); rho-cap 10000000 iteraties (dan geëxtrapoleerd met 1,14·sqrt(p)·ns/it); ECM: B1 uit {300,1000,3000,10000,30000,100000}, max 400 krommen, B2 = 50·B1
+digits log10p theta  | rho_it(gem)  rho_s(gem)  rho_ok  rho_ns_per_it | ECM_B1 krommen(gem) ECM_s(gem) ECM_ok | ECM/rho
+30    8.0  16.104  |    1.23e+04   4.836e-04  2/2         38.6 |    300       2.5   6.046e-04  2/2 |    1.250
+30   10.0  11.499  |    7.53e+04   3.034e-03  2/2         40.3 |   1000       1.5   9.780e-04  2/2 |    0.322
+30   12.0   6.894  |    6.49e+05   2.460e-02  2/2         37.6 |    300       4.5   1.099e-03  2/2 |    0.045
+30   14.0   2.289  |    1.15e+07   5.541e-01  1/2(ext)    48.3 |   3000       4.0   7.213e-03  2/2 |    0.013
+30   15.0   0.014  |    3.58e+07   2.181e+00  0/2(ext)    60.9 |  10000       4.5   2.531e-02  2/2 |    0.012
+34    8.0  20.710  |    1.23e+04   5.523e-04  2/2         42.9 |    300       1.5   3.700e-04  2/2 |    0.670
+34   10.0  16.104  |    7.53e+04   3.510e-03  2/2         46.7 |   1000       2.5   1.661e-03  2/2 |    0.473
+34   12.0  11.499  |    6.49e+05   2.504e-02  2/2         39.3 |   3000       2.5   4.516e-03  2/2 |    0.180
+34   14.0   6.894  |    1.15e+07   6.149e-01  1/2(ext)    53.6 |   1000       2.5   1.437e-03  2/2 |    0.002
+34   15.0   4.592  |    3.63e+07   2.239e+00  0/2(ext)    61.7 |    300      32.5   7.770e-03  2/2 |    0.003
+34   16.0   2.289  |    1.15e+08   7.056e+00  0/2(ext)    61.5 |  10000       9.5   6.045e-02  2/2 |    0.009
+34   17.0   0.014  |    3.58e+08   2.398e+01  0/2(ext)    67.0 |  10000      10.0   5.943e-02  2/2 |    0.002
+38    8.0  25.315  |    1.23e+04   6.374e-04  2/2         50.9 |   1000       1.0   4.819e-04  2/2 |    0.756
+38   10.0  20.710  |    7.53e+04   3.902e-03  2/2         51.8 |    300       5.0   1.247e-03  2/2 |    0.320
+38   12.0  16.104  |    6.49e+05   2.984e-02  2/2         48.0 |   3000       2.0   3.816e-03  2/2 |    0.128
+38   14.0  11.499  |    1.15e+07   6.905e-01  1/2(ext)    60.2 |   3000      16.5   3.184e-02  2/2 |    0.046
+38   15.0   9.197  |    3.63e+07   2.592e+00  0/2(ext)    71.4 |   3000      21.0   3.953e-02  2/2 |    0.015
+38   16.0   6.894  |    1.15e+08   8.209e+00  0/2(ext)    71.5 |  30000       2.5   4.314e-02  2/2 |    0.005
+38   17.0   4.592  |    3.63e+08   2.587e+01  0/2(ext)    71.3 |  30000       2.0   3.344e-02  2/2 |    0.001
+38   18.0   2.289  |    1.15e+09   8.058e+01  0/2(ext)    70.2 |   3000      53.5   1.010e-01  2/2 |    0.001
+38   19.0   0.014  |    3.58e+09   2.563e+02  0/2(ext)    71.6 |   3000      16.0   3.093e-02  2/2 |    0.000
+
+[SIQS: gemeten kerntijden (zeef + lin.alg + 5 ms) van 3 zaden per lengte, gemeten met --siqs; de join-timeouts van siqs.py (5 s/proces) zijn uitgesloten]
+  mediaan SIQS (kern): 30: 0.023 s, 34: 0.043 s, 38: 0.093 s   (fit ronde 20.5 had een vloer van 0,030 s)
+
+[Vergelijking meting / model 20.5]  (rho-model 4√p · 41 ns boven 2^63; ECM-fit ln t = −17,51 + 0,872√(2 ln p ln ln p); SIQS-fit c = 0,931)
+digits log10p theta | rho meet  rho model  verh. | ECM meet  ECM model  verh. | SIQS meet | goedkoopst gemeten / model
+ 30    8.0  16.104 |  4.84e-04   1.64e-03  0.29 |  6.05e-04  2.09e-04  2.89 |    0.023 |   rho /   ECM  <-- verschil
+ 30   10.0  11.499 |  3.03e-03   1.64e-02  0.18 |  9.78e-04  8.88e-04  1.10 |    0.023 |   ECM /   ECM
+ 30   12.0   6.894 |  2.46e-02   1.64e-01  0.15 |  1.10e-03  3.35e-03  0.33 |    0.023 |   ECM /   ECM
+ 30   14.0   2.289 |  5.54e-01*  1.64e+00  0.34 |  7.21e-03  1.16e-02  0.62 |    0.023 |   ECM /   ECM
+ 30   15.0   0.014 |  2.18e+00*  5.19e+00  0.42 |  2.53e-02  2.09e-02  1.21 |    0.023 |  SIQS /   ECM  <-- verschil
+ 34    8.0  20.710 |  5.52e-04   1.64e-03  0.34 |  3.70e-04  2.09e-04  1.77 |    0.043 |   ECM /   ECM
+ 34   10.0  16.104 |  3.51e-03   1.64e-02  0.21 |  1.66e-03  8.88e-04  1.87 |    0.043 |   ECM /   ECM
+ 34   12.0  11.499 |  2.50e-02   1.64e-01  0.15 |  4.52e-03  3.35e-03  1.35 |    0.043 |   ECM /   ECM
+ 34   14.0   6.894 |  6.15e-01*  1.64e+00  0.37 |  1.44e-03  1.16e-02  0.12 |    0.043 |   ECM /   ECM
+ 34   15.0   4.592 |  2.24e+00*  5.19e+00  0.43 |  7.77e-03  2.09e-02  0.37 |    0.043 |   ECM /   ECM
+ 34   16.0   2.289 |  7.06e+00*  1.64e+01  0.43 |  6.04e-02  3.72e-02  1.63 |    0.043 |  SIQS /  SIQS
+ 34   17.0   0.014 |  2.40e+01*  5.19e+01  0.46 |  5.94e-02  6.51e-02  0.91 |    0.043 |  SIQS /  SIQS
+ 38    8.0  25.315 |  6.37e-04   1.64e-03  0.39 |  4.82e-04  2.09e-04  2.30 |    0.093 |   ECM /   ECM
+ 38   10.0  20.710 |  3.90e-03   1.64e-02  0.24 |  1.25e-03  8.88e-04  1.40 |    0.093 |   ECM /   ECM
+ 38   12.0  16.104 |  2.98e-02   1.64e-01  0.18 |  3.82e-03  3.35e-03  1.14 |    0.093 |   ECM /   ECM
+ 38   14.0  11.499 |  6.91e-01*  1.64e+00  0.42 |  3.18e-02  1.16e-02  2.75 |    0.093 |   ECM /   ECM
+ 38   15.0   9.197 |  2.59e+00*  5.19e+00  0.50 |  3.95e-02  2.09e-02  1.89 |    0.093 |   ECM /   ECM
+ 38   16.0   6.894 |  8.21e+00*  1.64e+01  0.50 |  4.31e-02  3.72e-02  1.16 |    0.093 |   ECM /  SIQS  <-- verschil
+ 38   17.0   4.592 |  2.59e+01*  5.19e+01  0.50 |  3.34e-02  6.51e-02  0.51 |    0.093 |   ECM /  SIQS  <-- verschil
+ 38   18.0   2.289 |  8.06e+01*  1.64e+02  0.49 |  1.01e-01  1.12e-01  0.90 |    0.093 |  SIQS /  SIQS
+ 38   19.0   0.014 |  2.56e+02*  5.19e+02  0.49 |  3.09e-02  1.92e-01  0.16 |    0.093 |   ECM /  SIQS  <-- verschil
+  * = rho geëxtrapoleerd (cap 3·10⁷ iteraties): 1,14√p iteraties × gemeten ns/iteratie
+
+[Grenzen in log10 p per cijferlengte, gemeten (interpolatie tussen roosterpunten) tegen model]
+  30 cijfers: rho→ECM gemeten log10 p ≈ 8.3 (model < 8); ECM→SIQS gemeten ≈ 14.9 (model niet (binnen rooster)); SIQS 0.023 s tegen fit 0.030 s
+  34 cijfers: rho→ECM gemeten log10 p < 8 (model < 8); ECM→SIQS gemeten ≈ 15.8 (model ≈ 15.6); SIQS 0.043 s tegen fit 0.030 s
+  38 cijfers: rho→ECM gemeten log10 p < 8 (model < 8); ECM→SIQS gemeten ≈ 17.9 (model ≈ 15.6); SIQS 0.093 s tegen fit 0.030 s
+
+[Herfit] ECM alle punten (ronde 20.4 + nu, 23 punten): ln t = -15.961 + 0.756√(2 ln p ln ln p)   (was −17,507 + 0,872); alleen nieuwe 128-bit-punten: -15.558 + 0.730
+  SIQS-fit (48–84, ongewijzigd): ln t = -21.664 + 0.898√(ln m ln ln m); gemeten 30/34/38: 0.023/0.043/0.093 s tegen fit 0.030/0.030/0.030 (vloer 0,03 s)
+  ECM-model voor het diagram: theorie-exponent 1 (L_p[½, √2]) met constante gefit op 13 punten p ≥ 10¹⁴: ln t = -19.862 + 1,000√(2 ln p ln ln p); de vrije fit (β = 0.76 < 1) extrapoleert te optimistisch (ronde 20.5) en wordt niet gebruikt
+  rho boven 2^63: gemeten 55.5 ns per iteratie (model had 41 ns); onder 2^63 blijft 10,5–12,7 ns
+
+[Nieuw model] grenzen in theta per cijferlengte (vergelijk results/r20_05.txt)
+   15 cijfers: θ≥ 0.00: hyperbool (8.5e-10 s)  θ≥ 0.06: ECM (4.7e-05 s)  θ≥ 3.46: rho (2.9e-05 s)  θ≥ 7.20: proefdeling (4.4e-06 s)
+   20 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.01: ECM (3.9e-04 s)  θ≥ 9.22: rho (1.3e-04 s)  θ≥ 9.41: proefdeling (1.1e-04 s)
+   30 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.02: ECM (1.5e-02 s)  θ≥20.73: rho (1.3e-04 s)  θ≥20.93: proefdeling (1.1e-04 s)
+   34 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.02: SIQS (4.3e-02 s)  θ≥ 0.84: ECM (4.3e-02 s)  θ≥25.34: rho (1.3e-04 s)  θ≥25.53: proefdeling (1.1e-04 s)
+   38 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.02: SIQS (9.3e-02 s)  θ≥ 7.63: ECM (9.3e-02 s)  θ≥29.94: rho (1.3e-04 s)  θ≥30.13: proefdeling (1.1e-04 s)
+   40 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.02: SIQS (1.3e-01 s)  θ≥ 8.88: ECM (1.2e-01 s)  θ≥32.25: rho (1.3e-04 s)  θ≥32.43: proefdeling (1.1e-04 s)
+   50 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.03: SIQS (5.1e-01 s)  θ≥15.30: ECM (5.0e-01 s)  θ≥43.76: rho (1.3e-04 s)  θ≥43.96: proefdeling (1.1e-04 s)
+   60 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.03: SIQS (5.8e+00 s)  θ≥17.23: ECM (5.8e+00 s)  θ≥55.27: rho (1.3e-04 s)  θ≥55.47: proefdeling (1.1e-04 s)
+   80 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.05: SIQS (4.7e+02 s)  θ≥20.98: ECM (4.7e+02 s)  θ≥78.31: rho (1.3e-04 s)  θ≥78.49: proefdeling (1.1e-04 s)
+  100 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.06: SIQS (2.4e+04 s)  θ≥24.52: ECM (2.4e+04 s)  θ≥101.32: rho (1.3e-04 s)  θ≥101.54: proefdeling (1.1e-04 s)
+  130 cijfers: θ≥ 0.00: hyperbool (2.5e-09 s)  θ≥ 0.07: SIQS (5.0e+06 s)  θ≥29.71: ECM (4.9e+06 s)  θ≥135.87: rho (1.3e-04 s)  θ≥136.09: proefdeling (1.1e-04 s)
+
+Beeld results/beelden/14_fasediagram.png hertekend (oude versie 14_fasediagram_v1.png): nieuw rho-model (1,14√p × 2, 128-bit ns gemeten), ECM met exponent 1 geijkt op p ≥ 10¹⁴, SIQS gemeten onder 48 cijfers; vierkanten = de gemeten cellen (kleur = gemeten goedkoopste).
+Legenda: 1 = hyperbool, 2 = rho, 3 = proefdeling, 4 = Hart, 5 = ECM, 6 = SIQS
+
+tijd 25.4 s

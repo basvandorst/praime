@@ -1,0 +1,42 @@
+Literatuuronderzoek (6 dec 2026): hoe worden RSA-100 en langere getallen werkelijk ontbonden, en hoe lang duurt dat?
+Alle cijfers uit webbronnen; niet zelf gereproduceerd. [NV] = niet onafhankelijk geverifieerd / alleen secundaire bron.
+
+1. RSA-100 in 1991
+- Ontbonden 1 april 1991 door Arjen K. Lenstra en Mark Manasse met ppmpqs (meervoudige-polynoom kwadratische zeef) op een MasPar-parallelcomputer; "een paar dagen"
+  rekentijd; het MasPar-artikel zegt dat een 16K MasPar 100-cijferige getallen "binnen drie CPU-dagen" ontbindt; inspanning ook opgegeven als ≈ 7 MIPS-jaar.
+  Exact aantal wall-clock dagen nergens expliciet [NV].
+  Bronnen: https://en.wikipedia.org/wiki/RSA_numbers ; https://www.lehigh.edu/~bad0/prms/chronol.pdf ; https://infoscience.epfl.ch/record/149471/files/EPFL-CONF-149471.pdf (RSA-120-artikel, context)
+- RSA-110 volgde in april 1992 (ongeveer een maand).
+
+2. RSA-100 vandaag op één pc
+- CADO-NFS (GNFS): 286 s wall (2782 CPU-s) op een thuis-pc [NV, GitHub-lab]; < 8 min met 12 threads op een 6-core 7600X [NV, ResearchGate];
+  2017 MacBook-VM met 2 cores ≈ 2350 s (< 2 uur) [NV]; 2015: 148 min op één Google-Cloud-instantie, 47 min op vier (Factoring as a Service, Valenta e.a.).
+  Bronnen: https://github.com/evancogan/rsa-factoring-lab ; https://www.researchgate.net/post/RSA-100_factorization ; https://hermann-sw.github.io/RSA_numbers_factored/cado-nfs/ ;
+  https://ifca.ai/fc16/preproceedings/19_Valenta.pdf ; https://natmchugh.blogspot.com/2015/03/the-magic-words-are-squeamish-ossifrage.html
+- YAFU SIQS: Wikipedia (juni 2025) 108 s op 32 Epyc-9174-kernen; arXiv 2610.07126 (2026): YAFU 157,7 s (default) / 122,1 s (getuned) op één EPYC 9655, CADO's SIQS 291,9 s;
+  beste gepubliceerde CPU-cijfer 0,96 kern-uur (3-large-prime, niet reproduceerbaar volgens de auteurs); GPU (RTX 5070 Ti, jan 2026) 4 min 57 s [NV].
+  Bronnen: https://en.wikipedia.org/wiki/RSA_numbers ; https://arxiv.org/pdf/2610.07126 ; https://sites.google.com/site/bbuhrow/home
+- Msieve: 4 uur op een Athlon 64 2200 MHz (2009); GGNFS+msieve ≈ 72 min op een Core2 Quad (2015) [NV]; msieve-README: "sneller dan elk ander programma voor 40–100 cijfers" (eigen claim).
+  Bronnen: https://github.com/radii/msieve ; https://www.mersenneforum.org/showthread.php?t=23017
+- Samenvatting: RSA-100 = minuten op een moderne multicore-desktop, 1–2 uur op een oude 2-core laptop, enkele seconden op een 32-kernserver. Op onze machine (2 kernen, 3 GB) te verwachten: orde 1–2 uur met CADO-NFS of YAFU [schatting, niet gedraaid].
+
+3. Kruising SIQS / GNFS en complexiteit
+- Complexiteit: QS L_N[1/2, 1] = exp((1+o(1))√(ln N ln ln N)); GNFS L_N[1/3, (64/9)^{1/3}] = exp((1,923+o(1)) (ln N)^{1/3} (ln ln N)^{2/3}).
+- Praktische kruising: msieve-README "QS niet geschikt boven ~110 cijfers"; Wikipedia "QS snelste onder ~100 cijfers"; één meting: 102 cijfers 17 u msieve-QS tegen 8 u GGNFS (talk-pagina, anekdotisch);
+  theoretisch met o(1) = 0 ligt de kruising bij ≈ 124–125 cijfers (RSA-120-artikel, Leidse scriptie). Vuistregel: 90–110 cijfers afhankelijk van implementatie.
+  Bronnen: https://en.wikipedia.org/wiki/Quadratic_sieve ; https://github.com/radii/msieve ; https://infoscience.epfl.ch/record/149471/files/EPFL-CONF-149471.pdf
+
+4. Records: RSA-240, RSA-250, RSA-260, RSA-896
+- RSA-240 (2 dec 2019): ≈ 1000 kernjaren (800 zeven + 100 matrix volgens Schneier), CADO-NFS, referentie Xeon Gold 6130 2,1 GHz.
+- RSA-250 (28 feb 2020): ≈ 2700 kernjaren (≈ 2450 zeven + 250 matrix), CADO-NFS. Bronnen: https://caramba.loria.fr/rsa250.txt ; https://eprint.iacr.org/2020/697 ; https://www.schneier.com/blog/archives/2020/04/rsa-250_factore.html
+- RSA-260 (3 sept 2026): Eric Lu (Cognition) met GPU-versie van CADO-NFS gebouwd met de agent Devin, ≈ 4900 GPU-dagen ≈ 13,5 GPU-jaar [NV, Wikipedia/pers].
+- RSA-896 (19 sept 2026, 270 cijfers, 896 bits): Stephen A. Weis met Claude, CADO-NFS naar GPU geport, tot 2048 GPU's als lage-prioriteitsjob, ≈ 10 dagen, ≈ 30 GPU-jaar; geen nieuw algoritme.
+  Kernjaar-cijfer bestaat niet; alleen GPU-jaren. Bronnen: https://saweis.net/posts/rsa-896.html ; https://en.wikipedia.org/wiki/Integer_factorization_records ; https://postquantum.com/security-pqc/rsa-896-factored-claude-gpus/
+- Extrapolatie in de pers: RSA-1024 ≈ 900 GPU-jaar (≈ $28 M) bij dezelfde efficiëntie [NV, schatting van derden].
+
+5. ECM-record en vuistregel per factorgrootte
+- Grootste met ECM gevonden priemfactor: 83 cijfers, Ryan Propper, 7/8 sept 2013 (uit een 237-cijferig getal); vorig record 79 cijfers (Wagstaff, 2012). Geen nieuwer record gevonden [NV of het nog staat].
+  Bronnen: https://members.loria.fr/PZimmermann/records/factor.html ; https://en.wikipedia.org/wiki/Lenstra_elliptic-curve_factorization ; https://www.cs.purdue.edu/news/articles/2012/wagstaff-world-records.html
+- Vuistregel (kosten hangen af van de kleinste factor p voor rho/ECM, van N voor QS/NFS): proefdeling p ≲ 10⁷; Pollard-rho ~ √p, praktisch p tot ~20 cijfers; ECM ~ exp(√(2 ln p ln ln p)),
+  praktisch p tot ~50–60 cijfers (record 83); SIQS voor N tot ~100 cijfers; GNFS daarboven (records 250 cijfers 2020, 270 cijfers 2026).
+- Voor de puzzelfamilie (hyperbool, multipliers) geldt: alleen zinvol als q/p − 1 ≲ 14·N^{−1/8}; geen enkel RSA-getal komt daar binnen 10¹⁰ bij (results/r17_09.txt).

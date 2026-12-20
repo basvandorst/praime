@@ -1,0 +1,55 @@
+# Ronde 25 idee 4: beslisregel voor onbekende N van 30, 34, 38 cijfers; 50 semipriemen per lengte uit de echte verdeling van de kleinste priem p;
+# trappen in C (128-bit Montgomery): pm1:B1 (p-1 stage 1), rho:budget (Brent), ecm:B1:krommen (stage 1+2, B2 = 50 B1); SIQS-terugval = gemeten kerntijd 22.6; 1 kern naast de nice-10 RSA-100-run.
+
+=== 30 cijfers: 50 getallen; kleinste priem p: mediaan 443, kwartielen 41 / 1.22e+07, max 9.8e+13; aandeel p < 2000 in de verdeling 48 %, in de steekproef 58 %; p > 10^12: 3
+strategie                                   E[t] ms mediaan ms   max ms  opgelost door                                               
+alleen rho (3e6 it, rest geextrapoleerd)     14.603     0.0030    451.4  rho 47, rho (geextrapoleerd) 3
+altijd SIQS                                  23.000    23.0000     23.0  SIQS 50
+p-1 -> SIQS                                   8.756     0.0151     23.0  pm1 31, SIQS 19
+p-1 -> rho 2e4 -> SIQS                        3.923     0.0164     24.4  pm1 31, rho 11, SIQS 8
+p-1 -> rho 2e5 -> SIQS                        3.416     0.0164     32.7  pm1 31, rho 14, SIQS 5
+p-1 -> rho 2e4 -> ECM-ladder -> SIQS          0.977     0.0193     13.8  pm1 31, rho 11, ecm:3000 3, ecm:1000 3, ecm:300 2
+p-1 -> rho 2e5 -> ECM-ladder -> SIQS          1.689     0.0166     21.8  pm1 31, rho 14, ecm:1000 3, ecm:3000 2
+p-1 -> ECM-ladder -> SIQS                     0.909     0.0192     12.6  pm1 31, ecm:300 12, ecm:1000 4, ecm:3000 3
+p-1 -> ECM kort (300x3,1000x6,3000x6) -> SIQS    0.903     0.0192     12.6  pm1 31, ecm:300 12, ecm:1000 4, ecm:3000 3
+p-1 -> ECM middel (t/m 3000x12) -> SIQS       0.992     0.0249     12.9  pm1 31, ecm:300 12, ecm:1000 4, ecm:3000 3
+rho 2e5 -> ECM-ladder -> SIQS                 1.679     0.0030     21.8  rho 45, ecm:1000 3, ecm:3000 2
+  -> beste: p-1 -> ECM kort (300x3,1000x6,3000x6) -> SIQS met E[t] = 0.903 ms tegen 'altijd SIQS' 23 ms (winst 25x) en 'alleen rho' 14.6 ms
+
+=== 34 cijfers: 50 getallen; kleinste priem p: mediaan 6.48e+03, kwartielen 13 / 7.23e+09, max 6.4e+16; aandeel p < 2000 in de verdeling 46 %, in de steekproef 46 %; p > 10^12: 7
+strategie                                   E[t] ms mediaan ms   max ms  opgelost door                                               
+alleen rho (3e6 it, rest geextrapoleerd)    319.148     0.0051  12980.6  rho 44, rho (geextrapoleerd) 6
+altijd SIQS                                  43.000    43.0000     43.0  SIQS 50
+p-1 -> SIQS                                  20.656     0.0334     43.0  pm1 26, SIQS 24
+p-1 -> rho 2e4 -> SIQS                       12.410     0.0171     44.3  pm1 26, SIQS 14, rho 10
+p-1 -> rho 2e5 -> SIQS                        8.872     0.0205     53.2  pm1 26, rho 16, SIQS 8
+p-1 -> rho 2e4 -> ECM-ladder -> SIQS         10.437     0.0203    220.4  pm1 26, rho 10, ecm:3000 5, ecm:1000 5, ecm:10000 2, ecm:300 1, SIQS 1
+p-1 -> rho 2e5 -> ECM-ladder -> SIQS         11.608     0.0201    237.8  pm1 26, rho 16, ecm:3000 4, ecm:10000 2, SIQS 1, ecm:1000 1
+p-1 -> ECM-ladder -> SIQS                    10.081     0.0267    219.3  pm1 26, ecm:300 11, ecm:3000 5, ecm:1000 5, ecm:10000 2, SIQS 1
+p-1 -> ECM kort (300x3,1000x6,3000x6) -> SIQS    6.647     0.0254     58.5  pm1 26, ecm:300 11, SIQS 5, ecm:1000 5, ecm:3000 3
+p-1 -> ECM middel (t/m 3000x12) -> SIQS       5.693     0.0267     70.3  pm1 26, ecm:300 11, ecm:3000 5, ecm:1000 5, SIQS 3
+rho 2e5 -> ECM-ladder -> SIQS                11.527     0.0054    232.2  rho 42, ecm:3000 4, ecm:10000 2, SIQS 1, ecm:1000 1
+  -> beste: p-1 -> ECM middel (t/m 3000x12) -> SIQS met E[t] = 5.693 ms tegen 'altijd SIQS' 43 ms (winst 8x) en 'alleen rho' 319.1 ms
+
+=== 38 cijfers: 50 getallen; kleinste priem p: mediaan 2.27e+04, kwartielen 67 / 2.94e+08, max 4.45e+16; aandeel p < 2000 in de verdeling 44 %, in de steekproef 40 %; p > 10^12: 7
+strategie                                   E[t] ms mediaan ms   max ms  opgelost door                                               
+alleen rho (3e6 it, rest geextrapoleerd)    409.286     0.0084  13223.8  rho 46, rho (geextrapoleerd) 4
+altijd SIQS                                  93.000    93.0000     93.0  SIQS 50
+p-1 -> SIQS                                  37.218     0.0196     93.0  pm1 30, SIQS 20
+p-1 -> rho 2e4 -> SIQS                       22.639     0.0197     94.4  pm1 30, SIQS 12, rho 8
+p-1 -> rho 2e5 -> SIQS                       16.608     0.0205    103.6  pm1 30, rho 12, SIQS 8
+p-1 -> rho 2e4 -> ECM-ladder -> SIQS          6.949     0.0204    107.8  pm1 30, rho 8, ecm:1000 6, ecm:10000 4, ecm:300 1, ecm:3000 1
+p-1 -> rho 2e5 -> ECM-ladder -> SIQS          8.049     0.0204    116.6  pm1 30, rho 12, ecm:10000 4, ecm:1000 3, ecm:3000 1
+p-1 -> ECM-ladder -> SIQS                     6.513     0.0207    106.6  pm1 30, ecm:300 9, ecm:1000 6, ecm:10000 4, ecm:3000 1
+p-1 -> ECM kort (300x3,1000x6,3000x6) -> SIQS    9.415     0.0204    109.2  pm1 30, ecm:300 9, ecm:1000 6, SIQS 4, ecm:3000 1
+p-1 -> ECM middel (t/m 3000x12) -> SIQS      10.294     0.0204    120.2  pm1 30, ecm:300 9, ecm:1000 6, SIQS 4, ecm:3000 1
+rho 2e5 -> ECM-ladder -> SIQS                 8.037     0.0096    117.1  rho 42, ecm:10000 4, ecm:1000 3, ecm:3000 1
+  -> beste: p-1 -> ECM-ladder -> SIQS met E[t] = 6.513 ms tegen 'altijd SIQS' 93 ms (winst 14x) en 'alleen rho' 409.3 ms
+
+Lezing: voor een willekeurige semipriem van 30-38 cijfers heeft de kleinste priem mediaan ~10^3-10^4 (verdeling 18.10/19.7), dus p-1 (B1 = 700, ~5 us) plus een korte rho
+lost het overgrote deel in microseconden op; de ECM-ladder vangt p ~ 10^9..10^14 in milliseconden en alleen de gebalanceerde rest (p > ~10^14, enkele procenten) gaat naar SIQS.
+De ECM-ladder moet stoppen waar een trap duurder wordt dan de SIQS-terugval (bij 30-34 cijfers al bij B1 = 3000-10000), anders betaalt de gebalanceerde rest dubbel.
+'Altijd SIQS' is daardoor 10-100x duurder in verwachting, 'alleen rho' wordt door de gebalanceerde staart (sqrt p iteraties) gedomineerd. Bekende ladder (Pollard, Brent, Lenstra, Pomerance);
+nieuw is de verwachtingswaarde over de echte p-verdeling met gemeten trappen en de budgetkeuze. Kanttekening: 50 getallen per lengte (staart grof), SIQS-tijd uit 22.6 i.p.v. per getal gemeten, ECM-krommenaantallen vast.
+
+tijd 7.3 s

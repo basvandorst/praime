@@ -1,0 +1,45 @@
+# Ronde 26 idee 9: var/gem van venstertellingen, oneven semipriemen p<q tegen oneven priemen, gesegmenteerde zeef (code/r26_09_langedracht.c)
+
+=== [1e+07, 1e+08): zeeftijd 1.7 s; X = 3.16e+07, ln X = 17.27
+         H vensters | semi:       gem var/gem ruw  kw.detr  li-detr | priem:      gem var/gem ruw  kw.detr  li-detr MS-voorsp
+       100   900000 |            14.3       0.569    0.564    0.564 |            5.7       0.670    0.663    0.663     0.593
+       200   450000 |            28.6       0.563    0.553    0.553 |           11.3       0.634    0.621    0.620     0.553
+       500   180000 |            71.5       0.564    0.539    0.539 |           28.3       0.603    0.571    0.570     0.500
+      1000    90000 |           143.0       0.578    0.528    0.528 |           56.6       0.593    0.527    0.526     0.460
+      2000    45000 |           286.0       0.620    0.522    0.521 |          113.3       0.623    0.492    0.490     0.420
+      5000    18000 |           715.0       0.763    0.517    0.514 |          283.2       0.775    0.448    0.443     0.367
+     10000     9000 |          1429.9       1.008    0.515    0.510 |          566.3       1.076    0.421    0.413     0.327
+     20000     4500 |          2859.9       1.494    0.508    0.498 |         1132.6       1.701    0.391    0.373     0.287
+     50000     1800 |          7149.7       2.960    0.493    0.468 |         2831.6       3.642    0.366    0.321     0.234
+    100000      900 |         14299.5       5.421    0.484    0.434 |         5663.2       6.924    0.367    0.278     0.193
+    200000      450 |         28599.0      10.384    0.499    0.399 |        11326.4      13.538    0.410    0.232     0.153
+    500000      180 |         71497.4      25.415    0.626    0.373 |        28316.0      33.567    0.639    0.189     0.100
+  fit var/gem (li-gedetrend) = α − β·ln H over H = 1000 … 200000 (≥ 400 vensters): semipriemen β = 0.0231 (α = 0.705); priemen β = 0.0548 tegen MS 1/ln X = 0.0579; verhouding β_semi/β_priem = 0.42
+  idem kwadratisch gedetrend: semipriemen β = 0.0073, priemen β = 0.0270
+  semipriemen (li-gedetrend): var/gem van 0.564 (H = 100) naar 0.399 (H = 200000); priemen van 0.663 naar 0.232 (MS 0.593 → 0.153)
+
+=== [1e+08, 1e+09): zeeftijd 15.8 s; X = 3.16e+08, ln X = 19.57
+         H vensters | semi:       gem var/gem ruw  kw.detr  li-detr | priem:      gem var/gem ruw  kw.detr  li-detr MS-voorsp
+      1000   900000 |           133.3       0.582    0.542    0.542 |           50.1       0.630    0.585    0.584     0.524
+      2000   450000 |           266.7       0.613    0.533    0.532 |          100.2       0.640    0.550    0.549     0.488
+      5000   180000 |           666.7       0.724    0.523    0.520 |          250.5       0.729    0.504    0.502     0.441
+     10000    90000 |          1333.4       0.917    0.515    0.511 |          501.0       0.921    0.472    0.466     0.406
+     20000    45000 |          2666.8       1.318    0.513    0.505 |         1001.9       1.344    0.445    0.434     0.371
+     50000    18000 |          6666.9       2.523    0.512    0.491 |         2504.8       2.663    0.415    0.387     0.324
+    100000     9000 |         13333.8       4.544    0.523    0.480 |         5009.6       4.900    0.403    0.347     0.288
+    200000     4500 |         26667.6       8.596    0.553    0.466 |        10019.1       9.427    0.433    0.321     0.253
+    500000     1800 |         66669.1      20.790    0.677    0.459 |        25047.8      23.054    0.560    0.280     0.206
+   1000000      900 |        133338.2      41.117    0.870    0.432 |        50095.6      45.819    0.807    0.246     0.171
+   2000000      450 |        266676.4      81.865    1.284    0.406 |       100191.3      91.454    1.332    0.206     0.135
+   5000000      180 |        666691.0     204.609    2.514    0.308 |       250478.2     229.021    2.982    0.136     0.088
+  fit var/gem (li-gedetrend) = α − β·ln H over H = 1000 … 200000 (≥ 400 vensters): semipriemen β = 0.0138 (α = 0.638); priemen β = 0.0503 tegen MS 1/ln X = 0.0511; verhouding β_semi/β_priem = 0.27
+  idem kwadratisch gedetrend: semipriemen β = 0.0002, priemen β = 0.0328
+  semipriemen (li-gedetrend): var/gem van 0.542 (H = 1000) naar 0.466 (H = 200000); priemen van 0.584 naar 0.321 (MS 0.524 → 0.253)
+
+Lezing. Semipriemen zijn op elke schaal sub-Poisson, maar hun var/gem daalt met H veel trager dan bij priemen: de helling β per e-voud in H is 2,5–4× kleiner dan de priemhelling (0,014–0,023 tegen 0,050–0,055),
+die zelf op 0,95–0,98 van de Montgomery–Soundararajan-waarde 1/ln X ligt (controle in dezelfde zeef). De lange-dracht-'stijfheid' van semipriemen is dus zwak: hun sub-Poisson-½ is bijna
+volledig korte-afstand-uitsluiting (24.9, 25.9), terwijl bij priemen de lange-dracht-anticorrelatie (li-fluctuaties) blijft doorwerken. Detrending: kwadratisch in de vensterindex faalt boven
+H ≈ 2·10⁵ (var/gem stijgt weer: restdrift van ρ(x)); detrending op de li-dichtheid ρ(x) houdt het vlak tot ≈ 10⁶; daarboven < 900 vensters en ±10 %.
+Bekende theorie: Montgomery–Soundararajan 2004 (priemen), Gallagher; nieuw is de meting van de semipriem-helling tot 10⁹.
+
+rekentijd analyse 9.4 s

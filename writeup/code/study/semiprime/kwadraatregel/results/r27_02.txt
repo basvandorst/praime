@@ -1,0 +1,29 @@
+# Ronde 27 idee 2: hoogte h = ln cosh theta boven de lijn ln f = 1/4 ln n, per decade van m (alle oneven semipriemen <= 3e5)
+# d = 0 <=> f = ceil(sqrt m) <=> h < ln(ceil(sqrt m)/sqrt m) <= ln(1 + 1/sqrt m): de 'onderlijn' van de maker
+
+decade                N   h_max     p10     p25     med     p75     p90     d=0  h<ln(1+1/sqrt m) theta_med
+10^1-10^2            16   0.567   0.025   0.076   0.198   0.376   0.540  43.75%            43.75%     0.650
+10^2-10^3           178   1.668   0.044   0.234   0.706   1.123   1.487   8.99%             8.99%     1.331
+10^3-10^4          1738   2.814   0.086   0.461   1.301   2.076   2.547   4.03%             4.03%     1.975
+10^4-10^5         16249   3.965   0.158   0.772   2.029   3.073   3.624   1.59%             1.59%     2.718
+10^5-10^6         34501   4.514   0.214   1.008   2.517   3.692   4.266   0.92%             0.92%     3.208
+
+Schaalwet mediaanhoogte: h_med ~ 0.2836 ln m + -1.006 (lineair in ln m, R uit 5 decades); vgl. 18.10: mediaan theta 1,69/2,41/3,13 bij M = 10^3/10^4/10^5 -> h = ln cosh theta ~ theta - ln 2
+  interpretatie: h_med = ln cosh(theta_med) en theta_med ~ 1/2 ln(m/p_med^2) met p_med de mediane kleinste priem; de strook wordt in absolute zin breder (~ 1/2 ln m), relatief t.o.v. de lijnhoogte 1/4 ln n = 1/2 ln m blijft h/(1/2 ln m) ~ constant:
+    m ~        54: h_med/(0,5 ln m) = 0.099, kwartielen h/(0,5 ln m) = 0.038 .. 0.189
+    m ~       483: h_med/(0,5 ln m) = 0.228, kwartielen h/(0,5 ln m) = 0.076 .. 0.364
+    m ~      4704: h_med/(0,5 ln m) = 0.308, kwartielen h/(0,5 ln m) = 0.109 .. 0.491
+    m ~     46920: h_med/(0,5 ln m) = 0.377, kwartielen h/(0,5 ln m) = 0.143 .. 0.571
+    m ~    190647: h_med/(0,5 ln m) = 0.414, kwartielen h/(0,5 ln m) = 0.166 .. 0.607
+
+7 puzzelrijen: h, d, percentiel van h binnen de eigen decade en binnen alle m <= 2*m_rij:
+  m =   15 = 3*5: h = 0.0323, d = 0, percentiel in decade 10^1: 18.8%, in m <= 30: 50.0%
+  m =   21 = 3*7: h = 0.0872, d = 0, percentiel in decade 10^1: 37.5%, in m <= 42: 60.0%
+  m =   39 = 3*13: h = 0.2477, d = 1, percentiel in decade 10^1: 68.8%, in m <= 78: 72.7%
+  m =   65 = 5*13: h = 0.1100, d = 0, percentiel in decade 10^1: 43.8%, in m <= 130: 38.1%
+  m =   91 = 7*13: h = 0.0472, d = 0, percentiel in decade 10^1: 25.0%, in m <= 182: 17.2%
+  m =  115 = 5*23: h = 0.2666, d = 3, percentiel in decade 10^2: 27.5%, in m <= 230: 51.2%
+  m =  209 = 11*19: h = 0.0369, d = 0, percentiel in decade 10^2: 8.4%, in m <= 418: 12.7%
+  alle 7 liggen onder h = 0.267; aandeel van alle semipriemen <= 3e5 met h <= 0.267: 12.21%; onder h <= 0.110 (5 makerrijen): 7.56%
+
+tijd 0.1 s

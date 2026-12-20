@@ -1,0 +1,360 @@
+# Pre-registered prime experiments, 10–18 December 2026
+
+> **In short:** Five pre-registered rounds (10–16 Dec) and five night blocks (16–18 Dec) tested laws for primes over Z and over F_q[t]. Every prediction was written, and from round 5 on hashed with sha256, before its test data existed. Over F2[t] the Hardy–Littlewood twin error E(h) has variance κ·I²/2^n; the four-point series gives κ = 4 − (20 + 16Σ)/n + O(1/n²) with Σ = 1.2290890; the total error over all shifts is exactly q/(q−1)·base; κ(28) was predicted blind to 0.0016. An all-orders truncated-sieve evaluation of the consecutive-prime residue bias matched blind counts at 10¹⁸–10¹⁹ to sampling noise. A characteristic-2 parity law for λ(F(L)) was proved and refereed. Over Z the per-tuple excess is not 3 (c = 2.66 ± 0.07, falling with x), and a 1.0–1.4 % energy deficit exists only in windows near the origin.
+
+**Status:** mixed; each item carries its own label. Labels for the night blocks: proved (second agent checked) / proved modulo ⟨theorem⟩ / blind-tested (pre-registered, passed) / computed (not blind) / heuristic / known in literature / failed / open. Hardy–Littlewood (HL) and Bateman–Horn are conjectures; every "prediction" from them assumes them. All sources are in [writeup/code/study/prereg/](writeup/code/study/prereg/) (many in Dutch; translated here). Numbers are copied from those files, not recomputed.
+
+**Notation.** Over F_q[t]: I = I(n) = number of monic irreducibles of degree n; A(n,h) = #{f irreducible of degree n : f + h irreducible} (ordered); S(h) = singular series; base = I²/q^n; E(h) = A(n,h) − S(h)·base; κ = Σ_h E² /(nadm·base), nadm = number of admissible shifts. Over Z: f = Λ on odd n ≤ x, R(h) = Σ f(n)f(n+h), E(h) = R(h) − S(h)(x − h), D = Σ_h Σ_n f(n)²f(n+h)² (diagonal), κ_Z = Σ_h E²/D.
+
+## 1. Method
+
+- Each round has a PREREG file: quantity, prediction, pass rule, written before any code of that round ran. Files are never edited; corrections are appended as dated paragraphs.
+- From round 5: each registration (and, later, the frozen verdict script) is hashed with sha256 and made read-only. The main session compared file times: registration before the first test-data file, in every block.
+- Blind = test heights, degrees or moduli not computed at registration time. Where data existed or were seen, the sources say "semi-blind" or "not blind"; this file keeps that wording.
+- Verdicts are applied as registered. A FAIL stays a FAIL, also when its cause is later found to be a bug.
+- Night blocks: at most 2 agents at a time; proofs and headline claims went to a separate referee agent with its own code.
+- Machine: 2 cores, 3.8 GB. Jobs ran with nice and ulimit -v 0.5–1.5 GB, one heavy process per agent.
+
+## 2. Round 1 (10 Dec): ten experiments
+
+Sources: [PREREG.md](writeup/code/study/prereg/PREREG.md), [RESULTS.md](writeup/code/study/prereg/RESULTS.md). Score 6 pass, 4 fail.
+
+| id | measured | prediction / rule | verdict | key number |
+|---|---|---|---|---|
+| E1 | F2[t] twin irreducibles, shift t²+t, n = 8..29 | A ~ S(h)2^n/n², ratio in [0.9, 1.1] for n = 16..26 | PASS | ratio 1.0000, 1.0022, 0.9992, 1.0003 at n = 26..29; same for 7 shifts |
+| E2 | F_q twins, shift 1, q = 3..23, n = 4, 5 | \|ratio − 1\|·√q ≤ 2 for q ≥ 7; S beats S = 1 in most cases | PASS | ≤ 0.24 for q ≥ 7; S better in 14/16 |
+| E3 | Var of Λ-weighted counts in F_q[t] short intervals | Var = q^(h+1)(n − h − 2), ratio in [0.8, 1.2] (q = 5, 7) | PASS | 0.94..1.05; q = 2: 0.93..1.00; Poisson off 10–80 % |
+| E4 | primes of n² + n + A, n < 2·10⁵, from the class number | Bateman–Horn with C from h(d), all 60 within 3 % | PASS | all 60 within 3 %, max \|z\| 1.73, sd(z) 0.64 |
+| E5 | least split prime n⁺(d), \|d\| ≤ 4·10⁶ | Heegner d hold the records; n⁺/ln²\|d\| < 1; median ratio ≥ 5 | FAIL (2 of 3) | median 10.3× higher; max n⁺/ln²\|d\| = 0.49; d = −232 (h = 2) ranks 4th |
+| E6 | Beurling primes: p → p·e^(δu) | error of N(x) ~ x^θ, θ in [0.4, 0.6] | PASS | θ = 0.46–0.53, all δ; real primes θ ≈ 0 |
+| E7 | Liouville correlations to 10⁹ | \|S1\|, \|S2\|, \|T\| ≤ 5√N; L(N) > 0 first at 906,150,257 | PASS | max \|S\|/√N 1.94; Tanaka's value reproduced |
+| E8 | Dummit–Granville–Kisilevsky semiprime bias | D/N formula within 5 % | FAIL | formula missed a factor 2; D itself to 6 % at 10⁹; corrected ratio 7–18 % off |
+| E9 | Sathe–Selberg π_k(10⁸) | within 10 % for k = 1..7 | FAIL | only k = 1; −15..−21 % at k = 2..4, +23 % at k = 5 |
+| E10 | Linnik: max least prime in progressions | max P(q)/(φ(q) ln²q) < 1; mean ratio 1 ± 0.3 | FAIL (1 of 2) | mean 0.978 (pass); max 2.16 at q = 461 |
+
+**What is new**
+1. HL for twin irreducibles holds over F2 at fixed q = 2 (an open case; Sawin–Shusterman need large q) to 0.1–0.3 % at n = 26–29, for 7 shifts. Over F3 even degrees start with a deficit (n = 4: no twins, checked by brute force) that is gone by n ≈ 12.
+2. The short-interval variance q^(h+1)(n − h − 2) (Keating–Rudnick theorem for q → ∞; not the Cramér value q^(h+1)·n) is visible already at q = 2.
+3. Prime-rich quadratics follow from h(d): L(1, χ_d) = π h(d)/√|d|, C = k_d / L(1, χ_d), prime count to 0.1–0.5 %. 193 discriminants with |d| ≤ 4·10⁶ have L(1, χ_d) < L(1, χ₋₁₆₃) = 0.2461. n² + n + 247757 (d = −991027, h = 63, L = 0.199) gives 74,412 primes for n < 2·10⁵, against 59,809 for n² + n + 41 (+24 %).
+4. Jittering primes turns the error of the generalised-integer count from O(1) into about √(δx): exact integrality is what makes N(x) rigid.
+5. Sub-Poisson behaviour: E4 z-scores have sd 0.64; E10 least primes cover residue classes faster than a coupon collector (0.59–0.68 against about 0.93; exploratory, unverified).
+
+**Deviations and errors.** E1 first showed a stable +3.8 % excess: floating-point cancellation in (1 − 2/Q)/(1 − 1/Q)² for Q ≈ 2⁵³; it vanished with log1p sums. E8 (algebra) and E10 (constant) are prediction errors.
+
+## 3. Round 2 (11 Dec): races, last digits, clusters, Goldbach
+
+Sources: [ronde2/PREREG.md](writeup/code/study/prereg/ronde2/PREREG.md), [ronde2/RESULTS.md](writeup/code/study/prereg/ronde2/RESULTS.md). Score 6 pass, 2 fail, 2 not run.
+
+| id | measured | prediction / rule | verdict | key number |
+|---|---|---|---|---|
+| R1 | log density of π(t;4,3) > π(t;4,1) to 10¹⁰ | δ in [0.99, 1.00] (Rubinstein–Sarnak 0.9959); lead starts as Bays–Hudson | FAIL | δ(10¹⁰) = 0.958; per decade 0.995–1.000; 5th start 6309280709, not 6309280697 (a tie) |
+| R2 | races mod 3 and mod 8 | no reversal mod 3 below 10¹⁰; class 1 mod 8 last, density ≥ 0.95 | PASS | density 0.9994 |
+| R3 | same last digit of consecutive primes | r < 0.25, rising; (0.25 − r) ln x constant ± 15 % on 10⁷..10¹⁰ | PASS | r = 0.118 (10⁴) → 0.185 (10¹⁰); (0.25 − r) ln x = 1.40..1.49 |
+| R4 | same class mod 3, 7, 12 | below Σ f_a² at every decade, 18 checks | PASS | 18/18; relative deficit at 10¹⁰: q = 3 10 %, q = 12 25 %, q = 7 37 % |
+| R5 | last-digit bias of semiprimes | — | NOT RUN | dropped |
+| R6 | Ω = k races mod 4 | — | NOT RUN | dropped |
+| R7 | quadruplets (p, p+2, p+6, p+8) | Q/HL in [0.97, 1.03] at 10⁹, 10¹⁰ | PASS | 0.9997 (28388 vs 28397), 0.9970 (180529 vs 181075); C4 = 4.151181 |
+| R8 | maximal gaps below 10¹⁰ | 354 after 4302407359; g/ln²p in [0.5, 0.85]; record count 46 ± 20 % | FAIL (1 of 3) | 354 correct; 44 after 15683 has 0.471; 35 records |
+| R9 | jumping champion | 6 at every decade 10⁴..10¹⁰; N6/N2 rising | PASS | N6/N2 1.46 → 1.80 |
+| R10 | Goldbach r(n), 1001 even n in [5·10⁵, 10⁶] | mean r/HL in [0.97, 1.03], sd < 0.05 | PASS | mean 0.9967, sd 0.0068, range 0.975..1.018 |
+
+**What is new**
+1. The mod-4 race leads 99.5–100 % per decade, but the cumulative logarithmic density is 0.958 at 10¹⁰: small x weigh heavily in the log measure.
+2. Last-digit deficit: 0.25 − r(x) ≈ c/ln x with c rising slowly, 1.21 at 10⁴ to 1.49 at 10¹⁰ (consistent with Lemke Oliver–Soundararajan's lower-order terms).
+3. The relative repeat deficit grows with the number of classes: 10 % (2 classes), 25 % (4), 37 % (6) at 10¹⁰.
+4. Record gaps stay at 0.65–0.72 ln²p from 10⁵ to 10¹⁰.
+
+**Deviations and errors.** R10 used step 500 (every 250th even n) to get the stated 1001 values. R1's fifth start was written from memory. R5 and R6 were dropped after the session was stopped twice by a safety filter around semiprime material.
+
+## 4. Round 3 (11 Dec): registered, no result file
+
+[ronde3/PREREG.md](writeup/code/study/prereg/ronde3/PREREG.md) registers S1 (variance/mean of counts in short windows near 10¹⁰ against Montgomery–Soundararajan 1 − (ln h − B)/ln x, B = −1.4151), S2 (triples with the same last digit below the Markov value M3 = Σ_a P(a,a)²/P(a)) and S3 (symmetry and repulsion of consecutive gaps). No results file exists in the sources. The short-interval variance was tested later (block 5, X31 cycle 2).
+
+## 5. Round 4 (15–16 Dec): the error term of Hardy–Littlewood over F2
+
+Sources: [ronde4/PREREG.md](writeup/code/study/prereg/ronde4/PREREG.md) (experiments B, C, C6, F), [ronde4/RESULTS.md](writeup/code/study/prereg/ronde4/RESULTS.md) (sections 1–13), Q4_BRUTE.md, Q4_DP.md, Q4_POINT.md. Grid: n = 16..32, all 1023 admissible shifts of degree ≤ 11.
+
+| id | measured | prediction / rule | verdict | key number |
+|---|---|---|---|---|
+| B0 | validation vs round 1 | exact reproduction; inadmissible shifts give 0 | PASS | exact for n = 16..29 |
+| B1 | exponent of \|A − M\| | θ = 0.5 ± 0.05; max \|Z\| ≤ 20 | PASS | θ = 0.5139, c = 1.28; max \|Z\| = 7.50 |
+| B2 | dispersion of z over shifts | sd(z) = √2 (ordered-pair doubling) | FAIL | sd(z) = 0.713 (n = 16) → 0.866 (n = 32) |
+| B3 | shift dependence only through S(h) | \|corr\| ≤ 0.15 (6 correlations) | PASS | all ≤ 0.074 |
+| B4 | no secondary term | mean z within ±2 sd/√1023 for ≥ 11 of 15 n | PASS | 15 of 17 |
+| B5 | Gaussian shape | \|skew\| ≤ 0.3, \|excess kurt\| ≤ 0.5 at n = 28, 30 | FAIL (3 of 4) | n = 30: kurt 0.579 |
+| C1 | Parseval of the Walsh spectrum | exact | PASS | relative error 0 |
+| C2 | 4th moment of spectrum | κ = 3.00 ± 0.15, no trend | FAIL | 3.83, 12.1, 31.1, 89.8, 276.1 at n = 14..24 |
+| C3 | spectral identity for Var(E) | within 15 % | FAIL | 4.01, 4.09 × base vs measured 2.3–3.0 |
+| C4 | peaks = sieve, amplitude Π 1/(\|P\| − 1) | set equality and amplitude within 5 % | PART | amplitude law to 0.4 %; set equality fails |
+| C5 | same law over F3 | sd(z) = √(3/S₃) within 10 % | FAIL | sampled κ_F3 = 0.32..0.80 (later superseded, round 5 G) |
+| C6a–c | fold of the spectrum over the shift subspace | exact; mean = peaks; error = sieve tail (H1) or background (H2) | PASS, PASS, H2 | removing background: Var(E)/base 2.748 → 1.253; corr(background, E) = +0.76 |
+| D | total error over all shifts (not registered) | — | law | total error = q/(q−1)·base, q = 2, 3, 5, 7, 11 |
+| F1, F2 | Q4 by DP vs brute force; four-point identity | 8 digits; exact integers | PASS | 17 digits; e.g. 12540 = 1740 + 10800 (n = 8) |
+| F3 | κ_pred from four-tuple HL | \|κ_pred − κ\| ≤ 0.05, n = 14..24 | FAIL | −0.76, −1.12, −0.76, −0.64 at n = 12..18 |
+| F4 | pointwise four-point errors | max \|Z4\| ≤ 40, rms ≤ 12 | FAIL | 66.7, 67.5; rms 20.0, 17.6 (exponents confirmed) |
+| F5 | κ_∞ = 4 (a); c₀ = 8 (b); c local in h (c) | side bets | (a) confirmed and derived; (b) FAIL; (c) unresolved | — |
+
+**What is new** (labels from the source; "computed" = exact arithmetic, no fit)
+1. *Admissibility is forced.* An irreducible f of degree ≥ 2 over F2 has f(0) = f(1) = 1, so twins need t(t+1) | h; every other shift gives exactly 0.
+2. *The error law (computed).* A(n,h) = S(h)·I²/2^n + E, mean_h E = 0, Var_h E = κ·I²/2^n, square-root size (θ = 0.514), all shift dependence carried by S(h).
+3. *Walsh spectrum (exact identity).* A(n,h) − I²/2^n = 2^(−n) Σ_a û(a)²(−1)^(a·h), û the Walsh transform of the irreducibility indicator. Peaks sit at the sieve frequencies with |û(a)|/I = Π_{P in a} 1/(|P| − 1) (1.000000, 0.333352, 0.142879 at n = 24). There is no Bragg/diffuse split; the 4th moment diverges. The error term is the background (C6c, H2).
+4. *Sum rule (found, not registered; source: "essentially a theorem ... may well be known or folklore; the verification over five fields is ours").*
+   Σ_{deg h < n} S(h) = q^n − q^n/I(n) − q/(q−1) + O(q^(n/2)), and
+   **Σ_{deg h < n} [A(n,h) − S(h) I²/q^n] = (q/(q−1))·I²/q^n + O(q^(n/2)).**
+   The full divisor-sum product Π_P (1 − 2/|P|)(1 − 1/|P|)^(−2)(1 + 1/(|P|(|P| − 2))) is identically 1; the deficit is two truncations (h = 0 costs ≈ n, the degree cut costs q/(q−1)). Measured total error/base at q = 2: 1.9373 (n = 16) → 1.9970 (n = 26). Function-field counterpart of Montgomery–Soundararajan Σ_{h≤H} S(h) = H − ½ log H − ½(γ + log 2π).
+5. *Poisson law (computed, exact κ from two Walsh transforms).* Var(E) = S(h)·I²/q^n·(1 − c/n). κ = 1.927 (n = 16) … 2.637 (n = 26); λ = κ/4 = Var(E)/M.
+6. *κ from the four-point series.* κ = 8 + 4·base·D(n), D(n) = Q4(n)/q^(2n) − Σ_h S(h)²/q^n. The local averages of S4 and of S² are the same polynomial, (1 − 4u + 6u² − 3u³)/(1 − u)⁴, u = 1/|P|; so the Euler products agree and κ − 8 is a pure truncation effect. Q4/q^(2n) → 4.177120.
+7. *Closed forms (derived; checked against exact data).* Master identity from ζ of F2[t]: Σ_{d≥1}[Σ_{k≥1} I(d) 2^(−dk)/k − 1/d] = 0. Consequences: C3·Ĉ = 1/16 and S0²Y(1) = 1 exactly. With Σ = Σ_{N≥2} φ(N)/(2^N − 2) = 1.2290890286918814:
+   **κ_∞ = 4, κ(n) = 4 − (20 + 16Σ)/n + O(1/n²), c = 20 + 16Σ = 39.6654244591, Var(E)/M = 1 − (5 + 4Σ)/n, 5 + 4Σ = 9.9163561148.**
+   Also b = 1.2493380881 (not 5/4); Ψ(z) = κ₀X(z) with κ₀ = 1.1117308252433988; constant term C = 16.648252642475075; divisor part of the 1/n² coefficient d2_D = −8 − 16(1 + Σ)² − 4Λ₂ = −37.8551722217 (Λ₂ = −12.411558535922968), confirmed to five digits.
+8. *Four-tuple HL at fixed q = 2 (F3 failed).* Σ_{(h,k)} N4 exceeds base⁴·Q4 by a relative 12.2/q^n, 22σ from zero; in κ this is ≈ +205/n² (O(1/n²), not O(1/n)).
+9. *The 1/n² coefficient of κ (about +105) splits into three pieces:* divisor sums −37.855 (derived), S-weighted sum rule −8κ_sr·M = −66.8 (reduced to the variance of irreducibles in progressions at q = 2; later found to oscillate, ±10), four-point conjecture's own error +210 (the F3 failure).
+
+**Deviations and errors.** B2, C2/C3 and C5 are prediction errors (wrong doubling argument; a two-component spectrum that does not exist; a constant carried over). Section 10's conclusion "c cannot be derived from the four-tuple conjecture" was wrong and corrected in 10b. Section 11's b = 5/4 (a slipped numerator in Q4_DP.md) was superseded by section 12. Section 13's precision claims for κ_sr at n = 27 (0.34, ±0.1) were arithmetic slips (true 3.4·10⁻⁴). Sections 5 and 7 (F3: κ ≈ 0.63, limit 0.67, "ratio = square of the doubling") are superseded by round 5 G. The one-parameter c₀ = 8 was a 1/n² artefact (+118/n²).
+
+## 6. Round 5 (16 Dec): c(q), progressions, zeros, Galois orbits
+
+Sources: [ronde5/PREREG.md](writeup/code/study/prereg/ronde5/PREREG.md), g_cq/REPORT.md, h_kr/PREDICTIONS.md, i_integers/PREDICTIONS.md, j_signs/PREDICTIONS.md, k_zeros/REPORT.md, n_galois/REPORT.md, hd/PREREG.md, hd/RESULTS.md.
+
+| id | measured | prediction / rule | verdict | key number |
+|---|---|---|---|---|
+| G1–G2 | κ_∞(q), c(q) for odd q; q = 2 specialisation | closed forms; q = 2 gives 4 and 20 + 16Σ | derived; PASS | κ_∞ = 1/2, c(3) = 2.896597974081 |
+| G3 | κ_F3(n), full shift family, n = 6..16 | \|n(κ − ½) + c(3)\| ≤ 150/n | PASS (bar too loose) | +0.151, −0.210, +0.064 at n = 14..16; within ±0.22 for n ≥ 9 |
+| G4 | c(q), q → ∞ | reported | — | c(q) = 3/2 + 2/q + 4/q² + … |
+| H1 | κ_sr(n) with 16-digit S0 | re-measure | done | no limit: 2 + F(n), F almost periodic (rms 0.14 on n = 14..27) |
+| H2–H4 | V(d) per modulus vs diagonal (zero-count) prediction | identity to 10⁻¹⁰; ρ_agg within 10 % | no verdict file | registered limit κ_sr^diag(∞) = 1.9528580748 |
+| I | λ_Z = Σ E²/Σ M for integer twin-type pairs | increase over factor 100, in [0.4, 1.1] | no verdict file | registered: predicted FAIL; λ_Z → 1/2, λ_HL = 0.23 (10⁹) |
+| J | correlations of E(h), E(h') | within 3 SE of four-point prediction | no verdict file | raw tables in j_signs/tables_final.txt |
+| K1 | zeros of L(u,χ), deg d ≤ 12, against measured V(d) | identity to 10⁻⁸; Weil | PASS; strict FAIL for 192 unit-circle zeros | worst 4.4·10⁻¹³; 42,072,288 zeros at √2 to 3.7·10⁻¹⁰ |
+| K2 | retrodiction of κ_sr, n = 14..27 | ≤ 0.02 | PASS | max 0.0032 |
+| K3 | out of sample n = 28 | ≤ 0.02 | PASS | 1.95840 predicted, 1.95735 measured |
+| K4 | long run n = 28..120 | no limit; mean in [1.97, 2.03] | PASS | mean 2.0038, rms 0.243 |
+| N1 | rational zero pairs | ≥ 100× chance; empty error band | PASS; band FAIL | 12,986 exact pairs (≈ 11 by chance) |
+| N2 | Galois closure | 100 % | PASS | 0 failures in 15,213,272 checks |
+| N3 | exactly periodic share of var F | ≥ 10 % | PASS | 19 %, period 630 |
+| N5 | denominators divide 2·exp(G_d) | all | FAIL | 768 exceptions in 46 moduli |
+| N6 | golden law, exact | all 24 faithful characters | PASS | a² = (2 + ζ₅^e + ζ₅^(−e))·b in Z[ζ₁₅] |
+| N7 | golden law on irreducibles | within 5 % | FAIL at n = 16, 18, 20 | Möbius term 2^(−n/4) = 6 % at n = 16 |
+| HD1 | no rational pair at degree 13 | 0 pairs | literal FAIL; pass after quad precision (not registered) | 6 hits, one coincidence on 6 primes |
+| HD2–HD4 | pairs only for lifts; denominators; ≥ 10 % of lifts | — | PASS; literal FAIL; FAIL | lift share 0.004 / 0 / 0.095 % at degree 14 / 15 / 16 |
+
+**What is new**
+1. *c(q) in closed form (derived, measured at q = 3).* Odd q: κ_∞(q) = 1/2, c(q) = 3/2 + 1/(q − 1) + σ(q), σ(q) = Σ_{N≥2} φ(N)/(q^(N−1) − 1). Unified: c/κ_∞ = 3 + 2/(q − 1) + 2σ(q) for q = 2 and every odd q. c(3) = 2.896597974081, c(5) = 2.106967, c(7) = 1.882691. In both characteristics the unordered-pair count has variance half its mean; F2/F3 differ by one factor 2 (double counting), not its square. Measured κ_F3 = 0.2711, 0.2760, 0.3039, 0.2929, 0.3229 at n = 12..16.
+2. *κ_sr is set by L-function zeros.* κ_sr(n) = c(n) Σ_{deg d ≤ n−3} w_d [V(d) − V_HL(d)], V(d) = (1/Φ(d)) Σ_{χ≠χ₀} |π(n;χ)|². Moduli of degree ≤ 12 (1819 moduli, 48 million zeros, from polynomials of degree ≤ 11) give κ_sr to 0.003 at every measured n. The long-run mean 2.004 = 1.937 (moduli 1, t²+t+1, the two cubics) + 0.067 (diagonal of degrees 4..12); the registered diagonal value 1.953 is not the long-run mean. Half of var F comes from (t²+t+1)(t³+t+1) and (t²+t+1)(t³+t²+1).
+3. *Diagonal prediction (derived, H).* V_diag(d) = (2^n/n²)·g(d), g(d) = Σ_{P|d} deg P·(|P| − 2)/(|P| − 1) − 2 + 2/Φ(d).
+4. *Golden law (proved exactly, N6).* For P = t⁴+t+1 (and its images) and the 8 faithful characters of F16^*, the two zeros satisfy ρ₁ = ζ₅^(±e)ρ₂. So |π(n;χ)|²n²/2^n → |1 + ζ₅^(en)|² = 4, golden² or golden⁻² by n mod 5. In κ_sr: an exact period-5 pulse, +0.227 at 5 | n and −0.057 otherwise.
+5. *Rational zero relations are Gauss-sum phenomena (HD).* They need an imaginary quadratic field (index-2 classes, or lifts whose subfield Gauss sum lies in Q(√−7), Q(√−15), Q(√−5), Q(√−11)). In degrees 13–16 they occur only for m = 3 and m = 15 (lifts from F4, F16). Every registered prediction of the independent theory agent landed on the census data.
+6. *Over Z (I, registered derivation, heuristic):* λ_Z → 1/2, not 1, because S(h)·C_h = 1 for every even h (integer analogue of S0²Y(1) = 1); over F2 there are two diagonals (h = −h), giving 1.
+
+**Deviations and errors.** The G3 bar (set from q = 2 magnitudes) cannot separate c(3) from 0; the meaningful number is the ±0.22 residual. N1's separation clause did not scale with 179 million pairs. N7's 5 % bar ignored the Möbius term 2^(−n/4). HD1/HD3 failed literally on one coincidence repeated on 6 primes (images under t → t+1 and reversal); quad-precision confirmation was not registered. HD's calibration claim "(12,7) fits 2m(e/k)" was wrong in the training data. K1's 192 unit-circle misses are root-finder limits at high multiplicity. In HD, one agent's first output is dated 5 s before the theory agent registered (that agent reports never reading it). No results files exist for H2–H4, I and J.
+
+## 7. Night 16–17 Dec (23:00–05:25 UTC, 21 agents)
+
+Sources: [nacht/MORNING.md](writeup/code/study/prereg/nacht/MORNING.md), [nacht/NIGHT.md](writeup/code/study/prereg/nacht/NIGHT.md), per-agent folders w1a…w11.
+
+| agent | result | status |
+|---|---|---|
+| W1a | Z: twin-pair class excess for every d ≤ 60 = zero diagonal, computed zero-free from log q, digamma, Re L′/L(1,χ); 55/58 within 3σ, aggregate 1.0009 | blind-tested (caveat: held-out range 10⁹–10¹¹ was on disk); known in literature (Fiorilli–Martin b(χ)) |
+| W1b | F2[t]: prime/twin errors at consecutive degrees anticorrelate, corr(n, n+m) = −2^(−m/2)/d̄ (trivial zero u = 1); 12/12, F3 27/27; 15 laws, 11 pass | blind-tested |
+| W2a | twin lag correlations from exact zeros of 3643 moduli (deg ≤ 13): 6/6 held-out pairs at degree 27, 28, errors ≤ 0.0015; dip (27,28) 8σ from smooth baselines | blind-tested (cutoff calibrated on training) |
+| W2b | sparse F2 polynomials: Swan-type parity law for any odd weight (P1, P2), 0 exceptions on ~100k test polynomials, weights 3–13, degree ≤ 1002; irreducible density 8/n × local factor | proved modulo Stickelberger–Swan (W6a); P1(a) partly Bluher 2006; period formula = Fredricksen–Hales–Sweet 1986 |
+| W3a | digits of F2 primes: β = (1 + λ)(1 − m) − 1 per weight class, 44/44 fresh cells to degree 60; period-8 sign law 82/82; digit i has variance (i − 1)/n of random | blind-tested (agent glimpsed two raw test lines) |
+| W3b | Chowla at q = 2: C(n,h) Gaussian with the random-model variance (1.0011–1.0051, kurtosis 3.00); exact laws AS1, AS2, GL, AL; 22 laws, 19 pass | blind-tested; GL, AL later proved |
+| W4a | zeros at q = 2: 25 % fewer close pairs than CUE at N = 10, predicted by the F2[t] HL series, caused by prime powers; 12 laws, 8 pass | blind-tested (LAWS_2/3 semi-blind); number-field analogue known (Bogomolny–Keating 2013) |
+| W4b | round 4's four-point bias closed by model Z (formula below); κ(28) predicted 2.70307, measured 2.70152; κ(29), κ(30) within 0.0007 and 0.0003 | blind-tested (n = 28 blind; 26, 27 semi-blind) |
+| W5a | races at q = 2: mod t³, class 1 vs 1 + t follows −00−00−+ with period 8 (1/8 ahead, 1/2 tied, 3/8 behind; LI says 0.377/0/0.623); LI fails at t⁵ (tied 0.125); 13 laws, 11 pass | blind-tested; table proved (W6a, not refereed); counts known (Cattell et al. 2003) |
+| W5b | integers prime in Z and irreducible over F2: R = D·S/(P·I) → 2; rest is local digit structure, 0.03–0.1 % at L = 29..34 | blind-tested (LAWS_1); LAWS_2/3 at L = 31 not blind |
+| W6b | gaps between F2 irreducibles in integer order: 19 families, none failed; LOS-type repeat mod t⁴ 0.0707 vs 0.125 (predicted 0.07068); carry-depth law 63/63 | blind-tested; T(k) = 2^k − k − 2 + ε_k proved (W8a) |
+| W7a | Law R (below), 0 exceptions in ~50M values, 1920/1920 cells; naive Bateman–Horn off by up to 17 % per m | proved under 4m + 4 deg b ≥ 3 deg c − 1 (W8a); special case of Conrad–Conrad–Gross 2008 |
+| W7b | all-torsion moduli ⇔ supersingular (Kronecker); C3 Stickelberger–Hodge law (below), 14,760 characters, 314 classes, degree 3–9; 20 claims, 12 pass | C3 proved (W8a); known in literature (Shiomi 2013 Thm 1.1; Böckle–Thakur 2017 Cor 4.4) |
+| W8b | Linnik in F2[t]: 190/190 clauses; Linnik degree M ≈ D + 2 log₂D − 1 (bulk M = D + 7 at D = 15–18); extremes follow each modulus' own second moments (corr 0.79) | blind-tested |
+| W9b | C3 over F_q, q = 3..27: Theorem A (slope counts bounded by packing numbers G_q); twist polygon TP ≤ NP in 6,478,237/6,478,237 pairs, equal in ≥ 99 % | Theorem A known for q prime; TP bound proved next day (X4) |
+| W10a | third-order HL closes 55–57 % (j = 4), 72–76 % (j = 5), 70–78 % (j = 6), 33 % (j = 3) of the Linnik tail deficit | blind-tested except j = 5 (numbers were in the launch prompt); 25–45 % open |
+| W10b | general composition parity law for every even q, L′ = A² ≠ 0 (below); 12 claims, 11 pass | proved (second agent checked: W11, one fixable gap) |
+
+**Main formulas**
+- *Model Z for κ over F2[t] (W4b, no fitted parameter).* κ(n) = k4(n; κ_sr = 2) + d3N(n) + dev(n). Here k4 is the four-point HL value of round 4, d3N(n) = 3·base·(Q4/2^n)/(N·nadm) with N = 2^(n−2) is a relative excess 3/N = 12/q^n of the four-point count (conjecture C1), and dev(n) is the zero fluctuation of Σ E_lin², computed from L-function zeros. Bias explained at n = 28: 100.6 %; zeros remove 93 % of the bias variance.
+- *Composition parity law (W10b, later paper).* For q = 2^r, L monic of degree d with L′ = A², R = Res_x(A, L − t), F monic of degree k coprime to R:
+  λ(F(L)) = λ(F)^d·χ(k·b₀ + b₁·s(F) + ℓ(F′/F mod R²/rad R)), χ = (−1)^Tr.
+- *Law R (W7a, W8a).* c = a² + t·b². For squarefree h⁴ + c: μ(h⁴ + c) = (−1)^m·s_c(h mod b), s_c an additive character mod each prime of b, closed form s_c(r) = (−1)^Tr_b(c^[2]³/(b′⁴(r⁴ + c))) (notation of the source). Corrected count = naive × κ, κ = 1 − (−1)^m⟨s_c⟩ ∈ {0, 2/3, 6/7, …, 4/3, 2}. X⁸ + t³ (Conrad–Conrad–Gross) is the case b = t. Explicit modulus, character and trace formula not found in print.
+- *C3, Stickelberger–Hodge (W7b, W8a).* P prime of degree d ≥ 3, χ_j a character of P: every slope of NP(L(u,χ_j)) is 0 or 1, and #(slope 1) = s(u·j mod 2^d − 1) − 1 for a unit u per class, s = binary digit sum. Corollary: no zero mod a prime is torsion, which gives the golden law; the Carlitz cyclotomic field K(Λ_P) over F2 is ordinary for every P (rediscovery).
+
+**Deviations and errors.** W5a's premise (rational zeros at prime moduli) was wrong. Its census torsion zeros at orders 619–2875 were false positives of limit_denominator(3000). Not blind: W5b LAWS_2/3 at L = 31, W10a j = 5, W4a degree 11–12 for LAWS_2/3. One agent killed six bash processes it had not started (pattern kill); services were checked afterwards. W8a corrected W6b's "|ε| < 0.02 for k ≥ 4" (false at k = 6: 0.0805).
+
+## 8. Extra block 17 Dec (07:45–11:45 UTC, 13 agents)
+
+Sources: [nacht/EXTRA.md](writeup/code/study/prereg/nacht/EXTRA.md), x1_integers … x13_referee, [x8_paper/PAPER.md](writeup/code/study/prereg/nacht/x8_paper/PAPER.md), [x2_parity/THEOREM.md](writeup/code/study/prereg/nacht/x2_parity/THEOREM.md) with THEOREM_CORRECTIONS_20261217.md.
+
+| agent | result | status |
+|---|---|---|
+| X1 | model Z over Z: κ_Z ≈ 0.27–0.29; pure four-point HL misses by 6–7σ at every blind x; with c = 3 all 6 blind x within ±3σ (−0.30, +0.15, −0.49, +0.89, −1.04, −1.76σ) | blind-tested; c trends down at the largest x (2.55, 2.21); later rejected (block 3) |
+| X2, X3 | parity theorem in residue and character form, refinements (a)–(d), Corollaries GL_q, AL_q, TB, S, I; referee: 6,440 L over F2..F16, 0 failures | proved (second agent checked), with 5 statement corrections; novelty not settled (Kim–Koepf 2010 full text unread) |
+| X2 (Cor. I) | density of irreducible P(L) given λ = −1 is c/d times naive, c = 2 for S_d; pooled c 1.82–2.16 in 18 pools | proved; blind-tested |
+| X2 C3, X3 CONJ_1 | guessed TB count (d+1)/2·2^((d−3)/2): 96, 224 predicted, 136, 392 true; affine-subspace structure fails from d = 10 | failed |
+| X4, X6 | twist polygon NP ≥ TP for every q = p^r; ~18M fresh pairs, 0 violations | proved (second agent checked); an instance of Newton ≥ μ-ordinary (Moonen; Li–Mantovan–Pries–Tang); the Carlitz signature computation f(m) = a(m) is new per the source |
+| X4 LAWS_2 M4 | failure density 1/q | failed (q = 19, d = 3: 0 vs 120; q = 7, d = 6) |
+| X7 | G_q = L_BT for every q = p^r, d, m (closes W9b's min-max step and X4's C3 gap) | proved (re-derived by hand by the main session) |
+| X9 | Euler factor at infinity in sharp Corollary S is (1 − χ(b₀)u), not (1 − u): 40/40 (q = 2), 20/20 (q = 4) | computed (registered check) |
+| X10 | odd d, A squarefree: L is TB iff Tr_{F2[x]/(A)}(L^i (D₂L)³(D₃L)^(−2)) = 0 for i < a; blind d = 17 536/536, d = 19 1304/1304; TB(17) = 2484 | blind-tested; no proof; non-squarefree case open |
+| X11, X12, X13 | χ(b₀) = (q/d) (Jacobi) for odd d, 90/90; even d with l_{d−1} ≠ 0 by the top two coefficients, 36/36; referee 312 L, 0 mismatches | proved (second agent checked); even d with l_{d−1} = 0 open |
+| X5 | c at x = 2²⁶..2²⁸: 2.99, 2.66, 2.51, 2.56 (mean 2.68 ± 0.17); χ²: c = 3 4.61, a + b/log x 0.98 | UNDECIDED by the registered rule |
+
+**Main formulas**
+- *GL_q (L′ constant).* λ(F(L)) = λ(L)^(k+1)·λ(L + s(F)); a ↦ λ(L)λ(L + a) is an additive character of F_q. For L = x² + x over F2: λ(F(x² + x)) = (−1)^s(F).
+- *AL_q.* L = b + Σ_{i=0}^{e} a_i x^(2^i), a₀a_e ≠ 0, e ≥ 3 (deg L ≥ 8): λ(F(L)) = +1 for every monic F and every even q (AGL(e,2) acts by even permutations).
+- *Refinements.* b₁ = 0 if 4a + 2 > d (all odd d); b₁ = l_{2a+1}^(−2) if d = 4a + 2; tame critical values drop out of the modulus. Coprimality gcd(F, R) = 1 is essential (34/40 random L fail without it).
+- *Corollary I, prime d.* c = d(d − 1)/|N_{G₀}(C_d)| if G₀ ≤ A_d, else 2d(d − 1)/|N_{G₀}(C_d)|. Examples: S_d, A_d, AGL(1,d): 2; cyclic C_d: d − 1; dihedral D_d: (d − 1)/2 if d ≡ 1 mod 4, d − 1 if d ≡ 3 mod 4 (checked: D₇ 6.001, D₁₃ 5.999, D₁₇ 8.002).
+- *Odd characteristic (Theorem 3, known in substance).* λ(F(L)) = λ(F)^d·ε^k·(F/D₁), a Jacobi symbol modulo the odd-multiplicity part of disc_x(L − t).
+- *TB counts over F2 (open, no formula).* Odd d = 3..15: 2, 6, 16, 40, 136, 392, 810. Even d = 4..16: 4, 12, 40, 124, 410, 1064, 3214.
+
+**Deviations and errors.** Referees found: Theorem 1's literal form false (residue at ∞ missing; counterexample L = x³, F = t + 1); Corollary S needs gcd(F, R) = 1; Corollary I's value list incomplete; a C3 gap in X4. X5 found a T3 bug in X1's code (effect 0.0003; verdicts stand). X11's control C failed 63/90 through a wrong measurement rule at a = 0 (explained post hoc). Four log times were first estimated, then corrected from file times.
+
+## 9. Block 3 (17–18 Dec, 22:12–05:10 UTC, 14 agents; X14 ran 18:06–20:46)
+
+Sources: [nacht/BLOK3.md](writeup/code/study/prereg/nacht/BLOK3.md), x14…x28, [x25_paper_v2/PAPER_consec_v2.md](writeup/code/study/prereg/nacht/x25_paper_v2/PAPER_consec_v2.md), x20/RESULTS_x20.md, x21/RESULTS_x21.md, x24/THEORY_x24.md, x26/RESULTS_x26.md, x28/RESULTS_x28.md.
+
+| agent | result | status |
+|---|---|---|
+| X14 | c at 3.4·10⁸, 4.3·10⁸, 2²⁹: weighted c 2.836 ± 0.231 (joint 2.743 ± 0.136); M_const vs M_ab UNDECIDED | blind-tested (rule: undecided) |
+| X15 | removing zero noise from κ: blind rms 0.0043 → 0.00286; weighted c 2.853 ± 0.113 | blind-tested |
+| X16 | derived c_th = (8/3)b + 2Σ1/\|ρ\|² = 3.3125, b = (γ + log 2π)/2 | failed (χ² 14.79 > 11.34) |
+| X17 | audit of the four-point term T4: no bias (old − new +0.00025 ± 0.00126); new estimator 2.6–4× smaller error | computed (registered) |
+| X18 | exact window identity c_win = 4 + (7/2)γ − ½ log 2π − (5/2) log 2 = 3.36845; no finite-x law; six causes ruled out | failed on known data (not blind) |
+| X19 | Möbius/Liouville energy: κ → 1 (\|κ − 1\| = 1.2·10⁻⁴ at 2²⁸, 8 blind x), no c analogue (W1 = 0); own sign law and constant-z law failed in round 2 | blind-tested (κ → 1); own laws failed |
+| X20 | HLc for consecutive-prime residues, z = 23: 25/25 blind at 10¹³–10¹⁷; R2 failed (bug) | blind-tested; R2 failed |
+| X21 | round 2, frozen tolerances, z = 113, 10¹⁸, 4·10¹⁸, 10¹⁹, fresh moduli 9, 11, 16 and triples: all rules pass | blind-tested |
+| X22, X25 | referee and paper v1, v2: all numbers re-derived from stored counts; corrected q = 7 constants | computed (second agent checked) |
+| X23 | decisive race c = 3 vs a + b/log x at 6 fresh x (1.4·10⁸–4·10⁸) | c = 3 failed (χ² 30.59 > 16.81); M_ab2 wins (Δχ² 26.81) |
+| X24 | second-order theory: d1 = (3/4)c1; found the character bug; next-order tail HLc2 cuts z-drift 3–11× | heuristic; R-A1..3 blind-tested, R-A4 failed |
+| X26 | the constant 3/8 (R₃(h) ~ (9/4)h log²h, ordered) | known in literature (De la Bretèche, arXiv 2410.02480, Thm 1.1, proved; Kuperberg §5 numerically); class form (3/8)θ_Q² not found in print |
+| X27 | referee of X23: stands; fair c = 2.661 ± 0.082, 3 is 3.1–4.1σ away; K (mean linear energy) exactly collinear with c, shared | computed (second agent checked) |
+| X28 | K_th(2310) = 1.771 from character zero sums under GRH; frozen 1.825 within 0.5 se; c → 2.638 ± 0.066; c = 3 needs K ≥ 2.069 (17 % above theory) | computed (not blind; post hoc) |
+
+**Main formulas**
+- *HLc, the all-orders consecutive-prime bias (X20, X21; model of Granville 1995).* Remove the integers with a prime factor ≤ z; keep each survivor independently with probability ρ = 1/(κ_z log y), κ_z = Π_{p≤z}(1 − 1/p). With c = q/(φ(q) log y) and U_h = {0 < t < h : (t + a, q) = 1}, the model probability that n ≡ a and n + h are consecutive "primes" is
+  Σ_{A⊂{0,h}} Σ_{T⊂U_h} (−1)^|T| S_{q,0,z}(A ∪ T)·c^(2+|T|)(1 − c)^(|U_h|−|T|)
+  (Lemke Oliver–Soundararajan's (2.9) with S truncated at z; an exact identity). It is summed exactly by a forward recursion (g ← (1 − ρ)g, g_{n mod q} += ρ). Primes above z are added at pair level:
+  **δ_HLc = δ_SIEVE(z) + δ_PAIR(S_q) − δ_PAIR(S_{q,z}).**
+  No constant is fitted to prime data.
+- *Blind accuracy.* Round 1 (z = 23, windows 4·10¹⁰ at 10¹³–10¹⁷, q = 3, 4, 5, 7, 8): E_HLc = 1.0·10⁻⁴–6·10⁻⁴, E_LOS1/E_HLc = 19–78, E_PAIRinf/E_HLc = 9–31, E_HLc/σ = 1.8–4.6. Round 2 (z = 113, windows 10¹¹ at 10¹⁸, 4·10¹⁸, 10¹⁹, q up to 16): E_HLc = 4·10⁻⁶–2.3·10⁻⁴ (0.1–1.3σ), E_LOS1/E_HLc = 53–1004, E_PAIRinf/E_HLc = 18–409.
+- *Same last digit (q = 5 tables).*
+
+  | window | data | HLc | LOS1 |
+  |---|---|---|---|
+  | 10¹³ | 0.19971 | 0.19984 | 0.20456 |
+  | 10¹⁵ | 0.20526 | 0.20535 | 0.20906 |
+  | 10¹⁸ | 0.21146 | 0.21145 | 0.21424 |
+  | 10¹⁹ | 0.21309 | 0.21311 | 0.21565 |
+
+- *Second order (X24, heuristic).* δ(a,b) = c1(LL/L) + d1(LL/L)² + c2/L + …, with **d1 = (3/4)c1 = (3/8)(1 − φ(q)[a = b])**. d1 comes entirely from connected three-point sums U(H) ~ A₀₀ log²H with A₀₀ = (3/8)θ_q², θ_q = Π_{p|q}(1 − 1/p), and A = 0 off the class (0,0). Pair terms contribute exactly 0 to d1. A second-order truncation cannot beat (LL/L)³ ≈ 7·10⁻⁴ at 10¹⁹, while HLc errors reach 4·10⁻⁶.
+- *Share of LOS1 → HLc shift carried by LOS's own retained (pair) terms:* 0.56–0.61 (q = 3), 0.33–0.38 (q = 5), 0.50–0.58 (q = 7), 0.99 (q = 16). The split depends on the formulation.
+- *c over Z (X1 convention).* κ_Z = 1 + T3 + T4 + c·W1/D, T3, T4 = three- and four-point HL terms, W1 = Σ S4(h,d) over non-degenerate tuples ≈ 2Σ_h S(h)²(x − h). Corrected c at 1.4, 1.8, 2.5, 3.2, 3.6, 4.0·10⁸: 2.669, 2.751, 2.876, 2.613, 2.617, 2.415; weighted 2.661 ± 0.066. Winning model M_ab2: c = 1.21 + 27.7/log x.
+- *K_th (X28).* K = ½(Q0/φ²)² Σ_{q*|Q0/2} W(q*) Σ_{χ* prim mod q*} Σ_ρ I(ρ)/|ρ|², I(ρ) = ∫₀¹ |(1 − u)^ρ + s(1 − u^ρ)|² du. K_th = 0.1848, 0.3747, 0.7114, 1.2062, 1.7710 for Q0 = 2, 6, 30, 210, 2310.
+
+**Deviations and errors.** A bug in X20's characters() (generators treated as independent; wrong mod 7 and 16) made LOS1 seem to have the wrong sign in 8/36 cells mod 7; corrected: 0/36. R2 stays FAIL as registered. The bug sat in three agents before X24 found it; HLc does not use these characters. The main session's "60–80× better" was wrong (19–25 round 1, 53–66 round 2 for q = 7). X24's "new constant 3/8" was known. "Higher-order terms are the whole second-order effect" was wrong (X22). Round 2's tolerances and z = 113 used round 1 data; round 1's tolerances came from the known range 10⁸–10¹². The multinomial σ_cell is only roughly checked (observed/expected 0.35–1.4). Prior art: the idea is informally in Tao's blog comment of 28 April 2017 (sieving by 7, 11, 13 "converges fairly rapidly to the numerical data"); Wu 2019 identifies the discarded terms without evaluating them; Lichtblau 2019 was not accessible.
+
+## 10. Blocks 4–6 (18 Dec, 09:09–17:35 UTC)
+
+Sources: [nacht/BLOK4_5_6.md](writeup/code/study/prereg/nacht/BLOK4_5_6.md), [REVIEW_ANGLES.md](writeup/code/study/prereg/nacht/REVIEW_ANGLES.md), x29…x35, [x34_z_cluster/RESULTS_x34.md](writeup/code/study/prereg/nacht/x34_z_cluster/RESULTS_x34.md), [x35_null/RESULTS_x35.md](writeup/code/study/prereg/nacht/x35_null/RESULTS_x35.md).
+
+| agent | result | status |
+|---|---|---|
+| X29 | c per band h/x: 3.396 ± 0.158, 3.097 ± 0.133, 2.488 ± 0.104, 1.903 ± 0.089; total 3.00 (2²⁰–2²⁴) → 2.71 (1.3–4.6·10⁸) | flat profile failed (χ² 90.3 > 11.34); R3a, R4a/c/d pass, R4b failed |
+| X30 | HLc at z = 2003 for the joint law of consecutive gaps (g₁, g₂): 8/8 rules in 3 fresh windows 2·10¹⁷, 7·10¹⁸, 1.5·10¹⁹; lag-1 corr −0.012233 (data) vs −0.012200 (HLc) vs −0.003523 (naive); equal-gap share 0.012824 vs 0.012820 | blind-tested; z = 113 fails for gaps; marginal gap law to all orders known (Brent 1974) |
+| Review | single c is the wrong object; prime-power term flat in x (0.185–0.196 W1), not 6.5/√x; errors about 25 % too small | computed (one light check) |
+| X31 | F2[t]: the 3 = six pairs × pair excess 1/(2N); cell superposition r3 = 0.03 ± 0.09 on 5 fresh n; odd q coefficient 6q/(q − 1), real value drops below it at q = 3 (c_tot/c_K 0.76) and q = 7 (cycle 6 failed) | blind-tested (5 pass, 1 failed, 1 not run) |
+| X31 (Z) | short-interval variance V/h = log(N/h) − K̂, K̂ = 2.4078 vs γ + log 2π = 2.4151 at 6 fresh windows 10⁹–10¹²; third moment from exact triple singular series, 0/30 over 3 sd | blind-tested; theory known (Montgomery–Soundararajan) |
+| X32 | sum channel: c(x) = A − 0.1679 ln x | failed (slope −0.071 ± 0.011) |
+| X33 | same question over F_q[t]: no deficit without norm-3 primes (13 fresh points); three laws for the q = 3, 5 deficit | cycle 1 blind-tested; cycles 2, 3, 3b failed; post hoc r_K/u = −0.0268 ± 0.0010 at q = 3 |
+| X34 | missing term over Z: cross term ruled out (≤ 0.008 W1); K_first = 3.57; residual r negative and growing; weight S(h), not S(h)² | 4 pass, 2 failed of 6 registered; ε form post hoc, one weak replication |
+| X35 | null control: same pipeline on random sieves where truncated HL is exact gives zero | blind-tested (UNBIASED); 6 of its own forecasts failed |
+
+**Main formulas**
+- *Where the 3 comes from (F2[t], X31).* Exactly Σ_{g≠0} A(g) = I(I − 1); numerically exact (2·10⁻⁶) Σ_{g≠0} S(g) = N − n/4 − ½ in u-space, N = 2^(n−2). With N/I = n/4·(1 + O(2^(−n/2))): Σ E = base/2, a relative excess 1/(2N) per pair. A four-tuple has six pairs: 6/(2N) = 3/N. Odd q: Σ_{g≠0, deg g<n} S(g) = q^n − n − q/(q − 1) (14 fresh (q,n), deviation ≤ 1.3·10⁻⁴), excess (q/(q − 1))/q^n per pair, coefficient 6q/(q − 1). Measured c_tot = 3·clin_tot (3.13, 3.42, 3.01, 2.80, 2.69 at n = 20..24), not 3.
+- *Decomposition over Z (X34, post hoc form).* With L_W the linear part built from residues mod W and Q_W = E − L_W:
+  **Σ_h E² = D(1 + T3 + T4 − ε) + K_first·W1, K_first = 3.57, ε = 1.3–1.5 % of D** (1.39, 1.40, 1.49, 1.26 % in four x groups; 1.45 % at two fresh x). By band ε ≈ 2.1(1 − θ) %. In W1 units r = −εD/W1 = −0.0030(ln x − 1)², so c(x) = 3.57 − 0.0030(ln x − 1)²; as a fitted line c = 3.980 − 0.0677 ln x (out of sample at 7·10⁷, 10⁸: 2.665 measured, 2.745 line). r = −0.33 (3·10⁴–4·10⁵), −0.61 (2²⁰–2²⁴), −0.86 (2.4–4.8·10⁷), −0.94 (7·10⁷, 10⁸), −0.90 (1.3–4.6·10⁸). No derivation of ε.
+- *Null control (X35).* Random sieve: one random class removed per odd prime l ≤ z, constant weight; every k-point expectation is exactly the z-truncated singular series. Same code path. ε_null = −0.008 ± 0.035 % of D (exact mode, 2¹⁷–2¹⁹, 3000 realisations), +0.041 ± 0.047 % (Monte Carlo mode, 2²⁰, 2²², 1600 realisations); with log weights +0.13 ± 0.17 %. The primes' 1.3–1.5 % is 30 sd from what the pipeline can produce. One random-sieve realisation scatters by 1.6–2.0 % of D but decorrelates within two octaves (corr 0.20–0.27 at 2x, 0.02 at 8x); the primes hold their value over 14 octaves.
+- *Origin effect in pinned sieves (X35, unplanned, then registered).* The window [1, x] of a sieve pinned at a_l = 0 has 0.81–0.88 of the bilinear energy Σ(E − L_W)² (W = 2310) of an average translate, below every translate in 12/12 cases. Band profile 1.33, 1.14, 0.90, 0.50 % (primes 2.00, 1.79, 1.22, 0.60 %: passed); class weight 3∤h : 3|h = 0.82 (primes 1.6: failed).
+
+**Deviations and errors.** X29 was stopped by accident; its queues ran on and the main session ran the registered verdicts unchanged. X29's REG_3/REG_4 came from data already seen. X32 was registered by the main session and failed. X33 was cut off by a usage limit and resumed; engine overflow at q = 17, 19 was caught by gates. X34 cycles 1, 2 failed (absolute K_first level; form A + B/ln x). X35: P5, P7, P7b, P8b, P3a, P3b failed; a shell bug lost two runs, which were redone by hand. X35 cycle 3: the formal HL bilinear reference moves by +4.5 % of D (W = 2) and +0.4–0.6 % (W = 210, 2310, x = 8192 only) between a sieve cut at x^0.56 and the full product, so "true − HL" at the 1 % level refers to a formal reference.
+
+## 11. Block 7 (18 Dec, 18:51–19:37 UTC, 1 agent): where the deficit lives
+
+Sources: [nacht/BLOK7.md](writeup/code/study/prereg/nacht/BLOK7.md), [x36_distributie/RESULTS_x36.md](writeup/code/study/prereg/nacht/x36_distributie/RESULTS_x36.md). Seven registered cycles. The main session checked two shifted windows with its own direct program (no FFT): equal to 12 digits.
+
+| cycle | question | verdict | key number |
+|---|---|---|---|
+| 1 | (P) pinned totals or (O) origin, as numbers | derived | a finite number of pinned totals is worth ≤ 1/N₁ (0.004 % of D at 2¹⁸) |
+| 2 | ε on [kx, (k+1)x], x = 2¹⁸ | ORIGIN, narrowly | near 0.333 ± 0.238 (threshold 0.35); far k = 64–128: 0.10 ± 0.09 % (12.8 se below origin 1.20 %); middle k = 4–15: −0.01 ± 0.15 % |
+| 2b | small shifts y = x/8, x/4, x/2 | CONTINUOUS | ε/ε₀ = 1.14 ± 0.04, 1.07 ± 0.10, 0.74 ± 0.05 |
+| 2c | very far, k = 1024–1087 | no deficit | −0.02 ± 0.09 % |
+| 3 | coin on x^c-rough numbers (prime vs product of two) | failed | κ_g = 1.45–1.67 on all lags; on clean lags 1.09 → 0.97 for c = 0.34 → 0.48, flat in θ |
+| 4 | same window test in F3[t] (n = 9), F5[t] (n = 6) | UNDECIDED | φ = 0.0285, 0.0163, 0.0119 ± 0.0063, −0.0082 ± 0.0024 at N = 9, 10, 11, 13 |
+| 4b | other n over F3 | UNDECIDED; forecast failed | post hoc n = 7–11: 0.0236, 0.0156, 0.0057, −0.0073 at N − n = 0, 1, 2, 4 |
+
+**What is established**
+1. Far from the origin there is no deficit: the full HL value (four-point term plus the linear part) holds to 0.1 % of D at k ≈ 10, 100, 1000.
+2. The deficit exists in windows at or near the origin: intact up to y = x/4, falling after, gone from y = 2x. ε/ε₀ = 1.14, 1.07, 0.74, 0.77 ± 0.34, −0.09, 0.15, 0, 0.08, 0 at y/x = 1/8, 1/4, 1/2, 1, 2, 3, 4–15, 64–128, ≈ 1024.
+3. The origin value is soft: 1.38 % (X34 with X29's file), 1.20 % (exact Σ L²), 0.96 % (realised diagonal). So "1.0–1.4 %".
+4. In F3[t] the residual fades the same way with N − n; the threshold was not met.
+5. Both registered main-session predictions failed: "the deficit persists in a shifted window" and "κ_g = 1 at c = 0.34, profile 1 − θ".
+
+**Post hoc, untested.** The deficit lives where the window's prime count is still pinned (Z: between y = x and 2x; F_q[t]: N ≤ n + 1). It may follow the share of numbers in the window that are products of two primes both above √y; crude measure (ln(1 + x/y))²/2 = 2.4, 1.3, 0.60, 0.24, 0.08, 0.04 at y/x = 1/8 … 3. κ_g crosses 1 near c ≈ 0.395; the sieve-then-coin depth where e^γ ω(1/c) = 1 is c = 0.4027 (the grid is too coarse to call this a match).
+
+**Weak spots.** No random control of the shifted reference with log weights; the reference moves by 26 % of D between origin and far windows (Σ Q²/D: 0.197 at the origin, 0.455 far), while the effect is 1.2 %. The ORIGIN verdict hangs on k = 2, 3 (k = 1 gives 1.13 / 0.15 / 1.57). A frozen verdict script divided by zero after data; one line was patched, rule and data unchanged.
+
+## 12. Open questions
+
+1. A derivation of ε (the 1.0–1.4 % deficit at the origin) and of why it fades between y = x/2 and 2x; random control of the shifted reference (BLOK7 proposal 1).
+2. The class weight of the origin effect (pinned sieves 0.82, primes 1.6).
+3. c over Z as a function: constant ε (zero near x = 3·10¹⁵) or line 3.98 − 0.068 ln x (zero near ln x = 59); neither is trusted beyond a decade or two past 4.6·10⁸.
+4. Odd q: why c_tot drops below 6q/(q − 1) at q = 3 and 7.
+5. The 1/n² term of κ over F2: the S-weighted piece oscillates (κ_sr = 2 + F(n)); the four-point conjecture's own error +210/n² has no derivation.
+6. HLc: z → ∞ limit (z = 23, 113, 2003 used); where HLc breaks; true sampling variance of pair counts; Lichtblau 2019 chapter.
+7. A proof of A₀₀ = (3/8)θ_Q² for Q > 1 and the off-class coefficients for odd Q (R-A4 failed for Q = 5).
+8. Parity law novelty: Kim–Koepf 2010 full text; relation to Conrad–Conrad–Gross.
+9. TB counts (no formula); TB criterion for non-squarefree A; χ(b₀) for even d with l_{d−1} = 0; exact conductor j_π.
+10. Linnik tail in F2[t]: 25–45 % of the deficit unexplained.
+11. Rational zero relations: the (6,9) family and order 9 on degree 6 do not fit the lift picture.
+12. Round 3, H2–H4, I and J have no written verdicts.
+
+## 13. Lessons (method)
+
+1. Sum singular-series products as log1p terms; a product over Q ≈ 2⁵³ in plain floating point gave a fake 3.8 % excess.
+2. Derive tolerances from known error terms (e.g. the Möbius term 2^(−n/4) at even n), not from round numbers or by analogy with another statistic.
+3. Exactness and rationality tests: register a second-stage confirmation (quad precision or exact algebra) up front. Chance hits come in orbits of 6 (PGL₂(F₂) images): count clusters, not hits.
+4. "No hits in a band" clauses must scale with the number of trials.
+5. Register before launching any background computation and before listing output directories.
+6. Check a comparator's code independently before registering it; a character bug sat in three agents and made a published law look wrong.
+7. Cross-check a validation script against a known total before trusting a comparison (a column-index bug gave correlation 0.89 instead of 0.99999).
+8. Prefer the exact full family to a sample: sampled κ_F3 ≈ 0.63 was wrong; the full family gives 0.32 with limit 1/2.
+9. One-parameter fits read 1/n² curvature as a different constant (c₀ = 8 against the derived 9.92); fit with all orders that matter, or derive.
+10. A "constant" fitted over a short lever in log x (5 %) is a value at that x, not a limit.
+11. Shared engines and shared constants make errors look independent when they are not; the true scatter was 1.21–1.27× the stated error.
+12. Run a null control through the same code path on synthetic sets where the theory holds exactly; it separates pipeline bias from a property of the primes.
+13. Logarithmic densities weight small x heavily; a pass rule on log density must allow for that.
+14. Check validation constants against their source, not memory.
+15. Novelty from abstracts is weak: in three nights, three rediscoveries and one "new" constant that was already proved. Read full texts before claiming "new".
+16. Referees of the same kind find arithmetic and wording errors, not shared blind spots.
+17. Stop processes by PID, never by pattern; a wait loop matched by pgrep -f can match itself.
+
+## 14. Files
+
+All paths are relative to the repository root. The originals were in /home/bas/tien-experimenten.
+
+| part | registrations | results | engines and data |
+|---|---|---|---|
+| round 1 | [prereg/PREREG.md](writeup/code/study/prereg/PREREG.md) | [prereg/RESULTS.md](writeup/code/study/prereg/RESULTS.md) | prereg/*.c (beurling, classno, dgk, ff, linnik, liouville, omega), ff*.py, e4.py, e6.py, e*.txt |
+| round 2 | [ronde2/PREREG.md](writeup/code/study/prereg/ronde2/PREREG.md) | [ronde2/RESULTS.md](writeup/code/study/prereg/ronde2/RESULTS.md) | ronde2/walk.c, hl.c, analyse.py |
+| round 3 | [ronde3/PREREG.md](writeup/code/study/prereg/ronde3/PREREG.md) | none | none |
+| round 4 | [ronde4/PREREG.md](writeup/code/study/prereg/ronde4/PREREG.md) | [ronde4/RESULTS.md](writeup/code/study/prereg/ronde4/RESULTS.md), Q4_BRUTE.md, Q4_DP.md, Q4_POINT.md | f2twin.c, f3twin.c, fwht.c, fold.c, kappa*.c, q4*.c, ssum*.c, bderive*.py, n2derive.py, Q4_REQUIRED.txt, INGREDIENTS.txt |
+| round 5 | [ronde5/PREREG.md](writeup/code/study/prereg/ronde5/PREREG.md); */PREDICTIONS*.md (+ .sha256) | g_cq/REPORT.md, k_zeros/REPORT.md, n_galois/REPORT.md, hd/RESULTS.md | ronde5/g_cq, h_kr, i_integers, j_signs, k_zeros, n_galois, hd |
+| night 16–17 Dec | w*/LAWS_*.md, PREDICTIONS.md, CONJ_*.md (+ .sha256) | [nacht/MORNING.md](writeup/code/study/prereg/nacht/MORNING.md), [nacht/NIGHT.md](writeup/code/study/prereg/nacht/NIGHT.md) | nacht/w1a_integers … w11_referee |
+| extra block 17 Dec | x1…x13 PREDICTIONS/LAWS/CLAIM/CONJ files | [nacht/EXTRA.md](writeup/code/study/prereg/nacht/EXTRA.md), [x8_paper/PAPER.md](writeup/code/study/prereg/nacht/x8_paper/PAPER.md), x2_parity/THEOREM.md, x4_twist/PROOF.md (+ corrections) | nacht/x1_integers … x13_referee |
+| block 3 | REG_*/REGISTRATION_*/RULES_* | [nacht/BLOK3.md](writeup/code/study/prereg/nacht/BLOK3.md), [x25_paper_v2/PAPER_consec_v2.md](writeup/code/study/prereg/nacht/x25_paper_v2/PAPER_consec_v2.md), RESULTS_x20/x21/x23/x26/x28 | nacht/x14_c3more … x28_Ktheory |
+| blocks 4–6 | REG_x29*, REGISTRATION_x30, PRED_x31…x35 | [nacht/BLOK4_5_6.md](writeup/code/study/prereg/nacht/BLOK4_5_6.md), [nacht/REVIEW_ANGLES.md](writeup/code/study/prereg/nacht/REVIEW_ANGLES.md), RESULTS_x30/x31/x34/x35, SUMMARY_x29_by_main.md | nacht/x29_cbands … x35_null |
+| block 7 | PRED_x36_*.md (+ .sha256) | [nacht/BLOK7.md](writeup/code/study/prereg/nacht/BLOK7.md), [x36_distributie/RESULTS_x36.md](writeup/code/study/prereg/nacht/x36_distributie/RESULTS_x36.md) | x36_distributie, main_check/chk36.c |
+
+Public summaries (Dutch):
+- "Priemgetallen: wat we ontdekten" (18 Dec 2026): https://claude.ai/artifact/Bf1MEZ1KHa2Pebr8xWgBkp. Note: its W4b card swaps the two κ(28) values (the source has predicted 2.70307, measured 2.70152).
+- "Tien experimenten" (round 1, 10 Dec 2026): https://claude.ai/artifact/Tk38VuCQVZSKfF259qccy6

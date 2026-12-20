@@ -1,0 +1,23 @@
+# Ronde 26 idee 10: overschot van de Chen-komeet R_c (priem + semipriem) en de tweede-orde-komeet R₂ (semipriem + semipriem) ontleed (code/r26_10_chenrest.c)
+# staartfactor prod_{101<l<=1e6}(1-1/(l-1)^2) = 0.99826 ; zeef 0.1 s
+# kolommen: n2 Rc Ec_const Ec_conv Ec_full resfac_c | R2 E2_const E2_conv E2_full resfac_2
+# tijd 6.4 s
+
+   band 2n   N | R_c/E_const        R_c/E_conv         R_c/E_full         resfac | R₂/E_const         R₂/E_conv          R₂/E_full          resfac
+   1000000  40 | 1.0334 ± 0.0311 0.9947 ± 0.0299 1.0020 ± 0.0018  0.992 | 1.0286 ± 0.0152 0.9975 ± 0.0148 1.0017 ± 0.0027  0.996
+   3000000  40 | 1.0162 ± 0.0324 0.9821 ± 0.0313 1.0001 ± 0.0015  0.981 | 1.0222 ± 0.0167 0.9907 ± 0.0161 1.0007 ± 0.0021  0.990
+   9800000  40 | 1.1177 ± 0.0330 1.0817 ± 0.0319 1.0051 ± 0.0021  1.078 | 1.0826 ± 0.0174 1.0405 ± 0.0167 1.0018 ± 0.0026  1.039
+R_c: over alle 120 2n gemeten/E_full = 1.0024 ± 0.0011, relatieve spreiding per 2n 0.0117 (Poisson-verwachting 0.0044)
+R₂: over alle 120 2n gemeten/E_full = 1.0014 ± 0.0014, relatieve spreiding per 2n 0.0154 (Poisson-verwachting 0.0042)
+
+Per klasse 2n mod 3 (gemiddelde gemeten/E_conv en gemeten/E_full), alle banden:
+  2n ≡ 0 (mod 3): N = 40; R_c/E_conv 1.2765, R_c/E_full 1.0006; R₂/E_conv 1.1405, R₂/E_full 0.9999
+  2n ≡ 1 (mod 3): N = 40; R_c/E_conv 0.8923, R_c/E_full 1.0044; R₂/E_conv 0.9448, R₂/E_full 1.0028
+  2n ≡ 2 (mod 3): N = 40; R_c/E_conv 0.8898, R_c/E_full 1.0021; R₂/E_conv 0.9434, R₂/E_full 1.0016
+
+Lezing. Het 'overschot' van 23.9 (R_c/E_const ≈ 1,04) is de convexiteit van de dichtheden: de convolutie Σ ρ_p(r)ρ_s(2n−r) ligt 3–4 % boven 2·2n·ρ_p(n)ρ_s(n) omdat 1/ln t bij kleine r groot is,
+en met de convolutie alleen is de verhouding al 0,98–1,00 (band 9,8·10⁶: 1,08 door de klassenmix van de steekproef). Het restklasseproduct is per klasse 2n mod 3 ≈ 1,27 (3 | 2n) of ≈ 0,89 (anders),
+gemiddeld ≈ 1, en maakt de voorspelling per 2n goed: gemeten/E_full = 1,002 ± 0,001 (R_c) en 1,001 ± 0,001 (R₂) over 120 waarden, alle drie klassen binnen 0,5 %; de resterende spreiding per 2n
+(1,2–1,5 %, nog 3× de Poisson-ruis 0,4 %) zijn de restklassen ℓ > 101 en tweede-orde-effecten. Het overschot verdwijnt dus volledig; de 2–3 % van 22.9 (R₂) evenzo. Lokale dichtheden uit blokken van 2¹⁶.
+
+rekentijd analyse 0.0 s (C-deel: zie kop)

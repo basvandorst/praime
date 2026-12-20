@@ -1,0 +1,44 @@
+Fit SIQS 60–100 cijfers: t = 2.03e-11 s · L_N[1/2, 0.998]  (theorie c = 1)
+
+Kostenladder RSA-formaat (q/p ≈ 1,0–1,1), deze machine (2 kernen, 3 GB):
+ cijfers N | rho (1,8√p, C)   | hyperbool (q/p=1,05) | SIQS gemeten | SIQS fit     | beste       | bron
+    20     | 1.9 ms           | 2.8 ms               | —            | 12 µs        | rho         | extrapolatie
+    24     | 18.9 ms          | 281.3 ms             | —            | 57 µs        | rho         | extrapolatie
+    28     | 189.0 ms         | 28.13 s              | —            | 256 µs       | rho         | extrapolatie
+    30     | 597.7 ms         | 5 min                | 110.0 ms     | 522 µs       | SIQS        | gemeten
+    36     | 18.90 s          | 3 d                  | 40.0 ms      | 4.0 ms       | SIQS        | gemeten
+    42     | 10 min           | 8.9 jaar             | 90.0 ms      | 26.1 ms      | SIQS        | gemeten
+    48     | 5.2 u            | 8912.3 jaar          | 420.0 ms     | 153.9 ms     | SIQS        | gemeten
+    54     | 7 d              | 10^6.9 jaar          | 1.35 s       | 825.9 ms     | SIQS        | gemeten
+    60     | 219 d            | 10^9.9 jaar          | 4.85 s       | 4.10 s       | SIQS        | gemeten
+    66     | 18.9 jaar        | 10^12.9 jaar         | 16.74 s      | 18.98 s      | SIQS        | gemeten
+    72     | 598.9 jaar       | 10^15.9 jaar         | 73.70 s      | 82.85 s      | SIQS        | gemeten
+    78     | 10^4.3 jaar      | 10^18.9 jaar         | 6 min        | 6 min        | SIQS        | gemeten
+    84     | 10^5.8 jaar      | 10^21.9 jaar         | 24 min       | 23 min       | SIQS        | gemeten
+    90     | 10^7.3 jaar      | 10^24.9 jaar         | —            | 86 min       | SIQS (fit)  | extrapolatie
+   100     | 10^9.8 jaar      | 10^29.9 jaar         | 11.8 u–13.2 u (voorspeld) | 12.1 u       | SIQS (fit)  | lopende run
+   110     | 10^12.3 jaar     | 10^34.9 jaar         | —            | 4 d          | SIQS (fit)  | extrapolatie
+   120     | 10^14.8 jaar     | 10^39.9 jaar         | —            | 28 d         | SIQS (fit)  | extrapolatie
+   129     | 10^17.0 jaar     | 10^44.4 jaar         | —            | 154 d        | SIQS (fit)  | extrapolatie
+   155     | 10^23.5 jaar     | 10^57.4 jaar         | —            | 44.8 jaar    | SIQS (fit)  | extrapolatie
+  (rho boven 24 cijfers en SIQS-fit boven 100 cijfers zijn extrapolaties; de 155-regel is alleen om te laten zien dat daar NFS nodig is)
+
+Implementatiekloof op RSA-100 (onze voorspelling 12.5 u = 44844 s):
+  CADO-NFS, thuis-pc (GitHub-lab, NV)             5 min: factor    156.8 = 2.2 decaden = +22.8 cijfers achterstand
+  YAFU SIQS, één EPYC 9655 (arXiv 2026)           3 min: factor    284.4 = 2.5 decaden = +25.3 cijfers achterstand
+  YAFU getuned, één EPYC 9655                     2 min: factor    367.3 = 2.6 decaden = +26.4 cijfers achterstand
+  CADO-NFS, 2-core MacBook-VM 2017 (NV)          39 min: factor     19.1 = 1.3 decaden = +13.5 cijfers achterstand
+  msieve QS, Athlon 64 (2009)                     4.0 u: factor      3.1 = 0.5 decaden = +5.2 cijfers achterstand
+  MasPar 1991 (≈ 3 CPU-dagen)                       3 d: wij zijn 6× sneller (de machine van 1991)
+  Per-kern-vergelijking: 2-core VM 2350 s tegen onze 2 kernen ≈ 45 000 s → factor ≈ 19 is de zuiverste maat voor de implementatiekloof (DLP, bucket sieving, blok-Lanczos, C-resieving ontbreken).
+
+GNFS-kruising (bekende theorie): QS L[1/2, 1], GNFS L[1/3, 1,923]; met o(1)=0 kruisen ze bij ≈ 124 cijfers, in de praktijk (msieve/CADO) bij 90–110 cijfers.
+  80 cijfers: L[1/2,1] / L[1/3,1,923] = 10^-0.83  (ratio zonder constanten)
+  90 cijfers: L[1/2,1] / L[1/3,1,923] = 10^-0.65  (ratio zonder constanten)
+  100 cijfers: L[1/2,1] / L[1/3,1,923] = 10^-0.46  (ratio zonder constanten)
+  110 cijfers: L[1/2,1] / L[1/3,1,923] = 10^-0.27  (ratio zonder constanten)
+  120 cijfers: L[1/2,1] / L[1/3,1,923] = 10^-0.08  (ratio zonder constanten)
+  130 cijfers: L[1/2,1] / L[1/3,1,923] = 10^+0.11  (ratio zonder constanten)
+  Op deze machine zou een GNFS met dezelfde implementatiekloof RSA-100 in ≈ 19 × 286 s ≈ 1,5 u doen tegen 12 u SIQS: GNFS zou hier al vanaf ≈ 90 cijfers winnen — maar wij hebben geen GNFS; eerlijk: dit is een schatting uit twee literatuurgetallen.
+
+rekentijd 0.00 s

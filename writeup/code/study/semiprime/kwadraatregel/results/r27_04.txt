@@ -1,0 +1,27 @@
+# Ronde 27 idee 4: raster (F, M) voor siqs_v2 op 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607; basis F0 = 3000, M0 = 98304, s = 8; 2 processen naast de nice-10 run
+ F/F0 M/M0     F       M   zeef   alg   kern  polyn   rel rel/pol  ms/pol  rel/s  ok
+    1    1  3000   98304   2.98  0.85   3.82  13831  3024   0.219   0.215   1015  True
+  1.5    1  4500   98304   2.82  2.25   5.07   8681  4525   0.521   0.324   1607  True
+    2    1  6000   98304   3.60  4.22   7.82   6678  6024   0.902   0.540   1671  True
+    1  0.5  3000   49152   3.38  0.83   4.22  22078  3025   0.137   0.153    894  True
+    1    2  3000  196608   2.85  0.87   3.72   8422  3025   0.359   0.338   1061  True
+  1.5  0.5  4500   49152   3.27  2.20   5.47  14418  4524   0.314   0.227   1383  True
+  1.5    2  4500  196608   2.64  2.22   4.86   5260  4525   0.860   0.503   1712  True
+    2  0.5  6000   49152   3.82  4.07   7.89  11138  6024   0.541   0.343   1578  True
+    2    2  6000  196608   2.90  4.11   7.01   4013  6024   1.501   0.723   2075  True
+
+snelste kern: F x1, M x2: 3.72 s tegen basis 3.82 s (winst x1.03); snelste zeef alleen: F x1.5, M x2
+vergelijk 21.4 (siqs.py, dichte Gauss): daar was F x2 12,8 s tegen 5,06 s basis omdat de algebra als F^2,7 groeide; nu algebra F x1: 0.85 s, F x1.5: 2.25 s, F x2: 4.22 s
+fit ln t = 1.364 + 0.267 u + -0.090 v + 0.985 u^2 + 0.001 v^2 + 0.007 uv  (u = ln F/F0, v = ln M/M0)
+minimum van de fit: F x0.78, M x45995400970718.82, voorspelde kern 0.92 s (basis 3.91 s, winst x4.25)
+zeef alleen: ln t_zeef = 1.118 + -0.550 u + -0.120 v + ... : d ln t/d ln F = -0.55 bij F0 (negatief = grotere F zeeft sneller), d ln t/d ln M = -0.12
+
+Extrapolatie RSA-100 (F = 30 000, M = 524 288): de kernwinst van het 60-cijfer-optimum geldt alleen als schatting; bij 100 cijfers is de Dickman-u groter (grotere F helpt meer)
+maar de Lanczos/struct-algebra groeit nog als F^2 (23.4), dus F x1,5-2 kost daar 6-15 min extra algebra tegen uren zeefwinst; verwachte netto winst t.o.v. F = 30 000: zie fit hierboven, orde 1,1-1,3x.
+Bekend: Contini 1997, Silverman 1987 (F ~ L^0,9, vlak optimum). Een getal, +-20 % timing.
+
+tijd 50.9 s
+
+Nalezing: de kwadratische fit heeft een vlak M-profiel (coefficient v^2 = 0,001), zodat het 'minimum' bij M x4,6e13 betekenisloos is; het echte optimum ligt op de rand van het raster
+(F x1, M x2: 3,72 s, winst 3 %) en de gestructureerde Gauss groeit nog als F^2,3 (0,85 -> 2,25 -> 4,22 s), dus de planaanname 'de algebra is nu goedkoop' klopt bij 60 cijfers niet:
+F x1,5 wint 5 % zeef maar verliest 1,4 s algebra. De tabelkeuze blijft optimaal; M x2 is een kleine, consistente winst (ook bij F x1,5 en x2 is M x2 de snelste zeef).

@@ -1,0 +1,53 @@
+oneven semipriemen ≤ 300000: 52682; venstergebied [100000, 300000]
+Lagen: kleinste priem p ∈ {3,5,…,31} en 'rest' (p ≥ 37)
+   (alle varianties en covarianties na verwijdering van de lineaire dichtheidsdrift over het venstergebied)
+
+1. Per venster H: totale variantie/gemiddelde, som van laagvarianties/gemiddelde (= 'onafhankelijke lagen'), en de som van alle kruiscovarianties
+   H     n    var/gem(tot)  Σvar_p/gem   2Σcov/gem   | var/gem per laag: 3     5     7     11    13    rest
+     20 10000      0.566        0.767      -0.201    | 0.74  0.74  0.76  0.81  0.84  0.72
+     50  4000      0.546        0.678      -0.132    | 0.65  0.71  0.64  0.69  0.74  0.64
+    100  2000      0.535        0.607      -0.072    | 0.55  0.58  0.59  0.64  0.67  0.60
+    200  1000      0.544        0.548      -0.004    | 0.49  0.51  0.54  0.56  0.58  0.56
+    500   400      0.495        0.453       0.042    | 0.38  0.41  0.43  0.45  0.47  0.48
+   1000   200      0.483        0.386       0.097    | 0.29  0.36  0.34  0.37  0.35  0.43
+   2000   100      0.447        0.327       0.120    | 0.30  0.30  0.26  0.30  0.28  0.36
+   5000    40      0.398        0.224       0.174    | 0.18  0.21  0.31  0.19  0.27  0.24
+
+2. Laag p = priemen q in [x/p, (x+H)/p): var/gem van laag p tegen var/gem van de priemen in vensters van lengte H/p op hetzelfde q-gebied
+   H    p   var/gem laag   var/gem priemen(H/p)   Goldston–Montgomery 1 − ln(H/p)/ln(X/p)
+    100   3      0.548          0.546              0.684
+    100   5      0.584          0.584              0.717
+    100   7      0.589          0.614              0.741
+    100  11      0.644          0.620              0.775
+    100  13      0.668          0.727              0.788
+   1000   3      0.292          0.311              0.477
+   1000   5      0.363          0.363              0.500
+   1000   7      0.344          0.376              0.516
+   1000  11      0.372          0.323              0.540
+   1000  13      0.354          0.350              0.550
+   5000   3      0.176          0.197              0.332
+   5000   5      0.213          0.213              0.348
+   5000   7      0.306          0.338              0.360
+   5000  11      0.192          0.226              0.376
+   5000  13      0.267          0.252              0.383
+
+3. Correlatiematrix van de laagtellingen bij H = 1000 (200 vensters); verwachting bij onafhankelijkheid 0, bij 'één plek kan maar één laag zijn' ≈ −√(μ_i μ_j)/H
+             3      5      7     11     13     17     19     23     29     31   rest
+     3   1.000 -0.073  0.106  0.031  0.009 -0.029  0.058  0.054 -0.004  0.078  0.134
+     5  -0.073  1.000  0.040  0.025 -0.105  0.075  0.107 -0.043  0.039 -0.007  0.023
+     7   0.106  0.040  1.000 -0.073 -0.147 -0.025 -0.055  0.018  0.027  0.011  0.096
+    11   0.031  0.025 -0.073  1.000  0.046  0.091  0.033  0.064 -0.066 -0.115  0.010
+    13   0.009 -0.105 -0.147  0.046  1.000  0.089  0.098  0.035  0.161  0.047  0.164
+    17  -0.029  0.075 -0.025  0.091  0.089  1.000  0.136 -0.036  0.018  0.031  0.093
+    19   0.058  0.107 -0.055  0.033  0.098  0.136  1.000 -0.028 -0.052  0.042  0.001
+    23   0.054 -0.043  0.018  0.064  0.035 -0.036 -0.028  1.000 -0.015  0.038  0.008
+    29  -0.004  0.039  0.027 -0.066  0.161  0.018 -0.052 -0.015  1.000 -0.000 -0.111
+    31   0.078 -0.007  0.011 -0.115  0.047  0.031  0.042  0.038 -0.000  1.000  0.128
+  rest   0.134  0.023  0.096  0.010  0.164  0.093  0.001  0.008 -0.111  0.128  1.000
+  gemiddelden per laag: 3: 30.1, 5: 19.0, 7: 14.0, 11: 9.3, 13: 8.0, 17: 6.3, 19: 5.7, 23: 4.8, 29: 3.9, 31: 3.7, rest: 67.7
+  uitsluitingsmodel −√(μ3 μ5)/H·… : verwachte corr(3,5) ≈ -0.024 (multinomiaal), gemeten -0.073
+
+4. Verklaring: laag 3 leeft op de oneven 3-vouden (H/6 per venster), alle andere lagen op de overige oneven getallen (H/3 per venster): de posities zijn disjunct en vast,
+   dus kruiscovarianties zijn alleen via de priemverdeling zelf; de sub-Poisson-ratio van elke laag is de priem-variantieratio op lengte H/p (Goldston–Montgomery, bekend).
+
+rekentijd 0.8 s

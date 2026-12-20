@@ -1,0 +1,1284 @@
+agent_bases.py -- 2026-12-06 07:30
+training: 396 oneven semipriemen n<=2000; hold-out: 30 willekeurige semipriemen 5000<=n<=40000
+hold-out: [5141, 5671, 6467, 7981, 8881, 9073, 10411, 10757, 11513, 12361, 13943, 15611, 16171, 16277, 17201, 17287, 17821, 18659, 19199, 20381, 26063, 27229, 27331, 30523, 30629, 31621, 31921, 33389, 34417, 37733]
+feature-tabel berekend in 28s
+1080 features, 988 verschillende waardenvectoren
+
+== Verklaring van elke feature in de basis {1, n, isqrt(n), p, q, p^2, q^2, [p|q-1], d/sigma/C/T van n-1, n+1, 2n-1, 2n+1} ==
+   (C(m) = som_{b>=2} v_b(m), T(m) = som_{b>=2} (b-1) v_b(m); voor kwadraatvrij m: C = d(m)-1, T = sigma(m)-d(m))
+
+-- 51 waardenvectoren liggen in de kern-basis {1,n,isqrt,p,q,p^2,q^2} --
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=1, alles]
+      = -n - p - q <== bevat p/q-informatie
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=b, alles]
+      = -1 + n - 2*n^2 + p + q - 3*p^2 - 3*q^2 <== bevat p/q-informatie
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=1, alles]
+      = -4*n + 3*n^2 - 4*p - 4*q + 3*p^2 + 3*q^2 <== bevat p/q-informatie
+  F(2n)-2F(n)[trailing_zeros, w=b, alles] = F(2n)-2F(n)[eindigt_op_nul, w=b, alles]
+      = 2 + n + p + q <== bevat p/q-informatie
+  F(2n)-2F(n)[trailing_zeros, w=b2, alles] = F(2n)-2F(n)[eindigt_op_nul, w=b2, alles]
+      = 4 + 3*n^2 + 3*p^2 + 3*q^2 <== bevat p/q-informatie
+  F(n)-F(n-1)[aantal_cijfers, w=1, klein] = F(n)-F(n-1)[aantal_cijfers, w=b, klein] = F(n)-F(n-1)[aantal_cijfers, w=b2, klein] (+6)
+      = 0
+  F(n)-F(n-1)[aantal_cijfers, w=b, groot] = F(n)-F(n-1)[aantal_cijfers, w=b, alles]
+      = 2*n
+  F(n)-F(n-1)[aantal_cijfers, w=b2, groot] = F(n)-F(n-1)[aantal_cijfers, w=b2, alles]
+      = 2*n^2
+  F(n)-F(n-1)[alternerende_som, w=1, alles]
+      = -5 + n - p - q <== bevat p/q-informatie
+  F(n)-F(n-1)[alternerende_som, w=1, groot]
+      = -3 + n - isqrt(n) - q <== bevat p/q-informatie
+  F(n)-F(n-1)[alternerende_som, w=1, klein]
+      = -2 + isqrt(n) - p <== bevat p/q-informatie
+  F(n)-F(n-1)[alternerende_som, w=b, alles]
+      = -1 - 3/2*n + 1/2*n^2 - p - q - p^2 - q^2 <== bevat p/q-informatie
+  F(n)-F(n-1)[cijfersom, w=1, alles]
+      = 1 + n - p - q <== bevat p/q-informatie
+  F(n)-F(n-1)[cijfersom, w=1, groot]
+      = 1 + n - isqrt(n) - q <== bevat p/q-informatie
+  F(n)-F(n-1)[cijfersom, w=b, alles]
+      = -1 + 1/2*n + 1/2*n^2 + p + q - p^2 - q^2 <== bevat p/q-informatie
+  F(n)-F(n-1)[laatste_cijfer, w=1, alles]
+      = -2 + n - p - q <== bevat p/q-informatie
+  F(n)-F(n-1)[laatste_cijfer, w=1, groot]
+      = -1 + n - isqrt(n) - q <== bevat p/q-informatie
+  F(n)-F(n-1)[laatste_cijfer, w=1, klein]
+      = -1 + isqrt(n) - p <== bevat p/q-informatie
+  F(n)-F(n-1)[laatste_cijfer, w=b, alles]
+      = -1 - 1/2*n + 1/2*n^2 - p^2 - q^2 <== bevat p/q-informatie
+  F(n)-F(n-1)[laatste_twee, w=1, alles]
+      = -2 + 2*n
+  F(n)-F(n-1)[laatste_twee, w=1, groot]
+      = -1 + 2*n - isqrt(n)
+  F(n)-F(n-1)[laatste_twee, w=1, klein]
+      = -1 + isqrt(n)
+  F(n)-F(n-1)[laatste_twee, w=b, alles]
+      = -1 - 1/2*n + 3/2*n^2
+  F(n)-F(n-1)[positiegewogen_som, w=1, alles]
+      = 4 + n - p - q <== bevat p/q-informatie
+  F(n)-F(n-1)[positiegewogen_som, w=1, groot]
+      = 3 + n - isqrt(n) - q <== bevat p/q-informatie
+  F(n)-F(n-1)[positiegewogen_som, w=1, klein]
+      = 1 + isqrt(n) - p <== bevat p/q-informatie
+  F(n)-F(n-1)[positiegewogen_som, w=b, alles]
+      = -1 + 3/2*n + 1/2*n^2 + 2*p + 2*q - p^2 - q^2 <== bevat p/q-informatie
+  F(n)[aantal_cijfers, w=1, groot]
+      = 2*n - 2*isqrt(n)
+  F(n)[aantal_nullen, w=1, groot] = F(n)[trailing_zeros, w=1, groot] = F(n)[is_palindroom, w=1, groot] (+7)
+      = 2
+  F(n)[aantal_nullen, w=b, groot] = F(n)[trailing_zeros, w=b, groot] = F(n)[eindigt_op_nul, w=b, groot] (+3)
+      = n + q <== bevat p/q-informatie
+  F(n)[aantal_nullen, w=b2, groot] = F(n)[trailing_zeros, w=b2, groot] = F(n)[eindigt_op_nul, w=b2, groot] (+3)
+      = n^2 + q^2 <== bevat p/q-informatie
+  F(n)[aantal_verschillende, w=1, groot]
+      = -2 + 2*n - 2*isqrt(n)
+  F(n)[cijfersom_min_cijfersom_mmin1, w=1, alles]
+      = 2 - p - q <== bevat p/q-informatie
+  F(n)[cijfersom_min_cijfersom_mmin1, w=1, groot]
+      = 2 - isqrt(n) - q <== bevat p/q-informatie
+  F(n)[cijfersom_min_cijfersom_mmin1, w=1, klein] = F(n)-F(n-1)[cijfersom, w=1, klein]
+      = isqrt(n) - p <== bevat p/q-informatie
+  F(n)[cijfersom_min_cijfersom_mmin1, w=b, alles]
+      = -1 + 3/2*n - 1/2*n^2 + p + q - p^2 - q^2 <== bevat p/q-informatie
+  F(n)[is_palindroom, w=b, groot] = F(n)[is_repdigit, w=b, groot]
+      = -2 + n + q <== bevat p/q-informatie
+  F(n)[is_palindroom, w=b2, groot] = F(n)[is_repdigit, w=b2, groot]
+      = 2 - 2*n + n^2 - 2*q + q^2 <== bevat p/q-informatie
+  F(n)[kwadraat_cijfersomverschil, w=1, alles]
+      = 8 - 3*n + n^2 - 4*p - 4*q + p^2 + q^2 <== bevat p/q-informatie
+  F(n)[kwadraat_cijfersomverschil, w=1, groot]
+      = 6 - 3*n + n^2 - isqrt(n) - 4*q + q^2 <== bevat p/q-informatie
+  F(n)[kwadraat_cijfersomverschil, w=1, klein]
+      = 2 + isqrt(n) - 4*p + p^2 <== bevat p/q-informatie
+  F(n)[trailing_zeros, w=1, alles] = F(n)[eindigt_op_nul, w=1, alles] = F(n)-F(n-1)[tweede_cijfer, w=1, alles]
+      = 3
+  F(n)[trailing_zeros, w=1, klein] = F(n)[eindigt_op_nul, w=1, klein] = F(n)-F(n-1)[tweede_cijfer, w=1, klein] (+4)
+      = 1
+  F(n)[trailing_zeros, w=b, alles] = F(n)[eindigt_op_nul, w=b, alles] = F(n)-F(n-1)[tweede_cijfer, w=b, alles]
+      = n + p + q <== bevat p/q-informatie
+  F(n)[trailing_zeros, w=b, klein] = F(n)[eindigt_op_nul, w=b, klein] = F(n)-F(n-1)[tweede_cijfer, w=b, klein]
+      = p <== bevat p/q-informatie
+  F(n)[trailing_zeros, w=b2, alles] = F(n)[eindigt_op_nul, w=b2, alles] = F(n)-F(n-1)[tweede_cijfer, w=b2, alles]
+      = n^2 + p^2 + q^2 <== bevat p/q-informatie
+  F(n)[trailing_zeros, w=b2, klein] = F(n)[eindigt_op_nul, w=b2, klein] = F(n)-F(n-1)[tweede_cijfer, w=b2, klein]
+      = p^2 <== bevat p/q-informatie
+  F(n+1)-F(n)[cijfersom_m_min_1, w=1, alles]
+      = 2 + n - p - q <== bevat p/q-informatie
+  F(n+1)-F(n)[cijfersom_m_min_1, w=b, alles]
+      = -1 + 5/2*n + 1/2*n^2 + p + q - p^2 - q^2 <== bevat p/q-informatie
+  F(n+1)-F(n)[digitale_wortel, w=1, alles]
+      = -1 + n - p - q <== bevat p/q-informatie
+  F(n+1)-F(n)[digitale_wortel, w=b, alles]
+      = -2 + 3/2*n + 1/2*n^2 - p - q - p^2 - q^2 <== bevat p/q-informatie
+
+-- 18 waardenvectoren hebben buur-termen nodig (d/sigma/C/T van n-1, n+1, 2n+-1 of [p|q-1]) --
+  F(n)-F(n-1)[aantal_nullen, w=1, alles]
+      = 4 - [p|q-1] - d(n-1)
+  F(n)-F(n-1)[carries_m_plus_1, w=1, alles] = F(n+1)-F(n)[trailing_zeros, w=1, alles]
+      = -3 + C(n+1)
+  F(n)-F(n-1)[carries_m_plus_1, w=b, alles]
+      = -1 - n - p - q + C(n+1) + T(n+1)
+  F(n)-F(n-1)[cijfersom_m_min_1, w=1, alles]
+      = -3 + 2*n - T(n-1)
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=1, alles]
+      = 4 - n - p - q + T(n-1)
+  F(n)-F(n-1)[digitale_wortel, w=1, alles]
+      = -2 + 2*n - sigma(n-1)
+  F(n)-F(n-1)[eindigt_op_nul, w=1, alles]
+      = 4 - d(n-1)
+  F(n)-F(n-1)[eindigt_op_nul, w=b, alles]
+      = 1 + n + p + q - sigma(n-1)
+  F(n)-F(n-1)[trailing_zeros, w=1, alles]
+      = 3 - C(n-1)
+  F(n)-F(n-1)[trailing_zeros, w=b, alles]
+      = n + p + q - C(n-1) - T(n-1)
+  F(n)[carries_m_plus_1, w=1, alles]
+      = -1 + C(n+1)
+  F(n)[carries_m_plus_1, w=b, alles]
+      = -1 - n + C(n+1) + T(n+1)
+  F(n+1)-F(n)[cijfersom, w=1, alles]
+      = 2*n - T(n+1)
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=1, alles]
+      = -2 + n + p + q - T(n+1)
+  F(n+1)-F(n)[eindigt_op_nul, w=1, alles]
+      = -4 + d(n+1)
+  F(n+1)-F(n)[eindigt_op_nul, w=b, alles]
+      = -1 - n - p - q + sigma(n+1)
+  F(n+1)-F(n)[laatste_cijfer, w=1, alles]
+      = 1 + 2*n - sigma(n+1)
+  F(n+1)-F(n)[trailing_zeros, w=b, alles]
+      = -n - p - q + C(n+1) + T(n+1)
+
+-- 919 waardenvectoren NIET verklaard door de basis --
+  samenvatting (combinatie, statistiek) -> aantal onverklaarde features (max 9 per cel: 3 gewichten x 3 bereiken):
+    F(2n)-2F(n)    aantal_bmin1                     9
+    F(2n)-2F(n)    aantal_cijfers                   9
+    F(2n)-2F(n)    aantal_enen                      9
+    F(2n)-2F(n)    aantal_nullen                    8
+    F(2n)-2F(n)    aantal_verschillende             9
+    F(2n)-2F(n)    alternerende_som                 9
+    F(2n)-2F(n)    carries_m_plus_1                 9
+    F(2n)-2F(n)    carries_m_plus_m                 9
+    F(2n)-2F(n)    cijferproduct                    9
+    F(2n)-2F(n)    cijfersom                        9
+    F(2n)-2F(n)    cijfersom_2m                     9
+    F(2n)-2F(n)    cijfersom_m2                     9
+    F(2n)-2F(n)    cijfersom_m_min_1                9
+    F(2n)-2F(n)    cijfersom_min_cijfersom_mmin1    7
+    F(2n)-2F(n)    digitale_wortel                  9
+    F(2n)-2F(n)    eindigt_op_nul                   4
+    F(2n)-2F(n)    is_palindroom                    9
+    F(2n)-2F(n)    is_repdigit                      9
+    F(2n)-2F(n)    kwadraat_cijfersomverschil       8
+    F(2n)-2F(n)    laatste_cijfer                   9
+    F(2n)-2F(n)    laatste_twee                     9
+    F(2n)-2F(n)    leidend_cijfer                   9
+    F(2n)-2F(n)    max_cijfer                       9
+    F(2n)-2F(n)    min_cijfer                       9
+    F(2n)-2F(n)    pariteit_cijfersom               9
+    F(2n)-2F(n)    positiegewogen_som               9
+    F(2n)-2F(n)    product_nietnul                  9
+    F(2n)-2F(n)    som_kwadraten                    9
+    F(2n)-2F(n)    trailing_zeros                   4
+    F(2n)-2F(n)    tweede_cijfer                    9
+    F(n)           aantal_bmin1                     9
+    F(n)           aantal_cijfers                   8
+    F(n)           aantal_enen                      9
+    F(n)           aantal_nullen                    6
+    F(n)           aantal_verschillende             8
+    F(n)           alternerende_som                 9
+    F(n)           carries_m_plus_1                 7
+    F(n)           carries_m_plus_m                 9
+    F(n)           cijferproduct                    9
+    F(n)           cijfersom                        9
+    F(n)           cijfersom_2m                     9
+    F(n)           cijfersom_m2                     9
+    F(n)           cijfersom_m_min_1                9
+    F(n)           cijfersom_min_cijfersom_mmin1    5
+    F(n)           digitale_wortel                  9
+    F(n)           is_palindroom                    6
+    F(n)           is_repdigit                      6
+    F(n)           kwadraat_cijfersomverschil       6
+    F(n)           laatste_cijfer                   9
+    F(n)           laatste_twee                     9
+    F(n)           leidend_cijfer                   9
+    F(n)           max_cijfer                       9
+    F(n)           min_cijfer                       9
+    F(n)           pariteit_cijfersom               9
+    F(n)           positiegewogen_som               9
+    F(n)           product_nietnul                  9
+    F(n)           som_kwadraten                    9
+    F(n)           tweede_cijfer                    9
+    F(n)-F(n-1)    aantal_bmin1                     9
+    F(n)-F(n-1)    aantal_enen                      9
+    F(n)-F(n-1)    aantal_nullen                    8
+    F(n)-F(n-1)    aantal_verschillende             9
+    F(n)-F(n-1)    alternerende_som                 5
+    F(n)-F(n-1)    carries_m_plus_1                 7
+    F(n)-F(n-1)    carries_m_plus_m                 9
+    F(n)-F(n-1)    cijferproduct                    9
+    F(n)-F(n-1)    cijfersom                        5
+    F(n)-F(n-1)    cijfersom_2m                     9
+    F(n)-F(n-1)    cijfersom_m2                     9
+    F(n)-F(n-1)    cijfersom_m_min_1                8
+    F(n)-F(n-1)    cijfersom_min_cijfersom_mmin1    8
+    F(n)-F(n-1)    digitale_wortel                  8
+    F(n)-F(n-1)    eindigt_op_nul                   7
+    F(n)-F(n-1)    is_palindroom                    9
+    F(n)-F(n-1)    is_repdigit                      9
+    F(n)-F(n-1)    kwadraat_cijfersomverschil       9
+    F(n)-F(n-1)    laatste_cijfer                   5
+    F(n)-F(n-1)    laatste_twee                     5
+    F(n)-F(n-1)    max_cijfer                       9
+    F(n)-F(n-1)    min_cijfer                       9
+    F(n)-F(n-1)    pariteit_cijfersom               9
+    F(n)-F(n-1)    positiegewogen_som               5
+    F(n)-F(n-1)    product_nietnul                  9
+    F(n)-F(n-1)    som_kwadraten                    9
+    F(n)-F(n-1)    trailing_zeros                   7
+    F(n+1)-F(n)    aantal_bmin1                     9
+    F(n+1)-F(n)    aantal_cijfers                   9
+    F(n+1)-F(n)    aantal_enen                      9
+    F(n+1)-F(n)    aantal_nullen                    9
+    F(n+1)-F(n)    aantal_verschillende             9
+    F(n+1)-F(n)    alternerende_som                 9
+    F(n+1)-F(n)    carries_m_plus_1                 9
+    F(n+1)-F(n)    carries_m_plus_m                 9
+    F(n+1)-F(n)    cijferproduct                    9
+    F(n+1)-F(n)    cijfersom                        8
+    F(n+1)-F(n)    cijfersom_2m                     9
+    F(n+1)-F(n)    cijfersom_m2                     9
+    F(n+1)-F(n)    cijfersom_m_min_1                7
+    F(n+1)-F(n)    cijfersom_min_cijfersom_mmin1    8
+    F(n+1)-F(n)    digitale_wortel                  7
+    F(n+1)-F(n)    eindigt_op_nul                   7
+    F(n+1)-F(n)    is_palindroom                    9
+    F(n+1)-F(n)    is_repdigit                      9
+    F(n+1)-F(n)    kwadraat_cijfersomverschil       9
+    F(n+1)-F(n)    laatste_cijfer                   8
+    F(n+1)-F(n)    laatste_twee                     9
+    F(n+1)-F(n)    leidend_cijfer                   9
+    F(n+1)-F(n)    max_cijfer                       9
+    F(n+1)-F(n)    min_cijfer                       9
+    F(n+1)-F(n)    pariteit_cijfersom               9
+    F(n+1)-F(n)    positiegewogen_som               9
+    F(n+1)-F(n)    product_nietnul                  9
+    F(n+1)-F(n)    som_kwadraten                    9
+    F(n+1)-F(n)    trailing_zeros                   7
+    F(n+1)-F(n)    tweede_cijfer                    9
+  volledige lijst:
+  F(2n)-2F(n)[aantal_bmin1, w=1, alles]
+  F(2n)-2F(n)[aantal_bmin1, w=1, groot]
+  F(2n)-2F(n)[aantal_bmin1, w=1, klein]
+  F(2n)-2F(n)[aantal_bmin1, w=b, alles]
+  F(2n)-2F(n)[aantal_bmin1, w=b, groot]
+  F(2n)-2F(n)[aantal_bmin1, w=b, klein]
+  F(2n)-2F(n)[aantal_bmin1, w=b2, alles]
+  F(2n)-2F(n)[aantal_bmin1, w=b2, groot]
+  F(2n)-2F(n)[aantal_bmin1, w=b2, klein]
+  F(2n)-2F(n)[aantal_cijfers, w=1, alles]
+  F(2n)-2F(n)[aantal_cijfers, w=1, groot]
+  F(2n)-2F(n)[aantal_cijfers, w=1, klein]
+  F(2n)-2F(n)[aantal_cijfers, w=b, alles]
+  F(2n)-2F(n)[aantal_cijfers, w=b, groot]
+  F(2n)-2F(n)[aantal_cijfers, w=b, klein]
+  F(2n)-2F(n)[aantal_cijfers, w=b2, alles]
+  F(2n)-2F(n)[aantal_cijfers, w=b2, groot]
+  F(2n)-2F(n)[aantal_cijfers, w=b2, klein]
+  F(2n)-2F(n)[aantal_enen, w=1, alles]
+  F(2n)-2F(n)[aantal_enen, w=1, groot]
+  F(2n)-2F(n)[aantal_enen, w=1, klein]
+  F(2n)-2F(n)[aantal_enen, w=b, alles]
+  F(2n)-2F(n)[aantal_enen, w=b, groot]
+  F(2n)-2F(n)[aantal_enen, w=b, klein]
+  F(2n)-2F(n)[aantal_enen, w=b2, alles]
+  F(2n)-2F(n)[aantal_enen, w=b2, groot]
+  F(2n)-2F(n)[aantal_enen, w=b2, klein]
+  F(2n)-2F(n)[aantal_nullen, w=1, klein] = F(2n)-2F(n)[aantal_nullen, w=1, alles]
+  F(2n)-2F(n)[aantal_nullen, w=b, alles]
+  F(2n)-2F(n)[aantal_nullen, w=b, groot] = F(2n)-2F(n)[trailing_zeros, w=b, groot] = F(2n)-2F(n)[eindigt_op_nul, w=b, groot]
+  F(2n)-2F(n)[aantal_nullen, w=b, klein]
+  F(2n)-2F(n)[aantal_nullen, w=b2, alles]
+  F(2n)-2F(n)[aantal_nullen, w=b2, groot] = F(2n)-2F(n)[trailing_zeros, w=b2, groot] = F(2n)-2F(n)[eindigt_op_nul, w=b2, groot]
+  F(2n)-2F(n)[aantal_nullen, w=b2, klein]
+  F(2n)-2F(n)[aantal_verschillende, w=1, alles]
+  F(2n)-2F(n)[aantal_verschillende, w=1, groot]
+  F(2n)-2F(n)[aantal_verschillende, w=1, klein]
+  F(2n)-2F(n)[aantal_verschillende, w=b, alles]
+  F(2n)-2F(n)[aantal_verschillende, w=b, groot]
+  F(2n)-2F(n)[aantal_verschillende, w=b, klein]
+  F(2n)-2F(n)[aantal_verschillende, w=b2, alles]
+  F(2n)-2F(n)[aantal_verschillende, w=b2, groot]
+  F(2n)-2F(n)[aantal_verschillende, w=b2, klein]
+  F(2n)-2F(n)[alternerende_som, w=1, alles]
+  F(2n)-2F(n)[alternerende_som, w=1, groot]
+  F(2n)-2F(n)[alternerende_som, w=1, klein]
+  F(2n)-2F(n)[alternerende_som, w=b, alles]
+  F(2n)-2F(n)[alternerende_som, w=b, groot]
+  F(2n)-2F(n)[alternerende_som, w=b, klein]
+  F(2n)-2F(n)[alternerende_som, w=b2, alles]
+  F(2n)-2F(n)[alternerende_som, w=b2, groot]
+  F(2n)-2F(n)[alternerende_som, w=b2, klein]
+  F(2n)-2F(n)[carries_m_plus_1, w=1, alles]
+  F(2n)-2F(n)[carries_m_plus_1, w=1, groot]
+  F(2n)-2F(n)[carries_m_plus_1, w=1, klein]
+  F(2n)-2F(n)[carries_m_plus_1, w=b, alles]
+  F(2n)-2F(n)[carries_m_plus_1, w=b, groot]
+  F(2n)-2F(n)[carries_m_plus_1, w=b, klein]
+  F(2n)-2F(n)[carries_m_plus_1, w=b2, alles]
+  F(2n)-2F(n)[carries_m_plus_1, w=b2, groot]
+  F(2n)-2F(n)[carries_m_plus_1, w=b2, klein]
+  F(2n)-2F(n)[carries_m_plus_m, w=1, alles]
+  F(2n)-2F(n)[carries_m_plus_m, w=1, groot]
+  F(2n)-2F(n)[carries_m_plus_m, w=1, klein]
+  F(2n)-2F(n)[carries_m_plus_m, w=b, alles]
+  F(2n)-2F(n)[carries_m_plus_m, w=b, groot]
+  F(2n)-2F(n)[carries_m_plus_m, w=b, klein]
+  F(2n)-2F(n)[carries_m_plus_m, w=b2, alles]
+  F(2n)-2F(n)[carries_m_plus_m, w=b2, groot]
+  F(2n)-2F(n)[carries_m_plus_m, w=b2, klein]
+  F(2n)-2F(n)[cijferproduct, w=1, alles]
+  F(2n)-2F(n)[cijferproduct, w=1, groot]
+  F(2n)-2F(n)[cijferproduct, w=1, klein]
+  F(2n)-2F(n)[cijferproduct, w=b, alles]
+  F(2n)-2F(n)[cijferproduct, w=b, groot]
+  F(2n)-2F(n)[cijferproduct, w=b, klein]
+  F(2n)-2F(n)[cijferproduct, w=b2, alles]
+  F(2n)-2F(n)[cijferproduct, w=b2, groot]
+  F(2n)-2F(n)[cijferproduct, w=b2, klein]
+  F(2n)-2F(n)[cijfersom, w=1, alles]
+  F(2n)-2F(n)[cijfersom, w=1, groot]
+  F(2n)-2F(n)[cijfersom, w=1, klein]
+  F(2n)-2F(n)[cijfersom, w=b, alles]
+  F(2n)-2F(n)[cijfersom, w=b, groot]
+  F(2n)-2F(n)[cijfersom, w=b, klein]
+  F(2n)-2F(n)[cijfersom, w=b2, alles]
+  F(2n)-2F(n)[cijfersom, w=b2, groot]
+  F(2n)-2F(n)[cijfersom, w=b2, klein]
+  F(2n)-2F(n)[cijfersom_2m, w=1, alles]
+  F(2n)-2F(n)[cijfersom_2m, w=1, groot]
+  F(2n)-2F(n)[cijfersom_2m, w=1, klein]
+  F(2n)-2F(n)[cijfersom_2m, w=b, alles]
+  F(2n)-2F(n)[cijfersom_2m, w=b, groot]
+  F(2n)-2F(n)[cijfersom_2m, w=b, klein]
+  F(2n)-2F(n)[cijfersom_2m, w=b2, alles]
+  F(2n)-2F(n)[cijfersom_2m, w=b2, groot]
+  F(2n)-2F(n)[cijfersom_2m, w=b2, klein]
+  F(2n)-2F(n)[cijfersom_m2, w=1, alles]
+  F(2n)-2F(n)[cijfersom_m2, w=1, groot]
+  F(2n)-2F(n)[cijfersom_m2, w=1, klein]
+  F(2n)-2F(n)[cijfersom_m2, w=b, alles]
+  F(2n)-2F(n)[cijfersom_m2, w=b, groot]
+  F(2n)-2F(n)[cijfersom_m2, w=b, klein]
+  F(2n)-2F(n)[cijfersom_m2, w=b2, alles]
+  F(2n)-2F(n)[cijfersom_m2, w=b2, groot]
+  F(2n)-2F(n)[cijfersom_m2, w=b2, klein]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=1, alles]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=1, groot]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=1, klein]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=b, alles]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=b, groot]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=b, klein]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=b2, alles]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=b2, groot]
+  F(2n)-2F(n)[cijfersom_m_min_1, w=b2, klein]
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=1, groot]
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=1, klein]
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=b, groot]
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=b, klein]
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=b2, alles]
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=b2, groot]
+  F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=b2, klein]
+  F(2n)-2F(n)[digitale_wortel, w=1, alles]
+  F(2n)-2F(n)[digitale_wortel, w=1, groot]
+  F(2n)-2F(n)[digitale_wortel, w=1, klein]
+  F(2n)-2F(n)[digitale_wortel, w=b, alles]
+  F(2n)-2F(n)[digitale_wortel, w=b, groot]
+  F(2n)-2F(n)[digitale_wortel, w=b, klein]
+  F(2n)-2F(n)[digitale_wortel, w=b2, alles]
+  F(2n)-2F(n)[digitale_wortel, w=b2, groot]
+  F(2n)-2F(n)[digitale_wortel, w=b2, klein]
+  F(2n)-2F(n)[is_palindroom, w=1, alles]
+  F(2n)-2F(n)[is_palindroom, w=1, groot] = F(2n)-2F(n)[is_repdigit, w=1, groot]
+  F(2n)-2F(n)[is_palindroom, w=1, klein]
+  F(2n)-2F(n)[is_palindroom, w=b, alles]
+  F(2n)-2F(n)[is_palindroom, w=b, groot] = F(2n)-2F(n)[is_repdigit, w=b, groot]
+  F(2n)-2F(n)[is_palindroom, w=b, klein]
+  F(2n)-2F(n)[is_palindroom, w=b2, alles]
+  F(2n)-2F(n)[is_palindroom, w=b2, groot] = F(2n)-2F(n)[is_repdigit, w=b2, groot]
+  F(2n)-2F(n)[is_palindroom, w=b2, klein]
+  F(2n)-2F(n)[is_repdigit, w=1, alles]
+  F(2n)-2F(n)[is_repdigit, w=1, klein]
+  F(2n)-2F(n)[is_repdigit, w=b, alles]
+  F(2n)-2F(n)[is_repdigit, w=b, klein]
+  F(2n)-2F(n)[is_repdigit, w=b2, alles]
+  F(2n)-2F(n)[is_repdigit, w=b2, klein]
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=1, groot]
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=1, klein]
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=b, alles]
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=b, groot]
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=b, klein]
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=b2, alles]
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=b2, groot]
+  F(2n)-2F(n)[kwadraat_cijfersomverschil, w=b2, klein]
+  F(2n)-2F(n)[laatste_cijfer, w=1, alles]
+  F(2n)-2F(n)[laatste_cijfer, w=1, groot]
+  F(2n)-2F(n)[laatste_cijfer, w=1, klein]
+  F(2n)-2F(n)[laatste_cijfer, w=b, alles]
+  F(2n)-2F(n)[laatste_cijfer, w=b, groot]
+  F(2n)-2F(n)[laatste_cijfer, w=b, klein]
+  F(2n)-2F(n)[laatste_cijfer, w=b2, alles]
+  F(2n)-2F(n)[laatste_cijfer, w=b2, groot]
+  F(2n)-2F(n)[laatste_cijfer, w=b2, klein]
+  F(2n)-2F(n)[laatste_twee, w=1, alles]
+  F(2n)-2F(n)[laatste_twee, w=1, groot]
+  F(2n)-2F(n)[laatste_twee, w=1, klein]
+  F(2n)-2F(n)[laatste_twee, w=b, alles]
+  F(2n)-2F(n)[laatste_twee, w=b, groot]
+  F(2n)-2F(n)[laatste_twee, w=b, klein]
+  F(2n)-2F(n)[laatste_twee, w=b2, alles]
+  F(2n)-2F(n)[laatste_twee, w=b2, groot]
+  F(2n)-2F(n)[laatste_twee, w=b2, klein]
+  F(2n)-2F(n)[leidend_cijfer, w=1, alles]
+  F(2n)-2F(n)[leidend_cijfer, w=1, groot] = F(2n)-2F(n)[tweede_cijfer, w=1, groot]
+  F(2n)-2F(n)[leidend_cijfer, w=1, klein]
+  F(2n)-2F(n)[leidend_cijfer, w=b, alles]
+  F(2n)-2F(n)[leidend_cijfer, w=b, groot] = F(2n)-2F(n)[tweede_cijfer, w=b, groot]
+  F(2n)-2F(n)[leidend_cijfer, w=b, klein]
+  F(2n)-2F(n)[leidend_cijfer, w=b2, alles]
+  F(2n)-2F(n)[leidend_cijfer, w=b2, groot] = F(2n)-2F(n)[tweede_cijfer, w=b2, groot]
+  F(2n)-2F(n)[leidend_cijfer, w=b2, klein]
+  F(2n)-2F(n)[max_cijfer, w=1, alles]
+  F(2n)-2F(n)[max_cijfer, w=1, groot]
+  F(2n)-2F(n)[max_cijfer, w=1, klein]
+  F(2n)-2F(n)[max_cijfer, w=b, alles]
+  F(2n)-2F(n)[max_cijfer, w=b, groot]
+  F(2n)-2F(n)[max_cijfer, w=b, klein]
+  F(2n)-2F(n)[max_cijfer, w=b2, alles]
+  F(2n)-2F(n)[max_cijfer, w=b2, groot]
+  F(2n)-2F(n)[max_cijfer, w=b2, klein]
+  F(2n)-2F(n)[min_cijfer, w=1, alles]
+  F(2n)-2F(n)[min_cijfer, w=1, groot]
+  F(2n)-2F(n)[min_cijfer, w=1, klein]
+  F(2n)-2F(n)[min_cijfer, w=b, alles]
+  F(2n)-2F(n)[min_cijfer, w=b, groot]
+  F(2n)-2F(n)[min_cijfer, w=b, klein]
+  F(2n)-2F(n)[min_cijfer, w=b2, alles]
+  F(2n)-2F(n)[min_cijfer, w=b2, groot]
+  F(2n)-2F(n)[min_cijfer, w=b2, klein]
+  F(2n)-2F(n)[pariteit_cijfersom, w=1, alles]
+  F(2n)-2F(n)[pariteit_cijfersom, w=1, groot]
+  F(2n)-2F(n)[pariteit_cijfersom, w=1, klein]
+  F(2n)-2F(n)[pariteit_cijfersom, w=b, alles]
+  F(2n)-2F(n)[pariteit_cijfersom, w=b, groot]
+  F(2n)-2F(n)[pariteit_cijfersom, w=b, klein]
+  F(2n)-2F(n)[pariteit_cijfersom, w=b2, alles]
+  F(2n)-2F(n)[pariteit_cijfersom, w=b2, groot]
+  F(2n)-2F(n)[pariteit_cijfersom, w=b2, klein]
+  F(2n)-2F(n)[positiegewogen_som, w=1, alles]
+  F(2n)-2F(n)[positiegewogen_som, w=1, groot]
+  F(2n)-2F(n)[positiegewogen_som, w=1, klein]
+  F(2n)-2F(n)[positiegewogen_som, w=b, alles]
+  F(2n)-2F(n)[positiegewogen_som, w=b, groot]
+  F(2n)-2F(n)[positiegewogen_som, w=b, klein]
+  F(2n)-2F(n)[positiegewogen_som, w=b2, alles]
+  F(2n)-2F(n)[positiegewogen_som, w=b2, groot]
+  F(2n)-2F(n)[positiegewogen_som, w=b2, klein]
+  F(2n)-2F(n)[product_nietnul, w=1, alles]
+  F(2n)-2F(n)[product_nietnul, w=1, groot]
+  F(2n)-2F(n)[product_nietnul, w=1, klein]
+  F(2n)-2F(n)[product_nietnul, w=b, alles]
+  F(2n)-2F(n)[product_nietnul, w=b, groot]
+  F(2n)-2F(n)[product_nietnul, w=b, klein]
+  F(2n)-2F(n)[product_nietnul, w=b2, alles]
+  F(2n)-2F(n)[product_nietnul, w=b2, groot]
+  F(2n)-2F(n)[product_nietnul, w=b2, klein]
+  F(2n)-2F(n)[som_kwadraten, w=1, alles]
+  F(2n)-2F(n)[som_kwadraten, w=1, groot]
+  F(2n)-2F(n)[som_kwadraten, w=1, klein]
+  F(2n)-2F(n)[som_kwadraten, w=b, alles]
+  F(2n)-2F(n)[som_kwadraten, w=b, groot]
+  F(2n)-2F(n)[som_kwadraten, w=b, klein]
+  F(2n)-2F(n)[som_kwadraten, w=b2, alles]
+  F(2n)-2F(n)[som_kwadraten, w=b2, groot]
+  F(2n)-2F(n)[som_kwadraten, w=b2, klein]
+  F(2n)-2F(n)[trailing_zeros, w=b, klein] = F(2n)-2F(n)[eindigt_op_nul, w=b, klein]
+  F(2n)-2F(n)[trailing_zeros, w=b2, klein] = F(2n)-2F(n)[eindigt_op_nul, w=b2, klein]
+  F(2n)-2F(n)[tweede_cijfer, w=1, alles]
+  F(2n)-2F(n)[tweede_cijfer, w=1, klein]
+  F(2n)-2F(n)[tweede_cijfer, w=b, alles]
+  F(2n)-2F(n)[tweede_cijfer, w=b, klein]
+  F(2n)-2F(n)[tweede_cijfer, w=b2, alles]
+  F(2n)-2F(n)[tweede_cijfer, w=b2, klein]
+  F(n)-F(n-1)[aantal_bmin1, w=1, alles]
+  F(n)-F(n-1)[aantal_bmin1, w=1, groot] = F(n+1)-F(n)[eindigt_op_nul, w=1, klein]
+  F(n)-F(n-1)[aantal_bmin1, w=1, klein]
+  F(n)-F(n-1)[aantal_bmin1, w=b, alles]
+  F(n)-F(n-1)[aantal_bmin1, w=b, groot]
+  F(n)-F(n-1)[aantal_bmin1, w=b, klein]
+  F(n)-F(n-1)[aantal_bmin1, w=b2, alles]
+  F(n)-F(n-1)[aantal_bmin1, w=b2, groot]
+  F(n)-F(n-1)[aantal_bmin1, w=b2, klein]
+  F(n)-F(n-1)[aantal_enen, w=1, alles]
+  F(n)-F(n-1)[aantal_enen, w=1, groot]
+  F(n)-F(n-1)[aantal_enen, w=1, klein]
+  F(n)-F(n-1)[aantal_enen, w=b, alles]
+  F(n)-F(n-1)[aantal_enen, w=b, groot]
+  F(n)-F(n-1)[aantal_enen, w=b, klein]
+  F(n)-F(n-1)[aantal_enen, w=b2, alles]
+  F(n)-F(n-1)[aantal_enen, w=b2, groot]
+  F(n)-F(n-1)[aantal_enen, w=b2, klein]
+  F(n)-F(n-1)[aantal_nullen, w=1, groot] = F(n)-F(n-1)[trailing_zeros, w=1, groot] = F(n)-F(n-1)[eindigt_op_nul, w=1, groot] = F(n+1)-F(n)[aantal_enen, w=1, groot]
+  F(n)-F(n-1)[aantal_nullen, w=1, klein]
+  F(n)-F(n-1)[aantal_nullen, w=b, alles]
+  F(n)-F(n-1)[aantal_nullen, w=b, groot] = F(n)-F(n-1)[trailing_zeros, w=b, groot] = F(n)-F(n-1)[eindigt_op_nul, w=b, groot]
+  F(n)-F(n-1)[aantal_nullen, w=b, klein]
+  F(n)-F(n-1)[aantal_nullen, w=b2, alles]
+  F(n)-F(n-1)[aantal_nullen, w=b2, groot] = F(n)-F(n-1)[trailing_zeros, w=b2, groot] = F(n)-F(n-1)[eindigt_op_nul, w=b2, groot]
+  F(n)-F(n-1)[aantal_nullen, w=b2, klein]
+  F(n)-F(n-1)[aantal_verschillende, w=1, alles]
+  F(n)-F(n-1)[aantal_verschillende, w=1, groot]
+  F(n)-F(n-1)[aantal_verschillende, w=1, klein]
+  F(n)-F(n-1)[aantal_verschillende, w=b, alles]
+  F(n)-F(n-1)[aantal_verschillende, w=b, groot]
+  F(n)-F(n-1)[aantal_verschillende, w=b, klein]
+  F(n)-F(n-1)[aantal_verschillende, w=b2, alles]
+  F(n)-F(n-1)[aantal_verschillende, w=b2, groot]
+  F(n)-F(n-1)[aantal_verschillende, w=b2, klein]
+  F(n)-F(n-1)[alternerende_som, w=b, groot]
+  F(n)-F(n-1)[alternerende_som, w=b, klein]
+  F(n)-F(n-1)[alternerende_som, w=b2, alles]
+  F(n)-F(n-1)[alternerende_som, w=b2, groot]
+  F(n)-F(n-1)[alternerende_som, w=b2, klein]
+  F(n)-F(n-1)[carries_m_plus_1, w=1, groot]
+  F(n)-F(n-1)[carries_m_plus_1, w=1, klein]
+  F(n)-F(n-1)[carries_m_plus_1, w=b, groot]
+  F(n)-F(n-1)[carries_m_plus_1, w=b, klein]
+  F(n)-F(n-1)[carries_m_plus_1, w=b2, alles]
+  F(n)-F(n-1)[carries_m_plus_1, w=b2, groot]
+  F(n)-F(n-1)[carries_m_plus_1, w=b2, klein]
+  F(n)-F(n-1)[carries_m_plus_m, w=1, alles]
+  F(n)-F(n-1)[carries_m_plus_m, w=1, groot]
+  F(n)-F(n-1)[carries_m_plus_m, w=1, klein]
+  F(n)-F(n-1)[carries_m_plus_m, w=b, alles]
+  F(n)-F(n-1)[carries_m_plus_m, w=b, groot]
+  F(n)-F(n-1)[carries_m_plus_m, w=b, klein]
+  F(n)-F(n-1)[carries_m_plus_m, w=b2, alles]
+  F(n)-F(n-1)[carries_m_plus_m, w=b2, groot]
+  F(n)-F(n-1)[carries_m_plus_m, w=b2, klein]
+  F(n)-F(n-1)[cijferproduct, w=1, alles]
+  F(n)-F(n-1)[cijferproduct, w=1, groot]
+  F(n)-F(n-1)[cijferproduct, w=1, klein]
+  F(n)-F(n-1)[cijferproduct, w=b, alles]
+  F(n)-F(n-1)[cijferproduct, w=b, groot]
+  F(n)-F(n-1)[cijferproduct, w=b, klein]
+  F(n)-F(n-1)[cijferproduct, w=b2, alles]
+  F(n)-F(n-1)[cijferproduct, w=b2, groot]
+  F(n)-F(n-1)[cijferproduct, w=b2, klein]
+  F(n)-F(n-1)[cijfersom, w=b, groot]
+  F(n)-F(n-1)[cijfersom, w=b2, alles]
+  F(n)-F(n-1)[cijfersom, w=b2, groot]
+  F(n)-F(n-1)[cijfersom_2m, w=1, alles]
+  F(n)-F(n-1)[cijfersom_2m, w=1, groot]
+  F(n)-F(n-1)[cijfersom_2m, w=1, klein]
+  F(n)-F(n-1)[cijfersom_2m, w=b, alles]
+  F(n)-F(n-1)[cijfersom_2m, w=b, groot]
+  F(n)-F(n-1)[cijfersom_2m, w=b, klein]
+  F(n)-F(n-1)[cijfersom_2m, w=b2, alles]
+  F(n)-F(n-1)[cijfersom_2m, w=b2, groot]
+  F(n)-F(n-1)[cijfersom_2m, w=b2, klein]
+  F(n)-F(n-1)[cijfersom_m2, w=1, alles]
+  F(n)-F(n-1)[cijfersom_m2, w=1, groot]
+  F(n)-F(n-1)[cijfersom_m2, w=1, klein]
+  F(n)-F(n-1)[cijfersom_m2, w=b, alles]
+  F(n)-F(n-1)[cijfersom_m2, w=b, groot]
+  F(n)-F(n-1)[cijfersom_m2, w=b, klein]
+  F(n)-F(n-1)[cijfersom_m2, w=b2, alles]
+  F(n)-F(n-1)[cijfersom_m2, w=b2, groot]
+  F(n)-F(n-1)[cijfersom_m2, w=b2, klein]
+  F(n)-F(n-1)[cijfersom_m_min_1, w=1, groot]
+  F(n)-F(n-1)[cijfersom_m_min_1, w=1, klein]
+  F(n)-F(n-1)[cijfersom_m_min_1, w=b, alles]
+  F(n)-F(n-1)[cijfersom_m_min_1, w=b, groot]
+  F(n)-F(n-1)[cijfersom_m_min_1, w=b, klein]
+  F(n)-F(n-1)[cijfersom_m_min_1, w=b2, alles]
+  F(n)-F(n-1)[cijfersom_m_min_1, w=b2, groot]
+  F(n)-F(n-1)[cijfersom_m_min_1, w=b2, klein]
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=1, groot]
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=1, klein]
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=b, alles]
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=b, groot]
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=b, klein]
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=b2, alles]
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=b2, groot]
+  F(n)-F(n-1)[cijfersom_min_cijfersom_mmin1, w=b2, klein]
+  F(n)-F(n-1)[digitale_wortel, w=1, groot]
+  F(n)-F(n-1)[digitale_wortel, w=1, klein]
+  F(n)-F(n-1)[digitale_wortel, w=b, alles]
+  F(n)-F(n-1)[digitale_wortel, w=b, groot]
+  F(n)-F(n-1)[digitale_wortel, w=b, klein]
+  F(n)-F(n-1)[digitale_wortel, w=b2, alles]
+  F(n)-F(n-1)[digitale_wortel, w=b2, groot]
+  F(n)-F(n-1)[digitale_wortel, w=b2, klein]
+  F(n)-F(n-1)[eindigt_op_nul, w=1, klein]
+  F(n)-F(n-1)[eindigt_op_nul, w=b, klein]
+  F(n)-F(n-1)[eindigt_op_nul, w=b2, alles]
+  F(n)-F(n-1)[eindigt_op_nul, w=b2, klein]
+  F(n)-F(n-1)[is_palindroom, w=1, alles]
+  F(n)-F(n-1)[is_palindroom, w=1, groot] = F(n)-F(n-1)[is_repdigit, w=1, groot]
+  F(n)-F(n-1)[is_palindroom, w=1, klein]
+  F(n)-F(n-1)[is_palindroom, w=b, alles]
+  F(n)-F(n-1)[is_palindroom, w=b, groot] = F(n)-F(n-1)[is_repdigit, w=b, groot]
+  F(n)-F(n-1)[is_palindroom, w=b, klein]
+  F(n)-F(n-1)[is_palindroom, w=b2, alles]
+  F(n)-F(n-1)[is_palindroom, w=b2, groot] = F(n)-F(n-1)[is_repdigit, w=b2, groot]
+  F(n)-F(n-1)[is_palindroom, w=b2, klein]
+  F(n)-F(n-1)[is_repdigit, w=1, alles]
+  F(n)-F(n-1)[is_repdigit, w=1, klein]
+  F(n)-F(n-1)[is_repdigit, w=b, alles]
+  F(n)-F(n-1)[is_repdigit, w=b, klein]
+  F(n)-F(n-1)[is_repdigit, w=b2, alles]
+  F(n)-F(n-1)[is_repdigit, w=b2, klein]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=1, alles]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=1, groot]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=1, klein]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=b, alles]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=b, groot]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=b, klein]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=b2, alles]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=b2, groot]
+  F(n)-F(n-1)[kwadraat_cijfersomverschil, w=b2, klein]
+  F(n)-F(n-1)[laatste_cijfer, w=b, groot]
+  F(n)-F(n-1)[laatste_cijfer, w=b, klein]
+  F(n)-F(n-1)[laatste_cijfer, w=b2, alles]
+  F(n)-F(n-1)[laatste_cijfer, w=b2, groot]
+  F(n)-F(n-1)[laatste_cijfer, w=b2, klein]
+  F(n)-F(n-1)[laatste_twee, w=b, groot]
+  F(n)-F(n-1)[laatste_twee, w=b, klein]
+  F(n)-F(n-1)[laatste_twee, w=b2, alles]
+  F(n)-F(n-1)[laatste_twee, w=b2, groot]
+  F(n)-F(n-1)[laatste_twee, w=b2, klein]
+  F(n)-F(n-1)[max_cijfer, w=1, alles]
+  F(n)-F(n-1)[max_cijfer, w=1, groot]
+  F(n)-F(n-1)[max_cijfer, w=1, klein]
+  F(n)-F(n-1)[max_cijfer, w=b, alles]
+  F(n)-F(n-1)[max_cijfer, w=b, groot]
+  F(n)-F(n-1)[max_cijfer, w=b, klein]
+  F(n)-F(n-1)[max_cijfer, w=b2, alles]
+  F(n)-F(n-1)[max_cijfer, w=b2, groot]
+  F(n)-F(n-1)[max_cijfer, w=b2, klein]
+  F(n)-F(n-1)[min_cijfer, w=1, alles]
+  F(n)-F(n-1)[min_cijfer, w=1, groot]
+  F(n)-F(n-1)[min_cijfer, w=1, klein]
+  F(n)-F(n-1)[min_cijfer, w=b, alles]
+  F(n)-F(n-1)[min_cijfer, w=b, groot]
+  F(n)-F(n-1)[min_cijfer, w=b, klein]
+  F(n)-F(n-1)[min_cijfer, w=b2, alles]
+  F(n)-F(n-1)[min_cijfer, w=b2, groot]
+  F(n)-F(n-1)[min_cijfer, w=b2, klein]
+  F(n)-F(n-1)[pariteit_cijfersom, w=1, alles]
+  F(n)-F(n-1)[pariteit_cijfersom, w=1, groot]
+  F(n)-F(n-1)[pariteit_cijfersom, w=1, klein]
+  F(n)-F(n-1)[pariteit_cijfersom, w=b, alles]
+  F(n)-F(n-1)[pariteit_cijfersom, w=b, groot]
+  F(n)-F(n-1)[pariteit_cijfersom, w=b, klein]
+  F(n)-F(n-1)[pariteit_cijfersom, w=b2, alles]
+  F(n)-F(n-1)[pariteit_cijfersom, w=b2, groot]
+  F(n)-F(n-1)[pariteit_cijfersom, w=b2, klein]
+  F(n)-F(n-1)[positiegewogen_som, w=b, groot]
+  F(n)-F(n-1)[positiegewogen_som, w=b, klein]
+  F(n)-F(n-1)[positiegewogen_som, w=b2, alles]
+  F(n)-F(n-1)[positiegewogen_som, w=b2, groot]
+  F(n)-F(n-1)[positiegewogen_som, w=b2, klein]
+  F(n)-F(n-1)[product_nietnul, w=1, alles]
+  F(n)-F(n-1)[product_nietnul, w=1, groot]
+  F(n)-F(n-1)[product_nietnul, w=1, klein]
+  F(n)-F(n-1)[product_nietnul, w=b, alles]
+  F(n)-F(n-1)[product_nietnul, w=b, groot]
+  F(n)-F(n-1)[product_nietnul, w=b, klein]
+  F(n)-F(n-1)[product_nietnul, w=b2, alles]
+  F(n)-F(n-1)[product_nietnul, w=b2, groot]
+  F(n)-F(n-1)[product_nietnul, w=b2, klein]
+  F(n)-F(n-1)[som_kwadraten, w=1, alles]
+  F(n)-F(n-1)[som_kwadraten, w=1, groot]
+  F(n)-F(n-1)[som_kwadraten, w=1, klein]
+  F(n)-F(n-1)[som_kwadraten, w=b, alles]
+  F(n)-F(n-1)[som_kwadraten, w=b, groot]
+  F(n)-F(n-1)[som_kwadraten, w=b, klein]
+  F(n)-F(n-1)[som_kwadraten, w=b2, alles]
+  F(n)-F(n-1)[som_kwadraten, w=b2, groot]
+  F(n)-F(n-1)[som_kwadraten, w=b2, klein]
+  F(n)-F(n-1)[trailing_zeros, w=1, klein]
+  F(n)-F(n-1)[trailing_zeros, w=b, klein]
+  F(n)-F(n-1)[trailing_zeros, w=b2, alles]
+  F(n)-F(n-1)[trailing_zeros, w=b2, klein]
+  F(n)[aantal_bmin1, w=1, alles]
+  F(n)[aantal_bmin1, w=1, groot]
+  F(n)[aantal_bmin1, w=1, klein]
+  F(n)[aantal_bmin1, w=b, alles]
+  F(n)[aantal_bmin1, w=b, groot]
+  F(n)[aantal_bmin1, w=b, klein]
+  F(n)[aantal_bmin1, w=b2, alles]
+  F(n)[aantal_bmin1, w=b2, groot]
+  F(n)[aantal_bmin1, w=b2, klein]
+  F(n)[aantal_cijfers, w=1, alles]
+  F(n)[aantal_cijfers, w=1, klein]
+  F(n)[aantal_cijfers, w=b, alles]
+  F(n)[aantal_cijfers, w=b, groot]
+  F(n)[aantal_cijfers, w=b, klein]
+  F(n)[aantal_cijfers, w=b2, alles]
+  F(n)[aantal_cijfers, w=b2, groot]
+  F(n)[aantal_cijfers, w=b2, klein]
+  F(n)[aantal_enen, w=1, alles]
+  F(n)[aantal_enen, w=1, groot]
+  F(n)[aantal_enen, w=1, klein]
+  F(n)[aantal_enen, w=b, alles]
+  F(n)[aantal_enen, w=b, groot]
+  F(n)[aantal_enen, w=b, klein]
+  F(n)[aantal_enen, w=b2, alles]
+  F(n)[aantal_enen, w=b2, groot]
+  F(n)[aantal_enen, w=b2, klein]
+  F(n)[aantal_nullen, w=1, alles]
+  F(n)[aantal_nullen, w=1, klein]
+  F(n)[aantal_nullen, w=b, alles]
+  F(n)[aantal_nullen, w=b, klein]
+  F(n)[aantal_nullen, w=b2, alles]
+  F(n)[aantal_nullen, w=b2, klein]
+  F(n)[aantal_verschillende, w=1, alles]
+  F(n)[aantal_verschillende, w=1, klein]
+  F(n)[aantal_verschillende, w=b, alles]
+  F(n)[aantal_verschillende, w=b, groot]
+  F(n)[aantal_verschillende, w=b, klein]
+  F(n)[aantal_verschillende, w=b2, alles]
+  F(n)[aantal_verschillende, w=b2, groot]
+  F(n)[aantal_verschillende, w=b2, klein]
+  F(n)[alternerende_som, w=1, alles]
+  F(n)[alternerende_som, w=1, groot]
+  F(n)[alternerende_som, w=1, klein]
+  F(n)[alternerende_som, w=b, alles]
+  F(n)[alternerende_som, w=b, groot]
+  F(n)[alternerende_som, w=b, klein]
+  F(n)[alternerende_som, w=b2, alles]
+  F(n)[alternerende_som, w=b2, groot]
+  F(n)[alternerende_som, w=b2, klein]
+  F(n)[carries_m_plus_1, w=1, groot]
+  F(n)[carries_m_plus_1, w=1, klein]
+  F(n)[carries_m_plus_1, w=b, groot]
+  F(n)[carries_m_plus_1, w=b, klein]
+  F(n)[carries_m_plus_1, w=b2, alles]
+  F(n)[carries_m_plus_1, w=b2, groot]
+  F(n)[carries_m_plus_1, w=b2, klein]
+  F(n)[carries_m_plus_m, w=1, alles]
+  F(n)[carries_m_plus_m, w=1, groot]
+  F(n)[carries_m_plus_m, w=1, klein]
+  F(n)[carries_m_plus_m, w=b, alles]
+  F(n)[carries_m_plus_m, w=b, groot]
+  F(n)[carries_m_plus_m, w=b, klein]
+  F(n)[carries_m_plus_m, w=b2, alles]
+  F(n)[carries_m_plus_m, w=b2, groot]
+  F(n)[carries_m_plus_m, w=b2, klein]
+  F(n)[cijferproduct, w=1, alles]
+  F(n)[cijferproduct, w=1, groot]
+  F(n)[cijferproduct, w=1, klein]
+  F(n)[cijferproduct, w=b, alles]
+  F(n)[cijferproduct, w=b, groot]
+  F(n)[cijferproduct, w=b, klein]
+  F(n)[cijferproduct, w=b2, alles]
+  F(n)[cijferproduct, w=b2, groot]
+  F(n)[cijferproduct, w=b2, klein]
+  F(n)[cijfersom, w=1, alles]
+  F(n)[cijfersom, w=1, groot]
+  F(n)[cijfersom, w=1, klein]
+  F(n)[cijfersom, w=b, alles]
+  F(n)[cijfersom, w=b, groot]
+  F(n)[cijfersom, w=b, klein]
+  F(n)[cijfersom, w=b2, alles]
+  F(n)[cijfersom, w=b2, groot]
+  F(n)[cijfersom, w=b2, klein]
+  F(n)[cijfersom_2m, w=1, alles]
+  F(n)[cijfersom_2m, w=1, groot]
+  F(n)[cijfersom_2m, w=1, klein]
+  F(n)[cijfersom_2m, w=b, alles]
+  F(n)[cijfersom_2m, w=b, groot]
+  F(n)[cijfersom_2m, w=b, klein]
+  F(n)[cijfersom_2m, w=b2, alles]
+  F(n)[cijfersom_2m, w=b2, groot]
+  F(n)[cijfersom_2m, w=b2, klein]
+  F(n)[cijfersom_m2, w=1, alles]
+  F(n)[cijfersom_m2, w=1, groot]
+  F(n)[cijfersom_m2, w=1, klein]
+  F(n)[cijfersom_m2, w=b, alles]
+  F(n)[cijfersom_m2, w=b, groot]
+  F(n)[cijfersom_m2, w=b, klein]
+  F(n)[cijfersom_m2, w=b2, alles]
+  F(n)[cijfersom_m2, w=b2, groot]
+  F(n)[cijfersom_m2, w=b2, klein]
+  F(n)[cijfersom_m_min_1, w=1, alles]
+  F(n)[cijfersom_m_min_1, w=1, groot]
+  F(n)[cijfersom_m_min_1, w=1, klein]
+  F(n)[cijfersom_m_min_1, w=b, alles]
+  F(n)[cijfersom_m_min_1, w=b, groot]
+  F(n)[cijfersom_m_min_1, w=b, klein]
+  F(n)[cijfersom_m_min_1, w=b2, alles]
+  F(n)[cijfersom_m_min_1, w=b2, groot]
+  F(n)[cijfersom_m_min_1, w=b2, klein]
+  F(n)[cijfersom_min_cijfersom_mmin1, w=b, groot]
+  F(n)[cijfersom_min_cijfersom_mmin1, w=b, klein] = F(n)-F(n-1)[cijfersom, w=b, klein]
+  F(n)[cijfersom_min_cijfersom_mmin1, w=b2, alles]
+  F(n)[cijfersom_min_cijfersom_mmin1, w=b2, groot]
+  F(n)[cijfersom_min_cijfersom_mmin1, w=b2, klein] = F(n)-F(n-1)[cijfersom, w=b2, klein]
+  F(n)[digitale_wortel, w=1, alles]
+  F(n)[digitale_wortel, w=1, groot]
+  F(n)[digitale_wortel, w=1, klein]
+  F(n)[digitale_wortel, w=b, alles]
+  F(n)[digitale_wortel, w=b, groot]
+  F(n)[digitale_wortel, w=b, klein]
+  F(n)[digitale_wortel, w=b2, alles]
+  F(n)[digitale_wortel, w=b2, groot]
+  F(n)[digitale_wortel, w=b2, klein]
+  F(n)[is_palindroom, w=1, alles]
+  F(n)[is_palindroom, w=1, klein]
+  F(n)[is_palindroom, w=b, alles]
+  F(n)[is_palindroom, w=b, klein]
+  F(n)[is_palindroom, w=b2, alles]
+  F(n)[is_palindroom, w=b2, klein]
+  F(n)[is_repdigit, w=1, alles]
+  F(n)[is_repdigit, w=1, klein]
+  F(n)[is_repdigit, w=b, alles]
+  F(n)[is_repdigit, w=b, klein]
+  F(n)[is_repdigit, w=b2, alles]
+  F(n)[is_repdigit, w=b2, klein]
+  F(n)[kwadraat_cijfersomverschil, w=b, alles]
+  F(n)[kwadraat_cijfersomverschil, w=b, groot]
+  F(n)[kwadraat_cijfersomverschil, w=b, klein]
+  F(n)[kwadraat_cijfersomverschil, w=b2, alles]
+  F(n)[kwadraat_cijfersomverschil, w=b2, groot]
+  F(n)[kwadraat_cijfersomverschil, w=b2, klein]
+  F(n)[laatste_cijfer, w=1, alles]
+  F(n)[laatste_cijfer, w=1, groot]
+  F(n)[laatste_cijfer, w=1, klein]
+  F(n)[laatste_cijfer, w=b, alles]
+  F(n)[laatste_cijfer, w=b, groot]
+  F(n)[laatste_cijfer, w=b, klein]
+  F(n)[laatste_cijfer, w=b2, alles]
+  F(n)[laatste_cijfer, w=b2, groot]
+  F(n)[laatste_cijfer, w=b2, klein]
+  F(n)[laatste_twee, w=1, alles]
+  F(n)[laatste_twee, w=1, groot]
+  F(n)[laatste_twee, w=1, klein]
+  F(n)[laatste_twee, w=b, alles]
+  F(n)[laatste_twee, w=b, groot]
+  F(n)[laatste_twee, w=b, klein]
+  F(n)[laatste_twee, w=b2, alles]
+  F(n)[laatste_twee, w=b2, groot]
+  F(n)[laatste_twee, w=b2, klein]
+  F(n)[leidend_cijfer, w=1, alles]
+  F(n)[leidend_cijfer, w=1, groot] = F(n)[tweede_cijfer, w=1, groot]
+  F(n)[leidend_cijfer, w=1, klein]
+  F(n)[leidend_cijfer, w=b, alles]
+  F(n)[leidend_cijfer, w=b, groot] = F(n)[tweede_cijfer, w=b, groot]
+  F(n)[leidend_cijfer, w=b, klein]
+  F(n)[leidend_cijfer, w=b2, alles]
+  F(n)[leidend_cijfer, w=b2, groot] = F(n)[tweede_cijfer, w=b2, groot]
+  F(n)[leidend_cijfer, w=b2, klein]
+  F(n)[max_cijfer, w=1, alles]
+  F(n)[max_cijfer, w=1, groot]
+  F(n)[max_cijfer, w=1, klein]
+  F(n)[max_cijfer, w=b, alles]
+  F(n)[max_cijfer, w=b, groot]
+  F(n)[max_cijfer, w=b, klein]
+  F(n)[max_cijfer, w=b2, alles]
+  F(n)[max_cijfer, w=b2, groot]
+  F(n)[max_cijfer, w=b2, klein]
+  F(n)[min_cijfer, w=1, alles]
+  F(n)[min_cijfer, w=1, groot]
+  F(n)[min_cijfer, w=1, klein]
+  F(n)[min_cijfer, w=b, alles]
+  F(n)[min_cijfer, w=b, groot]
+  F(n)[min_cijfer, w=b, klein]
+  F(n)[min_cijfer, w=b2, alles]
+  F(n)[min_cijfer, w=b2, groot]
+  F(n)[min_cijfer, w=b2, klein]
+  F(n)[pariteit_cijfersom, w=1, alles]
+  F(n)[pariteit_cijfersom, w=1, groot]
+  F(n)[pariteit_cijfersom, w=1, klein]
+  F(n)[pariteit_cijfersom, w=b, alles]
+  F(n)[pariteit_cijfersom, w=b, groot]
+  F(n)[pariteit_cijfersom, w=b, klein]
+  F(n)[pariteit_cijfersom, w=b2, alles]
+  F(n)[pariteit_cijfersom, w=b2, groot]
+  F(n)[pariteit_cijfersom, w=b2, klein]
+  F(n)[positiegewogen_som, w=1, alles]
+  F(n)[positiegewogen_som, w=1, groot]
+  F(n)[positiegewogen_som, w=1, klein]
+  F(n)[positiegewogen_som, w=b, alles]
+  F(n)[positiegewogen_som, w=b, groot]
+  F(n)[positiegewogen_som, w=b, klein]
+  F(n)[positiegewogen_som, w=b2, alles]
+  F(n)[positiegewogen_som, w=b2, groot]
+  F(n)[positiegewogen_som, w=b2, klein]
+  F(n)[product_nietnul, w=1, alles]
+  F(n)[product_nietnul, w=1, groot]
+  F(n)[product_nietnul, w=1, klein]
+  F(n)[product_nietnul, w=b, alles]
+  F(n)[product_nietnul, w=b, groot]
+  F(n)[product_nietnul, w=b, klein]
+  F(n)[product_nietnul, w=b2, alles]
+  F(n)[product_nietnul, w=b2, groot]
+  F(n)[product_nietnul, w=b2, klein]
+  F(n)[som_kwadraten, w=1, alles]
+  F(n)[som_kwadraten, w=1, groot]
+  F(n)[som_kwadraten, w=1, klein]
+  F(n)[som_kwadraten, w=b, alles]
+  F(n)[som_kwadraten, w=b, groot]
+  F(n)[som_kwadraten, w=b, klein]
+  F(n)[som_kwadraten, w=b2, alles]
+  F(n)[som_kwadraten, w=b2, groot]
+  F(n)[som_kwadraten, w=b2, klein]
+  F(n)[tweede_cijfer, w=1, alles]
+  F(n)[tweede_cijfer, w=1, klein]
+  F(n)[tweede_cijfer, w=b, alles]
+  F(n)[tweede_cijfer, w=b, klein]
+  F(n)[tweede_cijfer, w=b2, alles]
+  F(n)[tweede_cijfer, w=b2, klein]
+  F(n+1)-F(n)[aantal_bmin1, w=1, alles]
+  F(n+1)-F(n)[aantal_bmin1, w=1, groot]
+  F(n+1)-F(n)[aantal_bmin1, w=1, klein]
+  F(n+1)-F(n)[aantal_bmin1, w=b, alles]
+  F(n+1)-F(n)[aantal_bmin1, w=b, groot]
+  F(n+1)-F(n)[aantal_bmin1, w=b, klein]
+  F(n+1)-F(n)[aantal_bmin1, w=b2, alles]
+  F(n+1)-F(n)[aantal_bmin1, w=b2, groot]
+  F(n+1)-F(n)[aantal_bmin1, w=b2, klein]
+  F(n+1)-F(n)[aantal_cijfers, w=1, alles]
+  F(n+1)-F(n)[aantal_cijfers, w=1, groot]
+  F(n+1)-F(n)[aantal_cijfers, w=1, klein]
+  F(n+1)-F(n)[aantal_cijfers, w=b, alles]
+  F(n+1)-F(n)[aantal_cijfers, w=b, groot]
+  F(n+1)-F(n)[aantal_cijfers, w=b, klein]
+  F(n+1)-F(n)[aantal_cijfers, w=b2, alles]
+  F(n+1)-F(n)[aantal_cijfers, w=b2, groot]
+  F(n+1)-F(n)[aantal_cijfers, w=b2, klein]
+  F(n+1)-F(n)[aantal_enen, w=1, alles]
+  F(n+1)-F(n)[aantal_enen, w=1, klein]
+  F(n+1)-F(n)[aantal_enen, w=b, alles]
+  F(n+1)-F(n)[aantal_enen, w=b, groot]
+  F(n+1)-F(n)[aantal_enen, w=b, klein]
+  F(n+1)-F(n)[aantal_enen, w=b2, alles]
+  F(n+1)-F(n)[aantal_enen, w=b2, groot]
+  F(n+1)-F(n)[aantal_enen, w=b2, klein]
+  F(n+1)-F(n)[aantal_nullen, w=1, alles]
+  F(n+1)-F(n)[aantal_nullen, w=1, groot] = F(n+1)-F(n)[trailing_zeros, w=1, groot] = F(n+1)-F(n)[eindigt_op_nul, w=1, groot]
+  F(n+1)-F(n)[aantal_nullen, w=1, klein]
+  F(n+1)-F(n)[aantal_nullen, w=b, alles]
+  F(n+1)-F(n)[aantal_nullen, w=b, groot] = F(n+1)-F(n)[trailing_zeros, w=b, groot] = F(n+1)-F(n)[eindigt_op_nul, w=b, groot]
+  F(n+1)-F(n)[aantal_nullen, w=b, klein]
+  F(n+1)-F(n)[aantal_nullen, w=b2, alles]
+  F(n+1)-F(n)[aantal_nullen, w=b2, groot] = F(n+1)-F(n)[trailing_zeros, w=b2, groot] = F(n+1)-F(n)[eindigt_op_nul, w=b2, groot]
+  F(n+1)-F(n)[aantal_nullen, w=b2, klein]
+  F(n+1)-F(n)[aantal_verschillende, w=1, alles]
+  F(n+1)-F(n)[aantal_verschillende, w=1, groot]
+  F(n+1)-F(n)[aantal_verschillende, w=1, klein]
+  F(n+1)-F(n)[aantal_verschillende, w=b, alles]
+  F(n+1)-F(n)[aantal_verschillende, w=b, groot]
+  F(n+1)-F(n)[aantal_verschillende, w=b, klein]
+  F(n+1)-F(n)[aantal_verschillende, w=b2, alles]
+  F(n+1)-F(n)[aantal_verschillende, w=b2, groot]
+  F(n+1)-F(n)[aantal_verschillende, w=b2, klein]
+  F(n+1)-F(n)[alternerende_som, w=1, alles]
+  F(n+1)-F(n)[alternerende_som, w=1, groot]
+  F(n+1)-F(n)[alternerende_som, w=1, klein]
+  F(n+1)-F(n)[alternerende_som, w=b, alles]
+  F(n+1)-F(n)[alternerende_som, w=b, groot]
+  F(n+1)-F(n)[alternerende_som, w=b, klein]
+  F(n+1)-F(n)[alternerende_som, w=b2, alles]
+  F(n+1)-F(n)[alternerende_som, w=b2, groot]
+  F(n+1)-F(n)[alternerende_som, w=b2, klein]
+  F(n+1)-F(n)[carries_m_plus_1, w=1, alles]
+  F(n+1)-F(n)[carries_m_plus_1, w=1, groot]
+  F(n+1)-F(n)[carries_m_plus_1, w=1, klein]
+  F(n+1)-F(n)[carries_m_plus_1, w=b, alles]
+  F(n+1)-F(n)[carries_m_plus_1, w=b, groot]
+  F(n+1)-F(n)[carries_m_plus_1, w=b, klein]
+  F(n+1)-F(n)[carries_m_plus_1, w=b2, alles]
+  F(n+1)-F(n)[carries_m_plus_1, w=b2, groot]
+  F(n+1)-F(n)[carries_m_plus_1, w=b2, klein]
+  F(n+1)-F(n)[carries_m_plus_m, w=1, alles]
+  F(n+1)-F(n)[carries_m_plus_m, w=1, groot]
+  F(n+1)-F(n)[carries_m_plus_m, w=1, klein]
+  F(n+1)-F(n)[carries_m_plus_m, w=b, alles]
+  F(n+1)-F(n)[carries_m_plus_m, w=b, groot]
+  F(n+1)-F(n)[carries_m_plus_m, w=b, klein]
+  F(n+1)-F(n)[carries_m_plus_m, w=b2, alles]
+  F(n+1)-F(n)[carries_m_plus_m, w=b2, groot]
+  F(n+1)-F(n)[carries_m_plus_m, w=b2, klein]
+  F(n+1)-F(n)[cijferproduct, w=1, alles]
+  F(n+1)-F(n)[cijferproduct, w=1, groot]
+  F(n+1)-F(n)[cijferproduct, w=1, klein]
+  F(n+1)-F(n)[cijferproduct, w=b, alles]
+  F(n+1)-F(n)[cijferproduct, w=b, groot]
+  F(n+1)-F(n)[cijferproduct, w=b, klein]
+  F(n+1)-F(n)[cijferproduct, w=b2, alles]
+  F(n+1)-F(n)[cijferproduct, w=b2, groot]
+  F(n+1)-F(n)[cijferproduct, w=b2, klein]
+  F(n+1)-F(n)[cijfersom, w=1, groot]
+  F(n+1)-F(n)[cijfersom, w=1, klein]
+  F(n+1)-F(n)[cijfersom, w=b, alles]
+  F(n+1)-F(n)[cijfersom, w=b, groot]
+  F(n+1)-F(n)[cijfersom, w=b, klein]
+  F(n+1)-F(n)[cijfersom, w=b2, alles]
+  F(n+1)-F(n)[cijfersom, w=b2, groot]
+  F(n+1)-F(n)[cijfersom, w=b2, klein]
+  F(n+1)-F(n)[cijfersom_2m, w=1, alles]
+  F(n+1)-F(n)[cijfersom_2m, w=1, groot]
+  F(n+1)-F(n)[cijfersom_2m, w=1, klein]
+  F(n+1)-F(n)[cijfersom_2m, w=b, alles]
+  F(n+1)-F(n)[cijfersom_2m, w=b, groot]
+  F(n+1)-F(n)[cijfersom_2m, w=b, klein]
+  F(n+1)-F(n)[cijfersom_2m, w=b2, alles]
+  F(n+1)-F(n)[cijfersom_2m, w=b2, groot]
+  F(n+1)-F(n)[cijfersom_2m, w=b2, klein]
+  F(n+1)-F(n)[cijfersom_m2, w=1, alles]
+  F(n+1)-F(n)[cijfersom_m2, w=1, groot]
+  F(n+1)-F(n)[cijfersom_m2, w=1, klein]
+  F(n+1)-F(n)[cijfersom_m2, w=b, alles]
+  F(n+1)-F(n)[cijfersom_m2, w=b, groot]
+  F(n+1)-F(n)[cijfersom_m2, w=b, klein]
+  F(n+1)-F(n)[cijfersom_m2, w=b2, alles]
+  F(n+1)-F(n)[cijfersom_m2, w=b2, groot]
+  F(n+1)-F(n)[cijfersom_m2, w=b2, klein]
+  F(n+1)-F(n)[cijfersom_m_min_1, w=1, groot]
+  F(n+1)-F(n)[cijfersom_m_min_1, w=1, klein]
+  F(n+1)-F(n)[cijfersom_m_min_1, w=b, groot]
+  F(n+1)-F(n)[cijfersom_m_min_1, w=b, klein]
+  F(n+1)-F(n)[cijfersom_m_min_1, w=b2, alles]
+  F(n+1)-F(n)[cijfersom_m_min_1, w=b2, groot]
+  F(n+1)-F(n)[cijfersom_m_min_1, w=b2, klein]
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=1, groot]
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=1, klein]
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=b, alles]
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=b, groot]
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=b, klein]
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=b2, alles]
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=b2, groot]
+  F(n+1)-F(n)[cijfersom_min_cijfersom_mmin1, w=b2, klein]
+  F(n+1)-F(n)[digitale_wortel, w=1, groot]
+  F(n+1)-F(n)[digitale_wortel, w=1, klein]
+  F(n+1)-F(n)[digitale_wortel, w=b, groot]
+  F(n+1)-F(n)[digitale_wortel, w=b, klein]
+  F(n+1)-F(n)[digitale_wortel, w=b2, alles]
+  F(n+1)-F(n)[digitale_wortel, w=b2, groot]
+  F(n+1)-F(n)[digitale_wortel, w=b2, klein]
+  F(n+1)-F(n)[eindigt_op_nul, w=b, klein]
+  F(n+1)-F(n)[eindigt_op_nul, w=b2, alles]
+  F(n+1)-F(n)[eindigt_op_nul, w=b2, klein]
+  F(n+1)-F(n)[is_palindroom, w=1, alles]
+  F(n+1)-F(n)[is_palindroom, w=1, groot] = F(n+1)-F(n)[is_repdigit, w=1, groot]
+  F(n+1)-F(n)[is_palindroom, w=1, klein]
+  F(n+1)-F(n)[is_palindroom, w=b, alles]
+  F(n+1)-F(n)[is_palindroom, w=b, groot] = F(n+1)-F(n)[is_repdigit, w=b, groot]
+  F(n+1)-F(n)[is_palindroom, w=b, klein]
+  F(n+1)-F(n)[is_palindroom, w=b2, alles]
+  F(n+1)-F(n)[is_palindroom, w=b2, groot] = F(n+1)-F(n)[is_repdigit, w=b2, groot]
+  F(n+1)-F(n)[is_palindroom, w=b2, klein]
+  F(n+1)-F(n)[is_repdigit, w=1, alles]
+  F(n+1)-F(n)[is_repdigit, w=1, klein]
+  F(n+1)-F(n)[is_repdigit, w=b, alles]
+  F(n+1)-F(n)[is_repdigit, w=b, klein]
+  F(n+1)-F(n)[is_repdigit, w=b2, alles]
+  F(n+1)-F(n)[is_repdigit, w=b2, klein]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=1, alles]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=1, groot]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=1, klein]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=b, alles]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=b, groot]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=b, klein]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=b2, alles]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=b2, groot]
+  F(n+1)-F(n)[kwadraat_cijfersomverschil, w=b2, klein]
+  F(n+1)-F(n)[laatste_cijfer, w=1, groot]
+  F(n+1)-F(n)[laatste_cijfer, w=1, klein]
+  F(n+1)-F(n)[laatste_cijfer, w=b, alles]
+  F(n+1)-F(n)[laatste_cijfer, w=b, groot]
+  F(n+1)-F(n)[laatste_cijfer, w=b, klein]
+  F(n+1)-F(n)[laatste_cijfer, w=b2, alles]
+  F(n+1)-F(n)[laatste_cijfer, w=b2, groot]
+  F(n+1)-F(n)[laatste_cijfer, w=b2, klein]
+  F(n+1)-F(n)[laatste_twee, w=1, alles]
+  F(n+1)-F(n)[laatste_twee, w=1, groot]
+  F(n+1)-F(n)[laatste_twee, w=1, klein]
+  F(n+1)-F(n)[laatste_twee, w=b, alles]
+  F(n+1)-F(n)[laatste_twee, w=b, groot]
+  F(n+1)-F(n)[laatste_twee, w=b, klein]
+  F(n+1)-F(n)[laatste_twee, w=b2, alles]
+  F(n+1)-F(n)[laatste_twee, w=b2, groot]
+  F(n+1)-F(n)[laatste_twee, w=b2, klein]
+  F(n+1)-F(n)[leidend_cijfer, w=1, alles]
+  F(n+1)-F(n)[leidend_cijfer, w=1, groot] = F(n+1)-F(n)[tweede_cijfer, w=1, groot]
+  F(n+1)-F(n)[leidend_cijfer, w=1, klein]
+  F(n+1)-F(n)[leidend_cijfer, w=b, alles]
+  F(n+1)-F(n)[leidend_cijfer, w=b, groot] = F(n+1)-F(n)[tweede_cijfer, w=b, groot]
+  F(n+1)-F(n)[leidend_cijfer, w=b, klein]
+  F(n+1)-F(n)[leidend_cijfer, w=b2, alles]
+  F(n+1)-F(n)[leidend_cijfer, w=b2, groot] = F(n+1)-F(n)[tweede_cijfer, w=b2, groot]
+  F(n+1)-F(n)[leidend_cijfer, w=b2, klein]
+  F(n+1)-F(n)[max_cijfer, w=1, alles]
+  F(n+1)-F(n)[max_cijfer, w=1, groot]
+  F(n+1)-F(n)[max_cijfer, w=1, klein]
+  F(n+1)-F(n)[max_cijfer, w=b, alles]
+  F(n+1)-F(n)[max_cijfer, w=b, groot]
+  F(n+1)-F(n)[max_cijfer, w=b, klein]
+  F(n+1)-F(n)[max_cijfer, w=b2, alles]
+  F(n+1)-F(n)[max_cijfer, w=b2, groot]
+  F(n+1)-F(n)[max_cijfer, w=b2, klein]
+  F(n+1)-F(n)[min_cijfer, w=1, alles]
+  F(n+1)-F(n)[min_cijfer, w=1, groot]
+  F(n+1)-F(n)[min_cijfer, w=1, klein]
+  F(n+1)-F(n)[min_cijfer, w=b, alles]
+  F(n+1)-F(n)[min_cijfer, w=b, groot]
+  F(n+1)-F(n)[min_cijfer, w=b, klein]
+  F(n+1)-F(n)[min_cijfer, w=b2, alles]
+  F(n+1)-F(n)[min_cijfer, w=b2, groot]
+  F(n+1)-F(n)[min_cijfer, w=b2, klein]
+  F(n+1)-F(n)[pariteit_cijfersom, w=1, alles]
+  F(n+1)-F(n)[pariteit_cijfersom, w=1, groot]
+  F(n+1)-F(n)[pariteit_cijfersom, w=1, klein]
+  F(n+1)-F(n)[pariteit_cijfersom, w=b, alles]
+  F(n+1)-F(n)[pariteit_cijfersom, w=b, groot]
+  F(n+1)-F(n)[pariteit_cijfersom, w=b, klein]
+  F(n+1)-F(n)[pariteit_cijfersom, w=b2, alles]
+  F(n+1)-F(n)[pariteit_cijfersom, w=b2, groot]
+  F(n+1)-F(n)[pariteit_cijfersom, w=b2, klein]
+  F(n+1)-F(n)[positiegewogen_som, w=1, alles]
+  F(n+1)-F(n)[positiegewogen_som, w=1, groot]
+  F(n+1)-F(n)[positiegewogen_som, w=1, klein]
+  F(n+1)-F(n)[positiegewogen_som, w=b, alles]
+  F(n+1)-F(n)[positiegewogen_som, w=b, groot]
+  F(n+1)-F(n)[positiegewogen_som, w=b, klein]
+  F(n+1)-F(n)[positiegewogen_som, w=b2, alles]
+  F(n+1)-F(n)[positiegewogen_som, w=b2, groot]
+  F(n+1)-F(n)[positiegewogen_som, w=b2, klein]
+  F(n+1)-F(n)[product_nietnul, w=1, alles]
+  F(n+1)-F(n)[product_nietnul, w=1, groot]
+  F(n+1)-F(n)[product_nietnul, w=1, klein]
+  F(n+1)-F(n)[product_nietnul, w=b, alles]
+  F(n+1)-F(n)[product_nietnul, w=b, groot]
+  F(n+1)-F(n)[product_nietnul, w=b, klein]
+  F(n+1)-F(n)[product_nietnul, w=b2, alles]
+  F(n+1)-F(n)[product_nietnul, w=b2, groot]
+  F(n+1)-F(n)[product_nietnul, w=b2, klein]
+  F(n+1)-F(n)[som_kwadraten, w=1, alles]
+  F(n+1)-F(n)[som_kwadraten, w=1, groot]
+  F(n+1)-F(n)[som_kwadraten, w=1, klein]
+  F(n+1)-F(n)[som_kwadraten, w=b, alles]
+  F(n+1)-F(n)[som_kwadraten, w=b, groot]
+  F(n+1)-F(n)[som_kwadraten, w=b, klein]
+  F(n+1)-F(n)[som_kwadraten, w=b2, alles]
+  F(n+1)-F(n)[som_kwadraten, w=b2, groot]
+  F(n+1)-F(n)[som_kwadraten, w=b2, klein]
+  F(n+1)-F(n)[trailing_zeros, w=1, klein]
+  F(n+1)-F(n)[trailing_zeros, w=b, klein]
+  F(n+1)-F(n)[trailing_zeros, w=b2, alles]
+  F(n+1)-F(n)[trailing_zeros, w=b2, klein]
+  F(n+1)-F(n)[tweede_cijfer, w=1, alles]
+  F(n+1)-F(n)[tweede_cijfer, w=1, klein]
+  F(n+1)-F(n)[tweede_cijfer, w=b, alles]
+  F(n+1)-F(n)[tweede_cijfer, w=b, klein]
+  F(n+1)-F(n)[tweede_cijfer, w=b2, alles]
+  F(n+1)-F(n)[tweede_cijfer, w=b2, klein]
+
+== Doelgerichte enkelvoudige fits  doel = a*g + b*1 + c*n + d*n^2 + e*isqrt(n), exact op alle 426 punten ==
+
+  doel p+q: 10 verschillende feature-vectoren geven een exacte fit
+    p+q = -g - n      met g = F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=1, alles]
+    p+q = g - 2 - n      met g = F(2n)-2F(n)[trailing_zeros, w=b, alles]  (+1 equivalente features)
+    p+q = -g - 5 + n      met g = F(n)-F(n-1)[alternerende_som, w=1, alles]
+    p+q = -g + 1 + n      met g = F(n)-F(n-1)[cijfersom, w=1, alles]
+    p+q = -g - 2 + n      met g = F(n)-F(n-1)[laatste_cijfer, w=1, alles]
+    p+q = -g + 4 + n      met g = F(n)-F(n-1)[positiegewogen_som, w=1, alles]
+    p+q = -g + 2      met g = F(n)[cijfersom_min_cijfersom_mmin1, w=1, alles]
+    p+q = g - n      met g = F(n)[trailing_zeros, w=b, alles]  (+2 equivalente features)
+    p+q = -g + 2 + n      met g = F(n+1)-F(n)[cijfersom_m_min_1, w=1, alles]
+    p+q = -g - 1 + n      met g = F(n+1)-F(n)[digitale_wortel, w=1, alles]
+
+  doel p^2+q^2: 3 verschillende feature-vectoren geven een exacte fit
+    p^2+q^2 = 1/3*g - 4/3 - n^2      met g = F(2n)-2F(n)[trailing_zeros, w=b2, alles]  (+1 equivalente features)
+    p^2+q^2 = -g - 1 - 1/2*n + 1/2*n^2      met g = F(n)-F(n-1)[laatste_cijfer, w=b, alles]
+    p^2+q^2 = g - n^2      met g = F(n)[trailing_zeros, w=b2, alles]  (+2 equivalente features)
+
+  doel 2^p+2^q: 0 verschillende feature-vectoren geven een exacte fit
+
+  doel q-p: 0 verschillende feature-vectoren geven een exacte fit
+
+  doel p(q-1): 5 verschillende feature-vectoren geven een exacte fit
+    p(q-1) = g + 2 + n - isqrt(n)      met g = F(n)-F(n-1)[alternerende_som, w=1, klein]
+    p(q-1) = g + 1 + n - isqrt(n)      met g = F(n)-F(n-1)[laatste_cijfer, w=1, klein]
+    p(q-1) = g - 1 + n - isqrt(n)      met g = F(n)-F(n-1)[positiegewogen_som, w=1, klein]
+    p(q-1) = g + n - isqrt(n)      met g = F(n)[cijfersom_min_cijfersom_mmin1, w=1, klein]  (+1 equivalente features)
+    p(q-1) = -g + n      met g = F(n)[trailing_zeros, w=b, klein]  (+2 equivalente features)
+
+  doel p: 5 verschillende feature-vectoren geven een exacte fit
+    p = -g - 2 + isqrt(n)      met g = F(n)-F(n-1)[alternerende_som, w=1, klein]
+    p = -g - 1 + isqrt(n)      met g = F(n)-F(n-1)[laatste_cijfer, w=1, klein]
+    p = -g + 1 + isqrt(n)      met g = F(n)-F(n-1)[positiegewogen_som, w=1, klein]
+    p = -g + isqrt(n)      met g = F(n)[cijfersom_min_cijfersom_mmin1, w=1, klein]  (+1 equivalente features)
+    p = g      met g = F(n)[trailing_zeros, w=b, klein]  (+2 equivalente features)
+
+  doel q: 7 verschillende feature-vectoren geven een exacte fit
+    q = -g - 3 + n - isqrt(n)      met g = F(n)-F(n-1)[alternerende_som, w=1, groot]
+    q = -g + 1 + n - isqrt(n)      met g = F(n)-F(n-1)[cijfersom, w=1, groot]
+    q = -g - 1 + n - isqrt(n)      met g = F(n)-F(n-1)[laatste_cijfer, w=1, groot]
+    q = -g + 3 + n - isqrt(n)      met g = F(n)-F(n-1)[positiegewogen_som, w=1, groot]
+    q = g - n      met g = F(n)[aantal_nullen, w=b, groot]  (+5 equivalente features)
+    q = -g + 2 - isqrt(n)      met g = F(n)[cijfersom_min_cijfersom_mmin1, w=1, groot]
+    q = g + 2 - n      met g = F(n)[is_palindroom, w=b, groot]  (+1 equivalente features)
+
+== Paren van ONVERKLAARDE features: p+q = a*g1 + b*g2 + c + d*n + e*isqrt(n) ==
+  p+q = -g1 + g2 + 2   g1=F(n)[cijfersom, w=1, alles]  g2=F(n)[cijfersom_m_min_1, w=1, alles]
+  p+q = -g1 + g2 - 1   g1=F(n)[laatste_cijfer, w=1, alles]  g2=F(n)[digitale_wortel, w=1, alles]
+  p+q = -g1 - g2 - 1 + n   g1=F(n+1)-F(n)[digitale_wortel, w=1, klein]  g2=F(n+1)-F(n)[digitale_wortel, w=1, groot]
+  p+q = -g1 - g2 + 2 + n   g1=F(n+1)-F(n)[cijfersom_m_min_1, w=1, klein]  g2=F(n+1)-F(n)[cijfersom_m_min_1, w=1, groot]
+  p+q = -g1 + g2 - n   g1=F(2n)-2F(n)[cijfersom, w=1, alles]  g2=F(2n)-2F(n)[cijfersom_m_min_1, w=1, alles]
+  p+q = -g1 + g2 - 1 - n   g1=F(2n)-2F(n)[laatste_cijfer, w=1, alles]  g2=F(2n)-2F(n)[digitale_wortel, w=1, alles]
+  p+q = g1 + g2 - 2 - n   g1=F(2n)-2F(n)[aantal_nullen, w=b, groot]  g2=F(2n)-2F(n)[trailing_zeros, w=b, klein]
+  p+q = -g1 - g2 - n   g1=F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=1, klein]  g2=F(2n)-2F(n)[cijfersom_min_cijfersom_mmin1, w=1, groot]
+  8 treffers onder 421821 paren
+
+== Extra controles (training, n<=2000) ==
+  som_b (n mod b) = n^2 - som_{k<=n} sigma(k):  50/50
+  Z(n)-Z(n-1) = 4 - [p|q-1] - d(n-1)  (Z = aantal nullen, alle grondtallen):  396/396
+  grondtallen waarin n = "dd" (twee gelijke cijfers) zijn precies q-1 en n-1:  396/396
+  grondtallen waarin n op 0 eindigt: precies 3 stuks, som = n+p+q:  396/396
+  #grondtallen met cijfersom 2 = #(b,j) met b^j = n-1:  396/396
+  som leidende cijfers: F(n)-F(n-1) = 2:  396/396
+  som_b (s_b(n)-s_b(n-1))/(b-1) = H_(n-1) - d(n) + 2:  396/396
+  A(n^2)-A(n^2-1) = n^2 + 9 - 2S - S^2 - nS  (S=p+q), n<=300:  53/53
+
+  Puzzelwaarden (15,21,39,55,57):
+   n=15: A(n)=60, A(n-1)=52, f=(n+1-(A-Am))/2=4 | Alt(n)=16, Alt(n-1)=14, f=(n-5-(Alt-Altm))/2=4 | klein: 7-7 -> p=3, groot: 53-45 -> q=5 | TZ: 20 -> f=4 | b*s: 93 -> p^2+q^2=34
+   n=21: A(n)=104, A(n-1)=92, f=(n+1-(A-Am))/2=5 | Alt(n)=46, Alt(n-1)=40, f=(n-5-(Alt-Altm))/2=5 | klein: 9-8 -> p=3, groot: 95-84 -> q=7 | TZ: 28 -> f=5 | b*s: 182 -> p^2+q^2=58
+   n=39: A(n)=339, A(n-1)=315, f=(n+1-(A-Am))/2=8 | Alt(n)=211, Alt(n-1)=193, f=(n-5-(Alt-Altm))/2=8 | klein: 24-21 -> p=3, groot: 315-294 -> q=13 | TZ: 52 -> f=8 | b*s: 617 -> p^2+q^2=178
+   n=55: A(n)=638, A(n-1)=598, f=(n+1-(A-Am))/2=8 | Alt(n)=438, Alt(n-1)=404, f=(n-5-(Alt-Altm))/2=8 | klein: 30-28 -> p=5, groot: 608-570 -> q=11 | TZ: 68 -> f=8 | b*s: 1409 -> p^2+q^2=146
+   n=57: A(n)=670, A(n-1)=634, f=(n+1-(A-Am))/2=11 | Alt(n)=452, Alt(n-1)=422, f=(n-5-(Alt-Altm))/2=11 | klein: 28-24 -> p=3, groot: 642-610 -> q=19 | TZ: 76 -> f=11 | b*s: 1304 -> p^2+q^2=370
+
+== Snelle verificatie van de bewezen identiteiten op 90 semipriemen (training-deel + hold-out) ==
+  K1 cijfersom                             90/90
+  K2 alternerend                           90/90
+  K3 gewicht b -> p2+q2                    90/90
+  K4 split p                               90/90
+  K4 split q                               90/90
+  K5 trailing zeros (b-1)                  90/90
+  K6 som grondtallen eindigend op 0        90/90
+  K7 2n-versie                             90/90  (alleen n <= 2e6 getest)
+  (0.6s)  n-waarden: [15, 21, 33, 35, 39, 51, 55, 57, 65, 69, 77, 85, 87, 91, 93, 95, 111, 115, 119, 123, 129, 133, 141, 143, 145, 155, 159, 161, 177, 183, 185, 187, 201, 203, 205, 209, 213, 215, 217, 219, 221, 235, 237, 247, 249, 253, 259, 265, 267, 287, 291, 295, 299, 301, 303, 305, 309, 319, 321, 323, 5141, 5671, 6467, 7981, 8881, 9073, 10411, 10757, 11513, 12361, 13943, 15611, 16171, 16277, 17201, 17287, 17821, 18659, 19199, 20381, 26063, 27229, 27331, 30523, 30629, 31621, 31921, 33389, 34417, 37733]
+
+== Snelle verificatie van de bewezen identiteiten op 30 semipriemen (p,q <= 3000, n tot 9e6) ==
+  K1 cijfersom                             30/30
+  K2 alternerend                           30/30
+  K3 gewicht b -> p2+q2                    30/30
+  K4 split p                               30/30
+  K4 split q                               30/30
+  K5 trailing zeros (b-1)                  30/30
+  K6 som grondtallen eindigend op 0        30/30
+  K7 2n-versie                             23/23  (alleen n <= 2e6 getest)
+  (30.3s)  n-waarden: [149917, 180919, 308381, 337151, 372949, 427613, 479819, 547829, 548279, 548881, 576467, 649139, 728177, 741151, 764443, 849977, 889033, 935173, 1012933, 1044431, 1560863, 1654379, 1697483, 2261417, 2792329, 3130747, 3478063, 4588043, 5026291, 5494327]

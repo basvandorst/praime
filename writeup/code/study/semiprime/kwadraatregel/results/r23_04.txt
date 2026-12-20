@@ -1,0 +1,23 @@
+# Ronde 23 idee 4: blok-Lanczos (Montgomery 1995, bekende techniek) over GF(2) in zuivere Python; blok = N-bits Python-ints, byte-tabellen voor de blokproducten
+# Matrix uit code/siqs.py (54 en 60 cijfers, 2 processen naast de nice-10 RSA-100-run); gezocht x met A^T x = 0; B = A A^T; nawerk combineert [X - Y | V_m] tot echte nulvectoren.
+
+=== 54 cijfers: 1928 relaties x 1901 kolommen, gemiddeld rijgewicht 22.6; dichte eliminatie (siqs.solve) 0.43 s
+  N = 64: 30 iteraties (n/(N-1) = 30.6), 0.76 s = B-toepassing 0.15 + inproducten 0.28 + blok x matrix 0.20 + selectie 0.03; nulvectoren 63 (63 exact gecontroleerd), factor ok; tegen dicht 0.43 s: factor 0.57
+  N = 256: 8 iteraties (n/(N-1) = 7.6), 0.93 s = B-toepassing 0.04 + inproducten 0.27 + blok x matrix 0.21 + selectie 0.09; nulvectoren 69 (69 exact gecontroleerd), factor ok; tegen dicht 0.43 s: factor 0.46
+
+=== 60 cijfers: 3024 relaties x 3001 kolommen, gemiddeld rijgewicht 24.5; dichte eliminatie (siqs.solve) 1.55 s
+  N = 64: 47 iteraties (n/(N-1) = 48.0), 1.67 s = B-toepassing 0.40 + inproducten 0.56 + blok x matrix 0.48 + selectie 0.03; nulvectoren 61 (61 exact gecontroleerd), factor ok; tegen dicht 1.55 s: factor 0.93
+  N = 256: 12 iteraties (n/(N-1) = 11.9), 1.75 s = B-toepassing 0.11 + inproducten 0.55 + blok x matrix 0.45 + selectie 0.14; nulvectoren 79 (79 exact gecontroleerd), factor ok; tegen dicht 1.55 s: factor 0.89
+
+Extrapolatie naar 100 cijfers (F = 30 000, n ~ 30 024 relaties, rijgewicht ~ 30; dicht ~ 13 min volgens 21.4, gestructureerd + dicht ~ 3,8 min volgens 22.3):
+  Lanczos kost per iteratie ~ c_B * w * n (twee ijle passes) + c_v * n (inproducten en blokproducten, ~ 5 blokproducten + 3 inproducten), iteraties ~ n/(N - 0,76).
+  uit 54 cijfers, N = 64: per iteratie 25.3 ms (B 5.0, inproducten 9.2, blokproducten 6.6, selectie 0.9); c_B = 116 ns per niet-nul, c_v = 8187 ns per rij -> 100 cijfers: 475 iteraties x 351 ms = 2.8 min
+  uit 54 cijfers, N = 256: per iteratie 116.4 ms (B 5.4, inproducten 33.9, blokproducten 26.2, selectie 11.0); c_B = 125 ns per niet-nul, c_v = 31136 ns per rij -> 100 cijfers: 118 iteraties x 1058 ms = 2.1 min
+  uit 60 cijfers, N = 64: per iteratie 35.6 ms (B 8.6, inproducten 11.9, blokproducten 10.2, selectie 0.7); c_B = 116 ns per niet-nul, c_v = 7311 ns per rij -> 100 cijfers: 475 iteraties x 325 ms = 2.6 min
+  uit 60 cijfers, N = 256: per iteratie 145.5 ms (B 9.0, inproducten 46.2, blokproducten 37.2, selectie 11.3); c_B = 122 ns per niet-nul, c_v = 27560 ns per rij -> 100 cijfers: 118 iteraties x 948 ms = 1.9 min
+
+Lezing: in zuivere Python is de binnenste bewerking van Lanczos een Python-niveau XOR per niet-nul (~100-200 ns), terwijl de dichte eliminatie per rij een bigint-XOR
+van n bits op C-snelheid doet; daarom wint Lanczos hier pas bij grote n, en de winst is O(n^3/64) tegen O(w n^2 + n^2) -- met de gemeten constanten kantelt het rond n ~ 10^4.
+Met N = 256 dalen de iteraties 4x maar de selectie (N^2-N^3 bitbewerkingen) groeit; de blokproducten blijven ~ n per blok. Zonder C blijft de algebra bij 100 cijfers minuten, niet seconden.
+
+tijd 12.6 s

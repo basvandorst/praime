@@ -1,0 +1,50 @@
+# Ronde 30.1 beeldanalyse eerste N oneven semipriemen (p<q) op volgorde; x=b, y=a
+lijst tot 200000 : 35553 semipriemen; priemen 17983
+N=100: m_N=527, a_max=88, b_max=85, q_max=173, alle in hoorn=True, schaal px/cel=10.0
+N=1000: m_N=5105, a_max=851, b_max=848, q_max=1699, alle in hoorn=True, schaal px/cel=1.055
+N=3000: m_N=15689, a_max=2615, b_max=2612, q_max=5227, alle in hoorn=True, schaal px/cel=0.344
+N=10000: m_N=53905, a_max=8981, b_max=8978, q_max=17959, alle in hoorn=True, schaal px/cel=0.1
+
+(b) aandeel stippen op de lijnen a-b = p (strepen langs de diagonaal), per N:
+N=100: p=3:0.380 p=5:0.240 p=7:0.170 p=11:0.100 p=13:0.060 p>=17:0.050 (lijnen met >=1 stip: 7)
+N=1000: p=3:0.264 p=5:0.169 p=7:0.125 p=11:0.085 p=13:0.071 p>=17:0.286 (lijnen met >=1 stip: 18)
+N=3000: p=3:0.231 p=5:0.148 p=7:0.110 p=11:0.073 p=13:0.064 p>=17:0.375 (lijnen met >=1 stip: 29)
+N=10000: p=3:0.206 p=5:0.131 p=7:0.097 p=11:0.065 p=13:0.056 p>=17:0.445 (lijnen met >=1 stip: 49)
+
+(c) verdeling over de breedte van de hoorn, N=3000: t=(a-a_laag)/(a_hoog-a_laag) met a_laag=sqrt(15+b^2), a_hoog=sqrt(m_N+b^2); 10 bakken (0=binnenrand/gebalanceerd? nee: t=0 is de hyperbool m=15, t=1 is m=m_N)
+t-bakken: [195, 292, 299, 311, 309, 321, 315, 324, 319, 315]  -> gelijkmatig zou 300 per bak zijn; t ~ (m-15)/(m_N-15) bij vaste b, dus dit is de verdeling van m binnen de hoorn
+
+b-bakken (10 gelijke stukken van 0..b_max=2612): [1477, 511, 282, 205, 144, 133, 65, 63, 61, 59]
+b/a-bakken (0..1): [58, 79, 76, 82, 99, 103, 126, 178, 275, 1924]  b/a=(q-p)/(q+p); b/a>0.9 <=> q/p>19
+
+(d) kolomtelling G(a) = aantal stippen met deze a (volledig voor a <= (m_N+9)/6 = 2616), N=3000:
+gem G(a) a=20..399: 3|a 6.35, 3 niet | a 3.68 (verhouding 1.73); 5|a 5.39 vs 4.37 (1.24)
+G(a) voor a=4..40: [1, 1, 1, 1, 2, 2, 2, 2, 3, 2, 2, 3, 2, 3, 4, 1, 3, 4, 3, 3, 5, 4, 3, 5, 3, 3, 6, 2, 5, 6, 2, 5, 6, 4, 5, 7, 4]
+maskers: a+b even: 0; a==+-b mod 3 zonder factor 3: 0; a==+-b mod 5 zonder factor 5: 0 (alle 0 = de regels zijn exact)
+
+(e) ruiten: stip op (a,b) en (a+1,b+1) <=> q en q+2 beide priem (zelfde p); (a+1,b-1) <=> p en p+2 priem (zelfde q)
+N=3000: (1,+1)-paren 624, (1,-1)-paren 1318; tweelingpriemparen q,q+2 onder alle q:  128
+
+(f) omhullenden, N=3000: onderrand per b = a_min(b) (verwacht b+3 = de p=3-lijn), bovenrand a_max(b) tegen floor(sqrt(m_N+b^2)):
+b-waarden met stippen: 1371 van 2613; onderrand = b+3 bij 692 (0.50); bovenrand binnen 1 van sqrt(m_N+b^2) bij 545 (0.40)
+lege b-rijen (geen stip) komen van b waarvoor geen p=3..  met (b+p)^2-b^2 = p(2b+p) <= m_N en 2b+p priem: aantal lege b <= b_max: 1242
+b=0 bestaat niet (p<q); de kleinste b is 1 (tweelingpriemen p,q=p+2): aantal b=1-stippen 10
+
+(g) nulmodel: wiel-Cramer (coprime met 30, kans 3.75/ln n, echte priemen <= 30), zelfde constructie eerste N=3000 op volgorde; 5 trekkingen
+echt N=3000: m_N=15689, p=3 0.231, p=5 0.148, p=7 0.110, G(3|a)/G(overig) 1.73, ruiten 1942, b/a-bakken [58, 79, 76, 82, 99, 103, 126, 178, 275, 1924]
+cramer: m_N=15041, p=3 0.233, p=5 0.153, p=7 0.112, G(3|a)/G(overig) 1.77, ruiten 2075, b/a-bakken [52, 65, 73, 83, 91, 111, 132, 179, 253, 1961]
+cramer: m_N=14815, p=3 0.216, p=5 0.141, p=7 0.105, G(3|a)/G(overig) 1.75, ruiten 2125, b/a-bakken [65, 82, 102, 107, 105, 114, 134, 186, 271, 1834]
+cramer: m_N=15261, p=3 0.229, p=5 0.149, p=7 0.111, G(3|a)/G(overig) 1.74, ruiten 2074, b/a-bakken [70, 92, 89, 92, 90, 98, 112, 169, 244, 1944]
+cramer: m_N=14807, p=3 0.231, p=5 0.148, p=7 0.107, G(3|a)/G(overig) 1.74, ruiten 2042, b/a-bakken [72, 84, 84, 84, 96, 111, 124, 166, 264, 1915]
+cramer: m_N=14819, p=3 0.218, p=5 0.142, p=7 0.102, G(3|a)/G(overig) 1.76, ruiten 2052, b/a-bakken [69, 94, 89, 93, 103, 121, 150, 194, 288, 1799]
+
+(h) hoorn (eerste N op volgorde) versus driehoek (alle paren van priemen < 1000, 13861 stippen): de driehoek is p<q<1000, dus a+b<1000 en a-b>=3: een driehoek met rechte randen;
+    de hoorn is 15 <= a^2-b^2 <= m_N: twee hyperbolen, breedte ~ m_N/(2b) -> smaller naarmate b groeit; alle lokale regels (dambord, mod 3, mod 5, ruiten, p-lijnen) zijn in beide identiek omdat ze alleen van p en q afhangen.
+    N=3000: stippen met b<=10 (gebalanceerd, q/p < ~1.2): 125 van 3000; met b/a > 0.9 (q/p > 19): 1924; p=3-lijn alleen: 692
+tijd 0.4 s
+
+(i) hoekbeelden 18_hoek_N*.png (x=b<=160, y=a<=220, 4 px per cel):
+hoek b<=160,a<=220 bij N=100: 100 van 100 stippen zichtbaar (1.00); m_N=527, sqrt(m_N)=23
+hoek b<=160,a<=220 bij N=1000: 598 van 1000 stippen zichtbaar (0.60); m_N=5105, sqrt(m_N)=71
+hoek b<=160,a<=220 bij N=3000: 1149 van 3000 stippen zichtbaar (0.38); m_N=15689, sqrt(m_N)=125
+hoek b<=160,a<=220 bij N=10000: 1878 van 10000 stippen zichtbaar (0.19); m_N=53905, sqrt(m_N)=232

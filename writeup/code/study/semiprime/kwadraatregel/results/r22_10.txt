@@ -1,0 +1,37 @@
+veld: 13861 stippen (a, b); drietal (m, 2ab, a²+b²) primitief: controle ggd(a,b)=1 en a+b oneven voor alle stippen: True
+
+diepte in de Berggren-boom (aantal stappen naar (3,4,5) = (a,b) = (2,1)):
+  veldstippen (p<q priem <1000)              n=  13861  gem    18.98  mediaan    13  kwartielen 10/19  max 440  aandeel ≤ 5: 0.009  ≤ 10: 0.314
+  alle primitieve (a,b), a ≤ 1000            n= 202861  gem    23.81  mediaan    14  kwartielen 11/21  max 998  aandeel ≤ 5: 0.002  ≤ 10: 0.214
+    waarvan been priem (a−b = 1)             n=    302  gem   457.19  mediaan   440  kwartielen 193/718  max 998  aandeel ≤ 5: 0.017  ≤ 10: 0.026
+    waarvan been semipriem p<q               n=  26779  gem    29.58  mediaan    14  kwartielen 11/22  max 994  aandeel ≤ 5: 0.005  ≤ 10: 0.221
+
+oneven been m ≤ 300000: alle primitieve drietallen tegen semipriem- en priembenen
+  alle primitieve drietallen, m ≤ 3·10⁵      n= 450772  gem 25874.41  mediaan   843  kwartielen 34/37306  max 149998  aandeel ≤ 5: 0.001  ≤ 10: 0.058
+    m semipriem (p<q), beide drietallen (d=1,p) n= 105364  gem 37901.22  mediaan  9682  kwartielen 184/73313  max 149996  aandeel ≤ 5: 0.001  ≤ 10: 0.038
+    m priem (één drietal, a−b=1)             n=  25996  gem 71346.15  mediaan 69949  kwartielen 32534/109337  max 149995  aandeel ≤ 5: 0.000  ≤ 10: 0.000
+    m semipriem, drietal d = 1 (a−b = 1)     n=  52682  gem 73828.01  mediaan 73313  kwartielen 35806/111556  max 149996  aandeel ≤ 5: 0.000  ≤ 10: 0.000
+    m semipriem, drietal d = p (= de veldstip) n=  52682  gem  1974.42  mediaan   186  kwartielen 23/2069  max 16665  aandeel ≤ 5: 0.002  ≤ 10: 0.076
+  bewijs voor a − b = 1: (u,v) = (1, b) → tak 1 met k = b − 1 stappen: diepte = b − 1 = (m − 1)/2 exact (priembenen zijn de diepste, lineair in m).
+  voor de veldstip (u, v) = (p, (q−p)/2) = (p, b): tak 1 is v → v mod u (Euclides-stap van b door p), tak 3 is u → u mod 2v (stap van p door q−p), tak 2 één stap:
+    diepte − Σ wijzergetallen van b/p              : gemiddeld  -10.537, mediaan   -7.0, 90 % binnen [-28.0, -3.0]
+    diepte − Σ wijzergetallen van 2b/p = (q−p)/p   : gemiddeld  -12.842, mediaan   -8.0, 90 % binnen [-36.0, -4.0]
+    diepte − Σ wijzergetallen van q/p              : gemiddeld  -13.842, mediaan   -9.0, 90 % binnen [-37.0, -5.0]
+    diepte − (q/p − 1)/2 = b/p                     : gemiddeld  +15.048, mediaan  +10.5, 90 % binnen [+3.2, +39.3]
+    correlatie diepte ~ (q/p − 1)/2 over de 13 861 stippen: 0.4312; eerste run (tak 1, k = ⌊(b−1)/p⌋) is gemiddeld 0.461 van de diepte bij b > p
+  dus: Σ wijzergetallen van b/p is een bovengrens (de diepte ligt er 3–28 onder, tak 2 comprimeert), b/p = (q/p − 1)/2 is alleen de eerste run (46 % van de diepte, correlatie 0,43): de diepte is een Euclides-som op (p, b) en geen eenvoudige functie van q/p.
+
+puzzelrijen: drietal, diepte, pad (takken 1/2/3 van de wortel af gelezen = omgekeerd pad):
+  m=  15 (a,b)=(4,1) drietal (15, 8, 17) diepte  1 pad naar wortel: 3
+  m=  21 (a,b)=(5,2) drietal (21, 20, 29) diepte  1 pad naar wortel: 2
+  m=  39 (a,b)=(8,5) drietal (39, 80, 89) diepte  2 pad naar wortel: 1 2
+  m=  65 (a,b)=(9,4) drietal (65, 72, 97) diepte  2 pad naar wortel: 2 3
+  m=  91 (a,b)=(10,3) drietal (91, 60, 109) diepte  3 pad naar wortel: 3 1^2
+  m= 115 (a,b)=(14,9) drietal (115, 252, 277) diepte  3 pad naar wortel: 1 2 3
+  m= 209 (a,b)=(15,4) drietal (209, 120, 241) diepte  3 pad naar wortel: 3 1 3
+
+aandeel van de takken 1/2/3 in alle stappen: veldstippen 0.498/0.074/0.429; alle primitieve a ≤ 1000 (steekproef 1/5) 0.583/0.064/0.353
+Lezing: het veldstip-drietal (d = p) zit veel ondieper (mediaan 186 bij m ≤ 3·10⁵) dan het d = 1-drietal van hetzelfde been (mediaan 73 313 = (m−1)/2) en dan het gemiddelde primitieve drietal (843),
+omdat p en b = (q−p)/2 bij een semipriem van dezelfde orde zijn (korte Euclides), terwijl a − b = 1 een lineaire keten geeft; de diepte is géén nieuwe invariant maar een Euclides-som op (p, b) (Romik 2008, bekend), dus volledig bepaald door p en q.
+
+rekentijd 9.4 s

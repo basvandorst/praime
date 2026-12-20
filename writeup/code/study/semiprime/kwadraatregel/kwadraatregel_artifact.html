@@ -1,0 +1,435 @@
+<title>Kwadraatregel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: één kolom leesbreedte, rondes als uitvouwbare kaarten; getallen in mono. */
+:root{
+  --bg:#f3f5f8; --paper:#ffffff; --fg:#1b2430; --muted:#5a6878; --line:#d3dae3;
+  --accent:#0f6e74; --accent-soft:#dcefef; --warm:#9a5d12; --warm-soft:#f6e8d2;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111920; --paper:#18222c; --fg:#e4eaf0; --muted:#9aa8b6; --line:#2c3845;
+  --accent:#62c4c8; --accent-soft:#163a3d; --warm:#e0a24c; --warm-soft:#3a2c15; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111920; --paper:#18222c; --fg:#e4eaf0; --muted:#9aa8b6; --line:#2c3845;
+  --accent:#62c4c8; --accent-soft:#163a3d; --warm:#e0a24c; --warm-soft:#3a2c15; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(40px,7vw,64px);letter-spacing:-0.01em}
+h2{font-size:clamp(24px,3.4vw,32px);margin-top:56px;margin-bottom:14px}
+h3{font-size:19px;margin-top:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{padding-block:56px 24px;border-bottom:1px solid var(--line)}
+header .lead{font-size:19px;color:var(--muted);max-width:60ch;margin-top:14px}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 0}
+.rule div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.rule .k{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.rule .v{font-family:var(--display);font-size:26px;margin-top:4px;font-variant-numeric:tabular-nums}
+.rule .v small{font-family:var(--body);font-size:14px;color:var(--muted)}
+.m{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.95em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+td.mk{color:var(--accent);font-weight:600}
+.note{color:var(--muted);font-size:14px}
+.kern{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.kern article{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;min-width:0}
+.kern h3{margin-top:0;font-size:18px}
+.kern p{font-size:15px;margin:0}
+figure{margin:20px 0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px}
+figure svg{width:100%;height:auto;display:block;max-width:100%}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;margin:10px 0;padding:0 18px}
+details[open]{border-color:var(--accent)}
+summary{cursor:pointer;padding:14px 0;display:flex;gap:14px;align-items:baseline;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .nr{font-family:var(--mono);color:var(--accent);font-size:13px;min-width:4ch}
+summary .t{font-family:var(--display);font-size:20px;font-weight:600}
+summary .s{color:var(--muted);font-size:14px;margin-left:auto;text-align:right}
+details ol,details ul{margin:0 0 16px;padding-left:22px}
+details li{margin:0 0 8px;font-size:15px}
+details li b{font-weight:600}
+.open-all{font:inherit;font-size:14px;color:var(--accent);background:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+.open-all:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:3px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
+.tag.w{background:var(--warm-soft);color:var(--warm)}
+.ff{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:18px 0 4px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:13px}
+@media (prefers-reduced-motion:no-preference){details summary .nr{transition:transform .2s}details[open] summary .nr{transform:translateX(2px)}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Puzzel · 225 → 4 · 441 → 5 · 1521 → 8 · 4225 → 9 · 8281 → 10</div>
+  <h1>Kwadraatregel</h1>
+  <p class="lead">Negenentwintig rondes onderzoek naar één getallenpuzzel: de regel, honderd herformuleringen, de grens waar de puzzel ontbinden wordt, en wat dat met echte RSA-sleutels te maken heeft. Alles getest op de zeven rijen en op 91 controlegetallen.</p>
+  <div class="rule">
+    <div><div class="k">Invoer</div><div class="v">n = (p·q)²</div></div>
+    <div><div class="k">Uitvoer</div><div class="v">f = (p+q)/2</div></div>
+    <div><div class="k">Halve afstand</div><div class="v">b = (q−p)/2</div></div>
+    <div><div class="k">Kern</div><div class="v">f² − b² = √n</div></div>
+  </div>
+</header>
+
+<h2>De regel en de zeven rijen</h2>
+<p>Elke invoer is het kwadraat van een product van twee oneven priemgetallen. De uitvoer is hun gemiddelde. Het gemiddelde f en de halve afstand b liggen op de hyperbool f² − b² = √n, en omdat p en q priem zijn is dat roosterpunt uniek. De eerste vijf rijen zijn van de puzzelmaker. De laatste twee zijn in ronde 3 toegevoegd om het patroon te testen.</p>
+<div class="tw"><table>
+<thead><tr><th>n</th><th>√n</th><th>p · q</th><th>f</th><th>b</th><th>d = f − ⌈√(√n)⌉</th><th>q/p</th><th>bron</th></tr></thead>
+<tbody>
+<tr><td class="m">225</td><td class="m">15</td><td class="m">3 · 5</td><td class="m mk">4</td><td class="m">1</td><td class="m">0</td><td class="m">1,67</td><td>maker</td></tr>
+<tr><td class="m">441</td><td class="m">21</td><td class="m">3 · 7</td><td class="m mk">5</td><td class="m">2</td><td class="m">0</td><td class="m">2,33</td><td>maker</td></tr>
+<tr><td class="m">1521</td><td class="m">39</td><td class="m">3 · 13</td><td class="m mk">8</td><td class="m">5</td><td class="m">1</td><td class="m">4,33</td><td>maker</td></tr>
+<tr><td class="m">4225</td><td class="m">65</td><td class="m">5 · 13</td><td class="m mk">9</td><td class="m">4</td><td class="m">0</td><td class="m">2,60</td><td>maker</td></tr>
+<tr><td class="m">8281</td><td class="m">91</td><td class="m">7 · 13</td><td class="m mk">10</td><td class="m">3</td><td class="m">0</td><td class="m">1,86</td><td>maker</td></tr>
+<tr><td class="m">13225</td><td class="m">115</td><td class="m">5 · 23</td><td class="m mk">14</td><td class="m">9</td><td class="m">3</td><td class="m">4,60</td><td>toegevoegd</td></tr>
+<tr><td class="m">43681</td><td class="m">209</td><td class="m">11 · 19</td><td class="m mk">15</td><td class="m">4</td><td class="m">0</td><td class="m">1,73</td><td>toegevoegd</td></tr>
+</tbody></table></div>
+<p class="note">d is het aantal stappen dat de hyperboolmethode (Fermat op √n) nodig heeft voorbij de eerste gok ⌈n^¼⌉. Vier van de vijf makerrijen zijn in de eerste stap raak.</p>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Hyperbool f² − b² = 15 met het roosterpunt (4, 1) en de twee andere makerpunten op hun eigen hyperbolen">
+  <defs><clipPath id="c"><rect x="60" y="20" width="560" height="240"/></clipPath></defs>
+  <g stroke="var(--line)" stroke-width="1" fill="none">
+    <line x1="60" y1="260" x2="620" y2="260"/><line x1="60" y1="20" x2="60" y2="260"/>
+  </g>
+  <g clip-path="url(#c)" fill="none" stroke-width="2">
+    <path stroke="var(--accent)" d="M 263.7 260 C 265 230 275 190 300 150 C 320 118 345 85 380 50 L 400 20"/>
+    <path stroke="var(--muted)" stroke-dasharray="5 5" d="M 249.0 260 C 252 220 262 185 285 150 C 305 118 330 85 365 50 L 385 20"/>
+    <path stroke="var(--muted)" stroke-dasharray="5 5" d="M 232.5 260 C 236 225 248 190 270 155 C 292 120 320 85 355 50 L 375 20"/>
+  </g>
+  <g fill="var(--fg)" font-family="IBM Plex Mono, monospace" font-size="12">
+    <text x="612" y="278" text-anchor="end">f</text><text x="40" y="30">b</text>
+    <text x="236" y="278" text-anchor="middle">√15</text><text x="312" y="278" text-anchor="middle">4</text><text x="364" y="278" text-anchor="middle">5</text><text x="520" y="278" text-anchor="middle">8</text>
+  </g>
+  <g>
+    <circle cx="312" cy="212" r="6" fill="var(--accent)"/><text x="324" y="208" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--fg)">(f, b) = (4, 1): 15 = 3 · 5</text>
+    <circle cx="364" cy="164" r="5" fill="var(--warm)"/><text x="376" y="160" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--fg)">(5, 2): 21 = 3 · 7</text>
+    <circle cx="520" cy="20" r="5" fill="var(--warm)"/><text x="532" y="36" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--fg)">(8, 5): 39 = 3 · 13</text>
+  </g>
+</svg>
+<figcaption>De hyperbool f² − b² = 15 (doorgetrokken) en haar top bij f = √15. Het eerste roosterpunt is (4, 1): p = f − b = 3, q = f + b = 5. Elke rij heeft zijn eigen hyperbool; de maker koos rijen waarvan het roosterpunt vlak bij de top ligt.</figcaption>
+</figure>
+
+<h2>De kern in zes vondsten</h2>
+<div class="kern">
+<article><h3>Eén teken scheidt triviaal van ontbinden</h3><p>f² + b² = a (a priem) is in milliseconden oplosbaar voor getallen van 200 cijfers (Cornacchia). f² − b² = √n is ontbinden. Veralgemeend: f² − D·b² is polynomiaal voor D &lt; 0 met klassengetal 1, en gelijk aan ontbinden voor elke D &gt; 0. Ronde 15, 16.</p></article>
+<article><h3>De uitvoer is een logaritme</h3><p>225 · 8281 = 441 · 4225 en 4 + 10 = 5 + 9. Rijen met gedeelde priemen zijn additief; drie rijen voorspellen de ontbrekende vierde: 1225 → 6. Ronde 4.</p></article>
+<article><h3>De maker is tot op het getal 12 bekend</h3><p>De vijf rijen zijn alle paren uit {3, 5, 7, 13} op 35 na, het enige paar met een dubbel b. Die vier priemen zijn precies de oneven priemen met p − 1 | 12. De b-waarden 1, 2, 5, 4, 3 zijn een permutatie van 1..5. Ronde 16, 17.</p></article>
+<article><h3>Residu-informatie staat loodrecht op grootte</h3><p>n mod ℓ geeft 1 + log₂(ℓ/(ℓ−1)) bit over f mod ℓ en 0 bit over hoe groot b is. Daarom maakt een restklassenzeef elke hyperboolstap goedkoper, maar niet het aantal stappen kleiner. Ronde 17.</p></article>
+<article><h3>Drie fasen, en geen enkele is een uitweg</h3><p>Hyperbool wint bij q/p &lt; 4 à 5,8 van proefdeling (ronde 15); met Pollard-rho erbij krimpt die band als m^{−1/8} (ronde 16); met multipliers (Lehman/Hart) wordt de r-fase een Diophantische fase (ronde 17). Elk RSA-getal ligt 10¹⁰ tot 10³¹ buiten de band.</p></article>
+<article><h3>De makkelijke instanties zijn geteld</h3><p>Het aantal semipriemen ≤ X dat in één hyperboolstap valt is N₀(X) ~ (16√2/3)·X^{3/4}/ln²X, zonder vrije parameter en 0,3 tot 1,4 % nauwkeurig tot 10¹². De maker koos uit die ~5 %. Ronde 17.</p></article>
+</div>
+
+<h2>Hoe moeilijk is de puzzel?</h2>
+<p>Voor kleine getallen lost elke methode hem op. Vanaf 30 cijfers blijft alleen een handvol methoden over, en de winnaar hangt af van de verhouding r = q/p en van de grootte van √n = m. De vier regimes hieronder zijn sinds ronde 10 de vaste benchmark.</p>
+<div class="tw"><table>
+<thead><tr><th>Regime</th><th>p · q</th><th>q/p</th><th>hyperbool (stappen)</th><th>rho (iteraties)</th><th>proefdeling</th><th>Lehman</th></tr></thead>
+<tbody>
+<tr><td>A, dichte priemen</td><td class="m">31522823 · 31722811</td><td class="m">1,006</td><td class="m">159</td><td class="m">≈ 8000</td><td class="m">3,2·10⁷</td><td class="m">1,5·10⁵</td></tr>
+<tr><td>D, factor 10</td><td class="m">10000019 · 100000007</td><td class="m">10</td><td class="m">2,3·10⁷</td><td class="m">≈ 9400</td><td class="m">10⁷</td><td class="m">10⁵</td></tr>
+<tr><td>B, factor 1000</td><td class="m">1000003 · 1000000007</td><td class="m">1000</td><td class="m">4,7·10⁸</td><td class="m">≈ 2600</td><td class="m">10⁶</td><td class="m">1,1·10⁵</td></tr>
+<tr><td>C, kleine p</td><td class="m">1009 · 1000000000039</td><td class="m">10⁹</td><td class="m">5,0·10¹¹</td><td class="m">≈ 100</td><td class="m">1009</td><td class="m">1008</td></tr>
+</tbody></table></div>
+<p class="note">Stappen en iteraties uit ronde 15, 16 en 17 (C-implementaties, 10⁸ tot 10⁹ hyperboolstappen per seconde). Rho wint overal met factoren 10² tot 10¹⁰; de hyperbool is alleen zinvol bij r − 1 ≲ 14·m^{−1/8}.</p>
+
+<h2>Echte wereld: RSA in puzzelcoördinaten</h2>
+<p>Een RSA-modulus is √n van de puzzel. RSA-100 is in deze studie ook echt ontbonden, met een eigen kwadratische zeef in C en Python op twee kernen: 13,5 uur (zeef 13,0 u, algebra 30,6 min), tegen 10^46 hyperboolstappen die de puzzelmethode zou vragen. Alle 26 ontbonden RSA-uitdagingsgetallen zijn in ronde 17 in (f, b, r, d) omgerekend, met elk product exact gecontroleerd. De dichtste priemen (RSA-896) en de verste (RSA-129) zijn voor de hyperbool even onbereikbaar.</p>
+<div class="tw"><table>
+<thead><tr><th>Getal</th><th>cijfers</th><th>r − 1 = (q−p)/p</th><th>log₁₀ d (hyperboolstappen)</th><th>hintbits van d voor &lt; 10⁹ stappen</th></tr></thead>
+<tbody>
+<tr><td class="m">RSA-100</td><td class="m">100</td><td class="m">0,056</td><td class="m">46,2</td><td class="m">124</td></tr>
+<tr><td class="m">RSA-129</td><td class="m">129</td><td class="m">8,39</td><td class="m">63,9</td><td class="m">183</td></tr>
+<tr><td class="m">RSA-155</td><td class="m">155</td><td class="m">0,039</td><td class="m">73,3</td><td class="m">214</td></tr>
+<tr><td class="m">RSA-768</td><td class="m">232</td><td class="m">0,098</td><td class="m">112,6</td><td class="m">344</td></tr>
+<tr><td class="m">RSA-896</td><td class="m">270</td><td class="m">0,017</td><td class="m">130,3</td><td class="m">403</td></tr>
+<tr><td class="m">RSA-270</td><td class="m">270</td><td class="m">0,805</td><td class="m">133,3</td><td class="m">413</td></tr>
+</tbody></table></div>
+<p class="note">Zes van de 26 getallen; volledige tabel in results/r17_09.txt. Mediaan van r − 1 over alle 26: 0,19.</p>
+<p>In 2022 brak precies de eerste-stap-eigenschap van de makerrijen echte sleutels: 155 TLS-certificaten van Fujifilm-printers en 17 publiek vertrouwde certificaten (CVE-2022-26320) hadden opeenvolgende priemen, dus d = 0 en f = ⌈√N⌉ in de eerste stap. De FIPS 186-eis |p − q| &gt; 2^{nlen/2 − 100} is in puzzeltaal d &gt; 2^{nlen/2 − 203}: minstens 2⁸²¹ hyperboolstappen bij 2048 bits.</p>
+
+<h2>De maker</h2>
+<p>Vijf rijen laten veel modellen toe. Drie rondes modelselectie (15, 16, 17) komen uit op één beeld. De maker nam de vier oneven priemen met p − 1 | 12, dat zijn ook precies de oneven priemdelers van 2¹² − 1 = 4095, vormde alle zes paren en liet 5 · 7 weg: het enige paar dat een b-waarde herhaalt. Daardoor is b een permutatie van 1..5, Πf = (5!)² en zijn alle vijf sommen Σf = 36, Σb = 15, Σ√n = 231, Σf² = 286, Σb² = 55 figuratieve getallen. Van 98 280 mogelijke vijftallen uit de eerste acht priemen heeft precies één al deze eigenschappen. De enige voorspelling van het model is de ontbrekende rij 1225 → 6, dezelfde die de additiviteit van ronde 4 al gaf. Het internet kent de puzzel niet; alleen de invoerrij staat in OEIS (A085986, kwadraten van kwadraatvrije semipriemen).</p>
+<p>Korte formules in n alleen bestaan niet: van 6,9 miljoen verschillende uitdrukkingen tot 7 knopen past er geen enkele op de vijf rijen. De kleinste vervalsing heeft 8 knopen, rnd(ln(n)·∛5 − 5), en faalt al op 13225 (11 in plaats van 14). Dat is geen toeval: f groeit als n^¼, en elke echte formule heeft O(√n) termen.</p>
+
+<div class="ff"><h2 style="margin-top:0">Alle negenentwintig rondes</h2><button class="open-all" id="toggleAll" type="button">Alles uitvouwen</button></div>
+<p class="note">Per ronde de belangrijkste uitkomsten. Vanaf ronde 14 is elk idee eerst in een planbestand gezet, dan in Python of C gebouwd, binnen 30 s gedraaid en op 7 rijen plus 91 controlegetallen gevalideerd. Fouten in eerste versies staan erbij.</p>
+
+<details><summary><span class="nr">R1</span><span class="t">De regel</span><span class="s">drie formules, geen polynoom</span></summary><ul>
+<li><b>Waarneming.</b> Elke invoer is een kwadraat, en f² − √n is óók telkens een kwadraat: n = (f² − b²)².</li>
+<li><b>Drie geverifieerde formules.</b> A via de factoren, B Fermat op √n, C rechtstreeks in n met f = √((a + √n)/2). Alle 5/5 en 91/91 op (pq)² met p &lt; q &lt; 50.</li>
+<li><b>Geen polynoom.</b> Geen veelterm van graad ≤ 3 past; graad 4 is interpolatie. ⌈n^¼⌉ klopt 4 van 5 (mist 1521).</li></ul></details>
+
+<details><summary><span class="nr">R2</span><span class="t">Zeven herformuleringen</span><span class="s">zonder bestaande theorie</span></summary><ul>
+<li><b>Hyperbool.</b> (f, b) is het unieke roosterpunt op f² − b² = √n met f − b ≥ 2.</li>
+<li><b>Oneven sommen.</b> √n is de som van de oneven getallen van 2p + 1 tot 2q − 1, dus b termen rond het midden 2f.</li>
+<li><b>Verder.</b> Primitieve Pythagoras-driehoek (f² − b², 2fb, f² + b²), AM/GM/HM van p en q, split-complexe matrix, roostertelling, eerste Fermat-treffer plus ggd.</li></ul></details>
+
+<details><summary><span class="nr">R3</span><span class="t">Meetkunde en kans</span><span class="s">rijen 6 en 7 toegevoegd</span></summary><ul>
+<li><b>Raaklijnen aan y = √x</b> in p en q snijden bij x = √(pq); Thales-cirkel met diameter p + q; hyperbolische hoek θ met e^{2θ} = q/p.</li>
+<li><b>Congruentie.</b> n ≡ b⁴ (mod f²) en n ≡ f⁴ (mod b²).</li>
+<li><b>Nieuwe rijen.</b> 13225 → 14 (5 · 23) en 43681 → 15 (11 · 19); gat 1225 → 6. Een eerdere claim over 3025 en 3249 bleek fout en is ingetrokken.</li></ul></details>
+
+<details><summary><span class="nr">R4</span><span class="t">De dataset als geheel</span><span class="s">additiviteit, Goldbach</span></summary><ul>
+<li><b>De uitvoer is een logaritme.</b> 225 · 8281 = 441 · 4225 ↔ 4 + 10 = 5 + 9. Eén rij is overbodig.</li>
+<li><b>Driehoeksformule zonder ontbinden.</b> f = ½[(n_i n_j/n_k)^¼ + (n_i n_k/n_j)^¼] voor rijen met een gesloten factorfamilie; voorspelt 1225 → 6.</li>
+<li><b>Omgekeerde puzzel.</b> f → n is Goldbach: welke priemparen sommeren tot 2f. De puzzelgetallen zijn atypisch dicht bij de hyperbooltop.</li></ul></details>
+
+<details><summary><span class="nr">R5</span><span class="t">Afgeleide en concurrerende wetten</span><span class="s">11025 scheidt vijf wetten</span></summary><ul>
+<li><b>Rekenkundige afgeleide.</b> (pq)′ = p + q, dus f = (√n)′/2 = n′/(4√n).</li>
+<li><b>Vijf wetten</b> vallen op de vijf rijen samen en lopen op 11025 = (3·5·7)² uiteen: 7,5 / 35,5 / 43 / 29 / 11.</li>
+<li><b>Verder.</b> Zweving met draagfrequentie f, tegeldiagonaal 2f − 1, minimaalpolynoom van √p + √q, grondtallen waarin √n op "00" eindigt.</li></ul></details>
+
+<details><summary><span class="nr">R6</span><span class="t">Munten, Pick, biljart, knopen</span><span class="s">zeven beelden</span></summary><ul>
+<li><b>Frobenius-munten</b> p en q: grootste onbetaalbare bedrag √n − 2f. <b>Pick</b>-driehoek, <b>biljart</b> met 2f − 2 stuiten, rationale Catalan-getallen C(2f, p)/(2f).</li>
+<li><b>Ellips</b> met brandpuntafstand n^¼, torusknoop T(p, q) met geslacht (√n − 2f + 1)/2, de "vouw" f = n^¼ als Jacobiaan-nulpunt.</li></ul></details>
+
+<details><summary><span class="nr">R7</span><span class="t">Grafen, Kepler, weerstanden</span><span class="s">σ, √n en φ uit één polynoom</span></summary><ul>
+<li><b>K_{p,q}</b> heeft √n kanten, 2f knopen en grootste eigenwaarde n^¼. Torengraaf en torenpolynoom van het p × q-bord.</li>
+<li><b>Kepler-baan</b> met halve assen f en n^¼; serie/parallel-weerstand p + q en pq/(p + q).</li>
+<li><b>g(x) = x² − 2fx + √n</b> geeft in −1, 0, 1 de waarden σ(√n), √n en φ(√n): f = (σ(√n) − φ(√n))/4.</li></ul></details>
+
+<details><summary><span class="nr">R8</span><span class="t">Mediaan, inversie, conjugaten</span><span class="s">f als mediaan</span></summary><ul>
+<li><b>f is de mediaan van de delers</b> van √n: 1, p, q, pq. Geheeltalligheidskloof (√q − √p)² van het IP/LP-probleem.</li>
+<li><b>Inversie</b> in de cirkel met straal n^¼ verwisselt p en q; AM en HM zijn harmonische conjugaten; isoperimetrie met gehele zijden.</li></ul></details>
+
+<details><summary><span class="nr">R9</span><span class="t">De 4D-doos en de FFT</span><span class="s">waarom n en niet √n</span></summary><ul>
+<li><b>4D-doos</b> (p, p, q, q) heeft volume n en 3-rand 8f√n: de puzzel is een oppervlakte/volume-verhouding.</li>
+<li><b>Good–Thomas-FFT</b> van lengte √n kost 2f√n in plaats van n (geïmplementeerd). Grassmanniaan Gr(p, 2f) van dimensie √n, kwadratische vorm met discriminant −4√n.</li></ul></details>
+
+<details><summary><span class="nr">R10</span><span class="t">Spectrum, datasetformule, meting</span><span class="s">0,01 bit goedkope informatie</span></summary><ul>
+<li><b>Resonantiespectrum</b> R(a) = |Σ exp(2πi a k²/√n)|²/√n ∈ {1, p, q}: 2f − 1 niet-generieke a.</li>
+<li><b>Gesloten datasetformule</b> f⃗ = ½A·exp(½A⁺ log n⃗) voor de hele tabel tegelijk.</li>
+<li><b>Meting.</b> 40 goedkope kenmerken van n dragen samen ~0,01 bit over "d ≤ 1" (4170 getallen). Ronde 17 verklaart waarom.</li></ul></details>
+
+<details><summary><span class="nr">R11–13</span><span class="t">Korte identiteiten</span><span class="s">tabellen, roosters, trommel</span></summary><ul>
+<li><b>R11, R12.</b> Reeksen korte identiteiten in f, b en √n, alle op 7 rijen gecontroleerd (code/kort.py, kort2.py).</li>
+<li><b>R13.</b> Delersroosters van n = p²q², het K_{p,q}-spectrum, een trommel met eigenfrequenties uit p en q (code/kort3.py).</li>
+<li><b>Benchmark 30 cijfers.</b> Alleen proefdeling, hyperbool, b-zoek, Fermat-op-n en kansschatting zijn echte methoden; tellingen en spectra zijn O(√n) en onuitvoerbaar.</li></ul></details>
+
+<details><summary><span class="nr">R14</span><span class="t">Tien richtingen, plan eerst</span><span class="s">symmetriestelling, zeta, vermoeden</span></summary><ol>
+<li><b>Symmetriestelling.</b> Alles wat symmetrisch is in p en q is een polynoom in (f, √n); stuksgewijs symmetrisch in (f, b). Bijv. Σ|i − j| = (f³ − f + 3fb² + b − 4b³)/3, 156/156.</li>
+<li><b>Strakste ontbinding F(m)</b> en spreidingsnotatie; zeven paringen bewijsbaar volledig (een planclaim met drie paringen was fout).</li>
+<li><b>Dynamica T(m) = u + v</b> eindigt voor elke m ≥ 5 in de cykel 5 ↔ 6 (bewezen, getest tot 10⁶).</li>
+<li><b>Puzzel-zeta</b> Z(s) = ½[P(2s−1)P(2s) − P(4s−1)] met de priemzeta P, 7·10⁻¹² nauwkeurig.</li>
+<li><b>Wet van de moeilijkheid</b> r = f/n^¼ = cosh(½(1 − 2u) ln m), KS 0,032; zinloos voor m ≤ 39.</li>
+<li><b>Vermoeden.</b> Elke f ≥ 4 heeft een priempaar f ± b met b² &lt; 2f − 1: 1670 uitzonderingen tot 10⁷, laatste 1 353 559.</li>
+<li><b>Continu landschap</b> Φ(x) = sin²πx + sin²(π√(x² − √n)): bassin ≈ 0,5 maal de breedte.</li>
+<li><b>Ringen.</b> De puzzel in F₃[x] is polynomiaal (graad 160 in 10 s); in Z[i] even hard als in Z.</li>
+<li><b>Informatie-werk</b> W(k) ≈ b²/(f·2^k): regime C heeft 12 bits van b nodig.</li>
+<li><b>Gesloten formule in n alleen.</b> f = ½(Σ_{k≤√n} k⌊cos²(πn/k²)⌋ − √n − 1), 98/98, maar O(√n) termen.</li></ol></details>
+
+<details><summary><span class="nr">R15</span><span class="t">Fasen en dualiteit</span><span class="s">ggd, klassen, Cornacchia</span></summary><ol>
+<li><b>Rijen-ggd</b> lost 6 van 7 rijen in µs op, ook 13225 (corrigeert ronde 10).</li>
+<li><b>Equivalentieklassen.</b> τ, ω, Ω, μ zijn triviaal op semipriemen; Jacobi-symbolen geven f mod 2 en soms mod 4 (bewezen); σ, φ, λ, J₂, Kempner, Leibniz-D zijn puzzel-volledig, 98/98.</li>
+<li><b>Modelselectie maker.</b> "Kies f, neem kleinste b" verworpen; beste: paren uit de eerste 8 priemen.</li>
+<li><b>b-census.</b> Aantal rijen per b gedeeld door het Hardy–Littlewood-gewicht is 36 ± 4 voor b = 1..40.</li>
+<li><b>Kettingbreuk</b> van √(pq) (SQUFOF-beginsel) wint 35 en verliest 23 van 98 tegen de hyperbool.</li>
+<li><b>Hyperbool in C</b> met QR-tabellen: 8·10⁸ stappen/s; regime B in 0,5 s, C voorspeld 695 s.</li>
+<li><b>Fasediagram.</b> Hyperbool wint van proefdeling ⇔ q/p &lt; (1 + √2)² = 5,83 (volle kandidaten) of &lt; 4 (oneven), ⇔ f² = "1, b²" in grondtal √n.</li>
+<li><b>Aliquot-stap</b> s(√n) = 2f + 1; geen structuur in de primaliteit.</li>
+<li><b>Hypotenusa</b> a = f² + b² is voor alle 7 rijen priem (kans ≈ 0,7 %); bewezen dat elke factor ≡ 1 mod 4.</li>
+<li><b>Dualiteit.</b> f² + b² = a (priem) is polynomiaal: 100-cijferige p, q in 2,8 ms. Eén teken verschil met ontbinden.</li></ol></details>
+
+<details><summary><span class="nr">R16</span><span class="t">Maker, derde fase, RSA-100</span><span class="s">vijf agenten</span></summary><ol>
+<li><b>Vier-priemen-model.</b> Alle paren uit {3,5,7,13} min het dubbele b; b is een permutatie van 1..5; Πf = (5!)²; enige voorspelling 1225 → 6.</li>
+<li><b>Collectief versus individueel.</b> Een zeef geeft f voor 1,55 miljoen semipriemen ≤ 10⁷ in 0,11 s (70 ns per f); bulk wint pas bij ~70 % van alle vragen.</li>
+<li><b>Congruente getallen.</b> √n is voor 15, 21, 39, 65 wel en voor 91, 115, 209, 35 niet congruent (Tunnell): 4/7, toeval.</li>
+<li><b>Pell-signatuur.</b> D &lt; 0, klassengetal 1: polynomiaal (200 cijfers in 2–25 ms); D &gt; 0: twee oplossingen geven de factor, 15/15.</li>
+<li><b>RSA-100.</b> q/p = 1,056, d = 1,4·10⁴⁶ stappen, 125 van 160 b-bits als hint nodig; fase ≠ haalbaarheid.</li>
+<li><b>Derde fase.</b> Rho wint in alle regimes; de hyperboolband krimpt als r − 1 ≈ 14·m^{−1/8} (gemeten exponent −0,123).</li>
+<li><b>Orde-index.</b> Gegeven ord_m(a) kost f precies I(a) = φ/ord kandidaten; g = ggd(p−1, q−1) deelt 2b.</li>
+<li><b>Herkomst.</b> De puzzel staat niet online; invoer is een deelrij van OEIS A085986.</li>
+<li><b>Vier kwadraten.</b> r₄(m) = 8σ(m) ⇒ f = (r₄(√n)/8 − √n − 1)/2: f telt roosterpunten op een 3-sfeer, 98/98.</li>
+<li><b>Formule-census.</b> 0 van 50 360 korte formules past de vijf rijen; beste ⌈n^¼⌉ 4/5.</li></ol></details>
+
+<details><summary><span class="nr">R17</span><span class="t">Het getal 12, hints, echte sleutels</span><span class="s">vijf agenten</span></summary><ol>
+<li><b>Het getal 12.</b> {3,5,7,13} = oneven priemen met p − 1 | 12 = priemdelers van 2¹² − 1; juist daardoor faalt één-staps Pollard p−1 op alle rijen (ggd = m). <span class="tag w">planclaim gecorrigeerd</span></li>
+<li><b>Hint-economie.</b> b-bits en d-bits zijn per bit even veel waard; alleen p-bits kennen via Coppersmith (pure-Python LLL, 60 % van de bits volstaat) een omslag naar polynomiaal. RSA-100: 125 b-bits, 124 d-bits, 83–95 p-bits.</li>
+<li><b>Multiplier-hyperbool.</b> Lehman kost 1,0–1,7·m^{1/3} onafhankelijk van r; Hart's k = uv ↔ convergent van q/p: de r-fase wordt een Diophantische fase.</li>
+<li><b>Modulaire informatie ⊥ grootte.</b> Stelling: I(f mod ℓ; m mod ℓ) = 1 + log₂(ℓ/(ℓ−1)) bit; informatie over d of b: ≤ 0,0005 bit (160 234 semipriemen).</li>
+<li><b>Fermat-aanval in het wild.</b> 155 + 17 certificaten met opeenvolgende priemen (2022); FIPS |p − q| &gt; 2^{nlen/2−100} ⇔ d &gt; 2^{nlen/2−203}.</li>
+<li><b>Minkowski-inproduct.</b> ⟨r, r′⟩ = (pq′ + p′q)/2; Lorentz-afstand (p − p′)(q − q′): lichtachtig ⇔ gedeelde priem in dezelfde rol. Geen nieuwe informatie.</li>
+<li><b>Formule-census XL.</b> 6,9 miljoen vectoren tot 7 knopen: 0 passers; kleinste vervalsing bij 8 knopen rnd(ln(n)·∛5 − 5), faalt op rij 6.</li>
+<li><b>Vermoeden tot 10⁹.</b> Nog steeds 1670 uitzonderingen, laatste 1 353 559; f-afhankelijke heuristiek klopt binnen factor 3, staart &lt; 10⁻⁵².</li>
+<li><b>Alle RSA-getallen.</b> 26 ontbonden getallen in (f, b, r, d); r − 1 van 0,017 tot 8,39; d van 10⁴⁶ tot 10¹³³.</li>
+<li><b>Eerste-stap-wet.</b> N₀(X) ~ (16√2/3)·X^{3/4}/ln²X, 0,3–1,4 % nauwkeurig tot 10¹²; de maker koos uit de 5 % makkelijkste instanties.</li></ol></details>
+
+
+<details><summary><span class="nr">R18</span><span class="t">Het veld als product van twee priemlijnen</span><span class="s">vijf agenten</span></summary><ol>
+<li><b>Priemen in het kwadraatrooster.</b> In (b², a²) draagt de rechte y = x + m precies τ(m)/2 roosterpunten; priemen zijn de rechten met één punt (0 fouten tot 10⁵). Het is de delerfunctie als beeld, geen voorspelling.</li>
+<li><b>Hardy–Littlewood getoetst.</b> Kolommen (Goldbach) 0,87 ± 0,11 en rijen (priemparen met verschil 2b) 0,92 ± 0,06 met de restklassefactor; zonder die factor ±0,5. De drie banden van de komeet zijn die factor. <span class="tag w">a/ln²a is 31 % te laag</span></li>
+<li><b>Fourier van de komeet.</b> Spectrum van de kolomtelling is een kam op k/ℓ met hoogte 1/(ℓ−1)²; alleen ℓ = 3 is hard (12σ), 5 en 7 zitten op ruisniveau. <span class="tag w">planclaim 1/(ℓ−2) gecorrigeerd</span></li>
+<li><b>2D-autocorrelatie.</b> Alle top-15 verschuivingen zijn zuivere priemgaten langs één as (6, 24, 12, 18, …); gemengde verschuivingen factoriseren binnen 0–4 %. Het veld heeft geen eigen correlatie boven zijn twee assen. <span class="tag w">ruiten (1,±1) zijn geen top</span></li>
+<li><b>Zeefconvergentie.</b> Masker mod 2·3·5·7·11·13 laat 8,3 % van de cellen toe, daarvan 82,5 % bezet; bezetting daalt als 1/(ln a)^0,74, niet 1/ln²a.</li>
+<li><b>Padlengte.</b> Sorteren op m geeft staplengte M/20 (~N^0,97); gretig buurpad ~N^0,14. De m-ordening is in (a,b) de slechtst mogelijke lokale ordening: dat is de zigzag.</li>
+<li><b>Goldbach-prior.</b> Kolomdichtheid als prior voor f: 1,45 bit, slechter dan de restklassenzeef alleen (1,68 bit) en niet beter dan Fermat-volgorde. <span class="tag w">planverwachting weerlegd</span></li>
+<li><b>Fermat-wiel.</b> Overleving per priem (ℓ+1)/(4ℓ), mod 16 1/16, product tot 47 is 6,8·10⁻¹⁰; voor RSA-100 blijft 10^29–10^40 van 10^46 over. <span class="tag w">∏(ℓ+1)/(2ℓ) gecorrigeerd</span></li>
+<li><b>Zigzag-geheugen.</b> θ van opeenvolgende semipriemen: lag-1 −0,021, runs z = +4,7, 3 % anti-geheugen omdat opeenvolgende m zelden dezelfde p delen.</li>
+<li><b>Verdeling langs de hyperbool.</b> Half-discreet model (trap per kleine priem) past met χ² 2,4–4,4 op 19 vrijheidsgraden; p ≤ 7 draagt 37–56 %, gebalanceerd 7–12 %. <span class="tag w">continuüm 1/(ln p ln q) faalt</span></li></ol></details>
+
+<details><summary><span class="nr">R19</span><span class="t">Rechte lijn, goedkoopste f, structuur</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Optimum over alle monotone assen.</b> Isotone regressie (ACE) haalt |ρ| = 1,000000 alleen door overfit (ψ ~ a^12,8); op 1000 en 10 000 semipriemen is (b², a²) even goed of beter en de enige macht met rechte evenwijdige randen. Strookbreedte w ≈ 18/M. <span class="tag w">eerdere 36/M was factor 2 te groot</span></li>
+<li><b>Ordening en venster.</b> Exact: w = W/(2(a_max² − a_min²)) voor een m-venster [M, M+W]; verderop in de reeks wordt de strook vanzelf smaller (w = 10⁻⁵ bij M = 10⁵). Als polylijn is de m-volgorde de slechtste: draaihoek 122–130°, erger dan willekeurig. Puzzelrijen op geen enkele lijn (w ≥ 0,34).</li>
+<li><b>Census van 1560 as-paren.</b> 914 vallen af door de schudtoets; slechts 16 slaan (b², a²) en dat zijn hogere machten zonder rechte randen. (b², a²) is het eenvoudigste paar met |ρ| &gt; 0,99 én rechte randen; boven complexiteit 8 niets beter.</li>
+<li><b>Kaart van de goedkoopste methode.</b> Over het veld een waaier in b/a: hyperbool &lt; 0,2, Hart 0,2–0,8, proefdeling &gt; 0,95; tijd-gewogen wint rho nergens op dit bereik. Over alle semipriemen ≤ 3·10⁵ wint proefdeling 69–80 % (massa bij kleine p). Puzzelrijen: 4× proefdeling, 3× hyperbool, 1–4 stappen. <span class="tag w">eigen SQUFOF twee fouten gecorrigeerd</span></li>
+<li><b>Regime D en RSA in seconden.</b> Bij m ≈ 10¹⁵: hyperbool wint tot q/p ≈ 1,05, rho van 1,1 tot 10⁶ (regime D: rho 97 µs, hyperbool 25,5 ms), proefdeling pas vanaf 10⁹. RSA-formaat: eigen SIQS wint van rho vanaf 29 cijfers (48 cijfers 0,29 s tegen 1,8·10⁴ s). <span class="tag w">Hart "won" eerst door gladde testbreuken q/p</span></li>
+<li><b>RSA-100-run doorgelicht.</b> Volle relaties lineair (0,31/s), gecombineerde kwadratisch; fit rel = 0,259t + 1,26·10⁻⁵t² geeft zeefeinde 11–13 u na start (06:00–08:00 UTC), 10^13,7 zeefposities: 10^32,5 onder de hyperbool, 10^11 onder rho. Lineair doortrekken (21 u) is fout.</li>
+<li><b>Verwachte kosten voor een willekeurige 30-cijferige semipriem.</b> Mediaan kleinste priem 281; rho 0,018 ms, proefdeling 1,5 ms, hyperbool 6·10⁴ s. Optimum "proefdeling tot 31, dan rho" wint 0,1 % op rho alleen; elke hyperboolvoorsprong maakt het duurder.</li>
+<li><b>Semipriemen in korte intervallen.</b> Sub-Poisson: variantie/gemiddelde 0,58 → 0,45; gat 6 bevoordeeld (1,17×), tweelingen 0,93×, reeksen van 6+ opeenvolgende oneven semipriemen 2–3× zeldzamer dan onafhankelijk, oorzaak de 3-vouden. Langste reeks 8; puzzelrij 91 zit in 91, 93, 95.</li>
+<li><b>Kwadratische labels.</b> ab kwadraat ⇔ p = 2s+1, q = s²+(s+1)² (bewezen): rijen 15 en 65 zijn de eerste twee van 9 tot 3·10⁵. a²+b² kwadraat 57× (119 → 12²+5² = 13²); ab−1 kwadraat alleen bij rij 21. Cirkels met ≥ 2 stippen: 2464 tegen 3717 bij toeval (som van twee kwadraten).</li>
+<li><b>De gaten van het veld.</b> Alle stippen primitief; obstructielabel ℓ volgt 2/(ℓ+1)·∏(1 − 2/(ℓ′+1)) op 1–8 %; stipaandeel C/ln²(2a) met C ≈ 6,5. Het gatenveld is de zeef van Eratosthenes in twee richtingen: geen structuur buiten p en q. <span class="tag w">naïef 2/ℓ is fout</span></li></ol></details>
+
+<details><summary><span class="nr">R20</span><span class="t">Schaalwet, ladder in seconden, lagen</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Schaalwet per as-paar.</b> Venster van 1000 semipriemen bij M = 10³ … 3·10⁵: (b², a²) w ∝ ln M/M² (γ → 2), (b, a) γ ≈ ½, (ln p, ln q) γ ≈ 1, hogere machten 0,7–0,9 met gebogen randen. Kwadrateren is asymptotisch het beste zonder m. <span class="tag w">(1/p, q) is een schaalartefact</span></li>
+<li><b>Rechtste pad.</b> De boustrofedon over de lijnen a = b + p heeft draaihoek 3–11° per stap (→ 0); gretig + 2-opt vindt precies hetzelfde. De m-volgorde (124–130°) is slechter dan willekeurig. Puzzelrijen: beste permutatie 0,83 rad, geen lijn.</li>
+<li><b>Collineariteit makerrijen.</b> Van 415 niet-functionele as-paren legt geen de 5 makerrijen op een rechte; toevalsvijftallen halen er 60–246 op 1 % na. De maker koos mínder collineair dan toeval. <span class="tag w">planvraag ontkennend</span></li>
+<li><b>ECM-licht in C.</b> Montgomery/Suyama met stage 2 in 128-bit rekenkunde: rho wint tot p ≈ 3·10⁸, ECM daarna, 35× bij p = 10¹⁵. Ladder: hyperbool (q/p ≤ 1,05) → rho → ECM → SIQS (≥ 29 cijfers). Regime D blijft rho.</li>
+<li><b>Fasediagram.</b> Over (cijfers, θ): vier banden, hyperbool als haarlijn θ &lt; 0,07, ECM, SIQS vanaf 40 cijfers voor θ &lt; 15, proefdeling bovenin; rho alleen een wig bij 10–15 cijfers, Hart nergens. Beeld 14_fasediagram.png met 26 RSA-getallen en 7 puzzelrijen. <span class="tag w">ECM-fit boven 60 cijfers te optimistisch</span></li>
+<li><b>RSA-100 bijgesteld.</b> Vierde meetpunt 6000/30 024 bij 14 137 s; fit rel = 0,276t + 1,07·10⁻⁵t², zeefeinde 06:41–07:49 UTC. Dickman klopt: 3,17·10⁻⁴ volle relaties per polynoom tegen 2,9·10⁻⁴ (1,08); de C-zeef is 82 % van de kerntijd. Controlescript staat klaar.</li>
+<li><b>Kostenladder op deze machine.</b> t = 2·10⁻¹¹ s · L_N[½, 1,0]: 84 cijfers 24 min, 100: 12 u, 110: 4 d, 129: 154 d, 155: 45 jaar. Implementatiekloof factor 19 tegen CADO-NFS op 2 kernen, 6× sneller dan de MasPar van 1991; GNFS zou hier vanaf ≈ 90 cijfers winnen (schatting).</li>
+<li><b>Lagen van de variantie.</b> Per kleinste priem p is de laag exact een priemtelling op lengte H/p (0,548 tegen 0,546); kruiscovarianties negatief bij kleine H (uitsluiting) en positief bij grote H. De sub-Poisson-½ is priemvariantie plus uitsluiting; niets buiten p en q.</li>
+<li><b>Omgekeerde Chebyshev-bias bestaat niet.</b> pq mod ℓ is uniform tot 5·10⁹ (|z| ≤ 0,4). De echte bias zit in de paartypes (p, q mod 4): (3,3) 0,599 → 0,567, volledig uit p ≡ 3 mod 4 bij 57–59 % van de kleinste priemen (Dummit–Granville–Kisilevsky, bekend). <span class="tag w">planclaim faalt</span></li>
+<li><b>Overgangsmatrix kleinste priem.</b> I(p; p′) = 0,042 bit (geschud 0,0004); diagonaal op 38 % (p = 3) tot 2 % (13) van onafhankelijk door de minimale afstand 2p. Tweelingen (m, m+2): diagonaal exact verboden, 0,141 bit, 46 % bevat p = 3 omdat het 3-voud 3·priem moet zijn.</li></ol></details>
+
+<details><summary><span class="nr">R21</span><span class="t">Bewijs γ = 2, dubbele grote priemen, Cramér</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Onverenigbaarheid.</b> Geen separabele transformatie maakt de hyperbolen a² − b² = m én de lijnen a − b = p recht (Pexider: ψ affien of exponentieel; affien laat de hyperbool krom). Exponentiële assen halen de breedte van (b², a²) alleen als wig of ontaarding.</li>
+<li><b>γ = 2 bewezen.</b> Voor (b^α, a^α): γ = α/2 (α &lt; 2), 2 bij α = 2, 1 daarboven; gemeten 0,42 / 0,65 / 0,92 / 1,83 / 0,98 / 0,91 / 0,92 voor α = 1 … 3. w(2) = 1,20·10⁻⁶ bij M = 3·10⁵ tegen exact 1,17·10⁻⁶. Front 1 voor separabele assen gesloten.</li>
+<li><b>Regime D.</b> 20 getallen in C: rho 48 µs, SQUFOF 151 µs, p−1 (B1 = 10³) + rho-terugval 44,8 µs (gelijkspel), p+1 duurder. Rho blijft goedkoopst. <span class="tag w">twee Montgomery-bugs gefixt</span></li>
+<li><b>SIQS-parameterraster.</b> Tabelkeuze al optimaal: grotere F zeeft 31 % sneller maar de Python-Gauss groeit als F^2,7. Bij 100 cijfers komt de zeefwinst (3–4 u) pas vrij met blok-Lanczos.</li>
+<li><b>Dubbele grote priemen.</b> Op 60 cijfers 3,3× meer relaties per polynoom (2463 tegen 745), maar 81× meer kandidaten en de Python-scan is 3× trager. Met C-scan zou RSA-100 van 11–13 u naar 4–5 u gaan. Literatuur: factor 2–2,5.</li>
+<li><b>Zeefprofiel.</b> Opbrengst per |x|/M-bak volgt Dickman (0,91–1,13), randen leveren even veel als het midden: M is niet te groot, optimum plateau. Grote priemen &lt; 1,78·pmax combineren 0,54 per partiële. RSA-100: zeefeinde 41 700 s ≈ 06:41 UTC.</li>
+<li><b>Geheugen over lags.</b> I(p_k; p_{k+j}) valt als j^{−1,98} (0,041 → 0,0019 bit bij j = 1 … 4), som 0,067 bit; wiel-Cramér (mod 30) verklaart 84 %, ≈ 0,01 bit blijft over voor echte priemcorrelaties.</li>
+<li><b>Veld van tweede orde.</b> Elk even getal ≥ 84 is som van twee oneven semipriemen (25 uitzonderingen, grootste 82). De komeet volgt 2n·ρ(n)² op 0,97–1,07; banden mod 3 slechts 1,10 : 0,95 : 0,95. Puzzelrijen R(2m) = 1, 1, 2, 4, 4, 7, 13.</li>
+<li><b>Tweelingen in (a, b).</b> 17 234 tweelingen, mediaanafstand 10 789; diagonaal p = p′ verboden; dichtste 33/35 en de familie Δ(a, b) = (−1, −5) (p′ = p + 4, q′ = q − 6). <span class="tag w">15 heeft geen tweeling; alleen 91</span></li>
+<li><b>Cramér-nulmodel.</b> Plain Cramér mist acht veldkenmerken &gt; 3σ (3 | a-verhouding z = +48); wiel-Cramér (coprime met 30) haalt alle 26 binnen 3σ. Bij priemen &lt; 1000 is het veld dichtheid plus mod-30-structuur.</li></ol></details>
+
+<details><summary><span class="nr">R22</span><span class="t">Pythagoras-paar, resieving-grens, restgeheugen</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Het Pythagoras-paar.</b> Elke stip is het primitieve drietal (m, 2ab, a²+b²). In ((2ab)², (a²+b²)²) ligt het m-venster exact tussen twee rechten: γ = 2,73 (theorie 3) tegen 1,83 voor (b², a²) — maar de ontaardingstoetsen slaan aan (participatie 0,27, winst uit de p = 3-staart). Alleen in gehele rekenkunde zichtbaar.</li>
+<li><b>De toren.</b> F_n² − G_n² = mⁿ geeft assen met γ = n + 1 (gemeten 1,83 / 2,73 / 3,64 / 4,54): de strookmaat is willekeurig klein te maken. Lokaal blijft de afwijking ~nW/M en groeit met n. Eerlijke slotsom front 1: de zinvolle maat is lokale rechtheid en dan is (b², a²) het optimum. <span class="tag">front 1 gesloten</span></li>
+<li><b>Gestructureerde Gauss.</b> Singletons/doubletons/merge halveren de matrix: 60 cijfers 1,53 → 0,74 s (×2,1), exact. Bij 100 cijfers 13 → ≈ 4 min, zodat een grotere factorbasis (30 % zeefwinst) netto loont. Bekend (LaMacchia–Odlyzko).</li>
+<li><b>C-scan.</b> Per kandidaat 84,7 → 16,7 µs in DLP-modus (4,2×), maar niets in de enkelvoudige modus: de vloer is de kandidaatverwerking in hits(), niet de deling. Eerlijke RSA-100-voorspelling blijft ≈ 12 u zeef; alleen resieving kan dat omkeren. <span class="tag w">4–5 u uit R21 ingetrokken</span></li>
+<li><b>Rho sneller.</b> Brent met batch-ggd 11,95 ns/it, twee verweven ketens 7,6 ns, p−1-voorloop B1 ≈ 700 (Dickman-optimum): regime D 47,6 → 36,6 µs (×1,30). Dit is de bodem van de bekende ladder.</li>
+<li><b>Kaart 30–38 cijfers gemeten.</b> 128-bit C: rho boven 2⁶³ kost 56 ns/iteratie, kruising rho/ECM log₁₀ p ≈ 8,3; SIQS wint gebalanceerd vanaf 34 cijfers. Fasediagram hertekend: ECM/SIQS-grens bij 100 cijfers θ ≈ 24,5 (was 14,8). <span class="tag w">vrije ECM-fit was te optimistisch</span></li>
+<li><b>Restgeheugen.</b> Granville–Cramér met wiel 2/30/210/2310 verklaart 0,029/0,057/0,062/0,062 van 0,0665 bit; groter dan 210 helpt niet. De rest is het tweelingoverschot 17 234 tegen 14 693 ± 588 (z = +4,3): echte Hardy–Littlewood-correlatie. <span class="tag w">in R23 gecorrigeerd: modelartefact</span></li>
+<li><b>Tweelingfamilies.</b> 17 234 tweelingen in 16 879 verschillende (Δp, Δq): geen ordening. De k-tupelheuristiek klopt wel (48 families, 69,7 verwacht, 73 echt). Rij 91/93 zit in de familie q = (9p − 37)/2. <span class="tag w">planclaim faalt</span></li>
+<li><b>Tweede-orde-komeet tot 10⁷.</b> Geen uitzondering boven 82; R ≈ 2n·ρ(n)² op 1,02–1,03; banden mod 3, 5, 7 convergeren exact naar de klassenfracties (1,143 vs 1,145): geen eigen singuliere reeks, anders dan Goldbach. <span class="tag w">in R24 gecorrigeerd: convergeert langzaam naar Goldbach</span></li>
+<li><b>Berggren-boom.</b> Veldstippen zitten ondieper (mediaan 13 tegen 14; drietal bij m ≤ 3·10⁵ mediaan 186 tegen 843) maar de diepte volgt uit de kettingbreuk van b/p (Romik): geen nieuwe invariant. Puzzelrijen: paden "3", "2", "1 2", "2 3", "3 1 1", "1 2 3", "3 1 3".</li></ol></details>
+
+<details><summary><span class="nr">R23</span><span class="t">Lokale maat, resieving, singuliere reeks</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Eindrangschikking onder de lokale maat.</b> Op het slechtste punt winnen (ln p, ln q) en (ln(q/p), ln q) (δ 2·10⁻³) van (b², a²) (1,8·10⁻²), het Pythagoras-paar (3,5·10⁻²) en de toren; (b², a²) is het enige paar in beide top-10's (mediaan én slechtste punt). Beeld 16_drie_assen.png. Eerste 100 stippen: geen paar lokaal recht.</li>
+<li><b>Kegelsnede door de makerrijen.</b> Exact ontaard: (f − b − 3)(f + b − 13) = 0, het lijnenpaar p = 3 en q = 13. Rijen 6, 7 en 35 liggen er niet op; toevalsvijftallen zijn in 49 % ook ontaard. Voorspelt niets.</li>
+<li><b>Resieving in C.</b> Kandidaatverwerking 84,8 → 16,6 → 6,4 µs, 0 fouten; toch blijft DLP onrendabel omdat 71 % van de kandidaten een priem-cofactor tussen LP en LP² heeft. Eerlijke RSA-100-voorspelling: zeef 8,7–10,9 u.</li>
+<li><b>Blok-Lanczos in Python.</b> Montgomery's algoritme met bit-gepakte ints werkt op de echte matrices (54 cijfers 0,76 s, exact); 100 cijfers ≈ 2,6 min tegen 13 min dicht. Algebra wordt 2–10 % van de zeeftijd.</li>
+<li><b>Drietraps-portefeuille.</b> Alle volgordes van p−1, p+1, ECM, rho op 200 getallen: regime D blijft "p−1 (B1 = 700) → rho" 38,3 µs (1,16× rho alleen); p+1 kost 1,5× p−1, één ECM-kromme wint minder dan ze kost. <span class="tag w">36,6 µs uit R22 was timingruis</span></li>
+<li><b>De haarlijn van de hyperbool.</b> Kruising hyperbool/rho: r* − 1 = 6,1·m^{−0,119} (theorie −1/8), 0,24 bij 10¹² tot 0,0018 bij 10³⁰. De haarlijn bevat 10 % → 2,3 % van alle semipriemen (10⁶ → 10⁹), 76,5 % van het veld en alle 7 puzzelrijen.</li>
+<li><b>Singuliere reeks voor semipriem-tweelingen.</b> S₂(p, p′) = 4C₂·(p−1)/(p−2)·(p′−1)/(p′−2): 17 579 voorspeld tegen 17 234 echt (0,980); drietallen 5067 tegen 4898. <span class="tag w">R22.7 gecorrigeerd: het 17 %-tekort van het wiel-model was dubbeltelling van model-semipriemen</span></li>
+<li><b>Restgeheugen per cel.</b> Teken van echt − model hangt af van ontdubbeling (+0,000 of −0,0037 bit): de 0,0047 bit van R22 is niet robuust. Priemtweelingen 3q, 3(q+2): 458 echt tegen 502 ± 16 model. Geen cel toont priemcorrelatie boven het wiel.</li>
+<li><b>Chen-komeet.</b> Priem + oneven semipriem tot 10⁷: alleen 4–16 en 30 ontbreken. Banden mod 3 1,267 : 0,867 tegen gemengde heuristiek 1,269 : 0,866, exact tussen Goldbach en tweede orde. Chen 1973 benoemd.</li>
+<li><b>Leesvolgorde van het veld.</b> I(p_k; p_{k+1}) van 0,10 bit (m-volgorde) tot 0,46 bit (p-rij), maar het wiel-Cramér-veld geeft voor elke volgorde hetzelfde binnen |z| ≤ 2,3: al dat geheugen is leesvolgorde, geen priemstructuur.</li></ol></details>
+
+<details><summary><span class="nr">R24</span><span class="t">Twee optima, pijplijn 1,27×, HL als nulmodel</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Globaal tegen lokaal.</b> (b², a²) wint globaal (w exact, γ = 1,73), (ln p, ln q) lokaal (δ_max ≈ W/(2M ln M), γ = 0,99), verhouding 0,71 ln M. Twee vragen, twee optima; geen paar wint in beide. Beeld 17_log_tegen_kwadraat.png. <span class="tag">front 1 definitief</span></li>
+<li><b>Wat is de lijn waard?</b> H(θ | m ∈ venster) = 3,1 → 11,3 bit voor M = 10³ → 10¹⁵ (≈ 3,53 log₂ ln M − 7,3); op de rechte liggen voegt exact 0 bit toe boven m.</li>
+<li><b>LP-factor en drempel.</b> Vlak: beste modus B met 2 bits lossere drempel 1,12×; k·pmax verliest; DLP hoogstens kostenneutraal, 71–85 % priem-cofactoren. RSA-100 zeef ≈ 10,3 u.</li>
+<li><b>Bucket-zeef verliest.</b> 0,73–0,89× overal: het interval van 1 MB past in de L2 van 2 MB, de directe zeef is niet geheugengebonden (850 Mpos/s per kern). <span class="tag w">planclaim negatief</span></li>
+<li><b>RSA-haarlijn.</b> P(d &lt; D) ≈ 17√D/N^{1/4} (gevalideerd op 10⁵ trekkingen): 1024 bits P(d &lt; 10⁹) = 10^{−71}, FIPS-schending 2^{−97}; de 172 certificaten van 2022 zijn geen toeval. Zelfde exponent m^{−1/8} als de r*-band.</li>
+<li><b>66 cijfers met de nieuwe pijplijn.</b> 18,1 → 14,2 s (1,27×): zeef 1,11×, algebra 2×. Herziene ladder: 84 cijfers ≈ 1210 s, RSA-100 ≈ 10,4 u zeef + 3–4 min algebra.</li>
+<li><b>Gecorrigeerd nulmodel.</b> Ontdubbeld haalt wiel-Cramér alle 26 veldkenmerken, maar is op 3·10⁵ geen zuiver nulmodel (7–13 % dichtheidstekort). De Hardy–Littlewood-k-tupelheuristiek is het juiste nulmodel.</li>
+<li><b>Paarcorrelatie.</b> g(h) voor h = 2 … 60 op 2,4 % door HL; de gat-6-voorkeur is tweelingpriemen in laag p = 3 (g(6)/g(2) = 1,140 tegen 1,146); top g(30) = 1,105.</li>
+<li><b>Variantie uit paarcorrelatie.</b> Var/gem = (1−ρ) + (2ρ/n)Σ(n−k)(g(2k)−1) klopt op ≤ 0,02 tot H = 500: ½ = 0,655 − 0,126 (h ≤ 10) − 0,04. Boven H = 1000 niet schatbaar (drift).</li>
+<li><b>Klasse 0 en de banden.</b> f₀(ℓ) = 1/(ℓ(ln ln x + c)) (C-zeef tot 5·10⁹); bandverhouding (f₀² + 2f²)/(2f₀f + f²) geeft 1,163 (gemeten 1,16) en 1,235 (1,231). <span class="tag w">R22.9 gecorrigeerd: de komeet convergeert wél naar Goldbach, 1,46 bij 10³⁰, 2 in de limiet</span></li></ol></details>
+
+<details><summary><span class="nr">R25</span><span class="t">MDL, kleine priemen, k-tupels, recordgaten</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Minimale beschrijvingslengte.</b> De rechte wint 2,9 / 5,5 / 8,5 bit per stip (N = 100 / 1000 / 10 000), maar (b², a²), (ln p, ln q) en het Pythagoras-paar vangen exact dezelfde kandidaatverzameling: de rechte codeert "m ligt in het venster", niets meer. <span class="tag">front 1 driemaal gesloten</span></li>
+<li><b>DLP met snelle cofactortest.</b> Miller–Rabin 1,95 → 0,3 µs per priem-cofactor, modus C2 436 rel/s: hooguit kostenneutraal binnen ±20 %; de vloer is het aantal kandidaten (48,6 tegen 4,9 per polynoom). <span class="tag w">netto positief niet bevestigd</span></li>
+<li><b>Kleine-priem-variatie.</b> Priemen &lt; 256 overslaan met verlaagde drempel en resieve-grens 4096: 1,33× (60) en 1,50× (66 cijfers); de resieve-pas is bij weinig kandidaten een even grote vaste kost als de kleine priemen. RSA-100: 11,5 u → ≈ 8 u (niet geïntegreerd).</li>
+<li><b>Beslisregel 30–38 cijfers.</b> "p−1 (B1 = 700) → ECM-ladder → SIQS" kost 0,9 / 5,7 / 6,5 ms tegen altijd-SIQS 23 / 43 / 93 ms (8–25×); p−1 lost 52–62 % in 20 µs op. Elke trap stopt waar hij duurder wordt dan SIQS.</li>
+<li><b>Prijslijst van hints.</b> RSA-1024 bij 10⁹ stappen: d 472, b 473, θ 475 bits, brute p 489, Coppersmith 292, gebeurtenis "d &lt; W" 237, residu 0. De gebeurtenis-hint is de helft van de d-bits plus één omdat P(d &lt; D) ∝ √D.</li>
+<li><b>k-tupels voor reeksen 4 en 5.</b> Veralgemeende HL-heuristiek voorspelt alle patronen ≤ 3·10⁵ op 2–7 % (reeks 4: 1567 tegen 1461, reeks 5: 410 tegen 400) en breekt niet bij 6. <span class="tag w">eerste versie onderschatte 16–87 %, hersteld</span></li>
+<li><b>Recordgaten tot 3·10⁹.</b> Volledige lijst 6 (15) … 44 (113 009) … 116 (709 239 621); groei 0,79·ln²x/ln ln x, op 0,66–0,81 van het Cramér-analoog, zoals priemrecords.</li>
+<li><b>Landau en klasse 0.</b> S(x) ≈ (x/ln x)(ln ln x + M − ½); het li-model geeft c op 0,002 (c_∞ = −0,28 / −0,31 / −0,32), f₀(3, 10³⁰) = 0,086.</li>
+<li><b>Variantie met drift.</b> Gedetrend 0,54 → 0,42 (H = 100 → 5000); drift +0,07 … +0,69; rest −0,05 … −0,09 is zachte lange-dracht-anticorrelatie. <span class="tag w">0,45 (R19) en 0,04 (R24) waren artefacten</span></li>
+<li><b>Alle kometen uit één formule.</b> h_c = L·Σ f_a·g_b met klassenfracties reproduceert 18 cellen van Goldbach-, Chen- en tweede-orde-komeet op 0,05 %; mod 4 en 8 exact vlak. Drie kometen = 0, 1, 2 factoren f₀, zelfde limiet 2.</li></ol></details>
+
+<details><summary><span class="nr">R26</span><span class="t">De makerlijn, 8 uur, het veld uit HL</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Rechte in puzzelcoördinaten.</b> In (ln n, ln f) geldt exact ln f = ¼ ln n + ln cosh θ. De zeven puzzelrijen liggen daar bijna op één rechte: |ρ| = 0,980, δ_max 0,034, helling 0,256 ≈ ¼ — de beste lijn voor de puzzelrijen in 26 rondes, omdat de maker op de onderlijn f = n^¼ zat (d = 0 bij 5 van 7). <span class="tag w">R27: is "kleine θ", voorspelt niets</span></li>
+<li><b>Integratie in siqs_v2.</b> Kleine-priem-variatie + resieve-grens 4096: 66 cijfers 16,7 → 10,7 s (1,56×), winst groeit met de lengte. RSA-100 ≈ 8,2 u zeef + 3–4 min algebra.</li>
+<li><b>Polynoomselectie.</b> De a-keuze is al optimaal (|ln(a/A)| gemiddeld 0,009); Carrier–Wagstaff geeft dezelfde polynomen. <span class="tag w">planclaim ontkennend</span></li>
+<li><b>ECM in bignum.</b> Python-ECM 20× duurder dan C; kruising ECM/SIQS bij log₁₀ p ≈ 12,4 / 14,2 / 15,6 voor 40 / 50 / 60 cijfers, ruim onder het fasediagram dat van C-ECM uitging.</li>
+<li><b>Beslisregel 40–60 cijfers.</b> "p−1 → ECM-trappen → SIQS" wint 3,5× / 3,4× / 7,6× op altijd-SIQS (echt gedraaid, 20 getallen per lengte). Regel: ECM-trap toevoegen zolang krommen × ms &lt; ⅕ van de SIQS-terugval.</li>
+<li><b>Het veld analytisch uit HL.</b> 20 van 26 kenmerken hebben een HL-formule, 4 zijn tellingen, 1 niet (maximaal priemgat). Ruiten = 165 × tweelingen exact: de verschuivingsstatistiek is een priemparentelling maal π(1000) − 3.</li>
+<li><b>Gatstaart tot 3·10⁹.</b> P(gat ≥ g) exponentieel maar steiler dan Poisson (1,31–1,46 × ρ/2); het hazard-model met g(h) vangt de helft; de 3-voud-structuur zit in de kop, niet in de staart.</li>
+<li><b>Tweede orde van S(x).</b> S(x) = (x/L)(ln ln x + M − ½) + (x/L²)(ln ln x + M − 3/2 + D₁), D₁ ≈ −1,75; vanaf 10⁸ binnen 0,5 %. S(10¹⁰⁰) ≈ 2,263·10⁹⁸, f₀(3) daar 0,065. Landau 1909.</li>
+<li><b>Lange-dracht-variantie tot 10⁹.</b> Semipriemen 0,54 → 0,43 (H = 10³ → 10⁶), priemen 0,58 → 0,25 (Montgomery–Soundararajan); semipriem-helling 2,5–4× kleiner: de ½ is korte-afstand-uitsluiting.</li>
+<li><b>Chen-overschot verdwijnt.</b> Het 4 % was convexiteit van de dichtheden: met convolutie en gewogen klasse-0-fracties gemeten/verwacht = 1,002 ± 0,001; ook de 2–3 % van de tweede-orde-komeet verdwijnt.</li></ol></details>
+
+<details><summary><span class="nr">R27</span><span class="t">Makerlijn ontmaskerd, 72 cijfers, D₁ gesloten</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>Makerlijn als voorspeller: negatief.</b> ln f = 0,2575 ln n + 0,05 raakt 10/91 controlegetallen tegen 36/91 voor ⌈n^¼⌉; 8 % van willekeurige vijftallen is even recht, vijftallen met d = 0 altijd. De rechte is "kleine θ", geen makerstructuur. <span class="tag w">R26.1 gerelativeerd</span></li>
+<li><b>Strookprofiel.</b> h = ln cosh θ: mediaan 0,284 ln m − 1,0; d = 0-aandeel 43,8 → 0,9 % per decade = exact het aandeel h &lt; ln(1 + 1/√m). Puzzelrijen alle onder h = 0,267.</li>
+<li><b>72 cijfers met v2.</b> 73,5 → 44,8 s (1,64×), factor ok. Eerlijke RSA-100-schatting 7,5 u zeef; de L-fit op 54–72 cijfers (1,7–2,1 u) is een kleine-x-artefact.</li>
+<li><b>F en M met v2.</b> Vlak: beste 3 % winst (M × 2); struct-Gauss groeit als F^2,3, dus "algebra is goedkoop" geldt niet bij 60 cijfers. <span class="tag w">planaanname weerlegd</span></li>
+<li><b>Polynoomlus in C.</b> 4 % winst; de lusoverhead is 1,8 %. De resterende Python-kost (31 %) zit in de relatie-opbouw per relatie, niet in de lus. RSA-100 zeef 7,2–7,9 u.</li>
+<li><b>Beslisregel 60–84 cijfers.</b> Ladder "p−1 → ECM-trappen → SIQS" wint 3,8× (60) tot 4,9× (84) voor willekeurige semipriemen (model); voor gebalanceerde RSA-getallen kost hij 12–14 %.</li>
+<li><b>Exacte autocorrelatie-identiteit.</b> A(Δa, Δb) = #{geordende priemparen (t, t+Δp), (s, s+Δq), t &lt; s}: 156 verschuivingen exact; Δp = Δq = h geeft C(N(h), 2). De "0–4 %" van R18 was de driehoeksrand. <span class="tag w">planclaim N·N fout</span></li>
+<li><b>Markov-hazard mod 30.</b> Kop sterk klasse-afhankelijk (P(gat = 2) van 0 tot 0,39), staart niet: het klassemodel verklaart 31 % van de extra steilheid. <span class="tag w">50 % uit R26.7 niet reproduceerbaar</span></li>
+<li><b>D₁ in gesloten vorm.</b> D₁∞ = E₁ − ½ ln 2 = −1,679156, E₁ = −γ − Σ ln p/(p(p−1)); tweede-orde-constante van S(x): M − 3/2 + E₁ − ½ ln 2 = −2,91766, bevestigd op 4 cijfers. <span class="tag">nieuw</span></li>
+<li><b>Lange dracht uit lagen.</b> Lagen gedragen zich als priemen (Montgomery–Soundararajan); de kruisterm kantelt van −0,08 naar +0,05 … +0,18 en drukt de helling naar 0,014: positieve covariantie tussen lagen, mechanisme open.</li></ol></details>
+
+<details><summary><span class="nr">R28</span><span class="t">RSA op de onderlijn, C-algebra, Riemann in S(x)</span><span class="s">nachtronde, twee agenten</span></summary><ol>
+<li><b>RSA op de makerlijn.</b> De 26 RSA-getallen liggen in (ln N, ln f) op één rechte (|ρ| = 0,9999985, helling ½, percentiel &lt; 0,3 %): sleutelmakers en puzzelmaker zitten op dezelfde onderlijn om verschillende redenen; de lijn zegt 0 bit over f.</li>
+<li><b>Relatie-opbouw in C.</b> Zeef 1,18× (60) / 1,055× (66 cijfers); de Python-kost zat in het hoofdproces. RSA-100 zeef 7,1–7,8 u.</li>
+<li><b>Dichte GF(2) in C.</b> M4RI: 60-cijfer-matrix 0,025 s (64× Python), RSA-100-formaat ≈ 9–37 s. Daarmee loont F × 2: RSA-100 ≈ 4,9–5,4 u + minuten algebra. <span class="tag">grootste sprong</span> <span class="tag w">twee bugs gefixt</span></li>
+<li><b>Eindtabel 20–100 cijfers.</b> v1 11,5 u → v3 met F × 2 4,9 u voor RSA-100; kloof 7,5× tegen CADO-NFS (2 kernen), 145× tegen YAFU op een EPYC, 1,2× tegen msieve 2009.</li>
+<li><b>Hyperbool bit-parallel.</b> 64 posities per woord met QR-maskers: 0,14–0,18 ns/stap (7–10×); haarlijn r* − 1 = 20,6·m^{−0,122}, 3× breder (∝ √versnelling), aandeel 2,3 → 6 % bij 10⁹.</li>
+<li><b>Kruiscovariantie.</b> Tussen kleine lagen nul (detrending-artefact in R27), maar lagen × rest (p &gt; 97) echt: +0,13 (H = 10⁵) tot +0,4 (10⁶), afwezig in Cramér. Mechanisme open.</li>
+<li><b>Drie-punts-statistiek.</b> Alle 1 020 689 drietallen volgen exact de geordende priem-drietal-telling (0 fouten op 2454 configuraties); geen eigen roosterstructuur.</li>
+<li><b>Hogere-orde hazards.</b> Positionele orde k = 5–8 verklaart 88–91 % van de extra staarthelling; vorige-gat-conditionering voegt niets toe. <span class="tag w">31 % uit R27 gold voor g ≤ 100</span></li>
+<li><b>c₂ en c₃ gesloten.</b> c₂ = −(γ² + 2γ₁) − Σ_p (2p−1) ln²p/(p(p−1)²) = −2,555078, c₃ = −10,25295 (Stieltjes); D₁(x) volledig bekend. <span class="tag">nieuw</span></li>
+<li><b>Riemann-nulpunten in S(x).</b> Residu ~ x^{¾}/ln²x (alle lagen zingen mee); 30 nulpunten verklaren 82 % van de variantie, Fourier-pieken op 14,15 / 21,00 / 25,00 / 30,40 / …; na aftrek rest niets.</li></ol></details>
+
+<details><summary><span class="nr">R29</span><span class="t">Slotpagina, DLP positief, S(x) tot vierde orde</span><span class="s">ochtendronde, twee agenten</span></summary><ol>
+<li><b>Slotsectie gebogen assen.</b> De pagina gebogen assen heeft een sectie "Slot (rondes 19–28)" met de exacte strookbreedte, de twee optima, MDL, de makerlijn en de RSA-getallen (versie 3).</li>
+<li><b>v3 = v2 + M4RI + F × 2.</b> F × 2 wint op 66 cijfers maar 1,12×, op 60 niets (de 31 % uit R21/R27 was te optimistisch); 72 cijfers 36,6 s (v1/v3 = 2,0). RSA-100 met v3 ≈ 6,7 u zeef. <span class="tag w">4,9 u uit R28 ingetrokken</span></li>
+<li><b>RSA-100 bijgesteld en klaar.</b> Voorspeld zeefeinde 08:07–08:11 UTC, echt 08:07; totaal 13,5 u (zeef 13,0 u, Gauss 30,6 min), 30 024 relaties uit 48,1 miljoen polynomen ≈ 5,0·10¹³ zeefposities. Factor 37975…8199 · 40094…4061, p·q = N gecontroleerd; d ≈ 10^46,16 zoals R16 voorspelde. <span class="tag">ontbonden</span></li>
+<li><b>Fasediagram met bit-parallelle hyperbool.</b> Haarlijn 2,6–3,9× breder (∝ √versnelling), aandeel 2,2 → 4,9 % bij 10 cijfers, &lt; 10⁻⁴ boven 25 cijfers. Beeld 14 hertekend.</li>
+<li><b>Bodem van de ladder.</b> Voor alle semipriemen ≤ 3·10⁵: spf-zeef 16 ns/f collectief, proefdeling 125 ns, rho 418 ns; de bit-parallelle hyperbool verliest door tabelopbouw. Kantelpunt collectief 6751 vragen (12,8 %). <span class="tag w">70 % uit R16 gecorrigeerd</span></li>
+<li><b>DLP met de C-pijplijn.</b> Nu netto positief: C/B = 1,15 op 66 cijfers bij 10 000 polynomen (cykels groeien sneller dan kwadratisch); break-even 47 kandidaten per polynoom. <span class="tag w">R23–R25 gebruikten te weinig polynomen</span></li>
+<li><b>Kruiscovariantie via nulpunten: verworpen.</b> Ruisloze simulatie met 30 nulpunten geeft +0,002 … +0,034 tegen gemeten +0,13 … +0,37; op 10⁹ exact nul. Mechanisme blijft open.</li>
+<li><b>Schaal van de kruiscovariantie.</b> Negatief bij kleine H (uitsluiting), tekenwissel bij H* ≈ 1–1,5·√x (x^0,39), daarna tot +0,53; alleen lag 0; sterkte neemt af met x. Geen trendlekkage.</li>
+<li><b>Klasse-afhankelijke staarthelling bestaat niet.</b> Stelling: periodieke hazard ⇒ gelijke asymptotische helling voor alle klassen; gemeten spreiding is ruis (χ² = 11,9 bij 13 vg). Wel een echte fase 0,68–1,34, door het M8-model op 0,01–0,04 gereproduceerd.</li>
+<li><b>S(x) tot vierde orde, gesloten.</b> A₀ = LL − 0,238503, A₁ = LL − 2,917658, A₂ = 2LL − 9,510503, A₃ = 6LL − 40,825981 (M, γ, Stieltjes, priemmachtsommen); op 5·10⁻⁴ bij 5·10⁹. <span class="tag">nieuw</span></li></ol></details>
+
+<h2>Open vragen en eerlijke grenzen</h2>
+<ul>
+<li><b>Geen snelle formule.</b> Elke formule in n alleen die wij vonden heeft O(√n) termen of is een vervalsing die bij de zesde rij faalt. Dat is consistent met: de puzzel is ontbinden.</li>
+<li><b>Het vermoeden is open.</b> "Elke f ≥ 4 heeft een priempaar f ± b met b² &lt; 2f − 1" houdt tot 10⁹ met eindig veel uitzonderingen, maar is niet bewezen.</li>
+<li><b>De maker is een model.</b> Het 12-model past perfect op vijf punten, en de figuratieve sommen zijn achteraf gekozen. Een zesde makerrij zou het model toetsen: het voorspelt 1225 → 6.</li>
+<li><b>Bekende theorie is benoemd.</b> Fermat, Lehman, Hart, Pollard, Coppersmith, Cornacchia en Tunnell zijn bestaande wiskunde; nieuw zijn de classificaties, wetten en metingen die ze in deze puzzel een plaats geven.</li>
+</ul>
+
+<footer>
+<p>Project in <code>/home/bas/kwadraatregel</code>: <code>BEVINDINGEN.md</code> (alle rondes, 1268 regels), <code>PLAN_RONDE14.md</code> tot <code>PLAN_RONDE29.md</code>, code in <code>code/</code> (Python 3 en C), uitvoer in <code>results/</code>. Alle getallen op deze pagina komen uit die uitvoerbestanden; 6–7 december 2026.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('toggleAll'); if(!b) return;
+  var all=function(){return Array.prototype.slice.call(document.querySelectorAll('details'));};
+  var sync=function(){ var open=all().every(function(d){return d.open;}); b.textContent=open?'Alles invouwen':'Alles uitvouwen'; };
+  b.addEventListener('click',function(){ var open=all().every(function(d){return d.open;}); all().forEach(function(d){d.open=!open;}); sync(); });
+  all().forEach(function(d){ d.addEventListener('toggle',sync); });
+  try{ var h=location.hash.replace('#',''); if(h){ var el=document.getElementById(h); if(el&&el.tagName==='DETAILS') el.open=true; } }catch(e){}
+})();
+</script>

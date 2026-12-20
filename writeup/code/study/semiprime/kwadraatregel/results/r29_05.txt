@@ -1,0 +1,28 @@
+# Ronde 29 idee 5: bodem van de ladder — alle f voor het veld (p<q<1000) en voor alle oneven semipriemen <= N; collectief (spf-zeef) tegen individueel (hyperbool bit-parallel / QR-per-stap, proefdeling met wiel, Brent-rho). 1 kern naast de nice-10 RSA-100-run.
+
+== veld (p<q<1000, 13 861 stippen): 13861 getallen (verzamelen 0.000 s)
+  collectief spf-zeef tot 988027 + f-lus:        0.0129 s  =   933.6 ns/f   checksum 2138805725341597621
+  hyperbool QR-per-stap:                        0.0037 s  =   265.9 ns/f   stappen gem. 64.8, 4.11 ns/stap   ok
+  hyperbool bit-parallel (4 moduli):            0.7855 s  = 56669.0 ns/f   stappen gem. 64.8, 875.091 ns/stap, slechtste getal 7039.3 us   ok
+  proefdeling met wiel 2.3.5:                   0.0052 s  =   376.9 ns/f   delingen gem. 77.23, 4.88 ns/deling   ok
+  Brent-rho (Montgomery, batch 32):             0.0105 s  =   758.9 ns/f   iteraties gem. 18.3, 41.4 ns/it   ok
+  beste individuele methode: proefdeling (376.9 ns/f); collectief/individueel = 2.48; kantelpunt Q* = T_zeef / t_best = 34338 vragen (= 247.7 % van de 13861 getallen)
+controle puzzelrijen (spf): 15->4 21->5 39->8 65->9 91->10 115->14 209->15 
+== oneven semipriemen <= 3e5: 52682 getallen (verzamelen 0.004 s)
+  collectief spf-zeef tot 299995 + f-lus:        0.0008 s  =    16.0 ns/f   checksum 2258136905229306
+  hyperbool QR-per-stap:                        0.9260 s  = 17577.4 ns/f   stappen gem. 7904.3, 2.22 ns/stap   ok
+  hyperbool bit-parallel (4 moduli):            2.1097 s  = 40045.3 ns/f   stappen gem. 7904.3, 5.066 ns/stap, slechtste getal 10249.2 us   ok
+  proefdeling met wiel 2.3.5:                   0.0066 s  =   125.1 ns/f   delingen gem. 16.23, 7.71 ns/deling   ok
+  Brent-rho (Montgomery, batch 32):             0.0220 s  =   418.3 ns/f   iteraties gem. 7.2, 57.9 ns/it   ok
+  beste individuele methode: proefdeling (125.1 ns/f); collectief/individueel = 0.13; kantelpunt Q* = T_zeef / t_best = 6751 vragen (= 12.8 % van de 52682 getallen)
+== oneven semipriemen <= 1e6: 168330 getallen (verzamelen 0.016 s)
+  collectief spf-zeef tot 999997 + f-lus:        0.0094 s  =    55.8 ns/f   checksum 2042287074725536520
+  hyperbool QR-per-stap:                        7.9930 s  = 47484.1 ns/f   stappen gem. 25092.1, 1.89 ns/stap   ok
+  hyperbool bit-parallel (4 moduli):           10.8844 s  = 64661.3 ns/f   stappen gem. 25092.1, 2.577 ns/stap, slechtste getal 15051.3 us   ok
+  proefdeling met wiel 2.3.5:                   0.0091 s  =    54.3 ns/f   delingen gem. 25.33, 2.14 ns/deling   ok
+  Brent-rho (Montgomery, batch 32):             0.0395 s  =   234.4 ns/f   iteraties gem. 8.8, 26.7 ns/it   ok
+  beste individuele methode: proefdeling (54.3 ns/f); collectief/individueel = 1.03; kantelpunt Q* = T_zeef / t_best = 172843 vragen (= 102.7 % van de 168330 getallen)
+
+real	0m22.848s
+user	0m11.266s
+sys	0m0.019s

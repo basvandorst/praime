@@ -1,0 +1,37 @@
+W9b proof notes (2026-12-17). Notation: q = p^r, P irreducible deg d, theta = t mod P, Q = q^d, N = Q-1,
+chi_j = omega^{-j} (Teichmueller, omega(x) = x mod p), k = N - j, even <=> (q-1) | j, L* = L/(1-u) if even.
+G_q(k) = max number of disjoint groups of base-p digit units (digit e carries k_e units of weight p^(e mod r)) with
+weight sum a positive multiple of q-1.
+
+THEOREM A (PROVED). #slope0(L*(chi_j)) <= G_q(N-j) - [even], #slope1 <= G_q(j) - [even], with equality in the first
+iff Z_P(N-j) != 0 and in the second iff Z_P(j) != 0, where Z_P(k) = sum over monic f of degree G_q(k) of f(theta)^k.
+ (1) c_n = sum_{f monic deg n} chi(f) == S_n(k) = sum f(theta)^k (mod p), since omega^{-j}(x) = omega(x)^k == x^k.
+ (2) Lemma V: for any affine F_q-space V = x0 + sum_{i<=n} F_q v_i in F_Q, sum_{x in V} x^k = 0 if n > G_q(k).
+     x^k = prod_e (x^{p^e})^{k_e}, x^{p^e} = x0^{p^e} + sum_i a_i^{p^(e mod r)} v_i^{p^e}; multinomial expansion
+     (k_e <= p-1, unit coefficients) gives monomials prod a_i^{m_i}, m_i = weight of the units given to variable i;
+     sum_{a in F_q} a^m = -1 if m > 0 and (q-1) | m, else 0. A surviving term needs n disjoint groups => n <= G_q(k).
+ (3) L*(0) = 1, #slope0 = largest n with L*_n a unit. Odd: L_n = c_n. Even: L(1) = 0, so L*_n = -sum_{i>n} c_i ==
+     -sum_{i>n} S_i; by (2) L*_n == 0 for n >= G and L*_{G-1} == -S_G. Hence the bound and the equality criterion.
+ (4) The coefficients of L(u, chi-bar) are the images of those of L(u, chi) under zeta_N -> zeta_N^{-1} (complex
+     conjugation in every embedding of the CM field); with |alpha| = sqrt q this gives the algebraic identity
+     roots(chi-bar) = {q/alpha}, so v(q/alpha) = 1 - v(alpha) under the fixed p-adic embedding. chi-bar = omega^{-j}'s
+     k equals j: #slope1(chi_j) = #slope0(chi_{N-j}).
+ Computer checks: bound 100% of 6.5M (P, orbit) pairs; equality criterion recomputed in F_q[t]/P without the p-adic
+ engine (crit.py) 0 disagreements in 82,410 pairs (q = 3,4,5,7,8,9). Lemma V on random affine subspaces:
+ 0 nonzero sums above G in 24,000 trials; AT the threshold random subspaces give zero sums 2.5-7% of the time even at
+ q = 2 (generalised Moore determinants with gapped exponent sets), so nonvanishing is special to the flag
+ span(1, theta, ..., theta^{n-1}) (q = 2: Vandermonde in theta^{2^e}, W8a) and fails for some P when q > 2.
+COROLLARY (PROVED). q = p prime: G(N-j) + G(j) = d - 1 (odd) or d (even), i.e. a + b = deg, so NP = 0^a 1^b
+ (b = ceil(s_p(j)/(p-1)) - 1) iff Z_P(N-j) Z_P(j) != 0. This is Shiomi 2013 Thm 1.1 / Boeckle-Thakur Cor 3.5 in
+ character-by-character form (literature received before LAWS_1). q = 2 recovers W8a/C3.
+PROPOSITION (PROVED one direction). G_q(k) <= L_BT(k) = min_i floor(l(p^i k mod N)/(q-1)): rotating weights by p^i
+ multiplies every group weight by p^i mod (q-1), so each group keeps weight >= q-1 under every twist. Equality
+ G_q = L_BT: computer-checked for all k, 15 (q, d) pairs (q up to 27); proof OPEN (an LP-duality/min-max statement).
+SUM LAW C1 (PARTIAL): sum of slopes = v_q(leading coefficient) = v_q(Gauss sum tau(chi) over F_Q) - v_q(Gauss sum of
+ chi restricted to F_q^*) (odd), - 1 (even); Stickelberger gives the formula. Root-number identity is standard
+ (Hayes / Rosen ch. 9), not rederived here; verified 100% on 6.5M pairs.
+TWIST POLYGON TP (OPEN): TP(j) = average over the r Frobenius twists of the 0/1 polygons with a_i =
+ floor(l(p^i k)/(q-1)) - [even] unit roots. Proved: TP has the same endpoints as NP (sum law) and the same #0 = a and
+ #1 = b. Empirical: NP on or above TP in 6,478,237 / 6,478,237 pairs (1,240,739 registered fresh, LAWS_5), NP == TP in
+ >= 99% of (P, orbit) for spread P samples. Expected route: a p-adic refinement of Lemma V,
+ v_p(L*_n) >= sum_i max(0, n - a_i), i.e. a Hodge-Stickelberger bound in the style of Adolphson-Sperber / Wan. Not done.

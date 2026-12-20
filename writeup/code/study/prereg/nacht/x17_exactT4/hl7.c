@@ -1,0 +1,330 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+
+typedef double tab_t;
+
+static const double TWO_C2 = 1.32032363169373914785562422002911155686524672056946682;
+enum { NF = 6, NS = 32 };
+
+static unsigned char *cbits;
+static int pos30[30];
+static inline int comp(long n)
+{
+    if (n < 2) return 1;
+    if (n % 2 == 0) return n != 2;
+    return cbits[n >> 4] >> ((n >> 1) & 7) & 1;
+}
+static long X, N2, half;
+static tab_t *A, *B;
+static double C4p, C3p;
+static long *small_primes;
+static long nsmall;
+static unsigned long long rng = 88172645463325252ULL;
+
+static unsigned long long xr(void)
+{
+    rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17;
+    return rng;
+}
+
+static long double e1_tail(long double z)
+{
+    return expl(-z) / z * (1 - 1 / z + 2 / (z * z) - 6 / (z * z * z) + 24 / (z * z * z * z));
+}
+
+static void build(void)
+{
+    N2 = X / 2 + 1;
+    cbits = calloc(N2 / 16 + 2, 1);
+    for (long p = 3; p * p <= N2; p += 2) {
+        if (comp(p)) continue;
+        for (long q = p * p; q <= N2; q += 2 * p) cbits[q >> 4] |= 1 << ((q >> 1) & 7);
+    }
+    int r30[8] = {1, 7, 11, 13, 17, 19, 23, 29};
+    for (int i = 0; i < 30; i++) pos30[i] = -1;
+    for (int i = 0; i < 8; i++) pos30[r30[i]] = i;
+    long double l4 = 0, l3 = 0;
+    for (long p = 5; p <= N2; p++) {
+        if (comp(p)) continue;
+        long double u = 1.0L / p;
+        l4 += logl(1 - 4 * u) - 4 * logl(1 - u);
+        l3 += logl(1 - 3 * u) - 3 * logl(1 - u);
+    }
+    long double P = N2, z = logl(P);
+    l4 += -6 * e1_tail(z) - 20.0L / (2 * P * P * z);
+    l3 += -3 * e1_tail(z) - 8.0L / (2 * P * P * z);
+    C4p = expl(l4);
+    C3p = expl(l3);
+    long NC = (N2 / 30 + 2) * 8;
+    A = malloc(NC * sizeof(tab_t));
+    B = malloc(NC * sizeof(tab_t));
+    for (long i = 0; i < NC; i++) { A[i] = 1; B[i] = 1; }
+    int gaps[8] = {6, 4, 2, 4, 2, 4, 6, 2};
+    for (long p = 7; p < N2; p += 2) {
+        if (comp(p)) continue;
+        double a = (double)(p - 2) / (p - 4), b = (double)(p - 3) / (p - 4);
+        int g = 0;
+        for (long t = 1; p * t < N2; t += gaps[g], g = (g + 1) & 7) {
+            long m = p * t;
+            long id = (m / 30) * 8 + pos30[m % 30];
+            A[id] *= a; B[id] *= b;
+        }
+    }
+    long lim = (long)sqrt((double)N2) + 2;
+    small_primes = malloc(lim * sizeof(long));
+    nsmall = 0;
+    for (long p = 3; p <= lim; p += 2) if (!comp(p)) small_primes[nsmall++] = p;
+}
+
+static int factor_odd(long m, long *ps)
+{
+    int n = 0;
+    while (m % 2 == 0) m /= 2;
+    for (long p = 3; p * p <= m; p += 2) {
+        if (m % p) continue;
+        ps[n++] = p;
+        while (m % p == 0) m /= p;
+    }
+    if (m > 1) ps[n++] = m;
+    return n;
+}
+
+static double S_of(long j)
+{
+    long ps[32];
+    int n = factor_odd(j, ps);
+    double s = TWO_C2;
+    for (int i = 0; i < n; i++) s *= (double)(ps[i] - 1) / (ps[i] - 2);
+    return s;
+}
+
+static double featF(long j)
+{
+    long ps[32];
+    int n = factor_odd(j, ps);
+    double f = 0;
+    for (int i = 0; i < n; i++) f += log((double)ps[i]) * ps[i] / ((double)(ps[i] - 1) * (ps[i] - 1));
+    return f;
+}
+
+static void features(long j, double F, double *g)
+{
+    double Y = (double)(X - 2 * j), L = log(Y);
+    g[0] = 1; g[1] = L; g[2] = L * L; g[3] = Y / X; g[4] = F; g[5] = (j % 3 == 0) ? 1 : 0;
+}
+
+static double f3w(long j, long r)
+{
+    long a = (2 * j) % 3, b = (2 * r) % 3;
+    int seen[3] = {0, 0, 0};
+    seen[0] = 1; seen[a] = 1; seen[b] = 1; seen[(a + b) % 3] = 1;
+    int nu = seen[0] + seen[1] + seen[2];
+    if (nu == 1) return 27.0 / 8;
+    if (nu == 2) return 27.0 / 16;
+    return 0.0;
+}
+
+static inline double tabv(const tab_t *T, double f5, long n)
+{
+    n >>= __builtin_ctzl(n);
+    while (n % 3 == 0) n /= 3;
+    double v = 1;
+    if (n % 5 == 0) { v = f5; do n /= 5; while (n % 5 == 0); }
+    return v * T[(n / 30) * 8 + pos30[n % 30]];
+}
+
+static long double strided(long j, long k0, long step, long kmax, long Y)
+{
+    long double total = 0;
+    double acc = 0;
+    long cnt = 0;
+    for (long k = k0; k < kmax; k += step) {
+        if (k == j) continue;
+        long dm = k > j ? k - j : j - k;
+        acc += tabv(A, 3.0, k) * tabv(B, 2.0, k + j) * tabv(B, 2.0, dm) * (double)(Y - 2 * k);
+        if (++cnt == 4096) { total += acc; acc = 0; cnt = 0; }
+    }
+    return total + acc;
+}
+
+static long double row(long j)
+{
+    long Y = X - 2 * j;
+    long kmax = (Y + 1) / 2;
+    long ps[32];
+    int n = factor_odd(j, ps), m = 0;
+    long q[32];
+    double cm1[32];
+    for (int i = 0; i < n; i++) {
+        long p = ps[i];
+        if (p < 5) continue;
+        q[m] = p;
+        cm1[m] = (double)(p - 1) * (p - 4) * (p - 4) * (p - 4) / ((double)(p - 2) * (p - 2) * (p - 3) * (p - 3)) - 1;
+        m++;
+    }
+    long double s = 0;
+    for (long mask = 0; mask < (1L << m); mask++) {
+        long e = 1;
+        double coef = 1;
+        for (int i = 0; i < m; i++) if (mask >> i & 1) { e *= q[i]; coef *= cm1[i]; }
+        if (e >= kmax) continue;
+        for (long r = 0; r < 3; r++) {
+            double w3 = f3w(j, r);
+            if (w3 == 0) continue;
+            long k0 = e;
+            while (k0 % 3 != r) k0 += e;
+            s += (long double)coef * w3 * strided(j, k0, 3 * e, kmax, Y);
+        }
+    }
+    s *= 2.0L * 8.0L * C4p * (long double)tabv(A, 3.0, j);
+    long double sw = S_of(j) * (long double)Y;
+    return s - sw * sw;
+}
+
+static void population(long double *tot, long double *s2w2, long double *sw, long double *s2w, long double *n3)
+{
+    long SEG = 1 << 18;
+    long *rem = malloc(SEG * sizeof(long));
+    double *sv = malloc(SEG * sizeof(double)), *fv = malloc(SEG * sizeof(double)), *s3v = malloc(SEG * sizeof(double));
+    for (int k = 0; k < NF; k++) tot[k] = 0;
+    *s2w2 = *sw = *s2w = *n3 = 0;
+    for (long lo = 1; lo <= half; lo += SEG) {
+        long hi = lo + SEG > half + 1 ? half + 1 : lo + SEG;
+        for (long j = lo; j < hi; j++) {
+            long m = j;
+            while (m % 2 == 0) m /= 2;
+            rem[j - lo] = m; sv[j - lo] = TWO_C2; fv[j - lo] = 0; s3v[j - lo] = 9.0 * C3p;
+        }
+        for (long t = 0; t < nsmall; t++) {
+            long p = small_primes[t];
+            double fs = (double)(p - 1) / (p - 2), ff = log((double)p) * p / ((double)(p - 1) * (p - 1));
+            double f3 = p >= 5 ? (double)(p - 1) / (p - 3) : 1.0;
+            for (long j = ((lo + p - 1) / p) * p; j < hi; j += p) {
+                long i = j - lo;
+                while (rem[i] % p == 0) rem[i] /= p;
+                sv[i] *= fs; fv[i] += ff; s3v[i] *= f3;
+            }
+        }
+        for (long j = lo; j < hi; j++) {
+            long i = j - lo;
+            if (rem[i] > 1) {
+                long p = rem[i];
+                sv[i] *= (double)(p - 1) / (p - 2);
+                fv[i] += log((double)p) * p / ((double)(p - 1) * (p - 1));
+                s3v[i] *= (double)(p - 1) / (p - 3);
+            }
+            long Y = X - 2 * j;
+            long double S = sv[i], v = S * S * (long double)Y;
+            double g[NF];
+            features(j, fv[i], g);
+            for (int k = 0; k < NF; k++) tot[k] += v * g[k];
+            long double t = S * (long double)Y;
+            *s2w2 += t * t; *sw += t; *s2w += v;
+            long h = 2 * j;
+            if (h % 3 == 0 && X - 2 * h >= 1) *n3 += 2 * (long double)s3v[i] * (lgammal((long double)(X - h + 1)) - lgammal((long double)(h + 1)));
+        }
+    }
+    free(rem); free(sv); free(fv); free(s3v);
+}
+
+static int solve(double M[NF][NF], double *b, double *x)
+{
+    double a[NF][NF + 1];
+    for (int i = 0; i < NF; i++) { for (int k = 0; k < NF; k++) a[i][k] = M[i][k]; a[i][NF] = b[i]; }
+    for (int i = 0; i < NF; i++) {
+        int piv = i;
+        for (int r = i + 1; r < NF; r++) if (fabs(a[r][i]) > fabs(a[piv][i])) piv = r;
+        for (int k = 0; k <= NF; k++) { double t = a[i][k]; a[i][k] = a[piv][k]; a[piv][k] = t; }
+        if (a[i][i] == 0) return 0;
+        for (int r = 0; r < NF; r++) {
+            if (r == i) continue;
+            double f = a[r][i] / a[i][i];
+            for (int k = i; k <= NF; k++) a[r][k] -= f * a[i][k];
+        }
+    }
+    for (int i = 0; i < NF; i++) x[i] = a[i][NF] / a[i][i];
+    return 1;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc < 3) { fprintf(stderr, "usage: hl5 x samples [seed]\n"); return 1; }
+    X = atol(argv[1]);
+    long K = atol(argv[2]);
+    if (argc > 3) rng = strtoull(argv[3], 0, 10) * 2654435761ULL + 1;
+    half = X / 2 - 1;
+    build();
+    long double tot[NF], s2w2, sw, s2w, n3;
+    population(tot, &s2w2, &sw, &s2w, &n3);
+    printf("x %ld\nC4p %.15f\nC3p %.15f\n", X, C4p, C3p);
+    printf("sumS2W2 %.12Le\nsumSW %.12Le\nsumS2W %.12Le\nn3x2_hl %.12Le\n", s2w2, sw, s2w, n3);
+    if (K <= 0) {
+        long double d4 = 0;
+        for (long j = 1; j <= half; j++) d4 += row(j);
+        printf("d4_exact %.12Le\n", d4);
+        return 0;
+    }
+    long per = K / NS;
+    long n = per * NS;
+    long *js = malloc(n * sizeof(long));
+    double *rv = malloc(n * sizeof(double)), *vv = malloc(n * sizeof(double)), *gv = malloc(n * NF * sizeof(double));
+    long double strat = 0, stratvar = 0;
+    long Ns[NS];
+    for (int s = 0; s < NS; s++) {
+        long lo = 1 + half * s / NS, hi = 1 + half * (s + 1) / NS;
+        Ns[s] = hi - lo;
+        long double sr = 0, srr = 0;
+        for (long i = 0; i < per; i++) {
+            long idx = s * per + i;
+            long j = lo + (long)(xr() % (unsigned long long)(hi - lo));
+            js[idx] = j;
+            double r = (double)row(j);
+            double S = S_of(j);
+            rv[idx] = r;
+            vv[idx] = S * S * (double)(X - 2 * j);
+            features(j, featF(j), gv + idx * NF);
+            sr += r; srr += (long double)r * r;
+        }
+        long double mean = sr / per, var = (srr - per * mean * mean) / (per - 1);
+        strat += Ns[s] * mean;
+        stratvar += (long double)Ns[s] * Ns[s] * var / per;
+        fprintf(stderr, "stratum %d done\n", s);
+    }
+    double M[NF][NF], b[NF], beta[NF];
+    memset(M, 0, sizeof M); memset(b, 0, sizeof b);
+    for (long i = 0; i < n; i++) {
+        double y = rv[i] / vv[i], *g = gv + i * NF;
+        for (int a = 0; a < NF; a++) { b[a] += g[a] * y; for (int c = 0; c < NF; c++) M[a][c] += g[a] * g[c]; }
+    }
+    solve(M, b, beta);
+    long double model = 0;
+    for (int k = 0; k < NF; k++) model += beta[k] * tot[k];
+    long double corr = 0, corrvar = 0, ssr = 0;
+    for (int s = 0; s < NS; s++) {
+        long double se = 0, see = 0;
+        for (long i = s * per; i < (s + 1) * per; i++) {
+            double pred = 0, *g = gv + i * NF;
+            for (int k = 0; k < NF; k++) pred += beta[k] * g[k];
+            long double e = rv[i] - vv[i] * pred;
+            se += e; see += e * e;
+            ssr += (long double)(rv[i] / vv[i] - pred) * (rv[i] / vv[i] - pred);
+        }
+        long double mean = se / per, var = (see - per * mean * mean) / (per - 1);
+        corr += Ns[s] * mean;
+        corrvar += (long double)Ns[s] * Ns[s] * var / per;
+    }
+    printf("beta");
+    for (int k = 0; k < NF; k++) printf(" %.6f", beta[k]);
+    printf("\nresid_sd %.4Lf\n", sqrtl(ssr / n));
+    printf("d4_strat %.12Le\nd4_strat_se %.6Le\n", strat, sqrtl(stratvar));
+    printf("d4_model %.12Le\nd4_corr %.12Le\n", model, corr);
+    printf("d4_est %.12Le\nd4_se %.6Le\n", model + corr, sqrtl(corrvar));
+    if (getenv("DUMP")) {
+        FILE *f = fopen(getenv("DUMP"), "w");
+        for (long i = 0; i < n; i++) fprintf(f, "%ld %.9e %.9e\n", js[i], rv[i], vv[i]);
+        fclose(f);
+    }
+    return 0;
+}

@@ -1,0 +1,22 @@
+# Ronde 28 idee 2: relatie-opbouw in C (modus cC) tegen modus cB (26.2); V2CFG skip 256 / frac 2,5 / rs 4096, solver struct, 2 processen naast de nice-10 RSA-100-run
+
+=== 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607
+  cB: factor ok; zeef 2.81 s, lin.alg. 0.81 s; relaties 3024 (vol 1377, gecomb. 1647, partieel 68443) uit 13731 polynomen = 1075 rel/s, 0.410 ms/polynoom (2 processen)
+  cB zonder CHECK: factor ok; zeef 2.66 s, lin.alg. 0.85 s; relaties 3025 (vol 1359, gecomb. 1666, partieel 68841) uit 13833 polynomen = 1139 rel/s, 0.384 ms/polynoom (2 processen)
+  cC zonder CHECK: factor ok; zeef 2.38 s, lin.alg. 0.87 s; relaties 3024 (vol 1359, gecomb. 1665, partieel 68723) uit 13809 polynomen = 1273 rel/s, 0.344 ms/polynoom (2 processen)
+  -> zeef cB -> cB zonder CHECK x1.059; -> cC (lazy bytes, zonder CHECK) x1.184; ms/polynoom 0.410 / 0.384 / 0.344
+
+=== 66 cijfers, N = 351792645515940581537520500217981614226573975729314640143763441961
+  cB: factor ok; zeef 8.13 s, lin.alg. 2.65 s; relaties 4625 (vol 2068, gecomb. 2557, partieel 108429) uit 37301 polynomen = 569 rel/s, 0.436 ms/polynoom (2 processen)
+  cB zonder CHECK: factor ok; zeef 7.83 s, lin.alg. 2.81 s; relaties 4625 (vol 2076, gecomb. 2549, partieel 108583) uit 37328 polynomen = 591 rel/s, 0.419 ms/polynoom (2 processen)
+  cC zonder CHECK: factor ok; zeef 7.71 s, lin.alg. 2.79 s; relaties 4625 (vol 2070, gecomb. 2555, partieel 108625) uit 37343 polynomen = 600 rel/s, 0.413 ms/polynoom (2 processen)
+  -> zeef cB -> cB zonder CHECK x1.039; -> cC (lazy bytes, zonder CHECK) x1.055; ms/polynoom 0.436 / 0.419 / 0.413
+
+Eerste poging (relaties in C gepakt, hoofdproces zet per relatie om naar dict, CHECK aan) gaf x0,99-1,00: op 2 kernen met 2 werkers + hoofdproces is CPU de gedeelde bron, werk verplaatsen helpt niet.
+Zeefwinst: alleen CHECK uit x1.059 (60) / x1.039 (66); C-pakking + lazy bytes (dict pas in solve, partiëlen combineren = bytes aan elkaar) + CHECK uit: x1.184 / x1.055.
+De Python-kost zat dus vooral in het hoofdproces: per aangeleverde relatie (incl. ~3 partiëlen per polynoom) een volledige bignum-verificatie (CHECK) en een dict; de werker-exps-lus (27.5: 10 %) was het kleinere deel.
+Verificatie blijft: factor_from_hist controleert X^2 = Y^2 (mod N) per afhankelijkheid, en de factor is in alle runs gevonden.
+RSA-100-schatting: zeef 7,5-8,2 u (26.2/27.3) / 1.06 = 7.1-7.8 u, mits de 66-factor bij 100 cijfers geldt (daar ~5x meer kandidaten per polynoom: de C-verwerking weegt zwaarder, de Python-rest lichter).
+Eerlijk: een getal per lengte, 2 processen die de CPU delen met de nice-run (+-20 %); de cB-referentie heeft CHECK aan zoals in 26.2/27.3; bij 100 cijfers (RSA-100-run, siqs.py) staat CHECK ook aan, dus die winst geldt daar ook.
+
+tijd 42.8 s

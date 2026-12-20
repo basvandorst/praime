@@ -1,0 +1,54 @@
+== 1. Multiplicatieve relatie in de invoer, additieve in de uitvoer ==
+  225·8281 = 441·4225 = 1863225   en   4+10 = 5+9 = 14
+  => de uitvoer gedraagt zich als een logaritme: product van invoer <-> som van uitvoer
+
+== 2. Redundantie: elke rij voorspelbaar uit de andere? n_i = n_j·n_k/n_l, f_i = f_j+f_k−f_l ==
+  rij 225→4: 441·4225/8281 = 225, 5+9−10 = 4
+  rij 441→5: 225·8281/4225 = 441, 4+10−9 = 5
+  rij 4225→9: 225·8281/441 = 4225, 4+10−5 = 9
+  rij 8281→10: 441·4225/225 = 8281, 5+9−4 = 10
+
+== 3. Driehoeksformule zonder ontbinden: f(n_i) = ½[(n_i n_j/n_k)^¼ + (n_i n_k/n_j)^¼] ==
+  n=225: (225·1521/4225)^¼=3, (225·4225/1521)^¼=5 -> f=4 (echt 4)
+  n=441: (441·1521/8281)^¼=3, (441·8281/1521)^¼=7 -> f=5 (echt 5)
+  n=1521: (1521·225/4225)^¼=3, (1521·4225/225)^¼=13 -> f=8 (echt 8)
+  n=1521: (1521·441/8281)^¼=3, (1521·8281/441)^¼=13 -> f=8 (echt 8)
+  n=4225: (4225·225/1521)^¼=5, (4225·1521/225)^¼=13 -> f=9 (echt 9)
+  n=8281: (8281·441/1521)^¼=7, (8281·1521/441)^¼=13 -> f=10 (echt 10)
+
+== 4. Het gat tussen 441 en 1521 via additiviteit (geen ontbinding) ==
+  225·4225/1521 = 625 -> f = 4+9−8 = 5
+  225·8281/1521 = 1225 -> f = 4+10−8 = 6
+  441·4225/1521 = 1225 -> f = 5+9−8 = 6
+
+== 5. Lineair stelsel: 2f = som van twee knooppuntlabels; log n = 2(log a + log b) ==
+== 5. Lineair stelsel: 2f = som van twee knooppuntlabels; log n = 2(log a + log b) ==
+  labels (a,b,c,d) = ['3', '5', '7', '13'] ; residu = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  exp(labels uit log n) = [3.0, 5.0, 7.0, 13.0]
+  => invoer en uitvoer zijn hetzelfde lineaire stelsel in twee 'bases' (log resp. identiteit); de graaf is K4 min één kant
+
+== 6. Omgekeerde puzzel: hoeveel n horen bij een uitvoer f? = aantal Goldbach-splitsingen van 2f ==
+  f= 4: 2f=8 = 3+5  ->  n ∈ [225]
+  f= 5: 2f=10 = 3+7 = 5+5  ->  n ∈ [441, 625]
+  f= 8: 2f=16 = 3+13 = 5+11  ->  n ∈ [1521, 3025]
+  f= 9: 2f=18 = 5+13 = 7+11  ->  n ∈ [4225, 5929]
+  f=10: 2f=20 = 3+17 = 7+13  ->  n ∈ [2601, 8281]
+  f= 6: 2f=12 = 5+7  ->  n ∈ [1225]
+  f= 7: 2f=14 = 3+11 = 7+7  ->  n ∈ [1089, 2401]
+  f=11: 2f=22 = 3+19 = 5+17 = 11+11  ->  n ∈ [3249, 7225, 14641]
+  f=12: 2f=24 = 5+19 = 7+17 = 11+13  ->  n ∈ [9025, 14161, 20449]
+  f=15: 2f=30 = 7+23 = 11+19 = 13+17  ->  n ∈ [25921, 43681, 48841]
+  f=20: 2f=40 = 3+37 = 11+29 = 17+23  ->  n ∈ [12321, 101761, 152881]
+  f=30: 2f=60 = 7+53 = 13+47 = 17+43 = 19+41 = 23+37 = 29+31  ->  n ∈ [137641, 373321, 534361, 606841, 724201, 808201]
+
+== 7. Hoe atypisch zijn de puzzelgetallen? f − n^¼ voor alle (pq)² met pq < 100 ==
+  kleinste overschot: [(35, 6, 0.08), (15, 4, 0.13), (77, 9, 0.23), (21, 5, 0.42), (91, 10, 0.46), (55, 8, 0.58), (65, 9, 0.94), (33, 7, 1.26)]
+  grootste overschot: [(51, 10, 2.86), (57, 11, 3.45), (69, 13, 4.69), (87, 16, 6.67), (93, 17, 7.36)]
+  mediaan overschot: 1.76 ; puzzel: [0.13, 0.42, 1.76, 0.94, 0.46]
+
+== 8. AM–HM-iteratie: (p,q) -> (f, √n/f) -> ... convergeert naar n^¼; de puzzel is één stap vóór het einde ==
+  n=225: [(4, 3.75), (3.875, 3.871), (3.873, 3.873), (3.873, 3.873)] -> n^¼=3.8730
+  n=441: [(5, 4.2), (4.6, 4.5652), (4.5826, 4.5825), (4.5826, 4.5826)] -> n^¼=4.5826
+  n=1521: [(8, 4.875), (6.4375, 6.0583), (6.2479, 6.2421), (6.245, 6.245)] -> n^¼=6.2450
+  n=4225: [(9, 7.2222), (8.1111, 8.0137), (8.0624, 8.0621), (8.0623, 8.0623)] -> n^¼=8.0623
+  n=8281: [(10, 9.1), (9.55, 9.5288), (9.5394, 9.5394), (9.5394, 9.5394)] -> n^¼=9.5394

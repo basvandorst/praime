@@ -1,0 +1,40 @@
+# Ronde 24 idee 2: H(theta | m in [M, 2M]) in bits (half-discrete verdeling 18.10: p-gewicht = #priemen q in [max(M/p, p+1), 2M/p)); theta is gegeven m een functie van p.
+# Vergelijking: log2(#kandidaten a) met a in [ceil(sqrt m), (m+9)/6] bij m = 1,5 M (uniforme prior), en 2^H = effectief aantal 'even waarschijnlijke' kleinste priemen.
+
+Validatie li-benadering tegen exacte telling (oneven semipriemen, kwadraten p = q uitgesloten zoals in het veld):
+  priemen tot sqrt(2e15) = 44721360: 2702356 (zeef 1.7 s)
+  M =    1000: 202 semipriemen, H exact = 3.147 bit, H(li) = 3.142 bit, aantal (li) = 200; verschil -0.005 bit
+  M =   10000: 1887 semipriemen, H exact = 4.148 bit, H(li) = 4.166 bit, aantal (li) = 1906; verschil +0.018 bit
+  M =  100000: 17372 semipriemen, H exact = 5.012 bit, H(li) = 5.019 bit, aantal (li) = 17468; verschil +0.007 bit
+
+H(theta|m) tegen de uniforme kandidaatprior, M = 1e3 ... 1e15:
+      M  #semipr [M,2M]  H(p|m) bit       2^H  mediaan p  log2 #a  log2 #a - H  P(p<=7) P(p<=1e3)
+  1e+03       2.001e+02       3.142       8.8          7     7.74         4.60    0.568     1.000
+  1e+04       1.906e+03       4.166      18.0         13    11.22         7.05    0.434     1.000
+  1e+05       1.747e+04       5.019      32.4         17    14.59         9.57    0.370     1.000
+  1e+06       1.608e+05       5.802      55.8         23    17.92        12.12    0.329     0.977
+  1e+07       1.486e+06       6.522      91.9         37    21.25        14.73    0.302     0.868
+  1e+08       1.381e+07       7.199     146.9         47    24.57        17.38    0.282     0.793
+  1e+09       1.291e+08       7.843     229.7         67    27.90        20.05    0.266     0.738
+  1e+10       1.212e+09       8.461     352.4         83    31.22        22.76    0.254     0.695
+  1e+11       1.143e+10       9.058     532.9        107    34.54        25.48    0.244     0.661
+  1e+12       1.082e+11       9.636     795.7        139    37.86        28.23    0.235     0.633
+  1e+13       1.027e+12      10.199    1175.7        181    41.19        30.99    0.228     0.610
+  1e+14       9.785e+12      10.749    1721.4        229    44.51        33.76    0.222     0.590
+  1e+15       9.346e+13      11.288    2500.4        281    47.83        36.54    0.216     0.573
+
+Groei: H(p|m) tegen log2 ln M en log2 log2(M):
+  M = 1e+03: H = 3.14; log2(ln M) = 2.79; H/log2(ln M) = 1.127
+  M = 1e+06: H = 5.80; log2(ln M) = 3.79; H/log2(ln M) = 1.532
+  M = 1e+09: H = 7.84; log2(ln M) = 4.37; H/log2(ln M) = 1.794
+  M = 1e+12: H = 9.64; log2(ln M) = 4.79; H/log2(ln M) = 2.012
+  M = 1e+15: H = 11.29; log2(ln M) = 5.11; H/log2(ln M) = 2.209
+  fit H = 3.534 log2(ln M) + -7.303 (de verdeling van de kleinste priem van een semipriem heeft dichtheid ~ 1/(p ln p) op [3, sqrt m], genormeerd met ln ln m: entropie ~ log2(ln m) + O(1); bekend als de Erdős–Kac-achtige verdeling van de kleinste priemfactor, hier alleen de entropie).
+
+Wat 'op een rechte liggen' aan f toevoegt boven m: 0 bit. In elke as-keuze zonder m is de rechte (of hyperbool) de meetkundige plaats van alle (p', q') met p'q' = m,
+dus de gebeurtenis 'de stip ligt op de rechte van m' heeft kans 1 gegeven m en verschuift geen enkele posterior over theta: I(lijn; theta | m) = H(theta|m) - H(theta|m, lijn) = 0.
+Wat wel telt is de positie OP de rechte (theta), en die kost H(theta|m) bit — bij 30 cijfers (M = 1e15) 11.3 bit tegen 47.8 bit voor een uniforme gok over a:
+de half-discrete verdeling maakt f gemiddeld veel goedkoper dan de uniforme prior suggereert (dat is 19.7: mediaan p = 281), maar de rechte zelf draagt daar niets aan bij.
+Puzzelrijen (exact geteld in [m, 2m]): m = 15: 2 semipriemen, H = -0.00 bit; m = 21: 4 semipriemen, H = 0.81 bit; m = 39: 7 semipriemen, H = 1.38 bit; m = 65: 13 semipriemen, H = 1.53 bit; m = 91: 16 semipriemen, H = 1.77 bit; m = 115: 24 semipriemen, H = 2.07 bit; m = 209: 44 semipriemen, H = 2.35 bit — bij zulke kleine m is de 'lijn' een handvol roosterpunten en de uniforme prior (log2 #a = 0.0, 0.0, 1.0, 2.1, 2.9, 3.4, 4.5 bit) nauwelijks groter.
+
+tijd 6.7 s

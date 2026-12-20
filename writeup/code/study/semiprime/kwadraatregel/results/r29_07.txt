@@ -1,0 +1,38 @@
+# Ronde 29 idee 7: kruiscovariantie lagen × rest uit de nulpunten (expliciete formule, 30 nulpunten, zonder ruis) tegen de meting
+# oscillatie per laag p in venster [x, x+H): ΔO_p = O_p(x+H) − O_p(x), O_p(x) = −2 Σ_γ Re[(x/p)^ρ/(ρ ln(x/p))]; klein = Σ_{p≤97}, rest = p > 97, p ≤ √x
+
+=== bereik [1e8, 5e8) ===
+         H     n | var_m(klein)   var_osc var_m(rest)   var_osc | cov_m(k,r)   cov_osc |  corr_m corr_pred corr_osc     se
+     1e+05  4000 |         3059      10.4        2577         8 |        367       6.7 |  +0.131    +0.002   +0.743  0.016
+     3e+05  1333 |         7616      93.7        7074        59 |       1687      60.0 |  +0.230    +0.008   +0.806  0.027
+     1e+06   400 |        20901    1076.7       19641       644 |       7483     692.2 |  +0.369    +0.034   +0.831  0.050
+    per laag p (H = 10⁶): corr gemeten / voorspeld uit nulpunten: p=3 +0.159/+0.011, p=5 +0.142/+0.022, p=7 +0.052/+0.016, p=11 +0.155/+0.008, p=17 +0.144/+0.014, p=37 +0.032/+0.012, p=97 -0.007/-0.010
+    corr(gemeten rest, osc rest) = +0.172, corr(gemeten klein, osc klein) = +0.205, corr(gemeten klein, osc rest) = +0.174
+    rest-delen: corr(klein, deel) gemeten / voorspeld: (97,10³] +0.167/+0.028, (10³,10⁴] +0.462/+0.028, (10⁴,√x] +0.033/+0.001
+     3e+06   133 |        65334   10267.8       37199      6884 |      21035    6696.4 |  +0.427    +0.136   +0.797  0.087
+
+=== bereik [1e9, 1.4e9) ===
+         H     n | var_m(klein)   var_osc var_m(rest)   var_osc | cov_m(k,r)   cov_osc |  corr_m corr_pred corr_osc     se
+     1e+05  4000 |         3044       0.0        2810         1 |        218       0.0 |  +0.075    +0.000   +0.116  0.016
+     3e+05  1333 |         7921       0.2        7826         4 |        979       0.2 |  +0.124    +0.000   +0.212  0.027
+     1e+06   400 |        23382       3.0       20201        12 |       5100       2.5 |  +0.235    +0.000   +0.426  0.050
+    per laag p (H = 10⁶): corr gemeten / voorspeld uit nulpunten: p=3 +0.112/+0.000, p=5 +0.099/+0.000, p=7 +0.035/-0.000, p=11 +0.107/+0.000, p=17 -0.023/+0.000, p=37 +0.011/+0.000, p=97 +0.077/+0.000
+    corr(gemeten rest, osc rest) = +0.019, corr(gemeten klein, osc klein) = +0.009, corr(gemeten klein, osc rest) = -0.007
+    rest-delen: corr(klein, deel) gemeten / voorspeld: (97,10³] -0.009/+0.000, (10³,10⁴] +0.232/+0.000, (10⁴,√x] +0.280/+0.000
+     3e+06   133 |        54689     146.5       47436       132 |      17237     123.3 |  +0.338    +0.002   +0.887  0.087
+
+=== bereik [3e9, 3.4e9) ===
+         H     n | var_m(klein)   var_osc var_m(rest)   var_osc | cov_m(k,r)   cov_osc |  corr_m corr_pred corr_osc     se
+     1e+05  4000 |         3164       0.0        2917         1 |         61       0.0 |  +0.020    +0.000   +0.015  0.016
+     3e+05  1333 |         8154       0.0        7974         4 |        488       0.0 |  +0.061    +0.000   +0.034  0.027
+     1e+06   400 |        22727       0.0       23748        11 |       2148       0.0 |  +0.092    +0.000   +0.060  0.050
+    per laag p (H = 10⁶): corr gemeten / voorspeld uit nulpunten: p=3 +0.053/-0.000, p=5 -0.007/-0.000, p=7 +0.085/+0.000, p=11 +0.079/+0.000, p=17 -0.073/-0.000, p=37 +0.025/-0.000, p=97 +0.021/-0.000
+    corr(gemeten rest, osc rest) = -0.027, corr(gemeten klein, osc klein) = -0.010, corr(gemeten klein, osc rest) = -0.087
+    rest-delen: corr(klein, deel) gemeten / voorspeld: (97,10³] -0.035/+0.000, (10³,10⁴] +0.054/+0.000, (10⁴,√x] +0.182/+0.000
+     3e+06   133 |        48245       0.4       55204        38 |      12027       0.5 |  +0.233    +0.000   +0.128  0.087
+
+Lezing (zie r29_p07.md): var_osc/var_m is het aandeel van de nulpunt-oscillatie in de variantie; corr_pred = cov_osc/√(var_m·var_m) is de correlatie die de
+oscillatie alléén zou geven als al het overige ruis zonder kruiscorrelatie was; corr_osc = correlatie binnen het ruisloze model (teken en coherentie).
+Bekende theorie: expliciete formule (Riemann–von Mangoldt); de laagkoppeling via de gedeelde fasefactor x^{iγ} (verschoven met −γ ln p) is hier de toets.
+
+rekentijd 1.2 s

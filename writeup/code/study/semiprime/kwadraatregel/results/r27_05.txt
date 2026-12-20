@@ -1,0 +1,23 @@
+# Ronde 27 idee 5: polynoomlus in C; 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607, F = 3000, M = 98304, s = 8, k = 7; een proces naast de nice-10 run; skip 256 / frac 2,5 / rs 4096
+
+12 a-waarden x 128 polynomen = 1536 polynomen; relaties (vol + partieel, voor combinatie): A 7737, B 7737, B(K=32) 7737; identiek: ja
+
+modus                                                 totaal s  ms/polynoom   rel/s
+A0: update+zeef+scan, 3 ctypes-aanroepen/polynoom        0.180       0.1173     nan
+B0: C-lus zonder resieve/verwerking                      0.173       0.1126     nan
+A: huidige werker (A0 + resieve + process_all + Python)     0.386       0.2510   20065
+B: C-lus (K = alle 128) + process_all per polynoom       0.371       0.2418   20835
+B: C-lus K = 32                                          0.369       0.2400   20985
+
+Python-rest in A (A - A0 - [resieve+process in C]): A0 meet de kernen plus 3 aanroepen; B0 - A0 = -0.0046 ms/polynoom is de winst van de lus zelf (aanroep-overhead + Gray-code-boekhouding + b-update), 1.8 % van de A-tijd.
+Totale winst B t.o.v. A: x1.038 (3.7 % van de tijd per polynoom), K = 32: x1.046.
+Resterende Python-tijd in B: per polynoom met kandidaten blijft limbs(2b), limbs(c), process_all-aanroep en de exps-lus; kandidaten/polynoom = 5.04 relaties, polynomen zonder kandidaat worden nu volledig in C afgehandeld.
+Polynomen zonder kandidaat: 0/1536 (0.0 %); kandidaten per polynoom 16.96.
+
+RSA-100-schatting: de zeeffase (7,5-8,2 u na 26.2/27.3) wordt met de C-lus x1.04 -> 7.2-7.9 u, mits de winst bij 100 cijfers gelijk is (daar zijn er meer kandidaten per polynoom, dus relatief minder winst).
+Eerlijk: prototype buiten de werker (geen multiprocessing, geen combinatie van partiëlen), een getal, een proces naast de nice-run; bij volle kandidaatbuffer wordt de laatste wortelupdate teruggedraaid (gemeten pad K = 32 dekt dat).
+
+tijd 2.3 s
+
+Partitie van de B-tijd per polynoom (ms): kernen+lus 0.1387; + resieve 0.0298; + limbs & process_all (C) 0.0510; + Python exps-boekhouding 0.0255; totaal 0.2450.
+Dus de Python-rest (exps-lus, batch) is 10.4 % en de C-kandidaatverwerking (resieve + process_all) 33.0 % van de tijd per polynoom; de 16 % 'Python-rest' van 25.3 was grotendeels deze exps-lus, niet de aanroep-overhead van de polynoomlus.

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semipriem patroon</title>
+<style>
+:root{--bg:#f7f6f2;--kaart:#ffffff;--rand:#d9d6cf;--ink:#1d1c1a;--ink2:#6b6862;--acc:#2a78d6;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--kaart:#1f1f1c;--rand:#3a3935;--ink:#ecebe6;--ink2:#9b988f;--acc:#3987e5;}}
+:root[data-theme="dark"]{--bg:#161614;--kaart:#1f1f1c;--rand:#3a3935;--ink:#ecebe6;--ink2:#9b988f;--acc:#3987e5;}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;padding:24px 16px 56px}
+main{max-width:1100px;margin:0 auto}
+h1{font-size:1.6rem;margin:0 0 4px} h2{font-size:1.15rem;margin:36px 0 8px} 
+p{margin:0 0 10px;max-width:72ch} .sub{color:var(--ink2)}
+figure{margin:12px 0 6px;background:var(--kaart);border:1px solid var(--rand);border-radius:8px;padding:8px}
+figure img{width:100%;height:auto;display:block;image-rendering:auto;border-radius:4px}
+figcaption{font-size:.88rem;color:var(--ink2);margin-top:6px}
+table{border-collapse:collapse;font-size:.92rem;margin:8px 0 12px}
+td,th{border-bottom:1px solid var(--rand);padding:4px 12px 4px 0;text-align:left} th{color:var(--ink2);font-weight:600}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+.kern{border-left:3px solid var(--acc);padding:6px 12px;background:var(--kaart);border-radius:0 6px 6px 0;margin:14px 0}
+</style></head><body><main>
+<h1>Het patroon in het semipriemveld</h1>
+<p class="sub">Beelden gemaakt van het raster x = a, y = b (stip waar a² − b² = p · q, oneven priemen p &lt; q &lt; 1000), met zoom op randgevallen uit de geplakte lijst. Elk beeld, en wat er precies te zien is.</p>
+
+<div class="kern"><p><strong>Kern.</strong> Het veld is het rooster priem × priem, 45° gedraaid. Elke stip is het snijpunt van een stijgende lijn a − b = p en een dalende lijn a + b = q, allebei op een priemgetal. Alles wat je ziet, van het dambord tot de ruiten en de lege banen, volgt uit die twee lijnenfamilies plus de restklassen van priemgetallen modulo 2, 3 en 5. Er zit geen extra verborgen structuur in: het patroon ís de verdeling van de priemgetallen, twee keer gezien.</p></div>
+
+<h2>1. Zoom op de lijst (a ≤ 60): dambord, drietal‑regel en ruiten</h2>
+<figure><img src="beelden/02_ab_lijst_zoom.png" alt="raster a 1..60, b 1..45 met getallen in de stippen"><figcaption>Lichtgrijs = cellen die de regels modulo 2 en 3 toestaan. Elke stip ligt op zo'n cel; de enige uitzondering is de lijn b = a − 3 (p = 3). Goud met ring: 15 en 511, de Mersenne‑getallen.</figcaption></figure>
+<p>Drie regels verklaren waarom het zo regelmatig oogt, en alle drie zijn op alle 13 861 stippen gecontroleerd:</p>
+<table><tr><th>regel</th><th>reden</th><th>telling</th></tr>
+<tr><td>a + b is oneven (dambord)</td><td>a + b = q is een oneven priem</td><td>13 861 van 13 861</td></tr>
+<tr><td>precies één van a, b is een drievoud</td><td>anders is a − b of a + b deelbaar door 3</td><td>13 695; de 166 uitzonderingen zijn exact de lijn p = 3</td></tr>
+<tr><td>a ≢ ±b (mod 5)</td><td>anders is a − b of a + b deelbaar door 5</td><td>13 695; de 166 uitzonderingen hebben precies 5 als factor</td></tr></table>
+<p>Samen laten deze regels 46 % van de toegestane cellen gevuld (6533 stippen op 14 161 cellen voor a ≤ 450). De rest wordt leeggehaald door 7, 11, 13, …: dezelfde zeef, steeds dunner.</p>
+<p>De <strong>ruiten van vier stippen</strong> (33, 39, 55, 65; of 87, 93, 145, 155) zijn een priemtweeling maal een priemtweeling: p en p + 2 tegen q en q + 2 geven (a, b), (a + 1, b − 1), (a + 1, b + 1), (a + 2, b). Het veld bevat er 594.</p>
+
+<h2>2. De onderste rijen (b klein): elke rij heeft zijn eigen restklasse</h2>
+<figure><img src="beelden/03_ab_rand_b_klein.png" alt="rijen b 1..40, a 1..200"><figcaption>Rij b = 1 zijn de priemtweelingen, rij b = 2 de paren met verschil 4, rij b = 3 verschil 6.</figcaption></figure>
+<table><tr><th>rij</th><th>eerste a‑waarden</th><th>regel</th></tr>
+<tr><td>b = 1</td><td>4, 6, 12, 18, 30, 42, 60, 72, 102, 108, 138, …</td><td>a is een zesvoud (behalve 4); tweeling p, p + 2 heeft midden a = p + 1 ≡ 0 (mod 6)</td></tr>
+<tr><td>b = 2</td><td>5, 9, 15, 21, 39, 45, 69, 81, 99, 105, …</td><td>a is een oneven drievoud (behalve 5)</td></tr>
+<tr><td>b = 3</td><td>8, 10, 14, 16, 20, 26, 34, 40, 44, 50, …</td><td>a even en géén drievoud</td></tr></table>
+<p>Algemeen: is b geen drievoud, dan is a er wel een; is b een drievoud, dan a niet (3160 + 3655 tegen 3444 + 3436 stippen, 0 overtredingen buiten p = 3). Daarom verspringen de stippen per rij.</p>
+
+<h2>3. Kolommen: de Goldbach‑komeet</h2>
+<figure><img src="beelden/08_kolomtelling.png" alt="aantal stippen per kolom a tot 450"><figcaption>Aantal stippen per kolom a (1 … 450, hier volledig omdat q ≤ 2a − 3 &lt; 1000). Groen: a drievoud, goud: a vijftienvoud, blauw: overig.</figcaption></figure>
+<p>Een kolom a bevat precies de manieren om 2a te schrijven als som van twee verschillende oneven priemen. Dat is de Goldbach‑telling, en die splitst in drie banden:</p>
+<table><tr><th>kolom</th><th>gemiddeld aantal stippen (a 100 … 450)</th></tr>
+<tr><td>a drievoud</td><td>26,6</td></tr><tr><td>a geen drievoud</td><td>13,6</td></tr><tr><td>a vijftienvoud</td><td>32,8</td></tr><tr><td>ggd(a, 30) = 1</td><td>12,6</td></tr></table>
+<p>De verdubbeling bij drievouden is de bekende factor 2 uit de Hardy–Littlewood‑constante: als 3 | a kan geen van beide priemen "botsen" met 3.</p>
+
+<h2>4. Het hele veld: lege banen zijn priemgaten</h2>
+<figure><img src="beelden/01_ab_veld.png" alt="volledig veld a tot 994, b tot 497"><figcaption>Alle 13 861 stippen (blauw de lijst, oranje de rest, kleur voor Mersenne‑factoren). De witte banen in beide diagonale richtingen zijn gaten tussen opeenvolgende priemgetallen.</figcaption></figure>
+<p>Een stijgende witte baan betekent: geen priem p in dat interval van a − b. Een dalende baan: geen priem q in dat interval van a + b. De breedste banen horen bij de grootste gaten onder 1000: 887 → 907 (20), 523 → 541 (18), 839 → 853, 863 → 877 en 953 → 967 (14). Waar twee brede banen kruisen ontstaat een leeg ruitvormig gat; waar dichte banen kruisen een donkere ruit. Dat ruitjespatroon is het hele "zeer duidelijke patroon".</p>
+
+<h2>5. Hetzelfde veld in (p, q): het rooster zonder draaiing</h2>
+<figure><img src="beelden/04_pq_veld.png" alt="veld p,q tot 1000"><figcaption>x = p, y = q, 1 pixel per cel. Nu staan de lege banen recht: elke witte streep is een priemgat op de p‑ of q‑as.</figcaption></figure>
+<figure><img src="beelden/05_pq_zoom.png" alt="veld p,q tot 100"><figcaption>Zoom p, q ≤ 100: een product‑rooster van priemen boven de diagonaal.</figcaption></figure>
+<p>In deze assen is zichtbaar dat de stippen niets anders zijn dan {priemen} × {priemen}. De 45°‑draaiing naar (a, b) maakt daar de ruiten, de dambordregel en de drievoud‑regel van: a = (p + q)/2 en b = (q − p)/2 mengen de twee assen.</p>
+
+<h2>6. Midden in het veld (a 300 … 420)</h2>
+<figure><img src="beelden/06_ab_midden.png" alt="a 300..420, b 1..120"><figcaption>Zelfde regels, zelfde ruiten, lagere dichtheid: de zeef van 7, 11, 13, … haalt steeds meer toegestane cellen weg.</figcaption></figure>
+
+<h2>7. Het pad van 100 lijnen op volgorde van m: een hoorn tussen twee hyperbolen</h2>
+<figure><img src="beelden/10_pad100_hoorn.png" alt="pad door de eerste 101 stippen op volgorde van m, x = b, y = a"><figcaption>x = b, y = a. Zwart: de 100 lijnstukken van 15 (groen) naar 533 (rood). Geel gearceerd: het gebied 15 ≤ a² − b² ≤ 533, begrensd door twee hyperbolen. Dunne lijnen: a = b + 3, b + 5, b + 7.</figcaption></figure>
+<figure><img src="beelden/09_pad100.png" alt="zelfde pad, ingezoomd"><figcaption>Ingezoomd (b ≤ 70). Goud: de hyperbool a² − b² = 533, groen: a² − b² = 291 (het 50e getal). Grijs: alle andere stippen.</figcaption></figure>
+<p>De curve die je ziet is echt, en hij heeft een naam: de <strong>hyperbool a² − b² = m</strong>. Elke stip met m ≤ 533 ligt tussen a² − b² = 15 en a² − b² = 533; in deze assen zijn dat de krommen y = √(15 + x²) en y = √(533 + x²). Bij x = 0 is de hoorn breed (a van 3,9 tot 23,1), bij x = 20 nog 10 breed (20,4 tot 30,5), bij x = 50 vijf (50,1 tot 55,1), bij x = 85 drie. De bocht die je in het pad ziet is de buitenste hyperbool die vanaf het platte stuk bij a ≈ √m in de diagonaal draait.</p>
+<p>Waarom het pad binnen de hoorn zo langs de diagonaal ligt: van de eerste 101 getallen hebben er 38 p = 3, 24 p = 5 en 17 p = 7. Die liggen op de lijnen a = b + 3, b + 5, b + 7, vlak boven de ondergrens. Het pad springt bij elke stap van de ene lijn naar de andere, en al die sprongen samen lijken één gebogen bundel. Bij 1000 of 10 000 lijnen wordt de hoorn breder (de buitenste hyperbool schuift op naar √m van het laatste getal) en blijft de vorm hetzelfde: een hyperbool is de enige curve in dit veld, en het is precies de kromme uit de puzzel, f² − b² = √n.</p>
+<p class="sub">In het zoomraster tekent "pad tekenen" nu ook de twee hyperbolen a² − b² = m<sub>start</sub> en m<sub>eind</sub> mee, zodat je dit bij elk aantal lijnen en elke start kunt nakijken.</p>
+<h2>8. De eerste N op volgorde: in- en uitgezoomd</h2>
+<p>Het zoomraster toont nu de eerste N oneven p · q op volgorde van grootte (15, 21, 33, 35, …). Dat is een ander gebied dan de driehoek van sectie 4 en 5: niet alle paren van priemen onder 1000, maar alles met m ≤ m<sub>N</sub>. Hieronder wat je ziet op elk zoomniveau en waar het vandaan komt (x = b, y = a; rood p = 3, oranje 5, geelgroen 7, groen 11, blauw 13, paars p ≥ 17).</p>
+<figure><img src="beelden/18_hoorn_N3000.png" alt="de eerste 3000 getallen, hele veld: een diagonale streep"><figcaption>Uitgezoomd, N = 3000 (a en b tot 2615). Het veld is één streep op de diagonaal a = b. Zwart: de hyperbool a² − b² = 15, goud: a² − b² = 15 689 (het 3000e getal). De hoorn daartussen is ≈ m<sub>N</sub>/(2b) breed en reikt tot a = (m<sub>N</sub> + 9)/6 langs de lijn a = b + 3: lang en dun, dus uitgezoomd is er niets te zien behalve de diagonaal. Dat is meetkunde, geen priemstructuur.</figcaption></figure>
+<figure><img src="beelden/18_hoek_N100.png" alt="hoek b tot 160, a tot 220, N=100"><figcaption>De hoek (b ≤ 160, a ≤ 220) bij N = 100: 100 stippen, bovenrand a = √(527 + b²), onderrand de p‑lijnen. 38 % op p = 3, 24 % op p = 5, 17 % op p = 7.</figcaption></figure>
+<figure><img src="beelden/18_hoek_N1000.png" alt="hoek, N=1000"><figcaption>N = 1000: 598 van de 1000 stippen liggen in deze hoek; de bovenrand is a = √(5105 + b²), bij b = 0 op a = 71.</figcaption></figure>
+<figure><img src="beelden/18_hoek_N3000.png" alt="hoek, N=3000"><figcaption>N = 3000: 1149 stippen in de hoek, bovenrand a = √(15 689 + b²) (goud, bij b = 0 op a = 125). De diagonale banen in beide richtingen zijn priemgaten, zoals in sectie 4; de dichte onderrand zijn de lijnen p = 3, 5, 7.</figcaption></figure>
+<figure><img src="beelden/18_hoek_N10000.png" alt="hoek, N=10000"><figcaption>N = 10 000: de bovenrand (a = 232 bij b = 0) ligt boven dit venster, de hoek is vol; 1878 van de 10 000 stippen staan hier, de overige 81 % zitten in de dunne streep langs de diagonaal.</figcaption></figure>
+<figure><img src="beelden/18_zoom_hoek.png" alt="ingezoomd, b 0..36, a 4..140, N=3000"><figcaption>Ingezoomd bij b ≈ 0 (8 px per cel, N = 3000): geel = binnen de hoorn, lichtgrijs = toegestaan door de regels mod 2 en 3. Onderin de gekleurde p‑lijnen a = b + 3, 5, 7, 11, 13 (gestreept), erboven de paarse stippen met p ≥ 17. Dit zijn de gebalanceerde getallen (q/p klein): 125 van de 3000 hebben b ≤ 10.</figcaption></figure>
+<figure><img src="beelden/18_zoom_diagonaal.png" alt="ingezoomd langs de diagonaal, b 100..140"><figcaption>Langs de diagonaal (b = 100 … 140, a = 100 … 178): de hoorn is hier 50 cellen breed en bestaat onderin uit de vijf p‑lijnen en daarboven uit losse stippen met p ≥ 17 op de dambordcellen.</figcaption></figure>
+<figure><img src="beelden/18_zoom_midden.png" alt="midden in de hoorn, b 300..345"><figcaption>Verder langs de hoorn (b = 300 … 345, a = 298 … 350): nog 26 cellen breed; bijna alleen de p‑lijnen 3 … 13 en enkele p ≥ 17. 64 % van de 3000 stippen heeft b/a &gt; 0,9, dus q/p &gt; 19.</figcaption></figure>
+<figure><img src="beelden/18_zoom_kolom.png" alt="kolommen a 60..90"><figcaption>Kolom‑doorsnede a = 60 … 90 over alle b: elke kolom is een Goldbach‑telling van 2a; kolommen met 3 | a zijn 1,73× zo vol (gemiddeld 6,35 tegen 3,68 over a = 20 … 399), met 5 | a 1,24×.</figcaption></figure>
+<p>Gemeten op de 3000 (code/r30_01_beeldanalyse.py, results/r30_01.txt): alle stippen liggen exact in de hoorn; a + b is altijd oneven, precies één van a, b is een drievoud tenzij p = 3, en a ≢ ±b (mod 5) tenzij 5 een factor is (0 overtredingen); de ruiten zijn tweelingpriemen (624 paren (1, +1) ↔ q en q + 2, 1318 paren (1, −1) ↔ p en p + 2). Over de breedte van de hoorn is de verdeling vlak (per 10 % van de breedte 195, 292, 299, 311, 309, 321, 315, 324, 319, 315 stippen: de gelijkmatige verdeling van m), over de lengte extreem scheef: p = 3 draagt 23 % (38 % bij N = 100, 21 % bij N = 10 000), p ≤ 13 samen 63 %.</p>
+<div class="kern"><p><strong>Logica of toeval?</strong> Een nulmodel met wiel‑Cramér‑"priemen" (willekeurig, coprime met 30, echte priemen tot 30) in dezelfde hoorn geeft dezelfde beelden en dezelfde getallen op 1–5 %: p = 3‑aandeel 0,22–0,23, Goldbach‑factor 1,74–1,77, 2042–2125 ruiten tegen 1942 echt, dezelfde b/a‑verdeling. Alles wat in deze beelden als logica oogt, is dus de hyperbool‑hoorn (meetkunde van a² − b² = m), de restklassen modulo 2, 3 en 5 en de dichtheid 1/ln x van priemgetallen (Hardy–Littlewood). Het enige dat van de echte priemen afhangt, is wélke banen leeg zijn: de priemgaten. Verschil met de driehoek van sectie 4: daar droeg p = 3 maar 1,2 % van de stippen, hier 23 %, omdat "de eerste N op volgorde" de kleine priemfactoren bevoordeelt (m ≤ m<sub>N</sub> laat voor p = 3 de meeste q toe).</p></div>
+<h2>Wat het patroon wél en niet oplevert</h2>
+<p><strong>Wel:</strong> een snelle uitsluiting. Van een kandidaat (a, b) kun je zonder rekenen zeggen dat hij géén stip is zodra a + b even is, a en b beide (of geen van beide) drievouden zijn, of a ≡ ±b (mod 5). Dat is precies de zeef die ook bij de puzzel de kandidaten voor f = a en b voorsorteert: voor √n = m geldt a ≡ ? en de restklassen van m modulo 3, 5, 8 leggen de toegestane (a mod 3, b mod 3) vast.</p>
+<p><strong>Niet:</strong> een voorspelling waar wél een stip staat. Het rooster is de priemverdeling zelf; "staat op (a, b) een stip" is dezelfde vraag als "zijn a − b en a + b allebei priem". Het ruitjespatroon is dus prachtig regelmatig op kleine schaal (modulo 2, 3, 5) en onvoorspelbaar op grote schaal (de priemgaten), net als de priemgetallen.</p>
+<p class="sub">Beelden gemaakt met een eigen PNG‑rasterizer (code/raster_png.py, sectie 8: code/r30_01_beeldanalyse.py), omdat er geen browser of beeldbibliotheek op deze machine staat. Interactief raster met zoom: <a href="https://claude.ai/artifact/BSUraLx7BMp358xbd6Tdat">Semipriem zoomraster</a>.</p>
+</main></body></html>

@@ -1,0 +1,68 @@
+# Ronde 24 idee 1: (ln p, ln q) tegen (b^2, a^2) tegen (b, a): globale strookbreedte w en lokale afwijking delta (mediaan, max) per venster.
+# w en delta als in 23.1 (assen op mediaan geschaald; voor (ln p, ln q) ook ongeschaald, omdat beide assen al dezelfde eenheid hebben).
+# Theorie: (b^2,a^2): w = W/(2(a_max^2-a_min^2)), delta_max ~ W/(2 sqrt2 M); (ln p, ln q): w ~ ln(1+W/M)/ln(M/9), delta_max ~ W/(2 M ln M); (b,a): w ~ 3/sqrt M.
+
+venster                      M      W | paar                    w  w theorie  delta_med  delta_max d_max theor     |rho|
+eerste 100                  15    512 | (b, a)          9.388e-02  1.822e-01  4.769e-02  1.096e+00         nan  0.985489
+eerste 100                  15    512 | (b^2, a^2)      2.812e-02  3.313e-02  7.648e-02  1.162e+01   6.680e-01  0.997336
+eerste 100                  15    512 | (ln p, ln q)    7.385e-01  1.045e+00  8.036e-02  7.867e-01   1.686e-01  0.392735
+                                      | (ln p, ln q) ongeschaald  1.189e+00             9.822e-02  1.097e+00
+eerste 1000                 15   5090 | (b, a)          3.820e-02  5.929e-02  1.883e-02  2.859e+00         nan  0.998478
+eerste 1000                 15   5090 | (b^2, a^2)      3.431e-03  3.514e-03  3.224e-02  1.040e+02   7.030e-01  0.999960
+eerste 1000                 15   5090 | (ln p, ln q)    6.094e-01  1.032e+00  6.522e-02  1.279e+00   1.267e-01  0.595644
+                                      | (ln p, ln q) ongeschaald  1.055e+00             7.478e-02  1.878e+00
+N=1000 bij M=1000         1003   5106 | (b, a)          3.283e-02  5.031e-02  1.759e-02  4.779e-01         nan  0.998814
+N=1000 bij M=1000         1003   5106 | (b^2, a^2)      2.496e-03  2.476e-03  1.668e-02  1.438e+00   5.077e-01  0.999981
+N=1000 bij M=1000         1003   5106 | (ln p, ln q)    1.793e-01  3.022e-01  3.833e-02  1.541e-01   8.781e-02  0.879484
+                                      | (ln p, ln q) ongeschaald  3.030e-01             4.352e-02  1.758e-01
+N=1000 bij M=3000         3005   5130 | (b, a)          2.637e-02  4.020e-02  1.465e-02  4.410e-01         nan  0.999242
+N=1000 bij M=3000         3005   5130 | (b^2, a^2)      1.463e-03  1.395e-03  6.614e-03  4.934e-01   3.256e-01  0.999994
+N=1000 bij M=3000         3005   5130 | (ln p, ln q)    1.025e-01  1.549e-01  2.376e-02  6.897e-02   5.339e-02  0.962060
+                                      | (ln p, ln q) ongeschaald  1.534e-01             2.498e-02  7.393e-02
+N=1000 bij M=10000       10001   5250 | (b, a)          1.855e-02  2.670e-02  1.321e-02  4.233e-01         nan  0.999649
+N=1000 bij M=10000       10001   5250 | (b^2, a^2)      4.342e-04  4.069e-04  1.699e-03  1.686e-01   1.470e-01  1.000000
+N=1000 bij M=10000       10001   5250 | (ln p, ln q)    3.655e-02  5.823e-02  9.506e-03  2.356e-02   2.202e-02  0.994338
+                                      | (ln p, ln q) ongeschaald  5.834e-02             9.958e-03  2.501e-02
+N=1000 bij M=30000       30001   5544 | (b, a)          1.314e-02  1.657e-02  1.100e-02  4.670e-01         nan  0.999856
+N=1000 bij M=30000       30001   5544 | (b^2, a^2)      8.138e-05  7.914e-05  3.820e-04  6.177e-02   5.981e-02  1.000000
+N=1000 bij M=30000       30001   5544 | (ln p, ln q)    1.224e-02  2.068e-02  3.449e-03  8.332e-03   8.135e-03  0.999255
+                                      | (ln p, ln q) ongeschaald  2.054e-02             3.694e-03  8.328e-03
+N=1000 bij M=100000     100001   5646 | (b, a)          8.058e-03  9.356e-03  6.950e-03  4.926e-01         nan  0.999953
+N=1000 bij M=100000     100001   5646 | (b^2, a^2)      9.113e-06  9.114e-06  5.155e-05  1.811e-02   1.941e-02  1.000000
+N=1000 bij M=100000     100001   5646 | (ln p, ln q)    3.498e-03  5.878e-03  9.809e-04  2.365e-03   2.379e-03  0.999941
+                                      | (ln p, ln q) ongeschaald  5.946e-03             1.052e-03  2.406e-03
+N=1000 bij M=300000     300009   6106 | (b, a)          4.945e-03  5.449e-03  5.120e-03  5.242e-01         nan  0.999983
+N=1000 bij M=300000     300009   6106 | (b^2, a^2)      1.202e-06  1.173e-06  9.004e-06  6.755e-03   7.123e-03  1.000000
+N=1000 bij M=300000     300009   6106 | (ln p, ln q)    1.102e-03  1.933e-03  3.302e-04  8.226e-04   7.981e-04  0.999994
+                                      | (ln p, ln q) ongeschaald  1.980e-03             3.499e-04  8.107e-04
+
+Schaalexponenten gamma (w of delta ~ M^-gamma bij vaste N = 1000, W ~ N ln M dus W/M daalt ook) tussen M = 1e4 en M = 3e5:
+  (b, a)        : gamma(w) = 0.39, gamma(delta_med) = 0.28, gamma(delta_max) = -0.06
+  (b^2, a^2)    : gamma(w) = 1.73, gamma(delta_med) = 1.54, gamma(delta_max) = 0.95
+  (ln p, ln q)  : gamma(w) = 1.03, gamma(delta_med) = 0.99, gamma(delta_max) = 0.99
+  Verwacht (W ~ 1000 ln M, dus W zelf groeit als ln M): (b^2,a^2) w ~ W/M^2 -> gamma ~ 2 - klein, delta ~ W/M -> ~1; (ln p, ln q): w ~ W/(M ln M) en delta ~ W/(M ln M) -> ~1 + klein; (b,a): w ~ M^-1/2.
+
+Verhouding delta_max (b^2,a^2) / delta_max (ln p, ln q) per venster tegen theorie 0,71 ln M:
+  eerste 100            : gemeten  14.78, theorie   3.96
+  eerste 1000           : gemeten  81.30, theorie   5.55
+  N=1000 bij M=1000     : gemeten   9.33, theorie   5.78
+  N=1000 bij M=3000     : gemeten   7.15, theorie   6.10
+  N=1000 bij M=10000    : gemeten   7.16, theorie   6.68
+  N=1000 bij M=30000    : gemeten   7.41, theorie   7.35
+  N=1000 bij M=100000   : gemeten   7.66, theorie   8.16
+  N=1000 bij M=300000   : gemeten   8.21, theorie   8.92
+
+Beeld results/beelden/17_log_tegen_kwadraat.png: venster van 1000 semipriemen vanaf M = 10001 (W = 5250); panelen (1) (ln p, ln q), (2) (b^2, a^2), (3) (b, a);
+grijs = randen c = M en M+W; rode ringen = meest gebalanceerde punt en het p = 3-punt met grootste q; onderste rij (4-6) = zoom op het gebalanceerde uiteinde
+(voor (ln p, ln q) de laatste 10 % van de ln p-as, voor de andere de eerste 1,5 % van de x-as).
+
+Eindconclusie front 1: twee optima omdat het twee vragen zijn. GLOBAAL (hoe smal is de strook ten opzichte van haar lengte) wint (b^2, a^2):
+de strook y = x + m heeft exact rechte evenwijdige randen en breedte W/(2(a_max^2 - a_min^2)) ~ 18 W/M^2, omdat de lengte van de strook als M^2 groeit.
+LOKAAL (hoe ver ligt elk punt van de rechte ten opzichte van zijn eigen afstand tot de oorsprong) wint (ln p, ln q): daar is de afstand tot de rechte
+(ln m - ln m_gem)/sqrt2 <= W/(2 sqrt2 M) voor ieder punt, en de norm sqrt(ln^2 p + ln^2 q) >= ln m/sqrt2, dus delta <= W/(2 M ln M); in (b^2, a^2) is de
+afwijking even groot maar de norm van het gebalanceerde punt slechts ~m, dus delta ~ W/(2 sqrt2 M), een factor 0,71 ln M slechter. De logaritme is de enige
+transformatie die de vermenigvuldiging pq = m in een optelling omzet (ln p + ln q = ln m): elke stip is dan even ver van haar rechte, terwijl het
+kwadraat (f^2 - b^2 = m) de hyperbool in een rechte omzet maar de stippen langs de rechte uitrekt. Beide zijn bekende identiteiten; nieuw is de
+kwantificering dat ze precies de factor 0,71 ln M verschillen en dat geen as-paar in beide maten tegelijk wint (23.1: (b^2, a^2) rang 5 en 8 van 275).
+
+tijd 0.6 s

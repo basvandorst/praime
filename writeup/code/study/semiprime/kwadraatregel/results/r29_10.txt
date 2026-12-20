@@ -1,0 +1,44 @@
+# Ronde 29 idee 10: asymptotische reeks S(x) = Σ_m (x/L^m) A_{m−1}(ln ln x) tot vierde orde, gesloten constanten (M, E₁, Stieltjes, priemmachtsommen)
+# c₁' = -1.679155, c₂' = -2.675188, c₃' = -10.294473; I₁..I₄ = 0.6931, 1.6931, 3.1931, 5.5265; B = 2, 8, 40 (Σπ(p) = π(√x)(π(√x)+1)/2 − 1)
+coëfficiënten (met LL = ln ln x):
+  A₀ = LL + M − ½ = LL -0.238503
+  A₁ = LL + M + ½ + c₁' − 2 = LL -2.917658      (26.8/27.9: −2,917658)
+  A₂ = 2LL + 2(M − ½ − ln2 + I₃) + c₂' + 2c₁' − 8 = 2LL -9.510503
+  A₃ = 6LL + 6(M − ½ − ln2 + I₄) + 6c₁' + 3c₂' + c₃' − 40 = 6LL -40.825981
+
+[1] tegen exacte tellingen: verhouding S_exact / reeks per orde, li-model en li − ½li(√·)-correctie:
+       x     S exact      1e      2e      3e      4e      li  li−½li√ |A₃-term|/S ½li√-term/S
+   1e+05       18181  0.9493  0.9674  0.9832  0.9912  0.9789   1.0045      0.0082      0.0261
+   3e+05       52682  0.9645  0.9775  0.9897  0.9953  0.9881   1.0053      0.0058      0.0173
+   1e+06      168330  0.9741  0.9828  0.9922  0.9962  0.9921   1.0034      0.0041      0.0113
+   1e+07     1555366  0.9864  0.9898  0.9957  0.9980  0.9965   1.0015      0.0023      0.0050
+   1e+08    14424896  0.9933  0.9934  0.9975  0.9989  0.9984   1.0007      0.0014      0.0023
+   1e+09   134429269  0.9975  0.9956  0.9984  0.9993  0.9993   1.0003      0.0009      0.0011
+   5e+09   641671468  0.9995  0.9965  0.9988  0.9995  0.9996   1.0002      0.0007      0.0006
+  (de x^{¾}-term −½Σli(√(x/p)) is bij 10⁹ nog 0,2 % van S: groter dan de vierde-orde-term; de oscillatie (28.10) is ~x^{¾}/ln²x met wisselend teken)
+
+[2] li-model tot 10¹⁴ (echte priemen ≤ 10⁷): reeks / li-model per orde:
+  x = 10^10: li 1.259247e+09; reeks 1e/2e/3e/4e orde: 0.99951 / 1.00279 / 1.00069 / 1.00007; laatste term 4e orde / S = -6.22e-04; ½li√/S = 4.97e-04
+  x = 10^12: li 1.118266e+11; reeks 1e/2e/3e/4e orde: 0.99694 / 1.00164 / 1.00043 / 1.00010; laatste term 4e orde / S = -3.21e-04; ½li√/S = 1.17e-04
+  x = 10^14: li 1.007717e+13; reeks 1e/2e/3e/4e orde: 0.99572 / 1.00102 / 1.00026 / 1.00008; laatste term 4e orde / S = -1.84e-04; ½li√/S = 2.89e-05
+  per decade is de fout van de 3e orde (S − reeks₃)·L⁴/(x·ln ln x), moet naar de 4e-orde-coëfficiënt/ln ln x convergeren:
+    x = 1e+07: -16.170  (A₃/LL = -8.686)
+    x = 1e+08: -14.426  (A₃/LL = -8.013)
+    x = 1e+09: -12.900  (A₃/LL = -7.468)
+    x = 5e+09: -11.906  (A₃/LL = -7.144)
+    x = 10^10 (li): -7.768  (A₃/LL = -7.016)
+    x = 10^12 (li): -8.347  (A₃/LL = -6.301)
+    x = 10^14 (li): -8.227  (A₃/LL = -5.755)
+
+[3] S(10^k) met de reeks (4e orde); foutmarge = grootte van de laatste term (asymptotische reeks, k!-groei) + x^{¾}-termen; klasse-0-fracties f₀(ℓ) = (li(x/ℓ) − li(ℓ))/S:
+     k    S (4e orde) S/(x/ln x)     marge        3e orde   f₀(3)   f₀(5)   f₀(7)    c(3)
+    10    1.25933e+09     2.8997   6.2e-04    1.26011e+09  0.1268  0.0780  0.0567 -0.5079
+    20    7.83904e+18     3.6100   5.1e-05    7.83944e+18  0.0968  0.0588  0.0423 -0.3861
+    30    5.81308e+28     4.0155   1.2e-05    5.81315e+28  0.0856  0.0518  0.0372 -0.3426
+    50    3.92900e+48     4.5234   1.8e-06    3.92900e+48  0.0751  0.0452  0.0324 -0.3054
+   100    2.26340e+98     5.2117   1.3e-07    2.26340e+98  0.0645  0.0388  0.0278 -0.2751
+  (26.8 gaf met 2e orde S(10³⁰) ≈ 5,8119·10²⁸ en S(10¹⁰⁰) ≈ 2,2633·10⁹⁸; c(3) → M − ½ = -0.2385 in de limiet)
+
+Lezing: zie r29_p10.md. Bekende theorie: Landau 1909 (hoofdterm), Mertens, Stieltjes; de volledige coëfficiënten A₁..A₃ met de exacte Σπ(p)-identiteit zijn hier opgeschreven.
+
+rekentijd 24.3 s

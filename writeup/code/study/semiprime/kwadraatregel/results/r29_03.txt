@@ -1,0 +1,49 @@
+# Ronde 29 idee 3: RSA-100-run doorgelicht met 15 meetpunten (laatste t = 38476 s, rel 22500/30024)
+t(s)     vol    comb   partieel  vol/t    part/t   comb/part²   vol/poly
+    4830   1360    140    12244  0.2816  2.535  9.339e-07  3.149e-04
+    8134   2523    477    21905  0.3102  2.693  9.941e-07  3.189e-04
+   11264   3537    963    30763  0.3140  2.731  1.018e-06  3.149e-04
+   14137   4470   1530    38588  0.3162  2.730  1.028e-06  3.167e-04
+   17086   5342   2158    45988  0.3127  2.692  1.020e-06  3.151e-04
+   19678   6154   2846    52860  0.3127  2.686  1.019e-06  3.126e-04
+   22032   6922   3578    59124  0.3142  2.684  1.024e-06  3.122e-04
+   24642   7668   4332    65248  0.3112  2.648  1.018e-06  3.121e-04
+   27040   8371   5129    71138  0.3096  2.631  1.014e-06  3.108e-04
+   29032   9047   5953    76363  0.3116  2.630  1.021e-06  3.113e-04
+   30983   9698   6802    81512  0.3130  2.631  1.024e-06  3.109e-04
+   32929  10352   7648    86664  0.3144  2.632  1.018e-06  3.105e-04
+   34863  10985   8515    91404  0.3151  2.622  1.019e-06  3.109e-04
+   36679  11585   9415    96031  0.3159  2.618  1.021e-06  3.104e-04
+   38476  12175  10325   100658  0.3164  2.616  1.019e-06  3.100e-04
+1. kwadratische fit op eerste  4 punten: rel = 0.2761 t + 1.065e-05 t² → zeefeinde 41694 s = 11.58 u; max. fout over alle punten 17.3 %
+1. kwadratische fit op eerste  8 punten: rel = 0.3182 t + 7.024e-06 t² → zeefeinde 46542 s = 12.93 u; max. fout over alle punten 13.4 %
+1. kwadratische fit op eerste 15 punten: rel = 0.3191 t + 6.888e-06 t² → zeefeinde 46802 s = 13.00 u; max. fout over alle punten 13.5 %
+
+2. Gecombineerde relaties: zuiver kwadratisch comb = c·part² met c = 1.019e-06 (laatste punt) tegen 9.339e-07 (eerste): de verhouding stijgt eerst (kleine grote priemen oververtegenwoordigd) en vlakt dan af.
+   Verjaardagsmodel met B effectieve bakken: comb = part − B(1 − e^(−part/B)); beste B = 4.601e+05 (LP-grens 7.4e+07, aantal priemen in (pmax, LP) ≈ 4.05e+06)
+   t=4830: comb echt 140, model 161 (+15.3 %), kwadratisch c·part² 150
+   t=8134: comb echt 477, model 513 (+7.6 %), kwadratisch c·part² 480
+   t=11264: comb echt 963, model 1006 (+4.5 %), kwadratisch c·part² 946
+   t=14137: comb echt 1530, model 1574 (+2.9 %), kwadratisch c·part² 1489
+   t=17086: comb echt 2158, model 2224 (+3.0 %), kwadratisch c·part² 2115
+   t=19678: comb echt 2846, model 2924 (+2.7 %), kwadratisch c·part² 2794
+   t=22032: comb echt 3578, model 3641 (+1.8 %), kwadratisch c·part² 3496
+   t=24642: comb echt 4332, model 4415 (+1.9 %), kwadratisch c·part² 4257
+   t=27040: comb echt 5129, model 5227 (+1.9 %), kwadratisch c·part² 5061
+   t=29032: comb echt 5953, model 6001 (+0.8 %), kwadratisch c·part² 5831
+   t=30983: comb echt 6802, model 6812 (+0.2 %), kwadratisch c·part² 6644
+   t=32929: comb echt 7648, model 7673 (+0.3 %), kwadratisch c·part² 7511
+   t=34863: comb echt 8515, model 8507 (-0.1 %), kwadratisch c·part² 8355
+   t=36679: comb echt 9415, model 9360 (-0.6 %), kwadratisch c·part² 9222
+   t=38476: comb echt 10325, model 10250 (-0.7 %), kwadratisch c·part² 10132
+   vol = 0.3287 t + -478 (laatste 8 punten), partieel = 2.569 t + 1843; vol/t over de run: 0.2816 → 0.3164 (+12 %: de eerste 4830 s bevatten de opstart en 1 kern Python-overhead)
+
+3. Eindtijd zeef: verzadigend model 47082 s = 13.08 u (08:11 UTC); kwadratisch alle punten 46802 s = 13.00 u (08:07 UTC); ronde 20/21 voorspelde 41 700 s (06:41 UTC) uit 4 punten — de run loopt 13 % achter op die voorspelling
+   model-check: bij t = 38476 geeft het verzadigende model 22428 relaties tegen echt 22500
+4. Gauss (dichte Python, siqs.py): 133 s × (30024/13024)^2.7 = 1267 s = 21 min
+4. Gauss (dichte Python, siqs.py): 133 s × (30024/13024)^3.0 = 1628 s = 27 min
+   totaal verwacht: zeef 13.1 u + Gauss 21–27 min → klaar ≈ 08:35 UTC; controle daarna met code/r20_06_check.py (leest N en factor uit het log)
+
+5. Zeefposities tot nu: 4.12e+13 (1.07·10⁹ /s op 2 kernen); geprojecteerd totaal 5.04e+13 = 10^13.70
+
+rekentijd 0.00 s

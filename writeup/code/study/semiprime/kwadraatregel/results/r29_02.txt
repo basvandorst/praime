@@ -1,0 +1,24 @@
+# Ronde 29 idee 2: v3 = v2 + M4RI (C) + F x 1 / F x 2; één run per cel, 2 processen naast de nice-10 RSA-100-run
+cijfers Fmul   F     M      zeef(s)  algebra(s) totaal  rels   polys   factor
+ 60    x1    3000   98304     3.58     0.337     3.91    3024   13674   ok
+ 60    x2    6000   98304     3.28     1.497     4.78    6024    6654   ok
+ 66    x1    4600  131072    14.16     0.847    15.01    4624   37334   ok
+ 66    x2    9200  131072     6.77     3.531    10.30    9225   18101   ok
+ 72    x1    6800  196608    34.81     1.789    36.60    6824  118497   ok
+ 72    x2   13600  196608    30.47    12.868    43.34   13624   54774   ok
+
+Vergelijking (zeef + algebra, kern): siqs.py v1 (siqs_schaal): 60: 4,85 s, 66: 16,7 s, 72: 73,7 s; v2 (26.2/27.3): 60: 3,6 s, 66: 10,7 s, 72: 44,8 s
+  60 cijfers: v3 F x 1 3.91 s (v1/v3 = 1.24, v2/v3 = 0.92); F x 2 4.78 s (zeef 1.09x sneller, algebra 1.50 s; v1/v3 = 1.02)
+  66 cijfers: v3 F x 1 15.01 s (v1/v3 = 1.11, v2/v3 = 0.71); F x 2 10.30 s (zeef 2.09x sneller, algebra 3.53 s; v1/v3 = 1.62)
+  72 cijfers: v3 F x 1 36.60 s (v1/v3 = 2.01, v2/v3 = 1.22); F x 2 43.34 s (zeef 1.14x sneller, algebra 12.87 s; v1/v3 = 1.70)
+
+RSA-100-projectie: v1-zeef 11,5 u (lopende run: ~13 u, zie 29.3); v2-zeef 7,5 u (27.3); met F x 2 en C-algebra: zeef 7,5 / 1.44 = 5.2 u + algebra ≈ 1–5 min (28.3: 60k x 60k in C ≈ 5 min dicht, ~1 min na reductie)
+   (F x 2-zeefwinst gemeten 1.09, 2.09, 1.14 op 60/66/72; ronde 21.4/27.4 gaf 1,31 op 60 cijfers)
+
+[herhaling zonder gelijktijdige C-benchmarks (idee 5 liep tijdens de eerste reeks mee); algebra gesplitst]
+cijfers Fmul   zeef(s)  struct-Python(s)  C-M4RI(s)  rijen->gereduceerd  factor
+ 60    x1      2.51      0.212            0.014    3026->2047          ok
+ 60    x2      2.61      1.082            0.071    6025->3519          ok
+ 66    x1      7.53      0.640            0.041    4624->3097          ok
+ 66    x2      6.73      3.132            0.260    9226->5628          ok
+Lezing: de 'algebra' van solver c is bijna geheel de Python-voorreductie (structured, ~F^2,3); de C-eliminatie zelf kost tienden van seconden. Een voorreductie in C zou de algebra bij F x 2 op 100 cijfers naar enkele minuten brengen (28.3).

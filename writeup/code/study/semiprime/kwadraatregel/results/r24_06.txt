@@ -1,0 +1,29 @@
+# Ronde 24 idee 6: 66 cijfers, N = 351792645515940581537520500217981614226573975729314640143763441961; 2 processen naast de nice-10 RSA-100-run (en agent A); zelfde N/zaad als results/siqs_schaal.txt (daar: 16,74 s = zeef 11,64 + lin.alg. 5,04)
+# basis = code/siqs.py (hits() + Python-deling, LP = 100 pmax, dichte Gauss); v2 = code/siqs_v2.py met scan cB (resieve + C-verwerking, enkelvoudige grote priemen tot pmax^2) en drie oplossers op dezelfde matrix
+
+basis siqs.py: factor ok; zeef 12.78 s, lin.alg. (dicht) 5.35 s; relaties 4630 (vol 3030, gecombineerd 1600) uit 53856 polynomen = 362.3 rel/s, 0.24 ms/polynoom
+v2 scan cB:    factor ok; zeef 11.52 s (factor 1.11); relaties 4625 (vol 1937, gecombineerd 2688, partiëlen 86047) uit 34490 polynomen = 401.5 rel/s, 0.33 ms/polynoom; LP < pmax^2 = 8747673841
+  relaties per polynoom: basis 0.086, v2 0.134 (factor 1.56); ms per polynoom: basis 0.24, v2 0.33
+  oplosser dense   : 5.33 s, factor ok, {}
+  oplosser struct  : 2.70 s, factor ok, {'n0': 4625, 'n': 3071, 'c': 3047, 'deps': 25}
+  oplosser lanczos : 3.80 s, factor ok, {'iters': 72, 'deps': 64}
+
+Totaal 66 cijfers: basis 18.12 s -> v2 (cB + struct) 14.22 s: factor 1.27 (zeef x1.11, algebra x1.98)
+
+Herziene ladder (zeef uit results/siqs_schaal.txt gedeeld door de gemeten zeeffactor; algebra: dicht ~ F^2,7 geijkt op 13 min bij F = 30 000 (21.4), gestructureerd /2,1 (22.3), Lanczos ~2,6 min bij 100 cijfers (23.4)):
+ cijfers  zeef oud  alg oud  zeef v2  alg v2  tot oud  tot v2  factor
+      30       0.0      0.0      0.0     0.0      0.0     0.0    1.11
+      36       0.0      0.0      0.0     0.0      0.0     0.0    1.32
+      42       0.1      0.0      0.0     0.0      0.1     0.1    1.35
+      48       0.2      0.1      0.2     0.1      0.3     0.2    1.34
+      54       0.9      0.4      0.8     0.2      1.3     1.0    1.31
+      60       3.2      1.6      2.9     0.7      4.7     3.6    1.31
+      66      11.6      5.0     10.5     2.4     16.7    12.9    1.29
+      72      55.7     17.8     50.2     8.3     73.5    58.5    1.26
+      78     285.0     52.6    257.0    15.9    337.6   272.9    1.24
+      84    1310.2    132.9   1181.3    29.6   1443.1  1210.9    1.19
+
+RSA-100 (F = 30 000): zeef ~11,5 u (fit 20.6) / 1.11 = 10.4 u; algebra 13 min dicht -> ~3,8 min gestructureerd of ~2,6 min Lanczos; totaal ~10.4 u.
+Kanttekening: één getal, 2 processen die de CPU delen met de nice-run en agent A (timing ±20 %); de zeef zelf (sieve_block) is ongewijzigd, de winst zit in kandidaatverwerking en grotere LP; DLP blijft uit (23.3).
+
+tijd 46.8 s

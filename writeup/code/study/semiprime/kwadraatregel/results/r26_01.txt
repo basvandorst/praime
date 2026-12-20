@@ -1,0 +1,42 @@
+# Ronde 26 idee 1: de puzzelreeks (n_k, f_k) op volgorde van n in vijf as-paren; |rho|, PCA-breedte w, lokale delta (mediaan, max), helling van de kleinste-kwadratenrechte.
+# Theorie: (ln n, ln f): y = x/4 + ln cosh theta, strook [0, ln cosh theta_max] boven de rechte; (ln n, ln(f - n^1/4)): y = x/4 + ln(cosh theta - 1), onbegrensd naar beneden bij theta -> 0.
+
+reeks                 N | as-paar                     |rho|         w  delta_med  delta_max   helling
+eerste 100          100 | (n, f)                    0.64885    0.0002     0.2862     2.6505    0.0002
+eerste 100          100 | (sqrt n, f) = (m, a)      0.68047    0.1260     0.1916     0.4885    0.0917
+eerste 100          100 | (n^1/4, f)                0.67896    0.1786     0.1263     0.3895    2.7277
+eerste 100          100 | (ln n, ln f)              0.81992    0.1589     0.0484     0.0901    0.3546
+eerste 100          100 | (ln n, ln(f - n^1/4))     0.47468    0.6552     0.1179     0.4877    0.5593
+eerste 1000        1000 | (n, f)                    0.52467    0.0000     0.4391    16.9173    0.0000
+eerste 1000        1000 | (sqrt n, f) = (m, a)      0.54224    0.1509     0.2774     1.7617    0.0736
+eerste 1000        1000 | (n^1/4, f)                0.53383    0.0756     0.1834     2.7964    6.3971
+eerste 1000        1000 | (ln n, ln f)              0.69443    0.1761     0.0627     0.1224    0.3782
+eerste 1000        1000 | (ln n, ln(f - n^1/4))     0.42679    0.7565     0.0949     0.6982    0.4825
+alle <= 3e5       52682 | (n, f)                    0.40065    0.0000     0.5408   533.0267    0.0000
+alle <= 3e5       52682 | (sqrt n, f) = (m, a)      0.41614    0.1634     0.2803    31.7575    0.0535
+alle <= 3e5       52682 | (n^1/4, f)                0.40926    0.0108     0.1821    30.4505   35.0676
+alle <= 3e5       52682 | (ln n, ln f)              0.50545    0.2863     0.0715     0.1528    0.3941
+alle <= 3e5       52682 | (ln n, ln(f - n^1/4))     0.35914    0.9164     0.0916     0.8463    0.4369
+7 puzzelrijen         7 | (n, f)                    0.80760    0.0002     0.0792     0.7706    0.0002
+7 puzzelrijen         7 | (sqrt n, f) = (m, a)      0.92542    0.0223     0.0956     0.3375    0.0567
+7 puzzelrijen         7 | (n^1/4, f)                0.96658    0.1390     0.0371     0.0782    1.0793
+7 puzzelrijen         7 | (ln n, ln f)              0.97980    0.0423     0.0177     0.0338    0.2557
+7 puzzelrijen         7 | (ln n, ln(f - n^1/4))     0.50720    0.4119     0.1831     0.4026    0.2847
+
+Strook in (ln n, ln f): hoogte h = ln f - 1/4 ln n = ln cosh theta (exact, 0 fouten gecontroleerd); verdeling van h / h_max per reeks (theta_max = 1/2 ln(q_max/3)):
+  eerste 100    : h_max = 1.351 (theta_max 2.027), controle |h - ln cosh theta| <= 6.7e-16; kwantielen h/h_max 10/25/50/75/90 % = 0.03, 0.10, 0.36, 0.63, 0.89; aandeel h < 0,1 h_max: 26.0%; aandeel op de onderlijn d = 0 (f = ceil(n^1/4)): 17.00%
+  eerste 1000   : h_max = 2.478 (theta_max 3.170), controle |h - ln cosh theta| <= 1.1e-15; kwantielen h/h_max 10/25/50/75/90 % = 0.03, 0.14, 0.41, 0.70, 0.89; aandeel h < 0,1 h_max: 20.8%; aandeel op de onderlijn d = 0 (f = ceil(n^1/4)): 6.40%
+  alle <= 3e5   : h_max = 4.514 (theta_max 5.207), controle |h - ln cosh theta| <= 1.8e-15; kwantielen h/h_max 10/25/50/75/90 % = 0.04, 0.20, 0.50, 0.77, 0.90; aandeel h < 0,1 h_max: 16.4%; aandeel op de onderlijn d = 0 (f = ceil(n^1/4)): 1.27%
+
+Makerlijn f = n^1/4: d = f - ceil(n^1/4) per puzzelrij:
+  n =    225  f =   4  ceil(n^1/4) =   4  d = 0  h/h_max(klasse) = 0.032  theta = 0.255
+  n =    441  f =   5  ceil(n^1/4) =   5  d = 0  h/h_max(klasse) = 0.087  theta = 0.424
+  n =   1521  f =   8  ceil(n^1/4) =   7  d = 1  h/h_max(klasse) = 0.248  theta = 0.733
+  n =   4225  f =   9  ceil(n^1/4) =   9  d = 0  h/h_max(klasse) = 0.110  theta = 0.478
+  n =   8281  f =  10  ceil(n^1/4) =  10  d = 0  h/h_max(klasse) = 0.047  theta = 0.310
+  n =  13225  f =  14  ceil(n^1/4) =  11  d = 3  h/h_max(klasse) = 0.267  theta = 0.763
+  n =  43681  f =  15  ceil(n^1/4) =  15  d = 0  h/h_max(klasse) = 0.037  theta = 0.273
+
+Onder de 14 oneven semipriemen m <= 91 hebben 7 d = 0 (50%); de maker koos 4 van 5 met d = 0 (hypergeometrisch: zie 17.10, 'maker koos uit de 5 % makkelijkste' geldt pas bij grote m; hier is d = 0 nog gewoon).
+
+tijd 0.5 s

@@ -1,0 +1,60 @@
+# Ronde 23 idee 3: resieving in C tegen hits()+Python (siqs.py) en de C-scan van 22.4; 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607; 1 kern naast de nice-10 RSA-100-run; zelfde zaad per modus
+# modi: A LP = 100 pmax; B enkelvoudig tot pmax^2; C cofactor < LP^2 (dubbele grote priemen); C2 = C met zeefdrempel LP*pmax. Varianten: py = siqs.py-verwerking; c = hits() + C-deling (22.4); rs = resieve + alles in C
+# rs: tweede zeefpas over de priemen met index >= first (p >= 256) registreert treffers per kandidaat; priemen < 256 via proefdeling in C; Python ziet alleen geaccepteerde kandidaten. Eerste 200 geaccepteerde relaties per run exact gecontroleerd (product factoren = |Q|).
+
+=== modus A / py: 3000 polynomen; zeef+scan 0.82 s, hits() 0.02 s, verwerking 0.04 s, totaal 0.86 s; per kandidaat 19.6 us
+  kandidaten 1838 (0.61/polynoom): vol 325, enkel 1402, dubbel 0, onbruikbaar 111; relaties = vol + cykels = 325 + 34 = 359 -> 419.5 rel/s
+
+=== modus A / c: 3000 polynomen; zeef+scan 0.75 s, hits() 0.02 s, verwerking 0.04 s, totaal 0.79 s; per kandidaat 20.1 us
+  kandidaten 1838 (0.61/polynoom): vol 325, enkel 1402, dubbel 0, onbruikbaar 111; relaties = vol + cykels = 325 + 34 = 359 -> 455.7 rel/s
+
+=== modus A / rs1024: 3000 polynomen; zeef+scan 0.78 s, resieve (p >= 1024) 0.32 s (0.105 ms/polynoom), C-verwerking + Python-nawerk 0.02 s, totaal 1.11 s; per kandidaat 183.2 us; controle 200 relaties, fout 0
+  C-kosten per kandidaat: Q uit limbs 0.18 us, proefdeling+treffers 1.03 us, priemtest 0.00 us, rho 0.00 us; cofactor te groot 111, priem 0, rho 0 (mislukt 0)
+  kandidaten 1838 (0.61/polynoom): vol 325, enkel 1402, dubbel 0, onbruikbaar 111; relaties = vol + cykels = 325 + 34 = 359 -> 322.7 rel/s
+
+=== modus B / rs1024: 3000 polynomen; zeef+scan 0.74 s, resieve (p >= 1024) 0.33 s (0.109 ms/polynoom), C-verwerking + Python-nawerk 0.06 s, totaal 1.12 s; per kandidaat 26.0 us; controle 200 relaties, fout 0
+  C-kosten per kandidaat: Q uit limbs 0.12 us, proefdeling+treffers 1.33 us, priemtest 0.00 us, rho 0.00 us; cofactor te groot 961, priem 0, rho 0 (mislukt 0)
+  kandidaten 14688 (4.90/polynoom): vol 329, enkel 13398, dubbel 0, onbruikbaar 961; relaties = vol + cykels = 329 + 133 = 462 -> 411.1 rel/s
+
+=== modus C / py: 3000 polynomen; zeef+scan 0.72 s, hits() 1.16 s, verwerking 12.84 s, totaal 13.55 s; per kandidaat 88.1 us
+  kandidaten 145707 (48.57/polynoom): vol 329, enkel 4799, dubbel 16103, onbruikbaar 124476; relaties = vol + cykels = 329 + 247 = 576 -> 42.5 rel/s
+
+=== modus C / c: 3000 polynomen; zeef+scan 0.67 s, hits() 1.08 s, verwerking 2.42 s, totaal 3.10 s; per kandidaat 16.6 us
+  kandidaten 145707 (48.57/polynoom): vol 329, enkel 4799, dubbel 16103, onbruikbaar 124476; relaties = vol + cykels = 329 + 247 = 576 -> 186.0 rel/s
+
+=== modus C / rs256: 3000 polynomen; zeef+scan 0.71 s, resieve (p >= 256) 0.40 s (0.135 ms/polynoom), C-verwerking + Python-nawerk 0.61 s, totaal 1.72 s; per kandidaat 6.9 us; controle 200 relaties, fout 0
+  C-kosten per kandidaat: Q uit limbs 0.11 us, proefdeling+treffers 0.56 us, priemtest 1.24 us, rho 1.69 us; cofactor te groot 8150, priem 103445, rho 28984 (mislukt 0)
+  kandidaten 145707 (48.57/polynoom): vol 329, enkel 4799, dubbel 16103, onbruikbaar 124476; relaties = vol + cykels = 329 + 247 = 576 -> 334.4 rel/s
+
+=== modus C / rs1024: 3000 polynomen; zeef+scan 0.68 s, resieve (p >= 1024) 0.30 s (0.099 ms/polynoom), C-verwerking + Python-nawerk 0.64 s, totaal 1.61 s; per kandidaat 6.4 us; controle 200 relaties, fout 0
+  C-kosten per kandidaat: Q uit limbs 0.11 us, proefdeling+treffers 0.91 us, priemtest 1.23 us, rho 1.60 us; cofactor te groot 8150, priem 103445, rho 28984 (mislukt 0)
+  kandidaten 145707 (48.57/polynoom): vol 329, enkel 4799, dubbel 16103, onbruikbaar 124476; relaties = vol + cykels = 329 + 247 = 576 -> 357.2 rel/s
+
+=== modus C / rs4096: 3000 polynomen; zeef+scan 0.69 s, resieve (p >= 4096) 0.21 s (0.069 ms/polynoom), C-verwerking + Python-nawerk 0.83 s, totaal 1.73 s; per kandidaat 7.1 us; controle 200 relaties, fout 0
+  C-kosten per kandidaat: Q uit limbs 0.11 us, proefdeling+treffers 2.13 us, priemtest 1.23 us, rho 1.64 us; cofactor te groot 8150, priem 103445, rho 28984 (mislukt 0)
+  kandidaten 145707 (48.57/polynoom): vol 329, enkel 4799, dubbel 16103, onbruikbaar 124476; relaties = vol + cykels = 329 + 247 = 576 -> 333.5 rel/s
+
+=== modus C2 / c: 3000 polynomen; zeef+scan 0.67 s, hits() 0.31 s, verwerking 0.66 s, totaal 1.34 s; per kandidaat 15.8 us
+  kandidaten 41969 (13.99/polynoom): vol 329, enkel 4690, dubbel 2879, onbruikbaar 34071; relaties = vol + cykels = 329 + 170 = 499 -> 373.1 rel/s
+
+=== modus C2 / rs1024: 3000 polynomen; zeef+scan 0.69 s, resieve (p >= 1024) 0.29 s (0.097 ms/polynoom), C-verwerking + Python-nawerk 0.14 s, totaal 1.12 s; per kandidaat 10.3 us; controle 200 relaties, fout 0
+  C-kosten per kandidaat: Q uit limbs 0.12 us, proefdeling+treffers 0.93 us, priemtest 1.11 us, rho 0.38 us; cofactor te groot 0, priem 33981, rho 2969 (mislukt 0)
+  kandidaten 41969 (13.99/polynoom): vol 329, enkel 4690, dubbel 2879, onbruikbaar 34071; relaties = vol + cykels = 329 + 170 = 499 -> 444.8 rel/s
+
+Samenvatting (relaties per seconde, 1 kern) en zeeffase-extrapolatie tot F + 24 relaties (vol lineair, cykels kwadratisch in het aantal polynomen):
+  referentie A/py (= siqs.py): 419.5 rel/s; tot 3024 relaties 17380 polynomen = 5.0 s
+  A/c      :  455.7 rel/s; tot 3024 relaties  17380 polynomen =   4.6 s -> zeeffase factor 1.09 t.o.v. siqs.py; per polynoom: zeef 0.250 ms, verwerking 0.012 ms
+  A/rs1024 :  322.7 rel/s; tot 3024 relaties  17380 polynomen =   6.4 s -> zeeffase factor 0.77 t.o.v. siqs.py; per polynoom: zeef 0.259 ms, verwerking 0.112 ms
+  B/rs1024 :  411.1 rel/s; tot 3024 relaties  11068 polynomen =   4.1 s -> zeeffase factor 1.20 t.o.v. siqs.py; per polynoom: zeef 0.247 ms, verwerking 0.127 ms
+  C/py     :   42.5 rel/s; tot 3024 relaties   8687 polynomen =  39.3 s -> zeeffase factor 0.13 t.o.v. siqs.py; per polynoom: zeef 0.239 ms, verwerking 4.280 ms
+  C/c      :  186.0 rel/s; tot 3024 relaties   8687 polynomen =   9.0 s -> zeeffase factor 0.55 t.o.v. siqs.py; per polynoom: zeef 0.224 ms, verwerking 0.808 ms
+  C/rs256  :  334.4 rel/s; tot 3024 relaties   8687 polynomen =   5.0 s -> zeeffase factor 0.99 t.o.v. siqs.py; per polynoom: zeef 0.237 ms, verwerking 0.337 ms
+  C/rs1024 :  357.2 rel/s; tot 3024 relaties   8687 polynomen =   4.7 s -> zeeffase factor 1.06 t.o.v. siqs.py; per polynoom: zeef 0.227 ms, verwerking 0.311 ms
+  C/rs4096 :  333.5 rel/s; tot 3024 relaties   8687 polynomen =   5.0 s -> zeeffase factor 0.99 t.o.v. siqs.py; per polynoom: zeef 0.232 ms, verwerking 0.344 ms
+  C2/c      :  373.1 rel/s; tot 3024 relaties  10079 polynomen =   4.5 s -> zeeffase factor 1.10 t.o.v. siqs.py; per polynoom: zeef 0.225 ms, verwerking 0.221 ms
+  C2/rs1024 :  444.8 rel/s; tot 3024 relaties  10079 polynomen =   3.8 s -> zeeffase factor 1.32 t.o.v. siqs.py; per polynoom: zeef 0.229 ms, verwerking 0.145 ms
+
+Beste variant: C2/rs1024 met zeeffase-factor 1.32. Voorspelling: 84 cijfers zeef 1310 s -> 996 s; RSA-100 zeef ~11,5 u -> 8.7 u, plus algebra 13 min (dicht) / ~4 min (gestructureerd, 22.3).
+Kanttekening: een getal, 3000 polynomen per modus, 1 kern naast de nice-run (timing +-20 %); de zeef zelf (sieve_block) is in geen variant versneld; DLP-cykels groeien kwadratisch, dus bij een volledige run is C/rs relatief beter dan hier gemeten.
+
+tijd 31.0 s

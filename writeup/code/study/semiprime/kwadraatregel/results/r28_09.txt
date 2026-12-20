@@ -1,0 +1,34 @@
+# Ronde 28 idee 9: c_k in gesloten vorm via de Laurent-reeks van F(s) = Σ_p ln p/p^s = −ζ'/ζ − (priemmachten): c_k = (−1)^{k−1}(k−1)!·a_{k−1}
+# zeef tot 1e+08: 0.2 s
+
+constanten: γ = 0.5772156649, γ₁ = -0.0728158455, γ₂ = -0.0096903632; Σ_p ln p/(p(p−1)) = 0.7553656108; Σ_p ln²p Σ_{j≥2} j/p^j = 2.3675317512; Σ_p ln³p Σ_{j≥2} j²/p^j = 10.1495678374
+gesloten vorm: c₁ = E₁ = −γ − Σ ln p/(p(p−1)) = -1.33258128
+               c₂ = −(γ² + 2γ₁) − Σ_p (2p−1) ln²p/(p(p−1)²) = -2.55507798   [γ²+2γ₁ = 0.18754623]
+               c₃ = −(3γ₂ + 6γγ₁ + 2γ³) − Σ_p ln³p·[p⁻¹(1+p⁻¹)/(1−p⁻¹)³ − p⁻¹] = -10.252945   [−(3γ₂+6γγ₁+2γ³) = -0.10337726]
+
+numeriek c_k(y) = Σ_{p≤y} ln^k p/p − ln^k y/k (incl. p = 2):
+       y       c₁(y)     c₁−cl       c₂(y)     c₂−cl       c₃(y)     c₃−cl   ln y/√y
+   1e+05   -1.328631  +0.00395   -2.502924  +0.05215    -9.54964   +0.7033   0.03641
+   1e+06   -1.331925  +0.00066   -2.543962  +0.01112   -10.06304   +0.1899   0.01382
+   1e+07   -1.332395  +0.00019   -2.551446  +0.00363   -10.18181   +0.0711   0.00510
+   2e+07   -1.332321  +0.00026   -2.550251  +0.00483   -10.16267   +0.0903   0.00376
+   5e+07   -1.332413  +0.00017   -2.551820  +0.00326   -10.18929   +0.0637   0.00251
+   1e+08   -1.332499  +0.00008   -2.553365  +0.00171   -10.21714   +0.0358   0.00184
+  afwijking gedeeld door ln^{k−1}y/√y (verwacht ongeveer constant als de rest de PNT-rest θ(y) − y ~ −√y·O(1) is):
+    y = 1e+07: k=1 +0.588  k=2 +0.713  k=3 +0.866
+    y = 2e+07: k=1 +1.166  k=2 +1.284  k=3 +1.428
+    y = 5e+07: k=1 +1.189  k=2 +1.299  k=3 +1.432
+    y = 1e+08: k=1 +0.825  k=2 +0.930  k=3 +1.055
+  Richardson (10⁷, 10⁸, rest ∝ ln^{k−1}y/√y): c₁ ≈ -1.332547 (cl -1.332581), c₂ ≈ -2.55445 (cl -2.55508), c₃ ≈ -10.2420 (cl -10.2529)
+
+D₁(x) = D₁∞ + (c₂ − ¼ln²2)/L + (c₃ − ⅛ln³2)/L² + …  met D₁∞ = -1.679155, c₂ − ¼ln²2 = -2.67519, c₃ − ⅛ln³2 = -10.2946  (27.9: −2,551−0,120 = −2,671, −10,18−0,042 = −10,22 numeriek)
+  x = 10^8: D₁ ≈ -1.8547   (27.9 direct: -1.8228)
+  x = 10^10: D₁ ≈ -1.8148   (27.9 direct: -1.8114)
+  x = 10^12: D₁ ≈ -1.7895   (27.9 direct: -1.7952)
+  x = 10^14: D₁ ≈ -1.7720   (27.9 direct: -1.7775)
+S(x)-constante tweede orde: M − 3/2 + E₁ − ½ln2 = -2.917658; de volgende (x/L³)-term bevat c₂ − ¼ln²2 = -2.6752 plus li-derde-orde- en Σπ(p)-termen (niet afgeleid).
+
+Bekende theorie: Mertens (c₁), Stieltjes-constanten/Laurent-reeks van ζ'/ζ; de uitdrukkingen voor c₂ en c₃ volgen door termsgewijs differentiëren en de Laplace-koppeling
+c_k = (−1)^{k−1}(k−1)! a_{k−1} (geldig omdat de PNT-rest o(1) is). Nieuw is alleen het expliciete opschrijven en de numerieke controle op 4–5 cijfers.
+
+rekentijd 5.9 s

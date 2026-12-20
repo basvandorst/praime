@@ -1,0 +1,32 @@
+# Ronde 27 idee 6: beslisregel 60–84 cijfers — Dickman-model voor ECM/p−1 geijkt op 26.4, Python-kosten per kromme gemeten op 60–84 cijfers, SIQS = siqs_v2 (26.2)
+
+[1] ijking slaagkans per kromme op de gemeten krommen van 26.4 (6 getallen per cel):
+  p = 1e+10, B1 = 300: model P₁ = 0.1169 (verwacht 8.6 krommen), gemeten gemiddeld 14.7 krommen (mediaan 12) → κ = 1.72
+  p = 1e+12, B1 = 1000: model P₁ = 0.0871 (verwacht 11.5 krommen), gemeten gemiddeld 5.8 krommen (mediaan 6) → κ = 0.51
+  p = 1e+14, B1 = 3000: model P₁ = 0.0643 (verwacht 15.6 krommen), gemeten gemiddeld 20.2 krommen (mediaan 20) → κ = 1.30
+  ijkfactor κ (meetkundig gemiddelde van gemeten/model-krommen) = 1.04; gebruikt: P₁_eff = P₁/κ (κ > 1: model te optimistisch)
+
+[2] gemeten Python-kosten per kromme (ms; stage 1 + stage 2, B2 = 50 B1; gebalanceerd N zodat niets gevonden wordt) en afgeleide kosten voor andere B1 (schaal uit 26.4: 1 : 2,3 : 6,4 : 21,9 : 61 voor B1 = 300 : 1000 : 3000 : 10⁴ : 3·10⁴):
+  60 cijfers: ECM B1=300 4.2 ms, B1=3000 30.5 ms, p−1 (2000/10⁵) 5.9 ms; afgeleid B1=10⁴ 104, 3·10⁴ 290, 10⁵ 904 ms
+  66 cijfers: ECM B1=300 4.8 ms, B1=3000 35.9 ms, p−1 (2000/10⁵) 7.0 ms; afgeleid B1=10⁴ 123, 3·10⁴ 342, 10⁵ 1067 ms
+  72 cijfers: ECM B1=300 5.0 ms, B1=3000 36.5 ms, p−1 (2000/10⁵) 7.1 ms; afgeleid B1=10⁴ 125, 3·10⁴ 348, 10⁵ 1084 ms
+  78 cijfers: ECM B1=300 5.9 ms, B1=3000 41.7 ms, p−1 (2000/10⁵) 8.2 ms; afgeleid B1=10⁴ 143, 3·10⁴ 397, 10⁵ 1238 ms
+  84 cijfers: ECM B1=300 6.4 ms, B1=3000 47.0 ms, p−1 (2000/10⁵) 9.5 ms; afgeleid B1=10⁴ 161, 3·10⁴ 448, 10⁵ 1396 ms
+
+[3] verwachte tijd per lengte over de echte p-verdeling (li-gewichten); gretige laddersamenstelling (telkens één trap (B1, krommen) toevoegen, gesorteerd op B1, zolang E[t] daalt):
+  cijfers   SIQS s |  p−1→SIQS  winst | beste ladder (B1×krommen)                         E[t] s  winst  P(SIQS) meerkost RSA
+       60      3.6 |     1.449    2.5 | 1000×4, 3000×15                                   0.959    3.8    0.228        1.141
+       66     10.7 |     4.454    2.4 | 3000×40                                           2.776    3.9    0.224        1.135
+       72     48.2 |    20.649    2.3 | 3000×25, 10000×40                                11.476    4.2    0.209        1.123
+       78    228.0 |   100.166    2.3 | 3000×4, 10000×25, 30000×60                       49.816    4.6    0.192        1.121
+       84    997.0 |   447.693    2.2 | 1000×2, 3000×4, 30000×250, 100000×4             202.029    4.9    0.179        1.118
+  (meerkost RSA = (vaste ladderkosten + SIQS)/SIQS voor een gebalanceerd getal waar geen trap slaagt)
+
+[4] controle op 26.5 (60 cijfers, 20 getallen): cumulatieve slaagkans van de trappen p−1 | +ECM 300×4 | +1000×8 | +3000×15:
+  model: 0.60 | 0.67 | 0.72 | 0.77
+  gemeten (26.5, afzonderlijke trappen op dezelfde 20 getallen): p−1 9/20 = 0,45; ECM 300 0,60; 1000 0,80; 3000 0,90 (afzonderlijk, niet cumulatief, dus ≥ model-cumulatief)
+
+Lezing: zie r27_p06.md. Kanttekeningen: κ uit 18 getallen; p−1-kans ruw (Dickman op (p−1)/2 met dezelfde κ); ECM-kosten voor B1 ≥ 10⁴ geschaald uit 26.4, niet gemeten;
+SIQS-tijden uit 26.2 (72 cijfers: tabelwaarde 48,2 s, agent A meet die in idee 3 opnieuw); de p-verdeling is die van willekeurige oneven semipriemen, niet van RSA-sleutels.
+
+rekentijd 10.5 s

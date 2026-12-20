@@ -1,0 +1,55 @@
+# Ronde 22 idee 1: het Pythagoras-paar X = (2ab)^2, Y = (a^2+b^2)^2; Y - X = m^2 exact (elke stip is het primitieve drietal (m, 2ab, a^2+b^2), bekend)
+# Maten: w45 = (max-min van y-x)/(max-min van x+y) (exact, lijnen hebben helling 1); 1-rho exact; hoek = PCA-hoek (graden, 45 = strook langs de diagonaal);
+#        top1% = variantie-aandeel van de 1 % verste punten langs de as; PR = participatieverhouding (1 = alle punten dragen gelijk, ->0 = enkele punten domineren);
+#        wig = sd dwars ver/dichtbij (1 = strook); w_rob = mediaan |dwars| / interkwartielafstand langs (schaalvrij per punt).
+
+Afleiding: breedte dwars = (M+W)^2 - M^2 ~ 2MW; lengte langs ~ Y_max ~ (a_max^2+b_max^2)^2 ~ (M^2/18)^2 = M^4/324 (a_max ~ b_max ~ M/6 bij p = 3);
+dus w45 ~ 648 W/M^3: gamma = 3 (W ~ N ln M / ln ln M geeft een log-correctie). Vergelijk (b^2, a^2): w = W/(2(a_max^2-a_min^2)) ~ 18 W/M^2, gamma = 2.
+
+      M      W | paar              w45      1-rho   hoek  top1%     PR     wig     w_rob
+   1000   5106 | (b,a)       3.514e-02   1.19e-03  43.96  0.090  0.263    0.09 6.452e-03
+   1000   5106 | (b^2,a^2)   2.482e-03   1.94e-05  45.08  0.163  0.126    0.80 4.486e-03
+   1000   5106 | Pythagoras  4.285e-06   9.74e-11  45.00  0.292  0.060    0.94 4.848e-05
+                | voorspeld Pythagoras w45 = 2MW/Y_max = 2.410e-06; 648 W/M^3 = 3.309e-03
+   3000   5130 | (b,a)       3.017e-02   7.58e-04  44.01  0.071  0.337    0.07 7.843e-03
+   3000   5130 | (b^2,a^2)   1.397e-03   5.52e-06  45.03  0.127  0.167    0.97 1.749e-03
+   3000   5130 | Pythagoras  2.116e-06   1.95e-11  45.00  0.229  0.080    1.02 1.221e-05
+                | voorspeld Pythagoras w45 = 2MW/Y_max = 2.279e-06; 648 W/M^3 = 1.231e-04
+  10000   5250 | (b,a)       2.210e-02   3.51e-04  44.31  0.049  0.441    0.04 3.390e-03
+  10000   5250 | (b^2,a^2)   4.070e-04   3.51e-07  45.00  0.080  0.269    0.96 3.685e-04
+  10000   5250 | Pythagoras  3.978e-07   4.80e-13  45.00  0.137  0.146    0.97 1.240e-06
+                | voorspeld Pythagoras w45 = 2MW/Y_max = 6.302e-07; 648 W/M^3 = 3.402e-06
+  30000   5544 | (b,a)       1.527e-02   1.44e-04  44.61  0.039  0.460    0.03 1.701e-03
+  30000   5544 | (b^2,a^2)   7.914e-05   1.02e-08  45.00  0.057  0.321    1.02 6.503e-05
+  30000   5544 | Pythagoras  3.699e-08   2.75e-15  45.00  0.083  0.235    1.02 9.569e-08
+                | voorspeld Pythagoras w45 = 2MW/Y_max = 6.773e-08; 648 W/M^3 = 1.331e-07
+ 100000   5646 | (b,a)       9.005e-03   4.73e-05  44.80  0.036  0.442    0.02 7.393e-04
+ 100000   5646 | (b^2,a^2)   9.114e-06   1.12e-10  45.00  0.046  0.318    0.99 6.782e-06
+ 100000   5646 | Pythagoras  1.512e-09   3.27e-18  45.00  0.057  0.269    0.99 3.338e-09
+                | voorspeld Pythagoras w45 = 2MW/Y_max = 2.942e-09; 648 W/M^3 = 3.659e-09
+ 300000   6106 | (b,a)       5.361e-03   1.65e-05  44.90  0.035  0.428    0.01 2.789e-04
+ 300000   6106 | (b^2,a^2)   1.173e-06   1.75e-12  45.00  0.044  0.309    0.98 8.414e-07
+ 300000   6106 | Pythagoras  6.830e-11   5.97e-21  45.00  0.050  0.267    0.98 1.393e-10
+                | voorspeld Pythagoras w45 = 2MW/Y_max = 1.352e-10; 648 W/M^3 = 1.465e-10
+
+Schaalexponent gamma van w45 (alle M / M >= 3e4):
+  (b,a)      gamma = 0.33 / 0.45
+  (b^2,a^2)  gamma = 1.37 / 1.83
+  Pythagoras gamma = 1.98 / 2.73
+
+Ontaarding: in het Pythagoras-paar daalt de participatieverhouding en stijgt het top-1 %-aandeel: de lengte van de wolk wordt gedragen door de
+stippen met de grootste q (p = 3-rij), de rest zit samengeperst bij de oorsprong. De randen zijn wél exact recht en evenwijdig (wig ~ 1 is niet
+van toepassing omdat de dwarse breedte 2MW constant is; de wig-maat meet hier alleen hoe de m-waarden over de as verdeeld zijn).
+
+Eerste 100 oneven semipriemen (m = 15 ... 533) en de 7 puzzelrijen:
+  eerste 100  (b,a)      w45 9.524e-02  1-rho 1.45e-02  top1% 0.079  PR 0.296  w_rob 3.571e-02
+  eerste 100  (b^2,a^2)  w45 3.424e-02  1-rho 2.66e-03  top1% 0.136  PR 0.154  w_rob 4.539e-02
+  eerste 100  Pythagoras w45 6.196e-04  1-rho 1.53e-06  top1% 0.238  PR 0.078  w_rob 3.530e-03
+  puzzelrijen (b,a)      w45 4.444e-01  1-rho 2.85e-01  top1% 0.401  PR 0.487
+  puzzelrijen (b^2,a^2)  w45 7.462e-01  1-rho 3.94e-01  top1% 0.398  PR 0.528
+  puzzelrijen Pythagoras w45 3.107e-01  1-rho 1.26e-01  top1% 0.666  PR 0.307
+  drietallen van de puzzelrijen (m, 2ab, a^2+b^2): (15, 8, 17), (21, 20, 29), (39, 80, 89), (65, 72, 97), (91, 60, 109), (115, 252, 277), (209, 120, 241)
+
+Controle veld (13 861 stippen): drietallen kloppend en primitief, fouten = 0
+
+tijd 0.1 s

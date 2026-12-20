@@ -1,0 +1,37 @@
+# Ronde 26 idee 6: de 26 veldkenmerken (21.10) analytisch uit HL-constanten en π(x), zonder simulatie en zonder veldstippen
+C₂ = 0.660162; invoer: π(x) voor x ≤ 2999 en de HL-singuliere reeksen (paren 2C₂∏(ℓ−1)/(ℓ−2), k-tupels ∏(1−ν/ℓ)/(1−1/ℓ)^k, semipriem-k-tupels van 25.6).
+
+kenmerk                                 echt  voorspeld   verh  soort
+priemen                                  167    167.000  1.000  telling (π(1000) − 1; li: 176.6)
+stippen                                13861  13861.000  1.000  telling C(π−1, 2)
+kolom gem (100–500)                   18.903     21.325  1.128  formule HL (18.2: integraalvorm, bekend 8–13 % te hoog bij kleine a)
+kolom sd/gem                           0.481      0.519  1.078  formule: sd² = Var_a(G̃) + E[G̃] (restklassefactor + Poisson)
+kolom 3|a / 3∤a                        1.950      1.997  1.024  formule HL-factor (ℓ−1)/(ℓ−2) = 2
+kolom 5|a / rest                       1.321      1.331  1.008  formule HL-factor 4/3
+lege kolommen 10–500                       0      0.790    nan  formule Σ exp(−G̃(a))
+ruiten (1,1)+(1,−1)                     5775   7500.807  1.299  formule: 2C₂-paren × (π(1000) − 3) = 165 per tweeling (exact: 35 × 165 = 5775)
+(3,−3) gat 6 in p                       6813   8923.619  1.310  formule 4C₂-paren (h = 6) × #q > p+6
+(3,3) gat 6 in q                        5367   5973.034  1.113  formule 4C₂-paren × #p < q
+(6,−6) gat 12                           6435   8820.418  1.371  formule 4C₂-paren (h = 12)
+(2,−2) gat 4                            3634   4478.156  1.232  formule 2C₂-paren (h = 4)
+gat6/gat2 (p-as)                       1.932      1.985  1.027  formule ≈ 2 (HL-factor voor 3 | h)
+semipriemen ≤ 2999                       587    587.000  1.000  telling Σ_p (π(X/p) − π(p)) (li-model: 640)
+reeksen lengte 1                         218    164.595  0.755  formule S − 2T₂ + T₃
+reeksen lengte 2                          82     85.558  1.043  formule T₂ − 2T₃ + T₄
+reeksen ≥ 3                               60     69.056  1.151  formule T₃ − T₄
+langste reeks                              6      7.000  1.167  formule: grootste L met T_L ≳ ½ (T₅ = 14.4, verhouding 0.33)
+tweelingen (m,m+2) ≤ 2999                227    267.791  1.180  formule HL S₂-som (23.7/25.6)
+d = 0 (a = ⌈√m⌉)                        1365   1492.839  1.094  formule Σ_h 2C₂∏ ∫_{x_min(h)} dx/ln²x (eerste-stap-wet 17.10 lokaal)
+priemgat 2                                35     45.297  1.294  formule HL-tweelingen
+priemgat 6                                44     42.366  0.963  formule in-/uitsluiting k-tupels
+priemgat 4                                40     46.241  1.156  formule T(0,4) − T(0,2,4) (+1 voor 3,5,7)
+max priemgat                              20     31.493  1.575  geen HL-formule; Cramér-schaal 0,66·ln²x (empirische factor)
+semipriemen ≡ 3 mod 6 (aandeel)        0.283      0.283  0.999  telling (π(999) − 2)/S
+
+20 kenmerken met HL-formule (gemiddelde |verh − 1| = 0.156, max 0.371; paartellingen systematisch 1,1–1,4× te hoog: de bekende overschatting van ∫2C₂/ln²t bij x ≤ 1000, tweelingen 45 tegen 35), 4 tellingen (exact uit π), 1 zonder formule (max priemgat).
+Opmerkingen. Ruiten: per tweeling (t, t+2) is het aantal (1,1)+(1,−1)-paren exact (π(t) − 2) + (π(997) − π(t+2)) = π(1000) − 3 = 165, dus ruiten = 165 × tweelingen (5775 = 35 × 165);
+hetzelfde geldt voor (3,−3)+(3,3) = 165 × #(t, t+6): de verschuivingstellingen zijn priemparentellingen maal een constante, geen veldeigenschap.
+De kolomstatistiek volgt uit HL-Goldbach: sd/gem is restklassefactor plus Poisson, 3 | a en 5 | a zijn de factoren 2 en 4/3. De reeks- en tweelingtellingen ≤ 2999 volgen uit de
+semipriem-k-tupels (25.6) met in-/uitsluiting. Alles behalve het maximale priemgat heeft dus een formule of is een telling; de HL-formules zitten op de bekende 5–15 % (kleine x).
+
+rekentijd 5.3 s

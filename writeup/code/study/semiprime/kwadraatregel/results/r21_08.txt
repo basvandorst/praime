@@ -1,0 +1,39 @@
+oneven semipriemen ≤ 300000: 52682 (p < q, geen kwadraten)
+convolutie (bigint-kwadraat, 20 bits/slot): 0.68 s
+even getallen ≤ 300000 zonder schrijfwijze m + m' (m ≤ m'): 25; grootste 82
+  alle uitzonderingen > 28: [32, 34, 38, 40, 44, 46, 52, 58, 62, 64, 82]
+zonder schrijfwijze met m < m' strikt: 27; grootste 82; uitzonderingen > 100: []
+
+komeet: gemiddelde R(2n) per band van 2n, tegen heuristiek H = Σ_m ρ(m)ρ(2n−m)/2 ≈ n·ρ(n)²  (ρ = empirische semipriemdichtheid), per restklasse 2n mod 3 en mod 5
+  2n-band          gem R    H=n·ρ(n)²   R/H    | R/H voor 2n≡0,1,2 (mod 3) | 2n≡0 (mod 5) | gem R priem-Goldbach-analoog G(2n)
+    1000–  2000       57.3       81.7   0.701  |  0.696  0.705  0.703  |  0.696  |  45.1
+    5000–  6000      210.5      212.1   0.993  |  1.012  0.986  0.980  |  0.994  |  117.1
+   20000– 22000      764.2      788.8   0.969  |  1.020  0.946  0.941  |  0.986  |  325.2
+   50000– 55000     1809.8     1770.1   1.022  |  1.097  0.986  0.985  |  1.052  |  677.0
+  100000–110000     3460.6     3249.0   1.065  |  1.156  1.021  1.018  |  1.103  |  nan
+  200000–220000     6610.7     6596.8   1.002  |  1.100  0.954  0.952  |  1.044  |  nan
+  280000–300000     8943.4     8734.9   1.024  |  1.128  0.972  0.972  |  1.070  |  nan
+  banden mod 3: verhouding R(2n≡0)/R(2n≢0) gemiddeld 1.099 (priem-Goldbach: 2 voor 3 | n; ronde 18.2)
+
+spreiding van R(2n) binnen een band (relatief), echt tegen Poisson √R/R:
+   20000– 22000: gem 764.2, sd 45.3 (0.059), Poisson 0.036, sd binnen restklasse mod 3 33.0 (0.043)
+   50000– 55000: gem 1809.8, sd 120.8 (0.067), Poisson 0.024, sd binnen restklasse mod 3 73.5 (0.041)
+  100000–110000: gem 3460.6, sd 254.3 (0.073), Poisson 0.017, sd binnen restklasse mod 3 140.6 (0.041)
+  200000–220000: gem 6610.7, sd 532.7 (0.081), Poisson 0.012, sd binnen restklasse mod 3 270.5 (0.041)
+  280000–300000: gem 8943.4, sd 733.1 (0.082), Poisson 0.011, sd binnen restklasse mod 3 339.1 (0.038)
+
+semipriemen per restklasse mod 3: {0: 9590, 1: 21541, 2: 21551} → 2n ≡ 0 kan (1,2) en (0,0); 2n ≡ 1: (2,2),(0,1); 2n ≡ 2: (1,1),(0,2)
+  verwachte relatieve kolomhoogte uit de klassenfracties: 2n≡0: 0.368, 2n≡1: 0.316, 2n≡2: 0.316 (×3 → 1.103, 0.949, 0.948)
+
+puzzelrijen: aantal schrijfwijzen van 2·m als som van twee semipriemen, en van m+m' voor paren van rijen:
+  2·15 = 30: R = 1 (waaronder 15+15)
+  2·21 = 42: R = 1 (waaronder 21+21)
+  2·39 = 78: R = 2 (waaronder 39+39)
+  2·65 = 130: R = 4 (waaronder 65+65)
+  2·91 = 182: R = 4 (waaronder 91+91)
+  2·115 = 230: R = 7 (waaronder 115+115)
+  2·209 = 418: R = 13 (waaronder 209+209)
+  sommen van twee puzzelrijen die zelf semipriem zijn: []
+
+beeld results/beelden/15_tweedeorde_komeet.png: x = 2n tot 300000, y = R(2n) (max 11914), rood 3 | 2n, blauw 2n ≡ 1, groen 2n ≡ 2 (mod 3)
+rekentijd 34.3 s

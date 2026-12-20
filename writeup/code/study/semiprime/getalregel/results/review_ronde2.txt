@@ -1,0 +1,165 @@
+980 oneven semipriemen p<q met n <= 5000
+
+=== 1. Alle oneven semipriemen p<q, n <= 5000 ===
+A  eerste herhaald kwadraat              fouten: 0/980  []
+A2 versneld (grenzen+zeef M=55440)       fouten: 0/980  []
+K  cijfersommen alle grondtallen         fouten: 0/980  []
+X  bitrijtjes 2^p+2^q-2                  fouten: 0/980  []
+G  grondtal periode 2                    fouten: 0/980  []
+I  eenheidswortels J2                    fouten: 0/980  []
+grenzen ceil(sqrt n) <= f <= (n+9)/6: schendingen 0 []; f == ceil(sqrt n) bij 63 semipriemen; f == (n+9)/6 bij 259 (= aantal met p=3: 259)
+equivalentie 'eerste herhaling bij k' <=> 'k^2 - n is kwadraat' (semipriemen): schendingen 0 []
+(n+9)/6 geheel voor alle n met 3|n: True
+
+--- C (cosinus) en S (veelhoeken) voor n <= 600 ---
+C  dubbele cosinussom: fouten 0/116, grootste afwijking van geheel getal 1.49e-10
+S  veelhoeken (banen letterlijk geteld): fouten 0/116 []; afwijking t.o.v. som_{d|n,d>=3} n/d: 0
+   n=15: 9 veelhoeken (verwacht 9)
+
+X brute force: n=15 alle rotaties 38, Möbius 38, 2^3+2^5-2 = 38
+X brute force: n=21 (rotaties over delers) 134, Möbius 134, 2^3+2^7-2 = 134
+X brute force: n=9 alle rotaties 8, Möbius 8  (n=p^2: N+2 = 10 = 0b1010)
+
+K detail: A(15) = 60, A(14) = 52, D = 8  (FINDINGS: 60, 52, 8)
+K: de tussenstap in FINDINGS 'D = (n-1) - som(b-1) + 1' geeft voor n=15: 9 (moet 8 zijn: juiste tussenstap is (n-2) - som(b-1) + 1 = 8 )
+
+G detail (n, b, periode van 1/n in grondtal b, ggd(b-1,n)):
+  n=15: b=4, periode=2, ggd=3, f=4.0
+  n=21: b=8, periode=2, ggd=7, f=5.0
+  n=39: b=14, periode=2, ggd=13, f=8.0
+  n=55: b=21, periode=2, ggd=5, f=8.0
+  n=57: b=20, periode=2, ggd=19, f=11.0
+  n=33: b=10, periode=2, ggd=3, f=7.0
+  n=35: b=6, periode=2, ggd=5, f=6.0
+G: controle dat voor alle semipriemen het gevonden b < n-1 en b^2 = 1 mod n: True
+
+=== 2. Randgevallen: wat geven de regels buiten de semipriemen? (f-kolom = (p+q)/2 bestaat niet) ===
+       n type                A     A2       K        S       X        G        I       C
+       3 priem               2      2       1      0.0    None     None     None     0.0
+       7 priem               4   None       1      0.0    None     None      2.0 -1.3877787807814457e-15
+      97 priem              49   None       1      0.0    None     None      7.0 -2.7253754808498343e-12
+       9 p^2                 5      3       3      1.5     2.0     None     None 1.4999999999999987
+      25 p^2                10      5       5      2.5     3.0     None     None 2.4999999999998463
+      49 p^2                14      7       7      3.5     4.0     None     None 3.499999999999776
+      27 p^3                 6      6       8      6.0     5.0     None     None 5.999999999999958
+      45 p^2 q               7      7      16     16.0    None      7.0     None 15.999999999999439
+      75 p q^2              10     10      25     24.0    None     14.0     None 23.9999999999997
+     105 pqr                11     11      41     43.0    None     11.0     None 42.99999999999963
+     165 pqr                13     13      59     61.0    None     19.0     None 60.99999999999381
+    1155 pqrs               34     34     568        -    None     34.0     None       -
+     315 p^2 q r            18     18     151    154.0    None     34.0     None 153.99999999999903
+     385 pqr                23     23      93     95.0    None     23.0     None 94.99999999997532
+    2431 pqr 11.13.17       80     80     294        -    None    116.0     None       -
+
+Versneld (kleinste k>=ceil(sqrt n), k<=(n+9)/6, k^2-n kwadraat) vs origineel (eerste herhaalde rest), alle oneven samengestelde n <= 5000:
+  1831 getallen, 34 verschillen; eerste: [(9, 5, 3), (25, 10, 5), (49, 14, 7), (81, 15, 9), (121, 22, 11), (169, 26, 13), (225, 17, 15), (289, 34, 17), (361, 38, 19), (441, 29, 21), (529, 46, 23), (625, 50, 25)]
+  origineel vs Fermat-zonder-bovengrens: 34 verschillen; eerste: [(9, 5, 3), (25, 10, 5), (49, 14, 7), (81, 15, 9), (121, 22, 11), (169, 26, 13), (225, 17, 15), (289, 34, 17), (361, 38, 19), (441, 29, 21), (529, 46, 23), (625, 50, 25)]
+  n=400000003 = 13*1783*17257: eerste herhaalde rest = 20218 (FINDINGS: 20218 = (17257+23179)/2)
+
+=== 3. Tabel 07:40: naief = f, grenzen = f - ceil(sqrt n) + 1, zeef = aantal kwadraattests met M=55440 ===
+  n=      77: f=9 (tabel 9), grenzen=1 (tabel 1), zeef=1 (tabel 1)  OK
+  n=      69: f=13 (tabel 13), grenzen=5 (tabel 5), zeef=1 (tabel 1)  OK
+  n=     187: f=14 (tabel 14), grenzen=1 (tabel 1), zeef=1 (tabel 1)  OK
+  n=     201: f=35 (tabel 35), grenzen=21 (tabel 21), zeef=1 (tabel 1)  OK
+  n=     267: f=46 (tabel 46), grenzen=30 (tabel 30), zeef=2 (tabel 2)  OK
+  n=     287: f=24 (tabel 24), grenzen=8 (tabel 8), zeef=1 (tabel 1)  OK
+  n=    2669: f=87 (tabel 87), grenzen=36 (tabel 36), zeef=1 (tabel 1)  OK
+  n=   10403: f=102 (tabel 102), grenzen=1 (tabel 1), zeef=1 (tabel 1)  OK
+  n= 1022117: f=1011 (tabel 1011), grenzen=1 (tabel 1), zeef=1 (tabel 1)  OK
+  n= 3000009: f=500003 (tabel 500003), grenzen=498271 (tabel 498271), zeef=11648 (tabel 11648)  OK
+  n= 8999997: f=1500001 (tabel 1500001), grenzen=1497002 (tabel 1497002), zeef=19441 (tabel 19441)  OK
+  zeefdichtheid voor n=3000009: 1296/55440 = 2.34% van de k blijft over
+  zeefdichtheid over 200 semipriemen: min 0.43%, max 5.19% (FINDINGS: 0,6-3,3%)
+
+=== 4a. 30 willekeurige semipriemen, p<q priem <= 1e5 (n tot 1e10): regel A2 versneld ===
+  n=  866342339 = 16931 * 51169  f= 34050  A2=34050  tests=     72  scan f-ceil(sqrt n)=    4616      3.9 ms  OK
+  n= 7286376821 = 84467 * 86263  f= 85365  A2=85365  tests=      1  scan f-ceil(sqrt n)=       4      3.9 ms  OK
+  n=  491542567 = 14347 * 34261  f= 24304  A2=24304  tests=     10  scan f-ceil(sqrt n)=    2133      3.5 ms  OK
+  n= 6566082401 = 69439 * 94559  f= 81999  A2=81999  tests=     12  scan f-ceil(sqrt n)=     967      3.5 ms  OK
+  n= 9065465681 = 92921 * 97561  f= 95241  A2=95241  tests=      1  scan f-ceil(sqrt n)=      28      3.7 ms  OK
+  n= 6011076931 = 73091 * 82241  f= 77666  A2=77666  tests=      3  scan f-ceil(sqrt n)=     134      4.9 ms  OK
+  n=    7085527 =   191 * 37097  f= 18644  A2=18644  tests=    109  scan f-ceil(sqrt n)=   15982      4.4 ms  OK
+  n=  169530841 = 10889 * 15569  f= 13229  A2=13229  tests=      3  scan f-ceil(sqrt n)=     208      4.2 ms  OK
+  n=  616991069 = 13597 * 45377  f= 29487  A2=29487  tests=     60  scan f-ceil(sqrt n)=    4647      4.5 ms  OK
+  n=   86013079 =  1151 * 74729  f= 37940  A2=37940  tests=    225  scan f-ceil(sqrt n)=   28665      5.2 ms  OK
+  n= 4120629137 = 50147 * 82171  f= 66159  A2=66159  tests=     20  scan f-ceil(sqrt n)=    1966      3.7 ms  OK
+  n= 2092326199 = 32117 * 65147  f= 48632  A2=48632  tests=     18  scan f-ceil(sqrt n)=    2890      4.3 ms  OK
+  n= 2199331219 = 39157 * 56167  f= 47662  A2=47662  tests=      8  scan f-ceil(sqrt n)=     764      4.2 ms  OK
+  n= 3537388573 = 57709 * 61297  f= 59503  A2=59503  tests=      1  scan f-ceil(sqrt n)=      27      3.9 ms  OK
+  n=  882092027 = 10193 * 86539  f= 48366  A2=48366  tests=    146  scan f-ceil(sqrt n)=   18665      4.0 ms  OK
+  n=  674943569 = 12301 * 54869  f= 33585  A2=33585  tests=     91  scan f-ceil(sqrt n)=    7605      3.7 ms  OK
+  n= 8637041773 = 91159 * 94747  f= 92953  A2=92953  tests=      1  scan f-ceil(sqrt n)=      17      3.5 ms  OK
+  n= 2103871139 = 45439 * 46301  f= 45870  A2=45870  tests=      1  scan f-ceil(sqrt n)=       2      4.1 ms  OK
+  n= 1556673121 = 20443 * 76147  f= 48295  A2=48295  tests=     74  scan f-ceil(sqrt n)=    8840      4.1 ms  OK
+  n= 4855410641 = 49277 * 98533  f= 73905  A2=73905  tests=     65  scan f-ceil(sqrt n)=    4224      3.9 ms  OK
+  n=  167252209 =  2797 * 59797  f= 31297  A2=31297  tests=    145  scan f-ceil(sqrt n)=   18364      3.7 ms  OK
+  n= 4529592721 = 58943 * 76847  f= 67895  A2=67895  tests=      3  scan f-ceil(sqrt n)=     592      3.5 ms  OK
+  n=  869610713 = 12457 * 69809  f= 41133  A2=41133  tests=     88  scan f-ceil(sqrt n)=   11643      3.4 ms  OK
+  n= 6162912023 = 65423 * 94201  f= 79812  A2=79812  tests=     13  scan f-ceil(sqrt n)=    1307      3.4 ms  OK
+  n= 1379141377 = 16477 * 83701  f= 50089  A2=50089  tests=     67  scan f-ceil(sqrt n)=   12952      3.4 ms  OK
+  n= 5995523273 = 70351 * 85223  f= 77787  A2=77787  tests=      3  scan f-ceil(sqrt n)=     356      3.5 ms  OK
+  n= 5374711117 = 65323 * 82279  f= 73801  A2=73801  tests=      2  scan f-ceil(sqrt n)=     488      3.4 ms  OK
+  n= 3589650481 = 40429 * 88789  f= 64609  A2=64609  tests=     38  scan f-ceil(sqrt n)=    4695      3.4 ms  OK
+  n= 6646876447 = 69317 * 95891  f= 82604  A2=82604  tests=      6  scan f-ceil(sqrt n)=    1075      3.8 ms  OK
+  n= 6933173287 = 80207 * 86441  f= 83324  A2=83324  tests=      1  scan f-ceil(sqrt n)=      58      3.4 ms  OK
+  A2 goed: 30/30
+
+=== 4b. 30 willekeurige semipriemen met n <= 3e5: K, X, G, I, A, A2 ===
+  n=  42167 =  149 *   283  f=   216  A=216  A2=216  K=216  X=216.0  G=216.0  I=216.0
+  n= 234133 =  137 *  1709  f=   923  A=923  A2=923  K=923  X=923.0  G=923.0  I=923.0
+  n= 262169 =  409 *   641  f=   525  A=525  A2=525  K=525  X=525.0  G=525.0  I=525.0
+  n= 175207 =  241 *   727  f=   484  A=484  A2=484  K=484  X=484.0  G=484.0  I=484.0
+  n= 125291 =  349 *   359  f=   354  A=354  A2=354  K=354  X=354.0  G=354.0  I=354.0
+  n=  60871 =   29 *  2099  f=  1064  A=1064  A2=1064  K=1064  X=1064.0  G=1064.0  I=1064.0
+  n= 268577 =  491 *   547  f=   519  A=519  A2=519  K=519  X=519.0  G=519.0  I=519.0
+  n= 249043 =  337 *   739  f=   538  A=538  A2=538  K=538  X=538.0  G=538.0  I=538.0
+  n= 194947 =  383 *   509  f=   446  A=446  A2=446  K=446  X=446.0  G=446.0  I=446.0
+  n= 115961 =   61 *  1901  f=   981  A=981  A2=981  K=981  X=981.0  G=981.0  I=981.0
+  n=  70801 =  101 *   701  f=   401  A=401  A2=401  K=401  X=401.0  G=401.0  I=401.0
+  n=   9797 =   97 *   101  f=    99  A=99  A2=99  K=99  X=99.0  G=99.0  I=99.0
+  n= 131147 =  313 *   419  f=   366  A=366  A2=366  K=366  X=366.0  G=366.0  I=366.0
+  n=  34189 =  179 *   191  f=   185  A=185  A2=185  K=185  X=185.0  G=185.0  I=185.0
+  n= 290911 =  421 *   691  f=   556  A=556  A2=556  K=556  X=556.0  G=556.0  I=556.0
+  n= 132427 =  151 *   877  f=   514  A=514  A2=514  K=514  X=514.0  G=514.0  I=514.0
+  n= 123587 =   83 *  1489  f=   786  A=786  A2=786  K=786  X=786.0  G=786.0  I=786.0
+  n=  70409 =  181 *   389  f=   285  A=285  A2=285  K=285  X=285.0  G=285.0  I=285.0
+  n= 272483 =  521 *   523  f=   522  A=522  A2=522  K=522  X=522.0  G=522.0  I=522.0
+  n= 157723 =  109 *  1447  f=   778  A=778  A2=778  K=778  X=778.0  G=778.0  I=778.0
+  n=  26057 =   71 *   367  f=   219  A=219  A2=219  K=219  X=219.0  G=219.0  I=219.0
+  n= 281041 =  463 *   607  f=   535  A=535  A2=535  K=535  X=535.0  G=535.0  I=535.0
+  n= 233273 =  479 *   487  f=   483  A=483  A2=483  K=483  X=483.0  G=483.0  I=483.0
+  n= 160151 =   19 *  8429  f=  4224  A=4224  A2=4224  K=4224  X=4224.0  G=4224.0  I=4224.0
+  n= 237793 =  401 *   593  f=   497  A=497  A2=497  K=497  X=497.0  G=497.0  I=497.0
+  n= 213793 =  439 *   487  f=   463  A=463  A2=463  K=463  X=463.0  G=463.0  I=463.0
+  n= 209609 =  179 *  1171  f=   675  A=675  A2=675  K=675  X=675.0  G=675.0  I=675.0
+  n= 283477 =   67 *  4231  f=  2149  A=2149  A2=2149  K=2149  X=2149.0  G=2149.0  I=2149.0
+  n= 121651 =  239 *   509  f=   374  A=374  A2=374  K=374  X=374.0  G=374.0  I=374.0
+  n= 207419 =   41 *  5059  f=  2550  A=2550  A2=2550  K=2550  X=2550.0  G=2550.0  I=2550.0
+  goed: {'A': 30, 'A2': 30, 'K': 30, 'X': 30, 'G': 30, 'I': 30}  fouten: []
+
+=== 4c. K en G aan de JS-grens: K tot 1e6, G tot 3e6 ===
+  K  n=999993 = 3*333331: 166667 (f=166667) OK  0.3s
+  G  n=999993 = 3*333331: 166667.0 (b=333332, ggd=333331; f=166667) OK  0.0s
+  K  n=999991 = 997*1003: 38922 (f=1000) FOUT  0.2s
+  G  n=999991 = 997*1003: 29420.0 (b=294116, ggd=58823; f=1000) FOUT  0.0s
+  K  n=997393 = 769*1297: 1033 (f=1033) OK  0.2s
+  G  n=997393 = 769*1297: 1033.0 (b=86898, ggd=769; f=1033) OK  0.0s
+  G  n=2999949 = 3*999983: 499993.0 (b=999982, ggd=3; f=499993) OK  0.1s
+  997*1003: 1003 = 17*59, dus geen semipriem — alleen ter illustratie van de randgevallen
+
+=== 4d. I (eenheidswortels) numeriek aan de JS-grens n ~ 3e5 (float64, zoals in JS): afwijking 12S - J2 ===
+  n=291527 = 401*727: f=564, I=564.0, 12S-J2 = +4.811e-01, |sqrt(v) - (p+q)| = 2.13e-04 (tolerantie 1.13e-03)  OK
+  n=293933 = 401*733: f=567, I=567.0, 12S-J2 = -1.342e+00, |sqrt(v) - (p+q)| = 5.92e-04 (tolerantie 1.13e-03)  OK
+  n=296339 = 401*739: f=570, I=570.0, 12S-J2 = -8.081e-01, |sqrt(v) - (p+q)| = 3.54e-04 (tolerantie 1.14e-03)  OK
+  n=297943 = 401*743: f=572, I=None, 12S-J2 = -2.907e+00, |sqrt(v) - (p+q)| = 1.27e-03 (tolerantie 1.14e-03)  NaN/FOUT
+  n=294071 = 409*719: f=564, I=564.0, 12S-J2 = -8.073e-01, |sqrt(v) - (p+q)| = 3.58e-04 (tolerantie 1.13e-03)  OK
+  n=297343 = 409*727: f=568, I=568.0, 12S-J2 = +1.398e-01, |sqrt(v) - (p+q)| = 6.15e-05 (tolerantie 1.14e-03)  OK
+  n=299797 = 409*733: f=571, I=571.0, 12S-J2 = -2.018e+00, |sqrt(v) - (p+q)| = 8.84e-04 (tolerantie 1.14e-03)  OK
+  n=293719 = 419*701: f=560, I=560.0, 12S-J2 = -5.606e-01, |sqrt(v) - (p+q)| = 2.50e-04 (tolerantie 1.12e-03)  OK
+  n=297071 = 419*709: f=564, I=564.0, 12S-J2 = -1.265e+00, |sqrt(v) - (p+q)| = 5.61e-04 (tolerantie 1.13e-03)  OK
+  n=290911 = 421*691: f=556, I=556.0, 12S-J2 = -9.533e-01, |sqrt(v) - (p+q)| = 4.29e-04 (tolerantie 1.11e-03)  OK
+  n=295121 = 421*701: f=561, I=561.0, 12S-J2 = -1.074e+00, |sqrt(v) - (p+q)| = 4.79e-04 (tolerantie 1.12e-03)  OK
+  n=298489 = 421*709: f=565, I=565.0, 12S-J2 = -2.403e+00, |sqrt(v) - (p+q)| = 1.06e-03 (tolerantie 1.13e-03)  OK
+  grootste |12S - J2|: (2.90728759765625, 297943)
+
+Totale rekentijd: 15 s

@@ -1,0 +1,40 @@
+# Ronde 28 idee 10: Riemann-nulpunten in S(x) — 1600 punten x = 1e+06 … 4.0e+09; D(x) = S − Σ[R(x/p) − π(p)] = Σ_p [π(x/p) − R(x/p)]
+
+[1] schaal: D(x)·ln²x/x^¾ heeft gemiddelde -0.0033 en rms 0.1436 over alle punten; per decade: 10^6–10^7: rms 0.203, 10^7–10^8: rms 0.138, 10^8–10^9: rms 0.103, 10^9–10^10: rms 0.077
+    ter vergelijking: (S − S_li)·ln²x/x^¾ (li-model, zonder R-correctie) gemiddelde -13.586: de −½li(√y)-bias domineert daar; (S − S_R) = D per definitie.
+    A_γ(x) berekend in 161 steunpunten (2.5 s); |A_γ₁|·ln²x/x^¼ bij x = 10⁶, 10⁸, 4·10⁹: 1.417, 0.387, 0.551
+
+[2] voorspelling uit de expliciete formule met de eerste k nulpunten tegen D(x) (alle 1600 punten):
+    k =  1: corr(D, voorspelling) = +0.5785, regressiehelling D ≈ 0.995·voorspelling, rms(D) 0.1436 → rms(rest) 0.1173 (33.3% van de variantie verklaard)
+    k =  3: corr(D, voorspelling) = +0.7285, regressiehelling D ≈ 0.974·voorspelling, rms(D) 0.1436 → rms(rest) 0.0986 (52.9% van de variantie verklaard)
+    k = 10: corr(D, voorspelling) = +0.8375, regressiehelling D ≈ 0.987·voorspelling, rms(D) 0.1436 → rms(rest) 0.0787 (70.0% van de variantie verklaard)
+    k = 30: corr(D, voorspelling) = +0.9083, regressiehelling D ≈ 0.996·voorspelling, rms(D) 0.1436 → rms(rest) 0.0604 (82.3% van de variantie verklaard)
+    per decade (k = 30): 10^6–10^7: corr +0.902, 10^7–10^8: corr +0.915, 10^8–10^9: corr +0.924, 10^9–10^10: corr +0.936
+
+[3] Fourier (Hann) van D·ln²x/x^¾ in ln x over [13.82, 22.11] (lengte 8.29, resolutie ≈ 0.76):
+    tien hoogste pieken (t, amplitude): (14.15, 0.049), (21.00, 0.031), (25.00, 0.024), (7.10, 0.021), (37.60, 0.018), (30.40, 0.017), (32.95, 0.015), (43.30, 0.015), (40.95, 0.012), (47.95, 0.011)
+    amplitude bij de nulpunten γ₁..γ₁₀: γ=14.13: 0.049, γ=21.02: 0.031, γ=25.01: 0.024, γ=30.42: 0.017, γ=32.94: 0.015, γ=37.59: 0.018, γ=40.92: 0.012, γ=43.33: 0.015, γ=48.01: 0.011, γ=49.77: 0.010
+    ruisniveau (mediaan van het spectrum buiten ±1,5 van alle nulpunten): 0.002; piek bij γ₁ is 22.1× ruis, bij γ₂ 14.0×
+    zelfde spectrum van de 30-nulpunten-voorspelling, vijf hoogste pieken: (14.15, 0.049), (21.00, 0.031), (25.00, 0.023), (7.05, 0.020), (37.55, 0.017)
+    spectrum van D − voorspelling(30): amplitude bij γ₁, γ₂, γ₃: 0.000, 0.001, 0.002; mediaan 0.001
+
+[4] steekproef (x, S, D, voorspelling k=30, D·ln²x/x^¾):
+    x = 1.000e+06: S = 168330, D = +70.4, voorspeld +58.2, genormeerd +0.425
+    x = 1.993e+06: S = 327558, D = +17.9, voorspeld -29.7, genormeerd +0.071
+    x = 3.974e+06: S = 637661, D = -6.9, voorspeld -17.2, genormeerd -0.018
+    x = 7.922e+06: S = 1241610, D = -67.5, voorspeld +1.9, genormeerd -0.114
+    x = 1.579e+07: S = 2418802, D = +149.4, voorspeld +123.0, genormeerd +0.164
+    x = 3.148e+07: S = 4712964, D = -56.2, voorspeld -158.0, genormeerd -0.040
+    x = 6.276e+07: S = 9187977, D = +272.4, voorspeld +120.7, genormeerd +0.125
+    x = 1.251e+08: S = 17918398, D = -18.8, voorspeld +67.2, genormeerd -0.006
+    x = 2.494e+08: S = 34959667, D = -143.5, voorspeld -59.8, genormeerd -0.027
+    x = 4.971e+08: S = 68238535, D = -990.3, voorspeld -332.8, genormeerd -0.119
+    x = 9.910e+08: S = 133258357, D = -462.0, voorspeld -137.2, genormeerd -0.035
+    x = 1.976e+09: S = 260341092, D = +505.8, voorspeld +25.0, genormeerd +0.025
+    x = 3.938e+09: S = 508825014, D = -3104.2, voorspeld -3640.3, genormeerd -0.096
+
+Bekende theorie: expliciete formule van Riemann–von Mangoldt voor π(x) (oscillatie x^{½}/|ρ| per nulpunt). Nieuw is de toepassing op S(x): de nulpunten
+verschijnen met gewicht A_γ(x) = Σ_{p≤√x} p^{−ρ}/ln(x/p) en amplitude ~ x^{¾}/ln²x (groter dan bij π(x) omdat alle ~√x/ln x lagen meezingen), en de frequenties
+in ln x blijven de nulpunten zelf (A_γ varieert traag), wat de Fourier-pieken laten zien.
+
+rekentijd 4.4 s

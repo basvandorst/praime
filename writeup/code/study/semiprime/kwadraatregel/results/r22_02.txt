@@ -1,0 +1,62 @@
+# Ronde 22 idee 2: toren (G_n^2, F_n^2) met F_n = (q^n+p^n)/2, G_n = (q^n-p^n)/2, F_n^2 - G_n^2 = (pq)^n = m^n; n = 1: (b^2, a^2); n = 2: Pythagoras-paar
+# Afleiding: dwarse breedte (M+W)^n - M^n ~ n M^(n-1) W; lengte ~ F_n(max)^2 ~ (q_max^n/2)^2 ~ (M/3)^(2n)/4; dus w45 ~ 4 n 3^(2n) W / M^(n+1): gamma(n) = n+1 (min log).
+# Maten als in idee 1 (w45 exact, 1-rho exact, top1 %, participatieverhouding PR, w_rob = mediaan |dwars| / IQR langs).
+
+      M      W |  n        w45      1-rho  top1%     PR     w_rob  voorspeld
+   1000   5106 |  1  2.482e-03   1.94e-05  0.163  0.126 4.486e-03  4.946e-03
+   1000   5106 |  2  4.285e-06   9.74e-11  0.292  0.060 4.848e-05  8.563e-06
+   1000   5106 |  3  6.506e-09   2.93e-16  0.397  0.041 3.664e-07  1.299e-08
+   1000   5106 |  4  9.690e-12   7.46e-22  0.485  0.031 2.406e-09  1.934e-11
+   3000   5130 |  1  1.397e-03   5.52e-06  0.127  0.167 1.749e-03  2.786e-03
+   3000   5130 |  2  2.116e-06   1.95e-11  0.229  0.080 1.221e-05  4.228e-06
+   3000   5130 |  3  2.576e-09   3.76e-17  0.315  0.054 6.290e-08  5.142e-09
+   3000   5130 |  4  2.946e-12   5.82e-23  0.388  0.041 2.826e-10  5.878e-12
+  10000   5250 |  1  4.070e-04   3.51e-07  0.080  0.269 3.685e-04  8.125e-04
+  10000   5250 |  2  3.978e-07   4.80e-13  0.137  0.146 1.240e-06  7.956e-07
+  10000   5250 |  3  2.960e-10   3.44e-19  0.190  0.099 3.094e-09  5.920e-10
+  10000   5250 |  4  1.985e-13   1.87e-25  0.239  0.075 6.922e-12  3.970e-13
+  30000   5544 |  1  7.914e-05   1.02e-08  0.057  0.321 6.503e-05  1.581e-04
+  30000   5544 |  2  3.699e-08   2.75e-15  0.083  0.235 9.569e-08  7.399e-08
+  30000   5544 |  3  1.301e-11   4.14e-22  0.108  0.188 1.082e-10  2.601e-11
+  30000   5544 |  4  4.074e-15   4.83e-29  0.134  0.152 1.080e-13  8.148e-15
+ 100000   5646 |  1  9.114e-06   1.12e-10  0.046  0.318 6.782e-06  1.822e-05
+ 100000   5646 |  2  1.512e-09   3.27e-18  0.057  0.269 3.338e-09  3.025e-09
+ 100000   5646 |  3  1.883e-13   5.48e-26  0.064  0.257 1.233e-12  3.766e-13
+ 100000   5646 |  4  2.084e-17   7.31e-34  0.071  0.246 4.044e-16  4.169e-17
+ 300000   6106 |  1  1.173e-06   1.75e-12  0.044  0.309 8.414e-07  2.346e-06
+ 300000   6106 |  2  6.830e-11   5.97e-21  0.050  0.267 1.393e-10  1.366e-10
+ 300000   6106 |  3  2.983e-15   1.16e-29  0.052  0.261 1.735e-14  5.965e-15
+ 300000   6106 |  4  1.158e-19   1.80e-38  0.055  0.259 1.925e-18  2.315e-19
+
+Schaalexponenten (M >= 3e4): gamma van w45 en van w_rob, theorie n+1 voor w45:
+  n = 1: gamma(w45) = 1.83 (theorie 2), gamma(w_rob) = 1.89; PR bij M = 3e5: 0.309, top1% 0.044
+  n = 2: gamma(w45) = 2.73 (theorie 3), gamma(w_rob) = 2.84; PR bij M = 3e5: 0.267, top1% 0.050
+  n = 3: gamma(w45) = 3.64 (theorie 4), gamma(w_rob) = 3.79; PR bij M = 3e5: 0.261, top1% 0.052
+  n = 4: gamma(w45) = 4.54 (theorie 5), gamma(w_rob) = 4.75; PR bij M = 3e5: 0.259, top1% 0.055
+
+Is dit echte rechtheid of ontaarding? Toets: herschaal elke as monotoon zodat de punten langs de as gelijk verdeeld zijn (rangen) -- dan is de
+dwarse breedte in rang-eenheden de echte informatie. Omdat alle punten exact op lijnen y = x + c liggen met c in [M^n, (M+W)^n], is het aantal
+onderscheidbare 'niveaus' c precies het aantal verschillende m (= N): de strook bevat voor elke n dezelfde N lijnen. Wat verandert is alleen de
+schaal langs de as. Meting: mediaan van de relatieve dwarsafwijking per punt |c_i - c_med| / u_i (lokaal, per punt in plaats van per wolk):
+  M = 10000, n = 1: mediaan lokale afwijking 1.635e-03, 90e percentiel 6.176e-02, maximum 2.490e-01 (punt met kleinste q)
+  M = 10000, n = 2: mediaan lokale afwijking 3.365e-05, 90e percentiel 4.904e-02, maximum 5.177e-01 (punt met kleinste q)
+  M = 10000, n = 3: mediaan lokale afwijking 5.689e-07, 90e percentiel 2.852e-02, maximum 7.894e-01 (punt met kleinste q)
+  M = 10000, n = 4: mediaan lokale afwijking 9.428e-09, 90e percentiel 1.447e-02, maximum 1.171e+00 (punt met kleinste q)
+  M = 300000, n = 1: mediaan lokale afwijking 8.971e-06, 90e percentiel 2.068e-03, maximum 9.047e-03 (punt met kleinste q)
+  M = 300000, n = 2: mediaan lokale afwijking 2.108e-08, 90e percentiel 1.038e-03, maximum 1.730e-02 (punt met kleinste q)
+  M = 300000, n = 3: mediaan lokale afwijking 3.965e-11, 90e percentiel 3.393e-04, maximum 2.487e-02 (punt met kleinste q)
+  M = 300000, n = 4: mediaan lokale afwijking 5.351e-14, 90e percentiel 1.107e-04, maximum 3.150e-02 (punt met kleinste q)
+
+De lokale maat is voor n >= 2 bij het grootste punt klein maar bij de kleinste punten (p en q beide ~ sqrt m) juist groot: (M+W)^n - M^n gedeeld door
+F_n^2 ~ (2 m^(n/2))^2/4 = m^n geeft ~ n W / M, onafhankelijk van n. De 'winst' van hogere n zit dus uitsluitend in de uitgerekte p = 3-staart.
+
+Eerlijke conclusie front 1: zowel w45 als w_rob schalen als M^-(n+1), en de participatieverhouding blijft ~0,26 voor n >= 2: globaal (per wolk)
+maakt de toren de reeks dus echt willekeurig 'recht', dat is geen PCA-artefact. Maar lokaal (per punt, dwars gedeeld door de eigen afstand tot de
+oorsprong) is de afwijking van de gebalanceerde punten ~ n W/M voor elke n, en het maximum groeit zelfs met n: alle winst komt uit het uitrekken van
+de p = 3-staart (lengte ~ q_max^(2n)). De zinvolle maat is dus de lokale relatieve afwijking; daarmee is geen n beter dan n = 1 en blijft (b^2, a^2)
+het optimum: globaal w ~ 18 W/M^2, lokaal ~ W/M, met exact rechte evenwijdige randen. Front 1 is hiermee definitief gesloten.
+  puzzelrijen n = 1: w45 7.462e-01, 1-rho 3.94e-01, PR 0.528 -- geen lijn
+  puzzelrijen n = 2: w45 3.107e-01, 1-rho 1.26e-01, PR 0.307 -- geen lijn
+  puzzelrijen n = 3: w45 1.233e-01, 1-rho 2.68e-02, PR 0.236 -- geen lijn
+
+tijd 0.1 s

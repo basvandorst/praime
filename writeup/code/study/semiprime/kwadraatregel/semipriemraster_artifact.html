@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semipriem raster</title>
+<style>
+:root{--bg:#f7f6f2;--veld:#ffffff;--lijn:#d9d6cf;--ink:#1d1c1a;--ink2:#6b6862;--stip:#2a78d6;--vb:#eb6834;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--veld:#1f1f1c;--lijn:#3a3935;--ink:#ecebe6;--ink2:#9b988f;--stip:#3987e5;--vb:#d95926;}}
+:root[data-theme="dark"]{--bg:#161614;--veld:#1f1f1c;--lijn:#3a3935;--ink:#ecebe6;--ink2:#9b988f;--stip:#3987e5;--vb:#d95926;}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding:24px 16px 48px}
+main{max-width:1040px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px} h2{font-size:1.1rem;margin:28px 0 6px}
+p{margin:0 0 10px;color:var(--ink2);max-width:62ch}
+.rij{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.raster{width:100%;height:auto;display:block}
+.groot{overflow-x:auto;padding-bottom:8px} .groot .raster{width:1720px;max-width:none}
+.veld{fill:var(--veld)} .lijn{stroke:var(--lijn);stroke-width:1}
+.as{fill:var(--ink2);font-size:11px;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.stip circle{fill:var(--stip)} .stip:hover circle{fill:var(--ink)}
+.stip text{fill:#fff;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;pointer-events:none}
+.vb circle{fill:none;stroke:var(--vb);stroke-width:2;stroke-dasharray:3 3} .vb text{fill:var(--vb);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600}
+.scroll{overflow-x:auto} .scroll .raster{min-width:1100px}
+.tag{display:inline-block;font-size:.85rem;color:var(--ink2);margin-bottom:6px}
+</style></head><body><main>
+<h1>Semipriem raster</h1>
+<p>Een kaal raster: kolom = eerste getal, rij = tweede getal (rij 1 onderaan). Een stip staat precies waar het paar in de geplakte lijst voorkomt, met het semipriemgetal a² − b² = p · q erin. Beweeg over een stip voor de ontbinding.</p>
+
+<h2>30 × 30, stip op (a, b) voor elke regel a² − b²</h2>
+<p>74 van de 1807 regels passen in dit venster. Een stip op (a, b) betekent: a − b en a + b zijn beide oneven priemgetallen. Het oranje gestippelde rondje op (10, 8) is alleen een voorbeeld van aflezen: 10² − 8² = 36 = 4 · 9 staat niet in de lijst, de dichtstbijzijnde stip is (10, 7) = 51 = 3 · 17.</p>
+<svg viewBox="0 0 1004 1004" class="raster" role="img" aria-label="30×30 raster">
+<rect x="36" y="8" width="960" height="960" class="veld"/>
+<line x1="36" y1="8" x2="36" y2="968" class="lijn"/>
+<line x1="36" y1="8" x2="996" y2="8" class="lijn"/>
+<line x1="68" y1="8" x2="68" y2="968" class="lijn"/>
+<line x1="36" y1="40" x2="996" y2="40" class="lijn"/>
+<line x1="100" y1="8" x2="100" y2="968" class="lijn"/>
+<line x1="36" y1="72" x2="996" y2="72" class="lijn"/>
+<line x1="132" y1="8" x2="132" y2="968" class="lijn"/>
+<line x1="36" y1="104" x2="996" y2="104" class="lijn"/>
+<line x1="164" y1="8" x2="164" y2="968" class="lijn"/>
+<line x1="36" y1="136" x2="996" y2="136" class="lijn"/>
+<line x1="196" y1="8" x2="196" y2="968" class="lijn"/>
+<line x1="36" y1="168" x2="996" y2="168" class="lijn"/>
+<line x1="228" y1="8" x2="228" y2="968" class="lijn"/>
+<line x1="36" y1="200" x2="996" y2="200" class="lijn"/>
+<line x1="260" y1="8" x2="260" y2="968" class="lijn"/>
+<line x1="36" y1="232" x2="996" y2="232" class="lijn"/>
+<line x1="292" y1="8" x2="292" y2="968" class="lijn"/>
+<line x1="36" y1="264" x2="996" y2="264" class="lijn"/>
+<line x1="324" y1="8" x2="324" y2="968" class="lijn"/>
+<line x1="36" y1="296" x2="996" y2="296" class="lijn"/>
+<line x1="356" y1="8" x2="356" y2="968" class="lijn"/>
+<line x1="36" y1="328" x2="996" y2="328" class="lijn"/>
+<line x1="388" y1="8" x2="388" y2="968" class="lijn"/>
+<line x1="36" y1="360" x2="996" y2="360" class="lijn"/>
+<line x1="420" y1="8" x2="420" y2="968" class="lijn"/>
+<line x1="36" y1="392" x2="996" y2="392" class="lijn"/>
+<line x1="452" y1="8" x2="452" y2="968" class="lijn"/>
+<line x1="36" y1="424" x2="996" y2="424" class="lijn"/>
+<line x1="484" y1="8" x2="484" y2="968" class="lijn"/>
+<line x1="36" y1="456" x2="996" y2="456" class="lijn"/>
+<line x1="516" y1="8" x2="516" y2="968" class="lijn"/>
+<line x1="36" y1="488" x2="996" y2="488" class="lijn"/>
+<line x1="548" y1="8" x2="548" y2="968" class="lijn"/>
+<line x1="36" y1="520" x2="996" y2="520" class="lijn"/>
+<line x1="580" y1="8" x2="580" y2="968" class="lijn"/>
+<line x1="36" y1="552" x2="996" y2="552" class="lijn"/>
+<line x1="612" y1="8" x2="612" y2="968" class="lijn"/>
+<line x1="36" y1="584" x2="996" y2="584" class="lijn"/>
+<line x1="644" y1="8" x2="644" y2="968" class="lijn"/>
+<line x1="36" y1="616" x2="996" y2="616" class="lijn"/>
+<line x1="676" y1="8" x2="676" y2="968" class="lijn"/>
+<line x1="36" y1="648" x2="996" y2="648" class="lijn"/>
+<line x1="708" y1="8" x2="708" y2="968" class="lijn"/>
+<line x1="36" y1="680" x2="996" y2="680" class="lijn"/>
+<line x1="740" y1="8" x2="740" y2="968" class="lijn"/>
+<line x1="36" y1="712" x2="996" y2="712" class="lijn"/>
+<line x1="772" y1="8" x2="772" y2="968" class="lijn"/>
+<line x1="36" y1="744" x2="996" y2="744" class="lijn"/>
+<line x1="804" y1="8" x2="804" y2="968" class="lijn"/>
+<line x1="36" y1="776" x2="996" y2="776" class="lijn"/>
+<line x1="836" y1="8" x2="836" y2="968" class="lijn"/>
+<line x1="36" y1="808" x2="996" y2="808" class="lijn"/>
+<line x1="868" y1="8" x2="868" y2="968" class="lijn"/>
+<line x1="36" y1="840" x2="996" y2="840" class="lijn"/>
+<line x1="900" y1="8" x2="900" y2="968" class="lijn"/>
+<line x1="36" y1="872" x2="996" y2="872" class="lijn"/>
+<line x1="932" y1="8" x2="932" y2="968" class="lijn"/>
+<line x1="36" y1="904" x2="996" y2="904" class="lijn"/>
+<line x1="964" y1="8" x2="964" y2="968" class="lijn"/>
+<line x1="36" y1="936" x2="996" y2="936" class="lijn"/>
+<line x1="996" y1="8" x2="996" y2="968" class="lijn"/>
+<line x1="36" y1="968" x2="996" y2="968" class="lijn"/>
+<text x="180.0" y="1002" class="as" text-anchor="middle">5</text>
+<text x="30" y="827.0" class="as" text-anchor="end">5</text>
+<text x="340.0" y="1002" class="as" text-anchor="middle">10</text>
+<text x="30" y="667.0" class="as" text-anchor="end">10</text>
+<text x="500.0" y="1002" class="as" text-anchor="middle">15</text>
+<text x="30" y="507.0" class="as" text-anchor="end">15</text>
+<text x="660.0" y="1002" class="as" text-anchor="middle">20</text>
+<text x="30" y="347.0" class="as" text-anchor="end">20</text>
+<text x="820.0" y="1002" class="as" text-anchor="middle">25</text>
+<text x="30" y="187.0" class="as" text-anchor="end">25</text>
+<text x="980.0" y="1002" class="as" text-anchor="middle">30</text>
+<text x="30" y="27.0" class="as" text-anchor="end">30</text>
+<g class="stip"><title>a = 4, b = 1: 4² − 1² = 15 = 3 · 5</title><circle cx="148.0" cy="952.0" r="14.7"/><text x="148.0" y="952.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">15</text></g>
+<g class="stip"><title>a = 5, b = 2: 5² − 2² = 21 = 3 · 7</title><circle cx="180.0" cy="920.0" r="14.7"/><text x="180.0" y="920.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">21</text></g>
+<g class="stip"><title>a = 6, b = 1: 6² − 1² = 35 = 5 · 7</title><circle cx="212.0" cy="952.0" r="14.7"/><text x="212.0" y="952.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">35</text></g>
+<g class="stip"><title>a = 7, b = 4: 7² − 4² = 33 = 3 · 11</title><circle cx="244.0" cy="856.0" r="14.7"/><text x="244.0" y="856.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">33</text></g>
+<g class="stip"><title>a = 8, b = 3: 8² − 3² = 55 = 5 · 11</title><circle cx="276.0" cy="888.0" r="14.7"/><text x="276.0" y="888.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">55</text></g>
+<g class="stip"><title>a = 8, b = 5: 8² − 5² = 39 = 3 · 13</title><circle cx="276.0" cy="824.0" r="14.7"/><text x="276.0" y="824.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">39</text></g>
+<g class="stip"><title>a = 9, b = 2: 9² − 2² = 77 = 7 · 11</title><circle cx="308.0" cy="920.0" r="14.7"/><text x="308.0" y="920.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">77</text></g>
+<g class="stip"><title>a = 9, b = 4: 9² − 4² = 65 = 5 · 13</title><circle cx="308.0" cy="856.0" r="14.7"/><text x="308.0" y="856.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">65</text></g>
+<g class="stip"><title>a = 10, b = 3: 10² − 3² = 91 = 7 · 13</title><circle cx="340.0" cy="888.0" r="14.7"/><text x="340.0" y="888.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">91</text></g>
+<g class="stip"><title>a = 10, b = 7: 10² − 7² = 51 = 3 · 17</title><circle cx="340.0" cy="760.0" r="14.7"/><text x="340.0" y="760.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">51</text></g>
+<g class="stip"><title>a = 11, b = 6: 11² − 6² = 85 = 5 · 17</title><circle cx="372.0" cy="792.0" r="14.7"/><text x="372.0" y="792.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">85</text></g>
+<g class="stip"><title>a = 11, b = 8: 11² − 8² = 57 = 3 · 19</title><circle cx="372.0" cy="728.0" r="14.7"/><text x="372.0" y="728.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">57</text></g>
+<g class="stip"><title>a = 12, b = 1: 12² − 1² = 143 = 11 · 13</title><circle cx="404.0" cy="952.0" r="14.7"/><text x="404.0" y="952.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">143</text></g>
+<g class="stip"><title>a = 12, b = 5: 12² − 5² = 119 = 7 · 17</title><circle cx="404.0" cy="824.0" r="14.7"/><text x="404.0" y="824.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">119</text></g>
+<g class="stip"><title>a = 12, b = 7: 12² − 7² = 95 = 5 · 19</title><circle cx="404.0" cy="760.0" r="14.7"/><text x="404.0" y="760.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">95</text></g>
+<g class="stip"><title>a = 13, b = 6: 13² − 6² = 133 = 7 · 19</title><circle cx="436.0" cy="792.0" r="14.7"/><text x="436.0" y="792.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">133</text></g>
+<g class="stip"><title>a = 13, b = 10: 13² − 10² = 69 = 3 · 23</title><circle cx="436.0" cy="664.0" r="14.7"/><text x="436.0" y="664.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">69</text></g>
+<g class="stip"><title>a = 14, b = 3: 14² − 3² = 187 = 11 · 17</title><circle cx="468.0" cy="888.0" r="14.7"/><text x="468.0" y="888.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">187</text></g>
+<g class="stip"><title>a = 14, b = 9: 14² − 9² = 115 = 5 · 23</title><circle cx="468.0" cy="696.0" r="14.7"/><text x="468.0" y="696.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">115</text></g>
+<g class="stip"><title>a = 15, b = 2: 15² − 2² = 221 = 13 · 17</title><circle cx="500.0" cy="920.0" r="14.7"/><text x="500.0" y="920.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">221</text></g>
+<g class="stip"><title>a = 15, b = 4: 15² − 4² = 209 = 11 · 19</title><circle cx="500.0" cy="856.0" r="14.7"/><text x="500.0" y="856.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">209</text></g>
+<g class="stip"><title>a = 15, b = 8: 15² − 8² = 161 = 7 · 23</title><circle cx="500.0" cy="728.0" r="14.7"/><text x="500.0" y="728.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">161</text></g>
+<g class="stip"><title>a = 16, b = 3: 16² − 3² = 247 = 13 · 19</title><circle cx="532.0" cy="888.0" r="14.7"/><text x="532.0" y="888.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">247</text></g>
+<g class="stip"><title>a = 16, b = 13: 16² − 13² = 87 = 3 · 29</title><circle cx="532.0" cy="568.0" r="14.7"/><text x="532.0" y="568.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">87</text></g>
+<g class="stip"><title>a = 17, b = 6: 17² − 6² = 253 = 11 · 23</title><circle cx="564.0" cy="792.0" r="14.7"/><text x="564.0" y="792.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">253</text></g>
+<g class="stip"><title>a = 17, b = 12: 17² − 12² = 145 = 5 · 29</title><circle cx="564.0" cy="600.0" r="14.7"/><text x="564.0" y="600.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">145</text></g>
+<g class="stip"><title>a = 17, b = 14: 17² − 14² = 93 = 3 · 31</title><circle cx="564.0" cy="536.0" r="14.7"/><text x="564.0" y="536.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">93</text></g>
+<g class="stip"><title>a = 18, b = 1: 18² − 1² = 323 = 17 · 19</title><circle cx="596.0" cy="952.0" r="14.7"/><text x="596.0" y="952.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">323</text></g>
+<g class="stip"><title>a = 18, b = 5: 18² − 5² = 299 = 13 · 23</title><circle cx="596.0" cy="824.0" r="14.7"/><text x="596.0" y="824.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">299</text></g>
+<g class="stip"><title>a = 18, b = 11: 18² − 11² = 203 = 7 · 29</title><circle cx="596.0" cy="632.0" r="14.7"/><text x="596.0" y="632.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">203</text></g>
+<g class="stip"><title>a = 18, b = 13: 18² − 13² = 155 = 5 · 31</title><circle cx="596.0" cy="568.0" r="14.7"/><text x="596.0" y="568.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">155</text></g>
+<g class="stip"><title>a = 19, b = 12: 19² − 12² = 217 = 7 · 31</title><circle cx="628.0" cy="600.0" r="14.7"/><text x="628.0" y="600.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">217</text></g>
+<g class="stip"><title>a = 20, b = 3: 20² − 3² = 391 = 17 · 23</title><circle cx="660.0" cy="888.0" r="14.7"/><text x="660.0" y="888.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">391</text></g>
+<g class="stip"><title>a = 20, b = 9: 20² − 9² = 319 = 11 · 29</title><circle cx="660.0" cy="696.0" r="14.7"/><text x="660.0" y="696.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">319</text></g>
+<g class="stip"><title>a = 20, b = 17: 20² − 17² = 111 = 3 · 37</title><circle cx="660.0" cy="440.0" r="14.7"/><text x="660.0" y="440.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">111</text></g>
+<g class="stip"><title>a = 21, b = 2: 21² − 2² = 437 = 19 · 23</title><circle cx="692.0" cy="920.0" r="14.7"/><text x="692.0" y="920.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">437</text></g>
+<g class="stip"><title>a = 21, b = 8: 21² − 8² = 377 = 13 · 29</title><circle cx="692.0" cy="728.0" r="14.7"/><text x="692.0" y="728.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">377</text></g>
+<g class="stip"><title>a = 21, b = 10: 21² − 10² = 341 = 11 · 31</title><circle cx="692.0" cy="664.0" r="14.7"/><text x="692.0" y="664.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">341</text></g>
+<g class="stip"><title>a = 21, b = 16: 21² − 16² = 185 = 5 · 37</title><circle cx="692.0" cy="472.0" r="14.7"/><text x="692.0" y="472.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">185</text></g>
+<g class="stip"><title>a = 22, b = 9: 22² − 9² = 403 = 13 · 31</title><circle cx="724.0" cy="696.0" r="14.7"/><text x="724.0" y="696.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">403</text></g>
+<g class="stip"><title>a = 22, b = 15: 22² − 15² = 259 = 7 · 37</title><circle cx="724.0" cy="504.0" r="14.7"/><text x="724.0" y="504.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">259</text></g>
+<g class="stip"><title>a = 22, b = 19: 22² − 19² = 123 = 3 · 41</title><circle cx="724.0" cy="376.0" r="14.7"/><text x="724.0" y="376.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">123</text></g>
+<g class="stip"><title>a = 23, b = 6: 23² − 6² = 493 = 17 · 29</title><circle cx="756.0" cy="792.0" r="14.7"/><text x="756.0" y="792.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">493</text></g>
+<g class="stip"><title>a = 23, b = 18: 23² − 18² = 205 = 5 · 41</title><circle cx="756.0" cy="408.0" r="14.7"/><text x="756.0" y="408.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">205</text></g>
+<g class="stip"><title>a = 23, b = 20: 23² − 20² = 129 = 3 · 43</title><circle cx="756.0" cy="344.0" r="14.7"/><text x="756.0" y="344.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">129</text></g>
+<g class="stip"><title>a = 24, b = 5: 24² − 5² = 551 = 19 · 29</title><circle cx="788.0" cy="824.0" r="14.7"/><text x="788.0" y="824.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">551</text></g>
+<g class="stip"><title>a = 24, b = 7: 24² − 7² = 527 = 17 · 31</title><circle cx="788.0" cy="760.0" r="14.7"/><text x="788.0" y="760.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">527</text></g>
+<g class="stip"><title>a = 24, b = 13: 24² − 13² = 407 = 11 · 37</title><circle cx="788.0" cy="568.0" r="14.7"/><text x="788.0" y="568.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">407</text></g>
+<g class="stip"><title>a = 24, b = 17: 24² − 17² = 287 = 7 · 41</title><circle cx="788.0" cy="440.0" r="14.7"/><text x="788.0" y="440.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">287</text></g>
+<g class="stip"><title>a = 24, b = 19: 24² − 19² = 215 = 5 · 43</title><circle cx="788.0" cy="376.0" r="14.7"/><text x="788.0" y="376.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">215</text></g>
+<g class="stip"><title>a = 25, b = 6: 25² − 6² = 589 = 19 · 31</title><circle cx="820.0" cy="792.0" r="14.7"/><text x="820.0" y="792.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">589</text></g>
+<g class="stip"><title>a = 25, b = 12: 25² − 12² = 481 = 13 · 37</title><circle cx="820.0" cy="600.0" r="14.7"/><text x="820.0" y="600.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">481</text></g>
+<g class="stip"><title>a = 25, b = 18: 25² − 18² = 301 = 7 · 43</title><circle cx="820.0" cy="408.0" r="14.7"/><text x="820.0" y="408.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">301</text></g>
+<g class="stip"><title>a = 25, b = 22: 25² − 22² = 141 = 3 · 47</title><circle cx="820.0" cy="280.0" r="14.7"/><text x="820.0" y="280.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">141</text></g>
+<g class="stip"><title>a = 26, b = 3: 26² − 3² = 667 = 23 · 29</title><circle cx="852.0" cy="888.0" r="14.7"/><text x="852.0" y="888.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">667</text></g>
+<g class="stip"><title>a = 26, b = 15: 26² − 15² = 451 = 11 · 41</title><circle cx="852.0" cy="504.0" r="14.7"/><text x="852.0" y="504.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">451</text></g>
+<g class="stip"><title>a = 26, b = 21: 26² − 21² = 235 = 5 · 47</title><circle cx="852.0" cy="312.0" r="14.7"/><text x="852.0" y="312.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">235</text></g>
+<g class="stip"><title>a = 27, b = 4: 27² − 4² = 713 = 23 · 31</title><circle cx="884.0" cy="856.0" r="14.7"/><text x="884.0" y="856.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">713</text></g>
+<g class="stip"><title>a = 27, b = 10: 27² − 10² = 629 = 17 · 37</title><circle cx="884.0" cy="664.0" r="14.7"/><text x="884.0" y="664.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">629</text></g>
+<g class="stip"><title>a = 27, b = 14: 27² − 14² = 533 = 13 · 41</title><circle cx="884.0" cy="536.0" r="14.7"/><text x="884.0" y="536.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">533</text></g>
+<g class="stip"><title>a = 27, b = 16: 27² − 16² = 473 = 11 · 43</title><circle cx="884.0" cy="472.0" r="14.7"/><text x="884.0" y="472.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">473</text></g>
+<g class="stip"><title>a = 27, b = 20: 27² − 20² = 329 = 7 · 47</title><circle cx="884.0" cy="344.0" r="14.7"/><text x="884.0" y="344.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">329</text></g>
+<g class="stip"><title>a = 28, b = 9: 28² − 9² = 703 = 19 · 37</title><circle cx="916.0" cy="696.0" r="14.7"/><text x="916.0" y="696.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">703</text></g>
+<g class="stip"><title>a = 28, b = 15: 28² − 15² = 559 = 13 · 43</title><circle cx="916.0" cy="504.0" r="14.7"/><text x="916.0" y="504.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">559</text></g>
+<g class="stip"><title>a = 28, b = 25: 28² − 25² = 159 = 3 · 53</title><circle cx="916.0" cy="184.0" r="14.7"/><text x="916.0" y="184.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">159</text></g>
+<g class="stip"><title>a = 29, b = 12: 29² − 12² = 697 = 17 · 41</title><circle cx="948.0" cy="600.0" r="14.7"/><text x="948.0" y="600.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">697</text></g>
+<g class="stip"><title>a = 29, b = 18: 29² − 18² = 517 = 11 · 47</title><circle cx="948.0" cy="408.0" r="14.7"/><text x="948.0" y="408.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">517</text></g>
+<g class="stip"><title>a = 29, b = 24: 29² − 24² = 265 = 5 · 53</title><circle cx="948.0" cy="216.0" r="14.7"/><text x="948.0" y="216.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">265</text></g>
+<g class="stip"><title>a = 30, b = 1: 30² − 1² = 899 = 29 · 31</title><circle cx="980.0" cy="952.0" r="14.7"/><text x="980.0" y="952.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">899</text></g>
+<g class="stip"><title>a = 30, b = 7: 30² − 7² = 851 = 23 · 37</title><circle cx="980.0" cy="760.0" r="14.7"/><text x="980.0" y="760.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">851</text></g>
+<g class="stip"><title>a = 30, b = 11: 30² − 11² = 779 = 19 · 41</title><circle cx="980.0" cy="632.0" r="14.7"/><text x="980.0" y="632.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">779</text></g>
+<g class="stip"><title>a = 30, b = 13: 30² − 13² = 731 = 17 · 43</title><circle cx="980.0" cy="568.0" r="14.7"/><text x="980.0" y="568.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">731</text></g>
+<g class="stip"><title>a = 30, b = 17: 30² − 17² = 611 = 13 · 47</title><circle cx="980.0" cy="440.0" r="14.7"/><text x="980.0" y="440.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">611</text></g>
+<g class="stip"><title>a = 30, b = 23: 30² − 23² = 371 = 7 · 53</title><circle cx="980.0" cy="248.0" r="14.7"/><text x="980.0" y="248.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">371</text></g>
+<g class="vb"><title>voorbeeld (10, 8): 10² − 8² = 36, niet in de lijst</title><circle cx="340.0" cy="728.0" r="14.7"/><text x="340.0" y="728.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">36</text></g>
+</svg>
+
+<h2>30 × 30, stip op (p, q) voor elke regel m = p · q</h2>
+<p>36 paren met beide priemen ≤ 30. Dit is hetzelfde beeld, 45° gedraaid: p = a − b, q = a + b. Alle stippen liggen boven de diagonaal omdat p &lt; q.</p>
+<svg viewBox="0 0 1004 1004" class="raster" role="img" aria-label="30×30 raster">
+<rect x="36" y="8" width="960" height="960" class="veld"/>
+<line x1="36" y1="8" x2="36" y2="968" class="lijn"/>
+<line x1="36" y1="8" x2="996" y2="8" class="lijn"/>
+<line x1="68" y1="8" x2="68" y2="968" class="lijn"/>
+<line x1="36" y1="40" x2="996" y2="40" class="lijn"/>
+<line x1="100" y1="8" x2="100" y2="968" class="lijn"/>
+<line x1="36" y1="72" x2="996" y2="72" class="lijn"/>
+<line x1="132" y1="8" x2="132" y2="968" class="lijn"/>
+<line x1="36" y1="104" x2="996" y2="104" class="lijn"/>
+<line x1="164" y1="8" x2="164" y2="968" class="lijn"/>
+<line x1="36" y1="136" x2="996" y2="136" class="lijn"/>
+<line x1="196" y1="8" x2="196" y2="968" class="lijn"/>
+<line x1="36" y1="168" x2="996" y2="168" class="lijn"/>
+<line x1="228" y1="8" x2="228" y2="968" class="lijn"/>
+<line x1="36" y1="200" x2="996" y2="200" class="lijn"/>
+<line x1="260" y1="8" x2="260" y2="968" class="lijn"/>
+<line x1="36" y1="232" x2="996" y2="232" class="lijn"/>
+<line x1="292" y1="8" x2="292" y2="968" class="lijn"/>
+<line x1="36" y1="264" x2="996" y2="264" class="lijn"/>
+<line x1="324" y1="8" x2="324" y2="968" class="lijn"/>
+<line x1="36" y1="296" x2="996" y2="296" class="lijn"/>
+<line x1="356" y1="8" x2="356" y2="968" class="lijn"/>
+<line x1="36" y1="328" x2="996" y2="328" class="lijn"/>
+<line x1="388" y1="8" x2="388" y2="968" class="lijn"/>
+<line x1="36" y1="360" x2="996" y2="360" class="lijn"/>
+<line x1="420" y1="8" x2="420" y2="968" class="lijn"/>
+<line x1="36" y1="392" x2="996" y2="392" class="lijn"/>
+<line x1="452" y1="8" x2="452" y2="968" class="lijn"/>
+<line x1="36" y1="424" x2="996" y2="424" class="lijn"/>
+<line x1="484" y1="8" x2="484" y2="968" class="lijn"/>
+<line x1="36" y1="456" x2="996" y2="456" class="lijn"/>
+<line x1="516" y1="8" x2="516" y2="968" class="lijn"/>
+<line x1="36" y1="488" x2="996" y2="488" class="lijn"/>
+<line x1="548" y1="8" x2="548" y2="968" class="lijn"/>
+<line x1="36" y1="520" x2="996" y2="520" class="lijn"/>
+<line x1="580" y1="8" x2="580" y2="968" class="lijn"/>
+<line x1="36" y1="552" x2="996" y2="552" class="lijn"/>
+<line x1="612" y1="8" x2="612" y2="968" class="lijn"/>
+<line x1="36" y1="584" x2="996" y2="584" class="lijn"/>
+<line x1="644" y1="8" x2="644" y2="968" class="lijn"/>
+<line x1="36" y1="616" x2="996" y2="616" class="lijn"/>
+<line x1="676" y1="8" x2="676" y2="968" class="lijn"/>
+<line x1="36" y1="648" x2="996" y2="648" class="lijn"/>
+<line x1="708" y1="8" x2="708" y2="968" class="lijn"/>
+<line x1="36" y1="680" x2="996" y2="680" class="lijn"/>
+<line x1="740" y1="8" x2="740" y2="968" class="lijn"/>
+<line x1="36" y1="712" x2="996" y2="712" class="lijn"/>
+<line x1="772" y1="8" x2="772" y2="968" class="lijn"/>
+<line x1="36" y1="744" x2="996" y2="744" class="lijn"/>
+<line x1="804" y1="8" x2="804" y2="968" class="lijn"/>
+<line x1="36" y1="776" x2="996" y2="776" class="lijn"/>
+<line x1="836" y1="8" x2="836" y2="968" class="lijn"/>
+<line x1="36" y1="808" x2="996" y2="808" class="lijn"/>
+<line x1="868" y1="8" x2="868" y2="968" class="lijn"/>
+<line x1="36" y1="840" x2="996" y2="840" class="lijn"/>
+<line x1="900" y1="8" x2="900" y2="968" class="lijn"/>
+<line x1="36" y1="872" x2="996" y2="872" class="lijn"/>
+<line x1="932" y1="8" x2="932" y2="968" class="lijn"/>
+<line x1="36" y1="904" x2="996" y2="904" class="lijn"/>
+<line x1="964" y1="8" x2="964" y2="968" class="lijn"/>
+<line x1="36" y1="936" x2="996" y2="936" class="lijn"/>
+<line x1="996" y1="8" x2="996" y2="968" class="lijn"/>
+<line x1="36" y1="968" x2="996" y2="968" class="lijn"/>
+<text x="180.0" y="1002" class="as" text-anchor="middle">5</text>
+<text x="30" y="827.0" class="as" text-anchor="end">5</text>
+<text x="340.0" y="1002" class="as" text-anchor="middle">10</text>
+<text x="30" y="667.0" class="as" text-anchor="end">10</text>
+<text x="500.0" y="1002" class="as" text-anchor="middle">15</text>
+<text x="30" y="507.0" class="as" text-anchor="end">15</text>
+<text x="660.0" y="1002" class="as" text-anchor="middle">20</text>
+<text x="30" y="347.0" class="as" text-anchor="end">20</text>
+<text x="820.0" y="1002" class="as" text-anchor="middle">25</text>
+<text x="30" y="187.0" class="as" text-anchor="end">25</text>
+<text x="980.0" y="1002" class="as" text-anchor="middle">30</text>
+<text x="30" y="27.0" class="as" text-anchor="end">30</text>
+<g class="stip"><title>p = 3, q = 5: m = 15, a = 4, b = 1</title><circle cx="116.0" cy="824.0" r="14.7"/><text x="116.0" y="824.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">15</text></g>
+<g class="stip"><title>p = 3, q = 7: m = 21, a = 5, b = 2</title><circle cx="116.0" cy="760.0" r="14.7"/><text x="116.0" y="760.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">21</text></g>
+<g class="stip"><title>p = 3, q = 11: m = 33, a = 7, b = 4</title><circle cx="116.0" cy="632.0" r="14.7"/><text x="116.0" y="632.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">33</text></g>
+<g class="stip"><title>p = 3, q = 13: m = 39, a = 8, b = 5</title><circle cx="116.0" cy="568.0" r="14.7"/><text x="116.0" y="568.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">39</text></g>
+<g class="stip"><title>p = 3, q = 17: m = 51, a = 10, b = 7</title><circle cx="116.0" cy="440.0" r="14.7"/><text x="116.0" y="440.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">51</text></g>
+<g class="stip"><title>p = 3, q = 19: m = 57, a = 11, b = 8</title><circle cx="116.0" cy="376.0" r="14.7"/><text x="116.0" y="376.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">57</text></g>
+<g class="stip"><title>p = 3, q = 23: m = 69, a = 13, b = 10</title><circle cx="116.0" cy="248.0" r="14.7"/><text x="116.0" y="248.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">69</text></g>
+<g class="stip"><title>p = 3, q = 29: m = 87, a = 16, b = 13</title><circle cx="116.0" cy="56.0" r="14.7"/><text x="116.0" y="56.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">87</text></g>
+<g class="stip"><title>p = 5, q = 7: m = 35, a = 6, b = 1</title><circle cx="180.0" cy="760.0" r="14.7"/><text x="180.0" y="760.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">35</text></g>
+<g class="stip"><title>p = 5, q = 11: m = 55, a = 8, b = 3</title><circle cx="180.0" cy="632.0" r="14.7"/><text x="180.0" y="632.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">55</text></g>
+<g class="stip"><title>p = 5, q = 13: m = 65, a = 9, b = 4</title><circle cx="180.0" cy="568.0" r="14.7"/><text x="180.0" y="568.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">65</text></g>
+<g class="stip"><title>p = 5, q = 17: m = 85, a = 11, b = 6</title><circle cx="180.0" cy="440.0" r="14.7"/><text x="180.0" y="440.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">85</text></g>
+<g class="stip"><title>p = 5, q = 19: m = 95, a = 12, b = 7</title><circle cx="180.0" cy="376.0" r="14.7"/><text x="180.0" y="376.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">95</text></g>
+<g class="stip"><title>p = 5, q = 23: m = 115, a = 14, b = 9</title><circle cx="180.0" cy="248.0" r="14.7"/><text x="180.0" y="248.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">115</text></g>
+<g class="stip"><title>p = 5, q = 29: m = 145, a = 17, b = 12</title><circle cx="180.0" cy="56.0" r="14.7"/><text x="180.0" y="56.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">145</text></g>
+<g class="stip"><title>p = 7, q = 11: m = 77, a = 9, b = 2</title><circle cx="244.0" cy="632.0" r="14.7"/><text x="244.0" y="632.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">77</text></g>
+<g class="stip"><title>p = 7, q = 13: m = 91, a = 10, b = 3</title><circle cx="244.0" cy="568.0" r="14.7"/><text x="244.0" y="568.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">91</text></g>
+<g class="stip"><title>p = 7, q = 17: m = 119, a = 12, b = 5</title><circle cx="244.0" cy="440.0" r="14.7"/><text x="244.0" y="440.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">119</text></g>
+<g class="stip"><title>p = 7, q = 19: m = 133, a = 13, b = 6</title><circle cx="244.0" cy="376.0" r="14.7"/><text x="244.0" y="376.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">133</text></g>
+<g class="stip"><title>p = 7, q = 23: m = 161, a = 15, b = 8</title><circle cx="244.0" cy="248.0" r="14.7"/><text x="244.0" y="248.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">161</text></g>
+<g class="stip"><title>p = 7, q = 29: m = 203, a = 18, b = 11</title><circle cx="244.0" cy="56.0" r="14.7"/><text x="244.0" y="56.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">203</text></g>
+<g class="stip"><title>p = 11, q = 13: m = 143, a = 12, b = 1</title><circle cx="372.0" cy="568.0" r="14.7"/><text x="372.0" y="568.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">143</text></g>
+<g class="stip"><title>p = 11, q = 17: m = 187, a = 14, b = 3</title><circle cx="372.0" cy="440.0" r="14.7"/><text x="372.0" y="440.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">187</text></g>
+<g class="stip"><title>p = 11, q = 19: m = 209, a = 15, b = 4</title><circle cx="372.0" cy="376.0" r="14.7"/><text x="372.0" y="376.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">209</text></g>
+<g class="stip"><title>p = 11, q = 23: m = 253, a = 17, b = 6</title><circle cx="372.0" cy="248.0" r="14.7"/><text x="372.0" y="248.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">253</text></g>
+<g class="stip"><title>p = 11, q = 29: m = 319, a = 20, b = 9</title><circle cx="372.0" cy="56.0" r="14.7"/><text x="372.0" y="56.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">319</text></g>
+<g class="stip"><title>p = 13, q = 17: m = 221, a = 15, b = 2</title><circle cx="436.0" cy="440.0" r="14.7"/><text x="436.0" y="440.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">221</text></g>
+<g class="stip"><title>p = 13, q = 19: m = 247, a = 16, b = 3</title><circle cx="436.0" cy="376.0" r="14.7"/><text x="436.0" y="376.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">247</text></g>
+<g class="stip"><title>p = 13, q = 23: m = 299, a = 18, b = 5</title><circle cx="436.0" cy="248.0" r="14.7"/><text x="436.0" y="248.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">299</text></g>
+<g class="stip"><title>p = 13, q = 29: m = 377, a = 21, b = 8</title><circle cx="436.0" cy="56.0" r="14.7"/><text x="436.0" y="56.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">377</text></g>
+<g class="stip"><title>p = 17, q = 19: m = 323, a = 18, b = 1</title><circle cx="564.0" cy="376.0" r="14.7"/><text x="564.0" y="376.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">323</text></g>
+<g class="stip"><title>p = 17, q = 23: m = 391, a = 20, b = 3</title><circle cx="564.0" cy="248.0" r="14.7"/><text x="564.0" y="248.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">391</text></g>
+<g class="stip"><title>p = 17, q = 29: m = 493, a = 23, b = 6</title><circle cx="564.0" cy="56.0" r="14.7"/><text x="564.0" y="56.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">493</text></g>
+<g class="stip"><title>p = 19, q = 23: m = 437, a = 21, b = 2</title><circle cx="628.0" cy="248.0" r="14.7"/><text x="628.0" y="248.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">437</text></g>
+<g class="stip"><title>p = 19, q = 29: m = 551, a = 24, b = 5</title><circle cx="628.0" cy="56.0" r="14.7"/><text x="628.0" y="56.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">551</text></g>
+<g class="stip"><title>p = 23, q = 29: m = 667, a = 26, b = 3</title><circle cx="756.0" cy="56.0" r="14.7"/><text x="756.0" y="56.0" font-size="10.9" text-anchor="middle" dominant-baseline="central">667</text></g>
+</svg>
+
+<h2>60 × 60, stip op (a, b)</h2>
+<p>Zelfde regel, groter venster: 245 regels; scroll horizontaal, de cellen zijn groot gehouden om de viercijferige getallen leesbaar te houden. De schuine lege banen (richting 45°) zijn geen toeval: zodra a − b of a + b door 3 deelbaar is, kan er geen stip staan, tenzij a − b zelf 3 is. Daarom liggen de stippen in evenwijdige schuine banen; de buitenste baan b = a − 3 (p = 3) draagt 28 van de 245 stippen, en de kolommen a = 1, 2, 3 zijn leeg.</p>
+<div class="groot"><svg viewBox="0 0 1724 1724" class="raster" role="img" aria-label="60×60 raster">
+<rect x="36" y="8" width="1680" height="1680" class="veld"/>
+<line x1="36" y1="8" x2="36" y2="1688" class="lijn"/>
+<line x1="36" y1="8" x2="1716" y2="8" class="lijn"/>
+<line x1="64" y1="8" x2="64" y2="1688" class="lijn"/>
+<line x1="36" y1="36" x2="1716" y2="36" class="lijn"/>
+<line x1="92" y1="8" x2="92" y2="1688" class="lijn"/>
+<line x1="36" y1="64" x2="1716" y2="64" class="lijn"/>
+<line x1="120" y1="8" x2="120" y2="1688" class="lijn"/>
+<line x1="36" y1="92" x2="1716" y2="92" class="lijn"/>
+<line x1="148" y1="8" x2="148" y2="1688" class="lijn"/>
+<line x1="36" y1="120" x2="1716" y2="120" class="lijn"/>
+<line x1="176" y1="8" x2="176" y2="1688" class="lijn"/>
+<line x1="36" y1="148" x2="1716" y2="148" class="lijn"/>
+<line x1="204" y1="8" x2="204" y2="1688" class="lijn"/>
+<line x1="36" y1="176" x2="1716" y2="176" class="lijn"/>
+<line x1="232" y1="8" x2="232" y2="1688" class="lijn"/>
+<line x1="36" y1="204" x2="1716" y2="204" class="lijn"/>
+<line x1="260" y1="8" x2="260" y2="1688" class="lijn"/>
+<line x1="36" y1="232" x2="1716" y2="232" class="lijn"/>
+<line x1="288" y1="8" x2="288" y2="1688" class="lijn"/>
+<line x1="36" y1="260" x2="1716" y2="260" class="lijn"/>
+<line x1="316" y1="8" x2="316" y2="1688" class="lijn"/>
+<line x1="36" y1="288" x2="1716" y2="288" class="lijn"/>
+<line x1="344" y1="8" x2="344" y2="1688" class="lijn"/>
+<line x1="36" y1="316" x2="1716" y2="316" class="lijn"/>
+<line x1="372" y1="8" x2="372" y2="1688" class="lijn"/>
+<line x1="36" y1="344" x2="1716" y2="344" class="lijn"/>
+<line x1="400" y1="8" x2="400" y2="1688" class="lijn"/>
+<line x1="36" y1="372" x2="1716" y2="372" class="lijn"/>
+<line x1="428" y1="8" x2="428" y2="1688" class="lijn"/>
+<line x1="36" y1="400" x2="1716" y2="400" class="lijn"/>
+<line x1="456" y1="8" x2="456" y2="1688" class="lijn"/>
+<line x1="36" y1="428" x2="1716" y2="428" class="lijn"/>
+<line x1="484" y1="8" x2="484" y2="1688" class="lijn"/>
+<line x1="36" y1="456" x2="1716" y2="456" class="lijn"/>
+<line x1="512" y1="8" x2="512" y2="1688" class="lijn"/>
+<line x1="36" y1="484" x2="1716" y2="484" class="lijn"/>
+<line x1="540" y1="8" x2="540" y2="1688" class="lijn"/>
+<line x1="36" y1="512" x2="1716" y2="512" class="lijn"/>
+<line x1="568" y1="8" x2="568" y2="1688" class="lijn"/>
+<line x1="36" y1="540" x2="1716" y2="540" class="lijn"/>
+<line x1="596" y1="8" x2="596" y2="1688" class="lijn"/>
+<line x1="36" y1="568" x2="1716" y2="568" class="lijn"/>
+<line x1="624" y1="8" x2="624" y2="1688" class="lijn"/>
+<line x1="36" y1="596" x2="1716" y2="596" class="lijn"/>
+<line x1="652" y1="8" x2="652" y2="1688" class="lijn"/>
+<line x1="36" y1="624" x2="1716" y2="624" class="lijn"/>
+<line x1="680" y1="8" x2="680" y2="1688" class="lijn"/>
+<line x1="36" y1="652" x2="1716" y2="652" class="lijn"/>
+<line x1="708" y1="8" x2="708" y2="1688" class="lijn"/>
+<line x1="36" y1="680" x2="1716" y2="680" class="lijn"/>
+<line x1="736" y1="8" x2="736" y2="1688" class="lijn"/>
+<line x1="36" y1="708" x2="1716" y2="708" class="lijn"/>
+<line x1="764" y1="8" x2="764" y2="1688" class="lijn"/>
+<line x1="36" y1="736" x2="1716" y2="736" class="lijn"/>
+<line x1="792" y1="8" x2="792" y2="1688" class="lijn"/>
+<line x1="36" y1="764" x2="1716" y2="764" class="lijn"/>
+<line x1="820" y1="8" x2="820" y2="1688" class="lijn"/>
+<line x1="36" y1="792" x2="1716" y2="792" class="lijn"/>
+<line x1="848" y1="8" x2="848" y2="1688" class="lijn"/>
+<line x1="36" y1="820" x2="1716" y2="820" class="lijn"/>
+<line x1="876" y1="8" x2="876" y2="1688" class="lijn"/>
+<line x1="36" y1="848" x2="1716" y2="848" class="lijn"/>
+<line x1="904" y1="8" x2="904" y2="1688" class="lijn"/>
+<line x1="36" y1="876" x2="1716" y2="876" class="lijn"/>
+<line x1="932" y1="8" x2="932" y2="1688" class="lijn"/>
+<line x1="36" y1="904" x2="1716" y2="904" class="lijn"/>
+<line x1="960" y1="8" x2="960" y2="1688" class="lijn"/>
+<line x1="36" y1="932" x2="1716" y2="932" class="lijn"/>
+<line x1="988" y1="8" x2="988" y2="1688" class="lijn"/>
+<line x1="36" y1="960" x2="1716" y2="960" class="lijn"/>
+<line x1="1016" y1="8" x2="1016" y2="1688" class="lijn"/>
+<line x1="36" y1="988" x2="1716" y2="988" class="lijn"/>
+<line x1="1044" y1="8" x2="1044" y2="1688" class="lijn"/>
+<line x1="36" y1="1016" x2="1716" y2="1016" class="lijn"/>
+<line x1="1072" y1="8" x2="1072" y2="1688" class="lijn"/>
+<line x1="36" y1="1044" x2="1716" y2="1044" class="lijn"/>
+<line x1="1100" y1="8" x2="1100" y2="1688" class="lijn"/>
+<line x1="36" y1="1072" x2="1716" y2="1072" class="lijn"/>
+<line x1="1128" y1="8" x2="1128" y2="1688" class="lijn"/>
+<line x1="36" y1="1100" x2="1716" y2="1100" class="lijn"/>
+<line x1="1156" y1="8" x2="1156" y2="1688" class="lijn"/>
+<line x1="36" y1="1128" x2="1716" y2="1128" class="lijn"/>
+<line x1="1184" y1="8" x2="1184" y2="1688" class="lijn"/>
+<line x1="36" y1="1156" x2="1716" y2="1156" class="lijn"/>
+<line x1="1212" y1="8" x2="1212" y2="1688" class="lijn"/>
+<line x1="36" y1="1184" x2="1716" y2="1184" class="lijn"/>
+<line x1="1240" y1="8" x2="1240" y2="1688" class="lijn"/>
+<line x1="36" y1="1212" x2="1716" y2="1212" class="lijn"/>
+<line x1="1268" y1="8" x2="1268" y2="1688" class="lijn"/>
+<line x1="36" y1="1240" x2="1716" y2="1240" class="lijn"/>
+<line x1="1296" y1="8" x2="1296" y2="1688" class="lijn"/>
+<line x1="36" y1="1268" x2="1716" y2="1268" class="lijn"/>
+<line x1="1324" y1="8" x2="1324" y2="1688" class="lijn"/>
+<line x1="36" y1="1296" x2="1716" y2="1296" class="lijn"/>
+<line x1="1352" y1="8" x2="1352" y2="1688" class="lijn"/>
+<line x1="36" y1="1324" x2="1716" y2="1324" class="lijn"/>
+<line x1="1380" y1="8" x2="1380" y2="1688" class="lijn"/>
+<line x1="36" y1="1352" x2="1716" y2="1352" class="lijn"/>
+<line x1="1408" y1="8" x2="1408" y2="1688" class="lijn"/>
+<line x1="36" y1="1380" x2="1716" y2="1380" class="lijn"/>
+<line x1="1436" y1="8" x2="1436" y2="1688" class="lijn"/>
+<line x1="36" y1="1408" x2="1716" y2="1408" class="lijn"/>
+<line x1="1464" y1="8" x2="1464" y2="1688" class="lijn"/>
+<line x1="36" y1="1436" x2="1716" y2="1436" class="lijn"/>
+<line x1="1492" y1="8" x2="1492" y2="1688" class="lijn"/>
+<line x1="36" y1="1464" x2="1716" y2="1464" class="lijn"/>
+<line x1="1520" y1="8" x2="1520" y2="1688" class="lijn"/>
+<line x1="36" y1="1492" x2="1716" y2="1492" class="lijn"/>
+<line x1="1548" y1="8" x2="1548" y2="1688" class="lijn"/>
+<line x1="36" y1="1520" x2="1716" y2="1520" class="lijn"/>
+<line x1="1576" y1="8" x2="1576" y2="1688" class="lijn"/>
+<line x1="36" y1="1548" x2="1716" y2="1548" class="lijn"/>
+<line x1="1604" y1="8" x2="1604" y2="1688" class="lijn"/>
+<line x1="36" y1="1576" x2="1716" y2="1576" class="lijn"/>
+<line x1="1632" y1="8" x2="1632" y2="1688" class="lijn"/>
+<line x1="36" y1="1604" x2="1716" y2="1604" class="lijn"/>
+<line x1="1660" y1="8" x2="1660" y2="1688" class="lijn"/>
+<line x1="36" y1="1632" x2="1716" y2="1632" class="lijn"/>
+<line x1="1688" y1="8" x2="1688" y2="1688" class="lijn"/>
+<line x1="36" y1="1660" x2="1716" y2="1660" class="lijn"/>
+<line x1="1716" y1="8" x2="1716" y2="1688" class="lijn"/>
+<line x1="36" y1="1688" x2="1716" y2="1688" class="lijn"/>
+<text x="302.0" y="1722" class="as" text-anchor="middle">10</text>
+<text x="30" y="1425.0" class="as" text-anchor="end">10</text>
+<text x="582.0" y="1722" class="as" text-anchor="middle">20</text>
+<text x="30" y="1145.0" class="as" text-anchor="end">20</text>
+<text x="862.0" y="1722" class="as" text-anchor="middle">30</text>
+<text x="30" y="865.0" class="as" text-anchor="end">30</text>
+<text x="1142.0" y="1722" class="as" text-anchor="middle">40</text>
+<text x="30" y="585.0" class="as" text-anchor="end">40</text>
+<text x="1422.0" y="1722" class="as" text-anchor="middle">50</text>
+<text x="30" y="305.0" class="as" text-anchor="end">50</text>
+<text x="1702.0" y="1722" class="as" text-anchor="middle">60</text>
+<text x="30" y="25.0" class="as" text-anchor="end">60</text>
+<g class="stip"><title>a = 4, b = 1: 4² − 1² = 15 = 3 · 5</title><circle cx="134.0" cy="1674.0" r="12.9"/><text x="134.0" y="1674.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">15</text></g>
+<g class="stip"><title>a = 5, b = 2: 5² − 2² = 21 = 3 · 7</title><circle cx="162.0" cy="1646.0" r="12.9"/><text x="162.0" y="1646.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">21</text></g>
+<g class="stip"><title>a = 6, b = 1: 6² − 1² = 35 = 5 · 7</title><circle cx="190.0" cy="1674.0" r="12.9"/><text x="190.0" y="1674.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">35</text></g>
+<g class="stip"><title>a = 7, b = 4: 7² − 4² = 33 = 3 · 11</title><circle cx="218.0" cy="1590.0" r="12.9"/><text x="218.0" y="1590.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">33</text></g>
+<g class="stip"><title>a = 8, b = 3: 8² − 3² = 55 = 5 · 11</title><circle cx="246.0" cy="1618.0" r="12.9"/><text x="246.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">55</text></g>
+<g class="stip"><title>a = 8, b = 5: 8² − 5² = 39 = 3 · 13</title><circle cx="246.0" cy="1562.0" r="12.9"/><text x="246.0" y="1562.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">39</text></g>
+<g class="stip"><title>a = 9, b = 2: 9² − 2² = 77 = 7 · 11</title><circle cx="274.0" cy="1646.0" r="12.9"/><text x="274.0" y="1646.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">77</text></g>
+<g class="stip"><title>a = 9, b = 4: 9² − 4² = 65 = 5 · 13</title><circle cx="274.0" cy="1590.0" r="12.9"/><text x="274.0" y="1590.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">65</text></g>
+<g class="stip"><title>a = 10, b = 3: 10² − 3² = 91 = 7 · 13</title><circle cx="302.0" cy="1618.0" r="12.9"/><text x="302.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">91</text></g>
+<g class="stip"><title>a = 10, b = 7: 10² − 7² = 51 = 3 · 17</title><circle cx="302.0" cy="1506.0" r="12.9"/><text x="302.0" y="1506.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">51</text></g>
+<g class="stip"><title>a = 11, b = 6: 11² − 6² = 85 = 5 · 17</title><circle cx="330.0" cy="1534.0" r="12.9"/><text x="330.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">85</text></g>
+<g class="stip"><title>a = 11, b = 8: 11² − 8² = 57 = 3 · 19</title><circle cx="330.0" cy="1478.0" r="12.9"/><text x="330.0" y="1478.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">57</text></g>
+<g class="stip"><title>a = 12, b = 1: 12² − 1² = 143 = 11 · 13</title><circle cx="358.0" cy="1674.0" r="12.9"/><text x="358.0" y="1674.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">143</text></g>
+<g class="stip"><title>a = 12, b = 5: 12² − 5² = 119 = 7 · 17</title><circle cx="358.0" cy="1562.0" r="12.9"/><text x="358.0" y="1562.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">119</text></g>
+<g class="stip"><title>a = 12, b = 7: 12² − 7² = 95 = 5 · 19</title><circle cx="358.0" cy="1506.0" r="12.9"/><text x="358.0" y="1506.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">95</text></g>
+<g class="stip"><title>a = 13, b = 6: 13² − 6² = 133 = 7 · 19</title><circle cx="386.0" cy="1534.0" r="12.9"/><text x="386.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">133</text></g>
+<g class="stip"><title>a = 13, b = 10: 13² − 10² = 69 = 3 · 23</title><circle cx="386.0" cy="1422.0" r="12.9"/><text x="386.0" y="1422.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">69</text></g>
+<g class="stip"><title>a = 14, b = 3: 14² − 3² = 187 = 11 · 17</title><circle cx="414.0" cy="1618.0" r="12.9"/><text x="414.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">187</text></g>
+<g class="stip"><title>a = 14, b = 9: 14² − 9² = 115 = 5 · 23</title><circle cx="414.0" cy="1450.0" r="12.9"/><text x="414.0" y="1450.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">115</text></g>
+<g class="stip"><title>a = 15, b = 2: 15² − 2² = 221 = 13 · 17</title><circle cx="442.0" cy="1646.0" r="12.9"/><text x="442.0" y="1646.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">221</text></g>
+<g class="stip"><title>a = 15, b = 4: 15² − 4² = 209 = 11 · 19</title><circle cx="442.0" cy="1590.0" r="12.9"/><text x="442.0" y="1590.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">209</text></g>
+<g class="stip"><title>a = 15, b = 8: 15² − 8² = 161 = 7 · 23</title><circle cx="442.0" cy="1478.0" r="12.9"/><text x="442.0" y="1478.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">161</text></g>
+<g class="stip"><title>a = 16, b = 3: 16² − 3² = 247 = 13 · 19</title><circle cx="470.0" cy="1618.0" r="12.9"/><text x="470.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">247</text></g>
+<g class="stip"><title>a = 16, b = 13: 16² − 13² = 87 = 3 · 29</title><circle cx="470.0" cy="1338.0" r="12.9"/><text x="470.0" y="1338.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">87</text></g>
+<g class="stip"><title>a = 17, b = 6: 17² − 6² = 253 = 11 · 23</title><circle cx="498.0" cy="1534.0" r="12.9"/><text x="498.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">253</text></g>
+<g class="stip"><title>a = 17, b = 12: 17² − 12² = 145 = 5 · 29</title><circle cx="498.0" cy="1366.0" r="12.9"/><text x="498.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">145</text></g>
+<g class="stip"><title>a = 17, b = 14: 17² − 14² = 93 = 3 · 31</title><circle cx="498.0" cy="1310.0" r="12.9"/><text x="498.0" y="1310.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">93</text></g>
+<g class="stip"><title>a = 18, b = 1: 18² − 1² = 323 = 17 · 19</title><circle cx="526.0" cy="1674.0" r="12.9"/><text x="526.0" y="1674.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">323</text></g>
+<g class="stip"><title>a = 18, b = 5: 18² − 5² = 299 = 13 · 23</title><circle cx="526.0" cy="1562.0" r="12.9"/><text x="526.0" y="1562.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">299</text></g>
+<g class="stip"><title>a = 18, b = 11: 18² − 11² = 203 = 7 · 29</title><circle cx="526.0" cy="1394.0" r="12.9"/><text x="526.0" y="1394.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">203</text></g>
+<g class="stip"><title>a = 18, b = 13: 18² − 13² = 155 = 5 · 31</title><circle cx="526.0" cy="1338.0" r="12.9"/><text x="526.0" y="1338.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">155</text></g>
+<g class="stip"><title>a = 19, b = 12: 19² − 12² = 217 = 7 · 31</title><circle cx="554.0" cy="1366.0" r="12.9"/><text x="554.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">217</text></g>
+<g class="stip"><title>a = 20, b = 3: 20² − 3² = 391 = 17 · 23</title><circle cx="582.0" cy="1618.0" r="12.9"/><text x="582.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">391</text></g>
+<g class="stip"><title>a = 20, b = 9: 20² − 9² = 319 = 11 · 29</title><circle cx="582.0" cy="1450.0" r="12.9"/><text x="582.0" y="1450.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">319</text></g>
+<g class="stip"><title>a = 20, b = 17: 20² − 17² = 111 = 3 · 37</title><circle cx="582.0" cy="1226.0" r="12.9"/><text x="582.0" y="1226.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">111</text></g>
+<g class="stip"><title>a = 21, b = 2: 21² − 2² = 437 = 19 · 23</title><circle cx="610.0" cy="1646.0" r="12.9"/><text x="610.0" y="1646.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">437</text></g>
+<g class="stip"><title>a = 21, b = 8: 21² − 8² = 377 = 13 · 29</title><circle cx="610.0" cy="1478.0" r="12.9"/><text x="610.0" y="1478.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">377</text></g>
+<g class="stip"><title>a = 21, b = 10: 21² − 10² = 341 = 11 · 31</title><circle cx="610.0" cy="1422.0" r="12.9"/><text x="610.0" y="1422.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">341</text></g>
+<g class="stip"><title>a = 21, b = 16: 21² − 16² = 185 = 5 · 37</title><circle cx="610.0" cy="1254.0" r="12.9"/><text x="610.0" y="1254.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">185</text></g>
+<g class="stip"><title>a = 22, b = 9: 22² − 9² = 403 = 13 · 31</title><circle cx="638.0" cy="1450.0" r="12.9"/><text x="638.0" y="1450.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">403</text></g>
+<g class="stip"><title>a = 22, b = 15: 22² − 15² = 259 = 7 · 37</title><circle cx="638.0" cy="1282.0" r="12.9"/><text x="638.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">259</text></g>
+<g class="stip"><title>a = 22, b = 19: 22² − 19² = 123 = 3 · 41</title><circle cx="638.0" cy="1170.0" r="12.9"/><text x="638.0" y="1170.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">123</text></g>
+<g class="stip"><title>a = 23, b = 6: 23² − 6² = 493 = 17 · 29</title><circle cx="666.0" cy="1534.0" r="12.9"/><text x="666.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">493</text></g>
+<g class="stip"><title>a = 23, b = 18: 23² − 18² = 205 = 5 · 41</title><circle cx="666.0" cy="1198.0" r="12.9"/><text x="666.0" y="1198.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">205</text></g>
+<g class="stip"><title>a = 23, b = 20: 23² − 20² = 129 = 3 · 43</title><circle cx="666.0" cy="1142.0" r="12.9"/><text x="666.0" y="1142.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">129</text></g>
+<g class="stip"><title>a = 24, b = 5: 24² − 5² = 551 = 19 · 29</title><circle cx="694.0" cy="1562.0" r="12.9"/><text x="694.0" y="1562.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">551</text></g>
+<g class="stip"><title>a = 24, b = 7: 24² − 7² = 527 = 17 · 31</title><circle cx="694.0" cy="1506.0" r="12.9"/><text x="694.0" y="1506.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">527</text></g>
+<g class="stip"><title>a = 24, b = 13: 24² − 13² = 407 = 11 · 37</title><circle cx="694.0" cy="1338.0" r="12.9"/><text x="694.0" y="1338.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">407</text></g>
+<g class="stip"><title>a = 24, b = 17: 24² − 17² = 287 = 7 · 41</title><circle cx="694.0" cy="1226.0" r="12.9"/><text x="694.0" y="1226.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">287</text></g>
+<g class="stip"><title>a = 24, b = 19: 24² − 19² = 215 = 5 · 43</title><circle cx="694.0" cy="1170.0" r="12.9"/><text x="694.0" y="1170.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">215</text></g>
+<g class="stip"><title>a = 25, b = 6: 25² − 6² = 589 = 19 · 31</title><circle cx="722.0" cy="1534.0" r="12.9"/><text x="722.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">589</text></g>
+<g class="stip"><title>a = 25, b = 12: 25² − 12² = 481 = 13 · 37</title><circle cx="722.0" cy="1366.0" r="12.9"/><text x="722.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">481</text></g>
+<g class="stip"><title>a = 25, b = 18: 25² − 18² = 301 = 7 · 43</title><circle cx="722.0" cy="1198.0" r="12.9"/><text x="722.0" y="1198.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">301</text></g>
+<g class="stip"><title>a = 25, b = 22: 25² − 22² = 141 = 3 · 47</title><circle cx="722.0" cy="1086.0" r="12.9"/><text x="722.0" y="1086.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">141</text></g>
+<g class="stip"><title>a = 26, b = 3: 26² − 3² = 667 = 23 · 29</title><circle cx="750.0" cy="1618.0" r="12.9"/><text x="750.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">667</text></g>
+<g class="stip"><title>a = 26, b = 15: 26² − 15² = 451 = 11 · 41</title><circle cx="750.0" cy="1282.0" r="12.9"/><text x="750.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">451</text></g>
+<g class="stip"><title>a = 26, b = 21: 26² − 21² = 235 = 5 · 47</title><circle cx="750.0" cy="1114.0" r="12.9"/><text x="750.0" y="1114.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">235</text></g>
+<g class="stip"><title>a = 27, b = 4: 27² − 4² = 713 = 23 · 31</title><circle cx="778.0" cy="1590.0" r="12.9"/><text x="778.0" y="1590.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">713</text></g>
+<g class="stip"><title>a = 27, b = 10: 27² − 10² = 629 = 17 · 37</title><circle cx="778.0" cy="1422.0" r="12.9"/><text x="778.0" y="1422.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">629</text></g>
+<g class="stip"><title>a = 27, b = 14: 27² − 14² = 533 = 13 · 41</title><circle cx="778.0" cy="1310.0" r="12.9"/><text x="778.0" y="1310.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">533</text></g>
+<g class="stip"><title>a = 27, b = 16: 27² − 16² = 473 = 11 · 43</title><circle cx="778.0" cy="1254.0" r="12.9"/><text x="778.0" y="1254.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">473</text></g>
+<g class="stip"><title>a = 27, b = 20: 27² − 20² = 329 = 7 · 47</title><circle cx="778.0" cy="1142.0" r="12.9"/><text x="778.0" y="1142.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">329</text></g>
+<g class="stip"><title>a = 28, b = 9: 28² − 9² = 703 = 19 · 37</title><circle cx="806.0" cy="1450.0" r="12.9"/><text x="806.0" y="1450.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">703</text></g>
+<g class="stip"><title>a = 28, b = 15: 28² − 15² = 559 = 13 · 43</title><circle cx="806.0" cy="1282.0" r="12.9"/><text x="806.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">559</text></g>
+<g class="stip"><title>a = 28, b = 25: 28² − 25² = 159 = 3 · 53</title><circle cx="806.0" cy="1002.0" r="12.9"/><text x="806.0" y="1002.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">159</text></g>
+<g class="stip"><title>a = 29, b = 12: 29² − 12² = 697 = 17 · 41</title><circle cx="834.0" cy="1366.0" r="12.9"/><text x="834.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">697</text></g>
+<g class="stip"><title>a = 29, b = 18: 29² − 18² = 517 = 11 · 47</title><circle cx="834.0" cy="1198.0" r="12.9"/><text x="834.0" y="1198.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">517</text></g>
+<g class="stip"><title>a = 29, b = 24: 29² − 24² = 265 = 5 · 53</title><circle cx="834.0" cy="1030.0" r="12.9"/><text x="834.0" y="1030.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">265</text></g>
+<g class="stip"><title>a = 30, b = 1: 30² − 1² = 899 = 29 · 31</title><circle cx="862.0" cy="1674.0" r="12.9"/><text x="862.0" y="1674.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">899</text></g>
+<g class="stip"><title>a = 30, b = 7: 30² − 7² = 851 = 23 · 37</title><circle cx="862.0" cy="1506.0" r="12.9"/><text x="862.0" y="1506.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">851</text></g>
+<g class="stip"><title>a = 30, b = 11: 30² − 11² = 779 = 19 · 41</title><circle cx="862.0" cy="1394.0" r="12.9"/><text x="862.0" y="1394.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">779</text></g>
+<g class="stip"><title>a = 30, b = 13: 30² − 13² = 731 = 17 · 43</title><circle cx="862.0" cy="1338.0" r="12.9"/><text x="862.0" y="1338.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">731</text></g>
+<g class="stip"><title>a = 30, b = 17: 30² − 17² = 611 = 13 · 47</title><circle cx="862.0" cy="1226.0" r="12.9"/><text x="862.0" y="1226.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">611</text></g>
+<g class="stip"><title>a = 30, b = 23: 30² − 23² = 371 = 7 · 53</title><circle cx="862.0" cy="1058.0" r="12.9"/><text x="862.0" y="1058.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">371</text></g>
+<g class="stip"><title>a = 31, b = 12: 31² − 12² = 817 = 19 · 43</title><circle cx="890.0" cy="1366.0" r="12.9"/><text x="890.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">817</text></g>
+<g class="stip"><title>a = 31, b = 28: 31² − 28² = 177 = 3 · 59</title><circle cx="890.0" cy="918.0" r="12.9"/><text x="890.0" y="918.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">177</text></g>
+<g class="stip"><title>a = 32, b = 9: 32² − 9² = 943 = 23 · 41</title><circle cx="918.0" cy="1450.0" r="12.9"/><text x="918.0" y="1450.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">943</text></g>
+<g class="stip"><title>a = 32, b = 15: 32² − 15² = 799 = 17 · 47</title><circle cx="918.0" cy="1282.0" r="12.9"/><text x="918.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">799</text></g>
+<g class="stip"><title>a = 32, b = 21: 32² − 21² = 583 = 11 · 53</title><circle cx="918.0" cy="1114.0" r="12.9"/><text x="918.0" y="1114.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">583</text></g>
+<g class="stip"><title>a = 32, b = 27: 32² − 27² = 295 = 5 · 59</title><circle cx="918.0" cy="946.0" r="12.9"/><text x="918.0" y="946.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">295</text></g>
+<g class="stip"><title>a = 32, b = 29: 32² − 29² = 183 = 3 · 61</title><circle cx="918.0" cy="890.0" r="12.9"/><text x="918.0" y="890.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">183</text></g>
+<g class="stip"><title>a = 33, b = 4: 33² − 4² = 1073 = 29 · 37</title><circle cx="946.0" cy="1590.0" r="12.9"/><text x="946.0" y="1590.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1073</text></g>
+<g class="stip"><title>a = 33, b = 10: 33² − 10² = 989 = 23 · 43</title><circle cx="946.0" cy="1422.0" r="12.9"/><text x="946.0" y="1422.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">989</text></g>
+<g class="stip"><title>a = 33, b = 14: 33² − 14² = 893 = 19 · 47</title><circle cx="946.0" cy="1310.0" r="12.9"/><text x="946.0" y="1310.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">893</text></g>
+<g class="stip"><title>a = 33, b = 20: 33² − 20² = 689 = 13 · 53</title><circle cx="946.0" cy="1142.0" r="12.9"/><text x="946.0" y="1142.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">689</text></g>
+<g class="stip"><title>a = 33, b = 26: 33² − 26² = 413 = 7 · 59</title><circle cx="946.0" cy="974.0" r="12.9"/><text x="946.0" y="974.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">413</text></g>
+<g class="stip"><title>a = 33, b = 28: 33² − 28² = 305 = 5 · 61</title><circle cx="946.0" cy="918.0" r="12.9"/><text x="946.0" y="918.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">305</text></g>
+<g class="stip"><title>a = 34, b = 3: 34² − 3² = 1147 = 31 · 37</title><circle cx="974.0" cy="1618.0" r="12.9"/><text x="974.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1147</text></g>
+<g class="stip"><title>a = 34, b = 27: 34² − 27² = 427 = 7 · 61</title><circle cx="974.0" cy="946.0" r="12.9"/><text x="974.0" y="946.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">427</text></g>
+<g class="stip"><title>a = 35, b = 6: 35² − 6² = 1189 = 29 · 41</title><circle cx="1002.0" cy="1534.0" r="12.9"/><text x="1002.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1189</text></g>
+<g class="stip"><title>a = 35, b = 12: 35² − 12² = 1081 = 23 · 47</title><circle cx="1002.0" cy="1366.0" r="12.9"/><text x="1002.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1081</text></g>
+<g class="stip"><title>a = 35, b = 18: 35² − 18² = 901 = 17 · 53</title><circle cx="1002.0" cy="1198.0" r="12.9"/><text x="1002.0" y="1198.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">901</text></g>
+<g class="stip"><title>a = 35, b = 24: 35² − 24² = 649 = 11 · 59</title><circle cx="1002.0" cy="1030.0" r="12.9"/><text x="1002.0" y="1030.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">649</text></g>
+<g class="stip"><title>a = 35, b = 32: 35² − 32² = 201 = 3 · 67</title><circle cx="1002.0" cy="806.0" r="12.9"/><text x="1002.0" y="806.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">201</text></g>
+<g class="stip"><title>a = 36, b = 5: 36² − 5² = 1271 = 31 · 41</title><circle cx="1030.0" cy="1562.0" r="12.9"/><text x="1030.0" y="1562.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1271</text></g>
+<g class="stip"><title>a = 36, b = 7: 36² − 7² = 1247 = 29 · 43</title><circle cx="1030.0" cy="1506.0" r="12.9"/><text x="1030.0" y="1506.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1247</text></g>
+<g class="stip"><title>a = 36, b = 17: 36² − 17² = 1007 = 19 · 53</title><circle cx="1030.0" cy="1226.0" r="12.9"/><text x="1030.0" y="1226.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1007</text></g>
+<g class="stip"><title>a = 36, b = 23: 36² − 23² = 767 = 13 · 59</title><circle cx="1030.0" cy="1058.0" r="12.9"/><text x="1030.0" y="1058.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">767</text></g>
+<g class="stip"><title>a = 36, b = 25: 36² − 25² = 671 = 11 · 61</title><circle cx="1030.0" cy="1002.0" r="12.9"/><text x="1030.0" y="1002.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">671</text></g>
+<g class="stip"><title>a = 36, b = 31: 36² − 31² = 335 = 5 · 67</title><circle cx="1030.0" cy="834.0" r="12.9"/><text x="1030.0" y="834.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">335</text></g>
+<g class="stip"><title>a = 37, b = 6: 37² − 6² = 1333 = 31 · 43</title><circle cx="1058.0" cy="1534.0" r="12.9"/><text x="1058.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1333</text></g>
+<g class="stip"><title>a = 37, b = 24: 37² − 24² = 793 = 13 · 61</title><circle cx="1058.0" cy="1030.0" r="12.9"/><text x="1058.0" y="1030.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">793</text></g>
+<g class="stip"><title>a = 37, b = 30: 37² − 30² = 469 = 7 · 67</title><circle cx="1058.0" cy="862.0" r="12.9"/><text x="1058.0" y="862.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">469</text></g>
+<g class="stip"><title>a = 37, b = 34: 37² − 34² = 213 = 3 · 71</title><circle cx="1058.0" cy="750.0" r="12.9"/><text x="1058.0" y="750.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">213</text></g>
+<g class="stip"><title>a = 38, b = 9: 38² − 9² = 1363 = 29 · 47</title><circle cx="1086.0" cy="1450.0" r="12.9"/><text x="1086.0" y="1450.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1363</text></g>
+<g class="stip"><title>a = 38, b = 15: 38² − 15² = 1219 = 23 · 53</title><circle cx="1086.0" cy="1282.0" r="12.9"/><text x="1086.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1219</text></g>
+<g class="stip"><title>a = 38, b = 21: 38² − 21² = 1003 = 17 · 59</title><circle cx="1086.0" cy="1114.0" r="12.9"/><text x="1086.0" y="1114.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1003</text></g>
+<g class="stip"><title>a = 38, b = 33: 38² − 33² = 355 = 5 · 71</title><circle cx="1086.0" cy="778.0" r="12.9"/><text x="1086.0" y="778.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">355</text></g>
+<g class="stip"><title>a = 38, b = 35: 38² − 35² = 219 = 3 · 73</title><circle cx="1086.0" cy="722.0" r="12.9"/><text x="1086.0" y="722.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">219</text></g>
+<g class="stip"><title>a = 39, b = 2: 39² − 2² = 1517 = 37 · 41</title><circle cx="1114.0" cy="1646.0" r="12.9"/><text x="1114.0" y="1646.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1517</text></g>
+<g class="stip"><title>a = 39, b = 8: 39² − 8² = 1457 = 31 · 47</title><circle cx="1114.0" cy="1478.0" r="12.9"/><text x="1114.0" y="1478.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1457</text></g>
+<g class="stip"><title>a = 39, b = 20: 39² − 20² = 1121 = 19 · 59</title><circle cx="1114.0" cy="1142.0" r="12.9"/><text x="1114.0" y="1142.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1121</text></g>
+<g class="stip"><title>a = 39, b = 22: 39² − 22² = 1037 = 17 · 61</title><circle cx="1114.0" cy="1086.0" r="12.9"/><text x="1114.0" y="1086.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1037</text></g>
+<g class="stip"><title>a = 39, b = 28: 39² − 28² = 737 = 11 · 67</title><circle cx="1114.0" cy="918.0" r="12.9"/><text x="1114.0" y="918.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">737</text></g>
+<g class="stip"><title>a = 39, b = 32: 39² − 32² = 497 = 7 · 71</title><circle cx="1114.0" cy="806.0" r="12.9"/><text x="1114.0" y="806.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">497</text></g>
+<g class="stip"><title>a = 39, b = 34: 39² − 34² = 365 = 5 · 73</title><circle cx="1114.0" cy="750.0" r="12.9"/><text x="1114.0" y="750.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">365</text></g>
+<g class="stip"><title>a = 40, b = 3: 40² − 3² = 1591 = 37 · 43</title><circle cx="1142.0" cy="1618.0" r="12.9"/><text x="1142.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1591</text></g>
+<g class="stip"><title>a = 40, b = 21: 40² − 21² = 1159 = 19 · 61</title><circle cx="1142.0" cy="1114.0" r="12.9"/><text x="1142.0" y="1114.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1159</text></g>
+<g class="stip"><title>a = 40, b = 27: 40² − 27² = 871 = 13 · 67</title><circle cx="1142.0" cy="946.0" r="12.9"/><text x="1142.0" y="946.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">871</text></g>
+<g class="stip"><title>a = 40, b = 33: 40² − 33² = 511 = 7 · 73</title><circle cx="1142.0" cy="778.0" r="12.9"/><text x="1142.0" y="778.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">511</text></g>
+<g class="stip"><title>a = 41, b = 12: 41² − 12² = 1537 = 29 · 53</title><circle cx="1170.0" cy="1366.0" r="12.9"/><text x="1170.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1537</text></g>
+<g class="stip"><title>a = 41, b = 18: 41² − 18² = 1357 = 23 · 59</title><circle cx="1170.0" cy="1198.0" r="12.9"/><text x="1170.0" y="1198.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1357</text></g>
+<g class="stip"><title>a = 41, b = 30: 41² − 30² = 781 = 11 · 71</title><circle cx="1170.0" cy="862.0" r="12.9"/><text x="1170.0" y="862.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">781</text></g>
+<g class="stip"><title>a = 41, b = 38: 41² − 38² = 237 = 3 · 79</title><circle cx="1170.0" cy="638.0" r="12.9"/><text x="1170.0" y="638.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">237</text></g>
+<g class="stip"><title>a = 42, b = 1: 42² − 1² = 1763 = 41 · 43</title><circle cx="1198.0" cy="1674.0" r="12.9"/><text x="1198.0" y="1674.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1763</text></g>
+<g class="stip"><title>a = 42, b = 5: 42² − 5² = 1739 = 37 · 47</title><circle cx="1198.0" cy="1562.0" r="12.9"/><text x="1198.0" y="1562.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1739</text></g>
+<g class="stip"><title>a = 42, b = 11: 42² − 11² = 1643 = 31 · 53</title><circle cx="1198.0" cy="1394.0" r="12.9"/><text x="1198.0" y="1394.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1643</text></g>
+<g class="stip"><title>a = 42, b = 19: 42² − 19² = 1403 = 23 · 61</title><circle cx="1198.0" cy="1170.0" r="12.9"/><text x="1198.0" y="1170.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1403</text></g>
+<g class="stip"><title>a = 42, b = 25: 42² − 25² = 1139 = 17 · 67</title><circle cx="1198.0" cy="1002.0" r="12.9"/><text x="1198.0" y="1002.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1139</text></g>
+<g class="stip"><title>a = 42, b = 29: 42² − 29² = 923 = 13 · 71</title><circle cx="1198.0" cy="890.0" r="12.9"/><text x="1198.0" y="890.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">923</text></g>
+<g class="stip"><title>a = 42, b = 31: 42² − 31² = 803 = 11 · 73</title><circle cx="1198.0" cy="834.0" r="12.9"/><text x="1198.0" y="834.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">803</text></g>
+<g class="stip"><title>a = 42, b = 37: 42² − 37² = 395 = 5 · 79</title><circle cx="1198.0" cy="666.0" r="12.9"/><text x="1198.0" y="666.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">395</text></g>
+<g class="stip"><title>a = 43, b = 24: 43² − 24² = 1273 = 19 · 67</title><circle cx="1226.0" cy="1030.0" r="12.9"/><text x="1226.0" y="1030.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1273</text></g>
+<g class="stip"><title>a = 43, b = 30: 43² − 30² = 949 = 13 · 73</title><circle cx="1226.0" cy="862.0" r="12.9"/><text x="1226.0" y="862.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">949</text></g>
+<g class="stip"><title>a = 43, b = 36: 43² − 36² = 553 = 7 · 79</title><circle cx="1226.0" cy="694.0" r="12.9"/><text x="1226.0" y="694.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">553</text></g>
+<g class="stip"><title>a = 43, b = 40: 43² − 40² = 249 = 3 · 83</title><circle cx="1226.0" cy="582.0" r="12.9"/><text x="1226.0" y="582.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">249</text></g>
+<g class="stip"><title>a = 44, b = 3: 44² − 3² = 1927 = 41 · 47</title><circle cx="1254.0" cy="1618.0" r="12.9"/><text x="1254.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1927</text></g>
+<g class="stip"><title>a = 44, b = 15: 44² − 15² = 1711 = 29 · 59</title><circle cx="1254.0" cy="1282.0" r="12.9"/><text x="1254.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1711</text></g>
+<g class="stip"><title>a = 44, b = 27: 44² − 27² = 1207 = 17 · 71</title><circle cx="1254.0" cy="946.0" r="12.9"/><text x="1254.0" y="946.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1207</text></g>
+<g class="stip"><title>a = 44, b = 39: 44² − 39² = 415 = 5 · 83</title><circle cx="1254.0" cy="610.0" r="12.9"/><text x="1254.0" y="610.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">415</text></g>
+<g class="stip"><title>a = 45, b = 2: 45² − 2² = 2021 = 43 · 47</title><circle cx="1282.0" cy="1646.0" r="12.9"/><text x="1282.0" y="1646.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2021</text></g>
+<g class="stip"><title>a = 45, b = 8: 45² − 8² = 1961 = 37 · 53</title><circle cx="1282.0" cy="1478.0" r="12.9"/><text x="1282.0" y="1478.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1961</text></g>
+<g class="stip"><title>a = 45, b = 14: 45² − 14² = 1829 = 31 · 59</title><circle cx="1282.0" cy="1310.0" r="12.9"/><text x="1282.0" y="1310.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1829</text></g>
+<g class="stip"><title>a = 45, b = 16: 45² − 16² = 1769 = 29 · 61</title><circle cx="1282.0" cy="1254.0" r="12.9"/><text x="1282.0" y="1254.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1769</text></g>
+<g class="stip"><title>a = 45, b = 22: 45² − 22² = 1541 = 23 · 67</title><circle cx="1282.0" cy="1086.0" r="12.9"/><text x="1282.0" y="1086.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1541</text></g>
+<g class="stip"><title>a = 45, b = 26: 45² − 26² = 1349 = 19 · 71</title><circle cx="1282.0" cy="974.0" r="12.9"/><text x="1282.0" y="974.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1349</text></g>
+<g class="stip"><title>a = 45, b = 28: 45² − 28² = 1241 = 17 · 73</title><circle cx="1282.0" cy="918.0" r="12.9"/><text x="1282.0" y="918.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1241</text></g>
+<g class="stip"><title>a = 45, b = 34: 45² − 34² = 869 = 11 · 79</title><circle cx="1282.0" cy="750.0" r="12.9"/><text x="1282.0" y="750.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">869</text></g>
+<g class="stip"><title>a = 45, b = 38: 45² − 38² = 581 = 7 · 83</title><circle cx="1282.0" cy="638.0" r="12.9"/><text x="1282.0" y="638.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">581</text></g>
+<g class="stip"><title>a = 46, b = 15: 46² − 15² = 1891 = 31 · 61</title><circle cx="1310.0" cy="1282.0" r="12.9"/><text x="1310.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1891</text></g>
+<g class="stip"><title>a = 46, b = 27: 46² − 27² = 1387 = 19 · 73</title><circle cx="1310.0" cy="946.0" r="12.9"/><text x="1310.0" y="946.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1387</text></g>
+<g class="stip"><title>a = 46, b = 33: 46² − 33² = 1027 = 13 · 79</title><circle cx="1310.0" cy="778.0" r="12.9"/><text x="1310.0" y="778.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1027</text></g>
+<g class="stip"><title>a = 46, b = 43: 46² − 43² = 267 = 3 · 89</title><circle cx="1310.0" cy="498.0" r="12.9"/><text x="1310.0" y="498.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">267</text></g>
+<g class="stip"><title>a = 47, b = 6: 47² − 6² = 2173 = 41 · 53</title><circle cx="1338.0" cy="1534.0" r="12.9"/><text x="1338.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2173</text></g>
+<g class="stip"><title>a = 47, b = 24: 47² − 24² = 1633 = 23 · 71</title><circle cx="1338.0" cy="1030.0" r="12.9"/><text x="1338.0" y="1030.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1633</text></g>
+<g class="stip"><title>a = 47, b = 36: 47² − 36² = 913 = 11 · 83</title><circle cx="1338.0" cy="694.0" r="12.9"/><text x="1338.0" y="694.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">913</text></g>
+<g class="stip"><title>a = 47, b = 42: 47² − 42² = 445 = 5 · 89</title><circle cx="1338.0" cy="526.0" r="12.9"/><text x="1338.0" y="526.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">445</text></g>
+<g class="stip"><title>a = 48, b = 5: 48² − 5² = 2279 = 43 · 53</title><circle cx="1366.0" cy="1562.0" r="12.9"/><text x="1366.0" y="1562.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2279</text></g>
+<g class="stip"><title>a = 48, b = 11: 48² − 11² = 2183 = 37 · 59</title><circle cx="1366.0" cy="1394.0" r="12.9"/><text x="1366.0" y="1394.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2183</text></g>
+<g class="stip"><title>a = 48, b = 19: 48² − 19² = 1943 = 29 · 67</title><circle cx="1366.0" cy="1170.0" r="12.9"/><text x="1366.0" y="1170.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1943</text></g>
+<g class="stip"><title>a = 48, b = 25: 48² − 25² = 1679 = 23 · 73</title><circle cx="1366.0" cy="1002.0" r="12.9"/><text x="1366.0" y="1002.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1679</text></g>
+<g class="stip"><title>a = 48, b = 31: 48² − 31² = 1343 = 17 · 79</title><circle cx="1366.0" cy="834.0" r="12.9"/><text x="1366.0" y="834.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1343</text></g>
+<g class="stip"><title>a = 48, b = 35: 48² − 35² = 1079 = 13 · 83</title><circle cx="1366.0" cy="722.0" r="12.9"/><text x="1366.0" y="722.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1079</text></g>
+<g class="stip"><title>a = 48, b = 41: 48² − 41² = 623 = 7 · 89</title><circle cx="1366.0" cy="554.0" r="12.9"/><text x="1366.0" y="554.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">623</text></g>
+<g class="stip"><title>a = 49, b = 12: 49² − 12² = 2257 = 37 · 61</title><circle cx="1394.0" cy="1366.0" r="12.9"/><text x="1394.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2257</text></g>
+<g class="stip"><title>a = 49, b = 18: 49² − 18² = 2077 = 31 · 67</title><circle cx="1394.0" cy="1198.0" r="12.9"/><text x="1394.0" y="1198.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2077</text></g>
+<g class="stip"><title>a = 49, b = 30: 49² − 30² = 1501 = 19 · 79</title><circle cx="1394.0" cy="862.0" r="12.9"/><text x="1394.0" y="862.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1501</text></g>
+<g class="stip"><title>a = 50, b = 3: 50² − 3² = 2491 = 47 · 53</title><circle cx="1422.0" cy="1618.0" r="12.9"/><text x="1422.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2491</text></g>
+<g class="stip"><title>a = 50, b = 9: 50² − 9² = 2419 = 41 · 59</title><circle cx="1422.0" cy="1450.0" r="12.9"/><text x="1422.0" y="1450.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2419</text></g>
+<g class="stip"><title>a = 50, b = 21: 50² − 21² = 2059 = 29 · 71</title><circle cx="1422.0" cy="1114.0" r="12.9"/><text x="1422.0" y="1114.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2059</text></g>
+<g class="stip"><title>a = 50, b = 33: 50² − 33² = 1411 = 17 · 83</title><circle cx="1422.0" cy="778.0" r="12.9"/><text x="1422.0" y="778.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1411</text></g>
+<g class="stip"><title>a = 50, b = 39: 50² − 39² = 979 = 11 · 89</title><circle cx="1422.0" cy="610.0" r="12.9"/><text x="1422.0" y="610.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">979</text></g>
+<g class="stip"><title>a = 50, b = 47: 50² − 47² = 291 = 3 · 97</title><circle cx="1422.0" cy="386.0" r="12.9"/><text x="1422.0" y="386.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">291</text></g>
+<g class="stip"><title>a = 51, b = 8: 51² − 8² = 2537 = 43 · 59</title><circle cx="1450.0" cy="1478.0" r="12.9"/><text x="1450.0" y="1478.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2537</text></g>
+<g class="stip"><title>a = 51, b = 10: 51² − 10² = 2501 = 41 · 61</title><circle cx="1450.0" cy="1422.0" r="12.9"/><text x="1450.0" y="1422.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2501</text></g>
+<g class="stip"><title>a = 51, b = 20: 51² − 20² = 2201 = 31 · 71</title><circle cx="1450.0" cy="1142.0" r="12.9"/><text x="1450.0" y="1142.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2201</text></g>
+<g class="stip"><title>a = 51, b = 22: 51² − 22² = 2117 = 29 · 73</title><circle cx="1450.0" cy="1086.0" r="12.9"/><text x="1450.0" y="1086.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2117</text></g>
+<g class="stip"><title>a = 51, b = 28: 51² − 28² = 1817 = 23 · 79</title><circle cx="1450.0" cy="918.0" r="12.9"/><text x="1450.0" y="918.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1817</text></g>
+<g class="stip"><title>a = 51, b = 32: 51² − 32² = 1577 = 19 · 83</title><circle cx="1450.0" cy="806.0" r="12.9"/><text x="1450.0" y="806.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1577</text></g>
+<g class="stip"><title>a = 51, b = 38: 51² − 38² = 1157 = 13 · 89</title><circle cx="1450.0" cy="638.0" r="12.9"/><text x="1450.0" y="638.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1157</text></g>
+<g class="stip"><title>a = 51, b = 46: 51² − 46² = 485 = 5 · 97</title><circle cx="1450.0" cy="414.0" r="12.9"/><text x="1450.0" y="414.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">485</text></g>
+<g class="stip"><title>a = 52, b = 9: 52² − 9² = 2623 = 43 · 61</title><circle cx="1478.0" cy="1450.0" r="12.9"/><text x="1478.0" y="1450.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2623</text></g>
+<g class="stip"><title>a = 52, b = 15: 52² − 15² = 2479 = 37 · 67</title><circle cx="1478.0" cy="1282.0" r="12.9"/><text x="1478.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2479</text></g>
+<g class="stip"><title>a = 52, b = 21: 52² − 21² = 2263 = 31 · 73</title><circle cx="1478.0" cy="1114.0" r="12.9"/><text x="1478.0" y="1114.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2263</text></g>
+<g class="stip"><title>a = 52, b = 45: 52² − 45² = 679 = 7 · 97</title><circle cx="1478.0" cy="442.0" r="12.9"/><text x="1478.0" y="442.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">679</text></g>
+<g class="stip"><title>a = 52, b = 49: 52² − 49² = 303 = 3 · 101</title><circle cx="1478.0" cy="330.0" r="12.9"/><text x="1478.0" y="330.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">303</text></g>
+<g class="stip"><title>a = 53, b = 6: 53² − 6² = 2773 = 47 · 59</title><circle cx="1506.0" cy="1534.0" r="12.9"/><text x="1506.0" y="1534.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2773</text></g>
+<g class="stip"><title>a = 53, b = 30: 53² − 30² = 1909 = 23 · 83</title><circle cx="1506.0" cy="862.0" r="12.9"/><text x="1506.0" y="862.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1909</text></g>
+<g class="stip"><title>a = 53, b = 36: 53² − 36² = 1513 = 17 · 89</title><circle cx="1506.0" cy="694.0" r="12.9"/><text x="1506.0" y="694.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1513</text></g>
+<g class="stip"><title>a = 53, b = 48: 53² − 48² = 505 = 5 · 101</title><circle cx="1506.0" cy="358.0" r="12.9"/><text x="1506.0" y="358.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">505</text></g>
+<g class="stip"><title>a = 53, b = 50: 53² − 50² = 309 = 3 · 103</title><circle cx="1506.0" cy="302.0" r="12.9"/><text x="1506.0" y="302.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">309</text></g>
+<g class="stip"><title>a = 54, b = 7: 54² − 7² = 2867 = 47 · 61</title><circle cx="1534.0" cy="1506.0" r="12.9"/><text x="1534.0" y="1506.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2867</text></g>
+<g class="stip"><title>a = 54, b = 13: 54² − 13² = 2747 = 41 · 67</title><circle cx="1534.0" cy="1338.0" r="12.9"/><text x="1534.0" y="1338.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2747</text></g>
+<g class="stip"><title>a = 54, b = 17: 54² − 17² = 2627 = 37 · 71</title><circle cx="1534.0" cy="1226.0" r="12.9"/><text x="1534.0" y="1226.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2627</text></g>
+<g class="stip"><title>a = 54, b = 25: 54² − 25² = 2291 = 29 · 79</title><circle cx="1534.0" cy="1002.0" r="12.9"/><text x="1534.0" y="1002.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2291</text></g>
+<g class="stip"><title>a = 54, b = 35: 54² − 35² = 1691 = 19 · 89</title><circle cx="1534.0" cy="722.0" r="12.9"/><text x="1534.0" y="722.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1691</text></g>
+<g class="stip"><title>a = 54, b = 43: 54² − 43² = 1067 = 11 · 97</title><circle cx="1534.0" cy="498.0" r="12.9"/><text x="1534.0" y="498.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1067</text></g>
+<g class="stip"><title>a = 54, b = 47: 54² − 47² = 707 = 7 · 101</title><circle cx="1534.0" cy="386.0" r="12.9"/><text x="1534.0" y="386.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">707</text></g>
+<g class="stip"><title>a = 54, b = 49: 54² − 49² = 515 = 5 · 103</title><circle cx="1534.0" cy="330.0" r="12.9"/><text x="1534.0" y="330.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">515</text></g>
+<g class="stip"><title>a = 55, b = 12: 55² − 12² = 2881 = 43 · 67</title><circle cx="1562.0" cy="1366.0" r="12.9"/><text x="1562.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2881</text></g>
+<g class="stip"><title>a = 55, b = 18: 55² − 18² = 2701 = 37 · 73</title><circle cx="1562.0" cy="1198.0" r="12.9"/><text x="1562.0" y="1198.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2701</text></g>
+<g class="stip"><title>a = 55, b = 24: 55² − 24² = 2449 = 31 · 79</title><circle cx="1562.0" cy="1030.0" r="12.9"/><text x="1562.0" y="1030.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2449</text></g>
+<g class="stip"><title>a = 55, b = 42: 55² − 42² = 1261 = 13 · 97</title><circle cx="1562.0" cy="526.0" r="12.9"/><text x="1562.0" y="526.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1261</text></g>
+<g class="stip"><title>a = 55, b = 48: 55² − 48² = 721 = 7 · 103</title><circle cx="1562.0" cy="358.0" r="12.9"/><text x="1562.0" y="358.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">721</text></g>
+<g class="stip"><title>a = 55, b = 52: 55² − 52² = 321 = 3 · 107</title><circle cx="1562.0" cy="246.0" r="12.9"/><text x="1562.0" y="246.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">321</text></g>
+<g class="stip"><title>a = 56, b = 3: 56² − 3² = 3127 = 53 · 59</title><circle cx="1590.0" cy="1618.0" r="12.9"/><text x="1590.0" y="1618.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3127</text></g>
+<g class="stip"><title>a = 56, b = 15: 56² − 15² = 2911 = 41 · 71</title><circle cx="1590.0" cy="1282.0" r="12.9"/><text x="1590.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2911</text></g>
+<g class="stip"><title>a = 56, b = 27: 56² − 27² = 2407 = 29 · 83</title><circle cx="1590.0" cy="946.0" r="12.9"/><text x="1590.0" y="946.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2407</text></g>
+<g class="stip"><title>a = 56, b = 33: 56² − 33² = 2047 = 23 · 89</title><circle cx="1590.0" cy="778.0" r="12.9"/><text x="1590.0" y="778.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2047</text></g>
+<g class="stip"><title>a = 56, b = 45: 56² − 45² = 1111 = 11 · 101</title><circle cx="1590.0" cy="442.0" r="12.9"/><text x="1590.0" y="442.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1111</text></g>
+<g class="stip"><title>a = 56, b = 51: 56² − 51² = 535 = 5 · 107</title><circle cx="1590.0" cy="274.0" r="12.9"/><text x="1590.0" y="274.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">535</text></g>
+<g class="stip"><title>a = 56, b = 53: 56² − 53² = 327 = 3 · 109</title><circle cx="1590.0" cy="218.0" r="12.9"/><text x="1590.0" y="218.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">327</text></g>
+<g class="stip"><title>a = 57, b = 4: 57² − 4² = 3233 = 53 · 61</title><circle cx="1618.0" cy="1590.0" r="12.9"/><text x="1618.0" y="1590.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3233</text></g>
+<g class="stip"><title>a = 57, b = 10: 57² − 10² = 3149 = 47 · 67</title><circle cx="1618.0" cy="1422.0" r="12.9"/><text x="1618.0" y="1422.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3149</text></g>
+<g class="stip"><title>a = 57, b = 14: 57² − 14² = 3053 = 43 · 71</title><circle cx="1618.0" cy="1310.0" r="12.9"/><text x="1618.0" y="1310.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3053</text></g>
+<g class="stip"><title>a = 57, b = 16: 57² − 16² = 2993 = 41 · 73</title><circle cx="1618.0" cy="1254.0" r="12.9"/><text x="1618.0" y="1254.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2993</text></g>
+<g class="stip"><title>a = 57, b = 26: 57² − 26² = 2573 = 31 · 83</title><circle cx="1618.0" cy="974.0" r="12.9"/><text x="1618.0" y="974.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2573</text></g>
+<g class="stip"><title>a = 57, b = 40: 57² − 40² = 1649 = 17 · 97</title><circle cx="1618.0" cy="582.0" r="12.9"/><text x="1618.0" y="582.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1649</text></g>
+<g class="stip"><title>a = 57, b = 44: 57² − 44² = 1313 = 13 · 101</title><circle cx="1618.0" cy="470.0" r="12.9"/><text x="1618.0" y="470.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1313</text></g>
+<g class="stip"><title>a = 57, b = 46: 57² − 46² = 1133 = 11 · 103</title><circle cx="1618.0" cy="414.0" r="12.9"/><text x="1618.0" y="414.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1133</text></g>
+<g class="stip"><title>a = 57, b = 50: 57² − 50² = 749 = 7 · 107</title><circle cx="1618.0" cy="302.0" r="12.9"/><text x="1618.0" y="302.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">749</text></g>
+<g class="stip"><title>a = 57, b = 52: 57² − 52² = 545 = 5 · 109</title><circle cx="1618.0" cy="246.0" r="12.9"/><text x="1618.0" y="246.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">545</text></g>
+<g class="stip"><title>a = 58, b = 15: 58² − 15² = 3139 = 43 · 73</title><circle cx="1646.0" cy="1282.0" r="12.9"/><text x="1646.0" y="1282.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3139</text></g>
+<g class="stip"><title>a = 58, b = 21: 58² − 21² = 2923 = 37 · 79</title><circle cx="1646.0" cy="1114.0" r="12.9"/><text x="1646.0" y="1114.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2923</text></g>
+<g class="stip"><title>a = 58, b = 39: 58² − 39² = 1843 = 19 · 97</title><circle cx="1646.0" cy="610.0" r="12.9"/><text x="1646.0" y="610.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1843</text></g>
+<g class="stip"><title>a = 58, b = 45: 58² − 45² = 1339 = 13 · 103</title><circle cx="1646.0" cy="442.0" r="12.9"/><text x="1646.0" y="442.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1339</text></g>
+<g class="stip"><title>a = 58, b = 51: 58² − 51² = 763 = 7 · 109</title><circle cx="1646.0" cy="274.0" r="12.9"/><text x="1646.0" y="274.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">763</text></g>
+<g class="stip"><title>a = 58, b = 55: 58² − 55² = 339 = 3 · 113</title><circle cx="1646.0" cy="162.0" r="12.9"/><text x="1646.0" y="162.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">339</text></g>
+<g class="stip"><title>a = 59, b = 12: 59² − 12² = 3337 = 47 · 71</title><circle cx="1674.0" cy="1366.0" r="12.9"/><text x="1674.0" y="1366.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3337</text></g>
+<g class="stip"><title>a = 59, b = 30: 59² − 30² = 2581 = 29 · 89</title><circle cx="1674.0" cy="862.0" r="12.9"/><text x="1674.0" y="862.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2581</text></g>
+<g class="stip"><title>a = 59, b = 42: 59² − 42² = 1717 = 17 · 101</title><circle cx="1674.0" cy="526.0" r="12.9"/><text x="1674.0" y="526.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1717</text></g>
+<g class="stip"><title>a = 59, b = 48: 59² − 48² = 1177 = 11 · 107</title><circle cx="1674.0" cy="358.0" r="12.9"/><text x="1674.0" y="358.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1177</text></g>
+<g class="stip"><title>a = 59, b = 54: 59² − 54² = 565 = 5 · 113</title><circle cx="1674.0" cy="190.0" r="12.9"/><text x="1674.0" y="190.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">565</text></g>
+<g class="stip"><title>a = 60, b = 1: 60² − 1² = 3599 = 59 · 61</title><circle cx="1702.0" cy="1674.0" r="12.9"/><text x="1702.0" y="1674.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3599</text></g>
+<g class="stip"><title>a = 60, b = 7: 60² − 7² = 3551 = 53 · 67</title><circle cx="1702.0" cy="1506.0" r="12.9"/><text x="1702.0" y="1506.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3551</text></g>
+<g class="stip"><title>a = 60, b = 13: 60² − 13² = 3431 = 47 · 73</title><circle cx="1702.0" cy="1338.0" r="12.9"/><text x="1702.0" y="1338.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3431</text></g>
+<g class="stip"><title>a = 60, b = 19: 60² − 19² = 3239 = 41 · 79</title><circle cx="1702.0" cy="1170.0" r="12.9"/><text x="1702.0" y="1170.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3239</text></g>
+<g class="stip"><title>a = 60, b = 23: 60² − 23² = 3071 = 37 · 83</title><circle cx="1702.0" cy="1058.0" r="12.9"/><text x="1702.0" y="1058.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">3071</text></g>
+<g class="stip"><title>a = 60, b = 29: 60² − 29² = 2759 = 31 · 89</title><circle cx="1702.0" cy="890.0" r="12.9"/><text x="1702.0" y="890.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2759</text></g>
+<g class="stip"><title>a = 60, b = 37: 60² − 37² = 2231 = 23 · 97</title><circle cx="1702.0" cy="666.0" r="12.9"/><text x="1702.0" y="666.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">2231</text></g>
+<g class="stip"><title>a = 60, b = 41: 60² − 41² = 1919 = 19 · 101</title><circle cx="1702.0" cy="554.0" r="12.9"/><text x="1702.0" y="554.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1919</text></g>
+<g class="stip"><title>a = 60, b = 43: 60² − 43² = 1751 = 17 · 103</title><circle cx="1702.0" cy="498.0" r="12.9"/><text x="1702.0" y="498.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1751</text></g>
+<g class="stip"><title>a = 60, b = 47: 60² − 47² = 1391 = 13 · 107</title><circle cx="1702.0" cy="386.0" r="12.9"/><text x="1702.0" y="386.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1391</text></g>
+<g class="stip"><title>a = 60, b = 49: 60² − 49² = 1199 = 11 · 109</title><circle cx="1702.0" cy="330.0" r="12.9"/><text x="1702.0" y="330.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">1199</text></g>
+<g class="stip"><title>a = 60, b = 53: 60² − 53² = 791 = 7 · 113</title><circle cx="1702.0" cy="218.0" r="12.9"/><text x="1702.0" y="218.0" font-size="9.5" text-anchor="middle" dominant-baseline="central">791</text></g>
+</svg></div>
+</main></body></html>

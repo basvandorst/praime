@@ -1,0 +1,24 @@
+# Ronde 22 idee 5: rho sneller in regime D; 200 getallen n = p q met p in [1e7, 2.6e7] priem, q = nextprime(10 p (1+jitter)), n ~ 1e15..1e16; 64-bit Montgomery, 1 kern naast de nice-10 RSA-100-run
+# tijden: gemiddelde over de 200 getallen, elk gemeten als beste van 3 herhalingen; iteraties per getal; ns/iteratie = tijd / iteraties
+
+rho Brent batch  64 (c = 1, dan 3): 200/200 ok, 47.6 us per getal, 3650 iteraties (0.94 sqrt p), 13.03 ns/iteratie
+rho Brent batch 256 (c = 1, dan 3): 200/200 ok, 45.3 us per getal, 3757 iteraties (0.97 sqrt p), 12.07 ns/iteratie
+rho twee verweven ketens (c = 1 en 3, batch 128): 200/200 ok, 42.5 us per getal, 2518 iteraties per keten (0.65 sqrt p), 16.89 ns per iteratie-paar = 8.44 ns per keteniteratie
+
+p-1 voorloop (stage 1, grondtal 3) + rho-terugval; Dickman: P(slaagt) = 1 - (1-rho(ln p/ln B1))(1-rho(ln q/ln B1)) (gladheid van p-1 resp. q-1, zonder de factor-2-correctie)
+B1      mulmods   ok      t_pm1 us   P gemeten  P Dickman    verwacht us  Dickman us  
+100     298         4/200 0.70       0.020      0.016        47.04        47.51       
+200     642        14/200 1.36       0.070      0.048        45.13        46.65       
+300     926        23/200 1.91       0.115      0.078        43.82        45.75       
+500     1534       30/200 3.09       0.150      0.129        43.28        44.49       
+700     2148       46/200 4.28       0.230      0.170        40.81        43.75       
+1000    3032       51/200 6.00       0.255      0.218        41.60        43.20       
+1500    4606       68/200 9.01       0.340      0.277        41.03        43.41       
+2000    6034       69/200 11.77      0.345      0.320        44.14        44.10       
+3000    9114       83/200 17.65      0.415      0.384        46.87        46.96       
+5000    15110      92/200 29.22      0.460      0.464        54.89        54.70       
+10000   30158     106/200 58.32      0.530      0.566        79.69        78.96       
+
+rho alleen (batch 64): 47.55 us; beste voorloop B1 = 700 met verwacht 40.81 us (14.2 % winst)
+combinatie p-1 (B1 = 700) + twee verweven ketens: verwacht 36.62 us tegen rho alleen 47.55 us: factor 1.30 (twee ketens alleen: 42.41 us)
+Theorie p-1: kosten ~ 1,44 B1 mulmods (hier gemeten), slaagkans Dickman rho(u) met u = ln p / ln B1; de factor 2 in p-1 (altijd even) en kleine-priem-correcties maken de echte kans iets hoger dan de kale Dickman-waarde.

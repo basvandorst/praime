@@ -1,0 +1,34 @@
+# Ronde 26 idee 8: tweede-orde-formule S(x) = (x/L)(ln ln x + M − ½) + (x/L²)(ln ln x + M − 3/2 + D₁) + O(x ln ln x/L³), L = ln x, M = Mertens
+
+D₁(x) = L·[Σ_{3≤p≤√x} 1/(p(1 − ln p/L)) − (ln ln x + M − ½)]  en  D₂(x) = Σ_{3≤p≤√x} 1/(p(1−u)²) − (ln ln x + M + ½):
+  x = 10^6: D₁ = -1.8275, D₂ = -0.2919 (× 1/L = -0.0211)
+  x = 10^8: D₁ = -1.8228, D₂ = -0.2116 (× 1/L = -0.0115)
+  x = 10^10: D₁ = -1.8114, D₂ = -0.1653 (× 1/L = -0.0072)
+  x = 10^12: D₁ = -1.7952, D₂ = -0.1351 (× 1/L = -0.0049)
+  x = 10^14: D₁ = -1.7775, D₂ = -0.1138 (× 1/L = -0.0035)
+  fit D₁(x) = D₁∞ + e/L: D₁∞ = -1.7534, e = -1.127  (D₁ is de Mertens-type constante van de gewichtsfunctie 1/(1−u); eerste Mertens-constante E₁ = −1,3326 ter vergelijking)
+
+       x  S exact (C)      1e orde    verh      2e orde    verh     li-model    verh  rest·L³/(x ln ln x)
+   1e+05        18181        19152  0.9493        18738  0.9703        18573  0.9789  -3.481
+   3e+05        52682        54619  0.9645        53757  0.9800        53317  0.9881  -2.835
+   1e+06       168330       172798  0.9741       170880  0.9851       169666  0.9921  -2.561
+   1e+07      1555366      1576762  0.9864      1568604  0.9916      1560869  0.9965  -1.994
+   1e+08     14424896     14521565  0.9933     14498456  0.9949     14447601  0.9984  -1.578
+   1e+09    134429269    134764195  0.9975    134855865  0.9968    134526698  0.9993  -1.252
+   5e+09    641671468    642006759  0.9995    643151255  0.9977    641941735  0.9996  -1.061
+li-model tot 10¹⁴ (geen exacte telling): formule 2e orde / li-model:
+  x = 10^10: 2e orde 1.261365e+09, li-model 1.259247e+09, verh. 1.00168, rest·L³/(x ln ln x) = -0.824
+  x = 10^12: 2e orde 1.119131e+11, li-model 1.118266e+11, verh. 1.00077, rest·L³/(x ln ln x) = -0.550
+  x = 10^14: 2e orde 1.008033e+13, li-model 1.007717e+13, verh. 1.00031, rest·L³/(x ln ln x) = -0.305
+Derde-orde-rest: (S − 2e orde)·L³/(x ln ln x) loopt van −3,5 (10⁵) naar −0,3 (10¹⁴) en is dus níét een constante maal x ln ln x/L³: de rest valt sneller af (mengsel van li-termen van orde 3 en de O(1/L)-correcties op D₁ en D₂); hier c₃ ≈ -0.68 als ruwe staart (laatste vier), alleen als bovengrens voor de extrapolatie gebruikt.
+
+Extrapolatie (2e orde, met en zonder c₃-rest) en klasse-0-fracties f₀(ℓ) = (li(x/ℓ) − li(ℓ))/S:
+  x = 10^30: S ≈ 5.8119e+28 (2e orde), 5.8110e+28 (met rest, verschil -1.51e-04); S/(x/ln x) = 4.0141; f₀(3,5,7) = 0.0857, 0.0518, 0.0372; c(3) = 1/(3f₀) − ln ln x = -0.3440
+  x = 10^100: S ≈ 2.2633e+98 (2e orde), 2.2632e+98 (met rest, verschil -1.35e-05); S/(x/ln x) = 5.2113; f₀(3,5,7) = 0.0646, 0.0388, 0.0278; c(3) = 1/(3f₀) − ln ln x = -0.2755
+
+Lezing. De eerste-orde-term (Landau) onderschat S met 5 % (10⁵) tot 0,05 % (5·10⁹, waar hij toevallig door de telling heen kruist); de tweede-orde-term (x/L²)(ln ln x + M − 3/2 + D₁) met D₁ ≈ -1.75 zit vanaf 10⁷ binnen 0,9 % en vanaf 10⁸ binnen 0,5 % (overschat licht bij 10⁹: 0,997), het li-model binnen 0,1 % vanaf 10⁷;
+het li-model is dus het betere werkpaard en de gesloten tweede orde is de verklaring ervan. De −3/2 bestaat uit +½ (li-tweede term met ∫(1/(1−u)²−1)du/u = 1 + ln 2) en −2 (Σπ(p) ≈ 2x/L²); D₁ ≈ −1,75 is de Mertens-type constante van 1/(1−u) (D₁ → D₁∞ als 1/L, gefit).
+Bij 10³⁰ en 10¹⁰⁰ is de tweede orde nog 4 % resp. 1 % van S, en f₀(3) daalt van 0,129 (5·10⁹) naar ≈ 0,086 (10³⁰) en 0,06 (10¹⁰⁰): de klasse-0-wet 1/(ℓ(ln ln x + c)) met c → M − ½ + O(1/L).
+Bekende theorie: Landau 1909 (π₂ ~ x ln ln x/ln x), Mertens; de tweede-orde-constante voor oneven p<q en D₁ zijn hier numeriek bepaald, niet in gesloten vorm bewezen.
+
+rekentijd 9.4 s

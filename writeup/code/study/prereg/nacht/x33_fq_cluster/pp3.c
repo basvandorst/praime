@@ -1,0 +1,109 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <math.h>
+typedef uint32_t u32; typedef uint64_t u64;
+static int q,n; static u64 N; static u64 pw[40];
+/* irreducibles: irr[d] = list of digit-indices (lower d digits) of monic irreducibles of degree d */
+static u32 *irr[40]; static u64 nirr[40];
+static unsigned char *ind;
+/* odometer over m digits adding P(deg dp, digits pd[0..dp]) * t^i ; product digits pr[0..L-1]; idx = sum_{k<Lidx} pr[k] q^k */
+typedef void (*visit_fn)(u64 idx, void *ctx);
+static void multiples(const int *pd,int dp,int m,int *pr,int Lidx,visit_fn f,void *ctx){
+  int cnt[40]; for(int i=0;i<m;i++) cnt[i]=0;
+  u64 idx=0; for(int k=0;k<Lidx;k++) idx+=(u64)pr[k]*pw[k];
+  for(;;){ f(idx,ctx); int i=0;
+    while(i<m){ for(int k=0;k<=dp;k++){ int o=pr[i+k], w=o+pd[k]; if(w>=q) w-=q; pr[i+k]=w; if(i+k<Lidx) idx+=(int64_t)(w-o)*(int64_t)pw[i+k]; }
+      cnt[i]++; if(cnt[i]<q) break; cnt[i]=0; i++; }
+    if(i==m) break; }
+}
+static void digits_of(u64 idx,int d,int *out){ for(int k=0;k<d;k++){ out[k]=idx%q; idx/=q; } }
+static void v_mark(u64 idx,void*ctx){ ((unsigned char*)ctx)[idx]=1; }
+typedef struct { double *a; double f; u64 lim; } mulctx;
+static void v_mul(u64 idx,void*ctx){ mulctx*c=ctx; if(idx<c->lim) c->a[idx]*=c->f; }
+/* monic multiples of pi (deg dp) of degree D: mark in array of size q^D */
+static void monic_mult(u32 pidx,int dp,int D,visit_fn f,void*ctx){
+  int pd[40],pr[41]; digits_of(pidx,dp,pd); pd[dp]=1; for(int k=0;k<=D;k++) pr[k]=0; for(int k=0;k<=dp;k++) pr[D-dp+k]=pd[k];
+  multiples(pd,dp,D-dp,pr,D,f,ctx); }
+/* all multiples of pi of degree < L (including 0) */
+static void all_mult(u32 pidx,int dp,int L,visit_fn f,void*ctx){
+  if(L-dp<=0){ return; } int pd[40],pr[41]; digits_of(pidx,dp,pd); pd[dp]=1; for(int k=0;k<=L;k++) pr[k]=0;
+  multiples(pd,dp,L-dp,pr,L,f,ctx); }
+static void build_irr(void){
+  for(int d=1;d<=n;d++){ unsigned char *comp=calloc(pw[d],1);
+    for(int i=1;i<=d/2;i++) for(u64 k=0;k<nirr[i];k++) monic_mult(irr[i][k],i,d,v_mark,comp);
+    if(d<n){ u64 c=0; for(u64 u=0;u<pw[d];u++) c+=!comp[u]; irr[d]=malloc((c+1)*4); nirr[d]=0; for(u64 u=0;u<pw[d];u++) if(!comp[u]) irr[d][nirr[d]++]=(u32)u; free(comp); }
+    else { ind=comp; for(u64 u=0;u<N;u++) ind[u]=!ind[u]; } }
+}
+/* FFT over Z_q^n */
+static double cw[16],sw[16];
+static void fft(double *re,double *im,int sign){
+  double xr[16],xi[16];
+  for(int k=0;k<n;k++){ u64 s=pw[k], blk=s*q;
+    for(u64 b=0;b<N;b+=blk) for(u64 o=b;o<b+s;o++){
+      for(int j=0;j<q;j++){ xr[j]=re[o+j*s]; xi[j]=im[o+j*s]; }
+      for(int m=0;m<q;m++){ double ar=0,ai=0; for(int j=0;j<q;j++){ int e=(j*m)%q; double c=cw[e], sn=sign*sw[e]; ar+=xr[j]*c-xi[j]*sn; ai+=xr[j]*sn+xi[j]*c; } re[o+m*s]=ar; im[o+m*s]=ai; } } }
+}
+static long double irrcount(int d){ long double s=0; for(int e=1;e<=d;e++){ if(d%e) continue; int mu=1,x=e; for(int p=2;p*p<=x;p++){ if(x%p) continue; x/=p; if(x%p==0){mu=0;break;} mu=-mu; } if(mu&&x>1) mu=-mu; if(!mu) continue; s+=(long double)mu*powl((long double)q,(long double)(d/e)); } return s/d; }
+static int degidx(u64 g){ int d=-1; while(g){ d++; g/=q; } return d; }
+/* HL4 machinery */
+static double *Afull,*Bfull2,*Ae,*Be; static uint16_t *addT,*subT; static u64 Qh; static int hh;
+static double al[40],be[40],wpi[40];  /* by degree */
+static long double H4cls[40]; static long double HL4sum;
+static u32 epr[64]; static int eprd[64]; static int nepr;
+static double *Kx,*H4r; static long double *Ktot; static u32 *mule; static u64 mcount;
+static void v_app(u64 idx,void*ctx){ mule[mcount++]=(u32)idx; }
+static void process_e(int de,long double We){
+  int ne=n-de; if(ne<1) return; u64 M=pw[ne];
+  memcpy(Ae,Afull,M*8); memcpy(Be,Bfull2,M*8);
+  for(int i=0;i<nepr;i++){ mulctx c; c.lim=M; c.a=Ae; c.f=1.0/al[eprd[i]]; all_mult(epr[i],eprd[i],ne,v_mul,&c);
+    if(eprd[i]>=2){ c.a=Be; c.f=1.0/be[eprd[i]]; all_mult(epr[i],eprd[i],ne,v_mul,&c); } }
+  for(u64 k=0;k<nirr[1];k++){ int in=0; for(int i=0;i<nepr;i++) if(eprd[i]==1&&epr[i]==irr[1][k]) in=1; if(in) continue;
+    mulctx c; c.lim=M; c.a=Be; c.f=be[1]; all_mult(irr[1][k],1,ne,v_mul,&c); }
+  Ae[0]=0; Be[0]=0;
+  { int ed[90],tmp[90],pd[41]; ed[0]=1; int dd=0; for(int i=0;i<nepr;i++){ int d=eprd[i]; digits_of(epr[i],d,pd); pd[d]=1; for(int t=0;t<=dd+d;t++) tmp[t]=0; for(int x=0;x<=dd;x++) for(int y=0;y<=d;y++) tmp[x+y]=(tmp[x+y]+ed[x]*pd[y])%q; dd+=d; for(int t=0;t<=dd;t++) ed[t]=tmp[t]; }
+    u64 eidx=0; for(int t=0;t<de;t++) eidx+=(u64)ed[t]*pw[t]; mcount=0; all_mult((u32)eidx,de,n,v_app,0); }
+  u64 nhi=M>Qh?M/Qh:1, lim=M>Qh?Qh:M;
+  for(u64 g=1;g<M;g++){ double a1=Ae[g]; if(a1==0.0) continue; u64 t=g; while(t>=(u64)q) t/=q; if(t!=1) continue;
+    u64 h1=g/Qh,l1=g%Qh; const uint16_t *rowa=addT+l1*Qh,*rows=subT+l1*Qh; double acc=0;
+    for(u64 hi2=0;hi2<nhi;hi2++){ u64 sh=(u64)addT[h1*Qh+hi2]*Qh, dh=(u64)subT[h1*Qh+hi2]*Qh; const double *A2=Ae+hi2*Qh,*Bs=Be+sh,*Bd=Be+dh;
+      double a=0; double *Ks=Kx+sh; for(u64 lo=0;lo<lim;lo++){ double t=A2[lo]*Bs[rowa[lo]]*Bd[rows[lo]]; a+=t; Ks[rowa[lo]]+=a1*t; } acc+=a; }
+    H4r[mule[g]]+=(double)(We*a1*acc);
+    long double v=We*(long double)(q-1)*a1*acc; HL4sum+=v; H4cls[de+degidx(g)]+=v; }
+  for(u64 x=0;x<M;x++){ Ktot[mule[x]]+=We*Kx[x]; Kx[x]=0; }
+}
+static int pmul_idx_ok; 
+static void dfs(int startdeg,u64 startk,int de,long double We){
+  process_e(de,We);
+  for(int d=startdeg;d<=n-1-de;d++){ if(d>n-1) break; for(u64 k=(d==startdeg?startk:0);k<nirr[d];k++){
+      if(de+d>n-1) break; epr[nepr]=irr[d][k]; eprd[nepr]=d; nepr++; dfs(d,k+1,de+d,We*wpi[d]); nepr--; } }
+}
+int main(int argc,char**argv){
+  q=atoi(argv[1]); n=atoi(argv[2]); int doHL=argc>3?atoi(argv[3]):0;
+  pw[0]=1; for(int k=1;k<40&&pw[k-1]<(1ull<<58)/q;k++) pw[k]=pw[k-1]*q; N=pw[n];
+  for(int j=0;j<q;j++){ cw[j]=cos(2*M_PI*j/q); sw[j]=sin(2*M_PI*j/q); }
+  build_irr(); u64 I=0; for(u64 u=0;u<N;u++) I+=ind[u];
+  long double Imob=irrcount(n);
+  /* singular series arrays */
+  double *sP=malloc(N*8), *sG=malloc(N*8); for(u64 g=0;g<N;g++){ sP[g]=1.0; sG[g]=1.0; }
+  for(int d=1;d<=n-1;d++){ double nm=(double)pw[d]; mulctx c; c.lim=N; c.f=(nm-1)/(nm-2);
+    for(u64 k=0;k<nirr[d];k++){ c.a=sP; all_mult(irr[d][k],d,n,v_mul,&c); c.a=sG; monic_mult(irr[d][k],d,n,v_mul,&c); } }
+  { double nm=(double)N; for(u64 u=0;u<N;u++) if(ind[u]) sG[u]*=(nm-1)/(nm-2); }
+  long double lS0=0,lC4=0; for(int d=1;d<=200;d++){ long double nm=powl((long double)q,d), Id=irrcount(d); if(nm>1e30L) break; lS0+=Id*log1pl(-1.0L/((nm-1)*(nm-1)));
+     long double z4=(-6*nm*nm+4*nm-1)/powl(nm-1,4); lC4+=Id*(z4<-0.5L?logl(fabsl(1+z4)):log1pl(z4)); }
+  long double S0=expl(lS0); int sgn4=1; { long double l4=(1-4.0L/q); if(l4<0 && (q%2)) sgn4=-1; } /* q degree-1 primes, odd count => sign */
+  long double C4=sgn4*expl(lC4);
+  /* FFT */
+  double *wr=malloc(N*8),*wi=malloc(N*8),*ar=malloc(N*8),*ai=malloc(N*8);
+  for(u64 u=0;u<N;u++){ wr[u]=ind[u]; wi[u]=0; } fft(wr,wi,-1);
+  for(u64 v=0;v<N;v++){ ar[v]=wr[v]*wr[v]+wi[v]*wi[v]; ai[v]=0; } fft(ar,ai,+1);
+  double *A=malloc(N*8); for(u64 g=0;g<N;g++) A[g]=floor(ar[g]/N+0.5);
+  for(u64 v=0;v<N;v++){ double x=wr[v],y=wi[v]; ar[v]=x*x-y*y; ai[v]=2*x*y; } fft(ar,ai,+1);
+  double *r=malloc(N*8); for(u64 s=0;s<N;s++) r[s]=floor(ar[s]/N+0.5);
+  free(wr); free(wi); free(ar); free(ai);
+  long double base=(long double)I*I/N; long double sAll=0,sS=0; for(u64 g=1;g<N;g++){ sAll+=A[g]; sS+=S0*sP[g]; }
+  printf("q %d n %d N %llu I %llu Imob %.1Lf sumA_nonzero-I(I-1) %.0Lf sumS %.6Lf pred %.6Lf (I-base*n)/base %.6Lf\n",q,n,(unsigned long long)N,(unsigned long long)I,Imob,sAll-(long double)I*(I-1),sS,(long double)N-n-(long double)q/(q-1),((long double)I-base*n)/base);
+  { long double e2=0,b2=0,pv=0,cr=0; for(u64 g=1;g<N;g++){ long double h=base*S0*sP[g],e=A[g]-h; e2+=e*e; b2+=h*h; pv+=h; cr+=h*e; }
+    printf("CR N*sum(baseS*E)/base2S2 %.6Lf\n",(long double)N*cr/b2); printf("E2 q %d n %d N*sumE2/base2S2 %.6Lf  N*sum(baseS)/base2S2 %.6Lf  sumE2/sum(baseS) %.6Lf\n",q,n,(long double)N*e2/b2,(long double)N*pv/b2,e2/pv); }
+  return 0; }

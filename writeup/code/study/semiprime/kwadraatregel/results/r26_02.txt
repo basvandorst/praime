@@ -1,0 +1,30 @@
+# Ronde 26 idee 2: kleine-priem-variatie + resieve-grens 4096 in siqs_v2.py (V2CFG); 2 processen naast de nice-10 RSA-100-run; basis = siqs.py uit results/siqs_schaal.txt (zelfde N/zaad)
+
+=== 54 cijfers, N = 392475148027800090333268492354175285836785444386553787; basis siqs.py: zeef 0.89 s, lin.alg. 0.43 s (dicht)
+  v2 (24.6): alles zeven, rs>=1024          : factor ok; zeef 1.09 s, lin.alg. (struct) 0.30 s; relaties 1924 (vol 793, gecomb. 1131, partieel 31398) uit 4216 polynomen = 1768 rel/s, 0.258 ms/polynoom
+  v2 nieuw: skip p<256, frac 2,5, rs>=4096  : factor ok; zeef 0.94 s, lin.alg. (struct) 0.27 s; relaties 1925 (vol 834, gecomb. 1091, partieel 42361) uit 4489 polynomen = 2042 rel/s, 0.210 ms/polynoom
+  -> zeef x1.15 t.o.v. v2 24.6, x0.94 t.o.v. siqs.py; totaal x1.09 t.o.v. siqs.py; ms/polynoom 0.258 -> 0.210, relaties/polynoom 0.456 -> 0.429
+
+=== 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607; basis siqs.py: zeef 3.19 s, lin.alg. 1.55 s (dicht)
+  v2 (24.6): alles zeven, rs>=1024          : factor ok; zeef 3.34 s, lin.alg. (struct) 0.85 s; relaties 3025 (vol 1270, gecomb. 1755, partieel 55736) uit 12370 polynomen = 906 rel/s, 0.270 ms/polynoom
+  v2 nieuw: skip p<256, frac 2,5, rs>=4096  : factor ok; zeef 2.85 s, lin.alg. (struct) 0.86 s; relaties 3024 (vol 1357, gecomb. 1667, partieel 68749) uit 13811 polynomen = 1059 rel/s, 0.207 ms/polynoom
+  -> zeef x1.17 t.o.v. v2 24.6, x1.12 t.o.v. siqs.py; totaal x1.28 t.o.v. siqs.py; ms/polynoom 0.270 -> 0.207, relaties/polynoom 0.245 -> 0.219
+
+=== 66 cijfers, N = 351792645515940581537520500217981614226573975729314640143763441961; basis siqs.py: zeef 11.64 s, lin.alg. 5.04 s (dicht)
+  v2 (24.6): alles zeven, rs>=1024          : factor ok; zeef 11.29 s, lin.alg. (struct) 2.75 s; relaties 4624 (vol 1936, gecomb. 2688, partieel 86014) uit 34477 polynomen = 409 rel/s, 0.328 ms/polynoom
+  v2 nieuw: skip p<256, frac 2,5, rs>=4096  : factor ok; zeef 8.30 s, lin.alg. (struct) 2.68 s; relaties 4624 (vol 2073, gecomb. 2551, partieel 108453) uit 37292 polynomen = 557 rel/s, 0.223 ms/polynoom
+  -> zeef x1.36 t.o.v. v2 24.6, x1.40 t.o.v. siqs.py; totaal x1.52 t.o.v. siqs.py; ms/polynoom 0.328 -> 0.223, relaties/polynoom 0.134 -> 0.124
+
+Zeeffactor nieuw t.o.v. v2 24.6: 1.15, 1.17, 1.36 (54/60/66); t.o.v. siqs.py per lengte: 54: 0.94, 60: 1.12, 66: 1.40 -- de winst groeit met de lengte (meer kandidaten per polynoom, de vaste kosten wegen minder).
+Herziene ladder (zeef siqs.py / gemeten factor per lengte, boven 66 cijfers de 66-factor als conservatieve schatting; algebra: gestructureerd ~ dicht/2,1 (22.3), Lanczos ~ 2,6 min bij 100 cijfers (23.4)):
+ cijfers  zeef oud  alg oud  zeef nieuw alg nieuw  tot oud tot nieuw  factor
+      54       0.9      0.4         0.9       0.2      1.3       1.1    1.15
+      60       3.2      1.6         2.9       0.7      4.7       3.6    1.32
+      66      11.6      5.0         8.3       2.4     16.7      10.7    1.56
+      72      55.7     17.8        39.7       8.5     73.5      48.2    1.53
+      78     285.0     52.6       203.2      25.0    337.6     228.2    1.48
+      84    1310.2    132.9       934.1      63.3   1443.1     997.4    1.45
+RSA-100 (F = 30 000): zeef ~11,5 u (fit 20.6) / 1.40 = 8.2 u; algebra ~2,6-3,8 min; totaal ~8.2 u (eerdere schattingen: 10,4 u na 24.6; '8 u' uit 25.3 op basis van 3000-polynoomruns op 1 kern, daar was de 66-factor 1,50).
+Kanttekening: een getal per lengte, 2 processen die de CPU delen met de nice-run en agent B; timing +-20 %. De kleine-priem-variatie is bekende techniek (Pomerance 1985, Silverman 1987).
+
+tijd 41.0 s

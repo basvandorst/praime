@@ -1,0 +1,36 @@
+# Ronde 28 idee 4: eindtabel kosten per cijferlengte, RSA-formaat (q/p ~ 1-1,1), deze machine (2 kernen, 3 GB). Alle tijden wandklok; bron per kolom in de kop.
+# rho: 1,8 sqrt(p) it. x 10,5 ns (64 bit) / 56 ns (128 bit, 22.6) / bignum-schatting [19.5, 20.7]. ECM C: geijkt 21 ms bij p = 10^15 [20.4], exp(sqrt(2 ln p ln ln p)) [extrapolatie]; ECM Python = 20x [26.4].
+# SIQS v1: gemeten [siqs_schaal.txt]; v2: gemeten 54-72 [26.2, 27.3], 78-100 geprojecteerd met de 72-zeeffactor 1,54; v3: v2-zeef / 1,055 [28.2] + C-algebra (Python-reductie + M4RI, 28.3); v3 F x 2: zeef x 0,69 [21.4/27.4], algebra 28.3.
+# Literatuur RSA-100 [rsa100_literatuur.txt, 20.7]: YAFU 122-158 s (1 EPYC 9655), CADO-NFS 286 s (thuis-pc), 2350 s (2-core VM 2017), msieve 4 u (Athlon 64, 2009), MasPar 1991 ~3 d.
+
+cijfers |        rho C |        ECM C |       ECM Py |    SIQS v1 |    SIQS v2 |  v3 (28.2+3) |   v3 F x 2 |      beste | status
+     20 |      10.1 ms |       560 µs |      11.2 ms |          — |          — |            — |          — |      ECM C | extrapolatie
+     24 |     100.8 ms |       2.6 ms |      51.5 ms |          — |          — |            — |          — |      ECM C | extrapolatie
+     28 |       1.01 s |      10.7 ms |     213.1 ms |          — |          — |            — |          — |      ECM C | extrapolatie
+     30 |       3.19 s |      21.0 ms |     420.0 ms |   110.0 ms |          — |            — |          — |      ECM C | gemeten
+     36 |     100.80 s |     144.5 ms |       2.89 s |    40.0 ms |          — |            — |          — |    SIQS v1 | gemeten
+     42 |     62.4 min |       1.02 s |      20.44 s |    90.0 ms |          — |            — |          — |    SIQS v1 | gemeten
+     48 |       40.7 u |       6.86 s |      2.3 min |   420.0 ms |          — |            — |          — |    SIQS v1 | gemeten
+     54 |         65 d |      41.16 s |     13.7 min |     1.35 s |     1.10 s |       1.01 s |   919.2 ms |     v3 Fx2 | gemeten
+     60 |       7 jaar |      3.7 min |     74.9 min |     4.85 s |     3.60 s |       2.92 s |     2.46 s |     v3 Fx2 | gemeten
+     66 |     244 jaar |     18.9 min |        6.3 u |    16.74 s |    10.70 s |       8.27 s |     6.60 s |     v3 Fx2 | gemeten
+     72 |    8880 jaar |     88.7 min |       29.6 u |    73.70 s |    44.80 s |      34.93 s |    25.97 s |     v3 Fx2 | gemeten
+     78 |  10^5.5 jaar |        6.5 u |          5 d |    5.6 min |    3.5 min |      2.9 min |    2.1 min |     v3 Fx2 | geprojecteerd
+     84 |  10^7.1 jaar |       27.4 u |         23 d |   24.1 min |   15.2 min |     13.5 min |    9.4 min |     v3 Fx2 | geprojecteerd
+     90 |  10^8.6 jaar |          5 d |         91 d |          — |   52.8 min |     48.3 min |   33.6 min |     v3 Fx2 | geprojecteerd
+    100 | 10^11.2 jaar |         42 d |       2 jaar |          — |      7.5 u |        7.1 u |      4.9 u |     v3 Fx2 | RSA-100: lopende run
+
+Verhoudingen (RSA-formaat): rho/SIQS-v1 kruising ~29 cijfers [19.5]; ECM is voor gebalanceerde p nooit de beste boven 34 cijfers [22.6] en ECM Python nergens [26.4];
+v2/v1 = 1,15 (54), 1,32 (60), 1,56 (66), 1,64 (72) [26.2, 27.3]; v3/v2 = 1,055 zeef [28.2] + algebra van minuten naar seconden [28.3]; v3 F x 2 wint pas door C-algebra (Python struct ~F^2,3 [27.4]).
+
+RSA-100 (100 cijfers): v1 (lopende run, siqs.py) voorspeld 11,5 u zeef + 13-27 min Gauss [20.6/21.4]; v2 ~ 7.5 u; v3 ~ 7.1 u; v3 met F x 2 ~ 4.9 u [alle geprojecteerd].
+  implementatiekloof t.o.v. YAFU SIQS, 1x EPYC 9655 (2026)    : v1   339.3x   v2   222.2x   v3   209.0x   v3 Fx2   144.8x   (in cijfers bij L[1/2,1]: 28 / 24 cijfers)
+  implementatiekloof t.o.v. CADO-NFS, thuis-pc                : v1   144.8x   v2    94.8x   v3    89.1x   v3 Fx2    61.8x   (in cijfers bij L[1/2,1]: 24 / 20 cijfers)
+  implementatiekloof t.o.v. CADO-NFS, 2-core VM 2017          : v1    17.6x   v2    11.5x   v3    10.8x   v3 Fx2     7.5x   (in cijfers bij L[1/2,1]: 14 / 10 cijfers)
+  implementatiekloof t.o.v. msieve QS, Athlon 64 (2009)       : v1     2.9x   v2     1.9x   v3     1.8x   v3 Fx2     1.2x   (in cijfers bij L[1/2,1]: 5 / 1 cijfers)
+  implementatiekloof t.o.v. MasPar 1991                       : v1     0.2x   v2     0.1x   v3     0.1x   v3 Fx2     0.1x   (in cijfers bij L[1/2,1]: -9 / -13 cijfers)
+
+Per-kern-vergelijking (zuiverste maat, 20.7): 2-core VM 2350 s tegen onze 2 kernen: v1 x18, v3 met F x 2 x8 — de resterende kloof is DLP met bucket-/resieving in C, polynoomwissels in C en een echte C-zeef met kleine-priem-trucs.
+Eerlijk: alleen de v1/v2-kolommen tot 72 cijfers en de 60/66-cijfer-metingen van 28.2/28.3 zijn gemeten; 78-100 cijfers v2/v3 zijn projecties met de 72-zeeffactor; ECM boven 38 cijfers en rho boven 24 cijfers zijn extrapolaties; de literatuurgetallen zijn [NV] uit fora/GitHub/arXiv.
+
+tijd 0.00 s

@@ -1,0 +1,40 @@
+# Ronde 27 idee 9: D₁ in gesloten vorm — D₁∞ = E₁ − ½ ln 2 met E₁ = −γ − Σ_p ln p/(p(p−1)) (Mertens' eerste stelling), en de 1/L-staart uit c₂, c₃
+
+E₁ = −γ − Σ_p ln p/(p(p−1)) = -1.3325819122   (literatuur −1,3325822757…)
+
+c_k(y) = Σ_{p≤y} (ln p)^k/p − (ln y)^k/k:
+       y        c_1        c_2        c_3        c_4        c_5        c_6
+   1e+03    -1.2982    -2.2454    -7.3360   -30.2508  -142.5324  -732.8913
+   1e+04    -1.3195    -2.4126    -8.6560   -40.6969  -225.4099 -1392.0788
+   1e+05    -1.3286    -2.5029    -9.5496   -49.5742  -313.9191 -2277.8002
+   1e+06    -1.3319    -2.5440   -10.0630   -56.0253  -395.3451 -3310.1594
+   1e+07    -1.3324    -2.5514   -10.1818   -57.9050  -425.0315 -3778.2421
+  c₁(10⁷) = -1.33240 tegen E₁ = -1.33258 (verschil +0.00019, PNT-rest θ(y)/y − 1 en staart ∫ R(t)/t²)
+
+Directe D₁(x), D₂(x) (26.8) tegen de reeks D₁ = Σ_{k≥1} c_k/L^{k−1} − ½·Σ_{k≥0} (ln 2)^{k+1}/L^k … (exact: −L·[1/(2(1−ln2/L)) − ½]) en de eerste termen:
+       x  D₁ direct  reeks k≤6   E₁−½ln2     +c₂/L    +c₃/L² |  D₂ direct  (2E₁−ln2)/L   +3c₂/L²
+   1e+08    -1.8228    -1.8452   -1.6792   -1.8167   -1.8423 |    -0.2116      -0.1809   -0.2033
+   1e+10    -1.8114    -1.8182   -1.6792   -1.7931   -1.8112 |    -0.1653      -0.1455   -0.1603
+   1e+12    -1.7952    -1.7962   -1.6792   -1.7756   -1.7888 |    -0.1351      -0.1215   -0.1320
+   1e+14    -1.7775    -1.7778   -1.6792   -1.7620   -1.7719 |    -0.1138      -0.1042   -0.1119
+  (de reeks met k ≤ 6 reproduceert de directe D₁ exact op de afbreekfout; E₁ − ½ln2 + c₂/L + c₃/L² zit op < 0,01 van D₁(x) vanaf 10⁸)
+
+Identificatie: D₁∞ = E₁ − ½ ln 2 = -1.679156.  26.8 fitte D₁∞ = −1,7534 met een 1/L-rechte; de echte staart is c₂/L + c₃/L² met c₂ ≈ -2.551, c₃ ≈ -10.18,
+en de kromming maakt de lineaire fit 0,07 te laag. Kandidaten (waarde, afstand tot D₁∞):
+  E₁ − ½ln2 (afgeleid)           -1.67916   Δ = +0.00000
+  E₁                             -1.33258   Δ = +0.34657
+  E₁ − ln2                       -2.02573   Δ = -0.34657
+  M − 2                          -1.73850   Δ = -0.05935
+  −γ − 1 − ½ln2                  -1.92379   Δ = -0.24463
+  M − γ − 1,5                    -1.81572   Δ = -0.13656
+  −1 − ln 2                      -1.69315   Δ = -0.01399
+De afleiding is exact (geen fit): de constante is Mertens' E₁ (via Σ ln p/p = ln y + E₁) min de p = 2-correctie ½ ln 2; de O(1/L)-coëfficiënt is c₂ − ¼ ln²2 met c₂ de
+tweede Mertens-type constante (Σ (ln p)²/p − ½ ln²y → c₂), zelf niet in gesloten vorm bekend maar numeriek -2.551 (10⁷; convergentie als PNT-rest).
+D₂∞ = 0 exact; D₂(x) ≈ (2E₁ − ln 2)/L = -3.3583/L.  Gevolg voor S(x) (26.8): S = (x/L)(ln ln x + M − ½) + (x/L²)(ln ln x + M − 3/2 + E₁ − ½ ln 2) + O(x/L³·…),
+d.w.z. de tweede-orde-constante is M − 3/2 + E₁ − ½ln2 = -2.91766; met c₂/L erbij wordt S op 10⁸ … 5·10⁹ voorspeld:
+  x = 1e+08: gesloten 2e orde 1.452033e+07 (verh. 0.99343), met c₂-term 1.447759e+07 (verh. 0.99636); telling 14424896
+  x = 1e+09: gesloten 2e orde 1.350287e+08 (verh. 0.99556), met c₂-term 1.347285e+08 (verh. 0.99778); telling 134429269
+  x = 5e+09: gesloten 2e orde 6.438954e+08 (verh. 0.99655), met c₂-term 6.426962e+08 (verh. 0.99841); telling 641671468
+Bekende theorie: Mertens (1874) voor E₁ en M, Landau (1909) voor de hoofdterm; de koppeling D₁∞ = E₁ − ½ ln 2 is hier afgeleid en numeriek bevestigd op 4 cijfers (via c₁(10⁷)).
+
+rekentijd 1.5 s

@@ -1,0 +1,33 @@
+# Ronde 21 idee 2: gamma(alpha) voor (b^alpha, a^alpha); w = PCA-strookbreedte (dwars/langs) van N = 1000 opeenvolgende oneven semipriemen vanaf M
+Afleiding. Niveaukromme m in (x, y) = (b^alpha, a^alpha): y = (x^{2/alpha} + m)^{alpha/2}. Twee bijdragen aan de dwarse maat van de puntenwolk:
+ (i) dikte van de band tussen m = M en M+W: dy/dm * W = (alpha/2) a^{alpha-2} W; voor alpha = 2 exact W (evenwijdige rechten y = x + m);
+ (ii) kromming van de niveaukromme zelf (sagitta t.o.v. de koorde). Lengte van de wolk ~ a_max^alpha ~ (M/6)^alpha (a_max ~ M/6 bij p = 3).
+ alpha < 2: kromme y = x + ... met offset m^{alpha/2} bij x = 0 en asymptoot y = x: sagitta ~ M^{alpha/2}, dus w ~ 6^alpha M^{-alpha/2}: gamma = alpha/2 (alpha = 1: 1/2).
+ alpha = 2: kromming 0, alleen (i): w = W/(2(a_max^2 - a_min^2)) ~ 18 W/M^2 met W ~ N ln M / ln ln M: gamma = 2 (minus log-correctie).
+ alpha > 2: y - x ~ (alpha/2) m x^{1-2/alpha} groeit met x, sagitta ~ (alpha/2) M (M/6)^{alpha-2}, gedeeld door (M/6)^alpha: w ~ 18 alpha / M: gamma = 1, onafhankelijk van alpha.
+ Dus gamma(alpha) = alpha/2 (alpha < 2), 2 bij alpha = 2 (singulier punt), 1 (alpha > 2): kwadrateren is de unieke optimale macht, en elke andere macht ligt minstens een factor M achter.
+
+ alpha      M=1000      M=3000     M=10000     M=30000    M=100000    M=300000 gamma(alle)  gamma(M>=3e4)  theorie
+     1    3.30e-02    2.65e-02    1.86e-02    1.32e-02    8.06e-03    4.95e-03        0.33           0.42     0.50
+   1.5    9.41e-03    6.72e-03    3.69e-03    1.99e-03    9.35e-04    4.46e-04        0.54           0.65     0.75
+   1.9    3.26e-03    2.01e-03    7.28e-04    2.37e-04    7.51e-05    2.82e-05        0.87           0.92     0.95
+     2    2.51e-03    1.47e-03    4.35e-04    8.14e-05    9.11e-06    1.20e-06        1.37           1.83     2.00
+   2.1    2.23e-03    1.36e-03    5.04e-04    1.64e-04    4.77e-05    1.71e-05        0.89           0.98     1.00
+   2.5    1.88e-03    1.33e-03    6.66e-04    2.85e-04    9.88e-05    3.54e-05        0.71           0.91     1.00
+     3    1.92e-03    1.34e-03    6.60e-04    2.91e-04    1.00e-04    3.50e-05        0.71           0.92     1.00
+
+Controle van de voorfactoren bij M = 3e5 (N = 1000):
+  W = 6106, a_max = 51017 (M/6 = 50000), a_min = 549, W/(N ln M/ln ln M) = 1.23
+  alpha = 2: gemeten w = 1.202e-06, exact W/(2(a_max^2 - a_min^2)) = 1.173e-06, 18 W/M^2 = 1.221e-06
+  alpha = 1: gemeten w = 4.946e-03, schatting 6^alpha M^(-alpha/2) = 1.095e-02 (orde van grootte; de PCA-as ligt niet precies langs de asymptoot)
+  alpha = 1.5: gemeten w = 4.460e-04, schatting 6^alpha M^(-alpha/2) = 1.147e-03 (orde van grootte; de PCA-as ligt niet precies langs de asymptoot)
+  alpha = 2.5: gemeten w = 3.544e-05, schatting 18 alpha/M = 1.500e-04
+  alpha = 3: gemeten w = 3.499e-05, schatting 18 alpha/M = 1.800e-04
+
+Fijnraster rond alpha = 2 bij M = 1e5 en 3e5 (N = 1000): w(alpha)
+  M=100000: 1.95: 3.83e-05, 1.98: 1.98e-05, 1.99: 1.42e-05, 2.0: 9.11e-06, 2.01: 1.35e-05, 2.02: 1.79e-05, 2.05: 3.03e-05
+     verhouding w(2.05)/w(2) = 3.3, w(1.95)/w(2) = 4.2: de piek is een knik, w(alpha) ~ w(2) + c|alpha-2| M^... (lineair in |alpha - 2|)
+  M=300000: 1.95: 1.30e-05, 1.98: 5.54e-06, 1.99: 3.29e-06, 2.0: 1.20e-06, 2.01: 3.07e-06, 2.02: 4.95e-06, 2.05: 1.01e-05
+     verhouding w(2.05)/w(2) = 8.4, w(1.95)/w(2) = 10.8: de piek is een knik, w(alpha) ~ w(2) + c|alpha-2| M^... (lineair in |alpha - 2|)
+
+tijd 0.1 s

@@ -1,0 +1,27 @@
+# Ronde 21 idee 5: dubbele grote priemen (DLP) in de eigen SIQS, 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607
+# worker in-proces (1 kern), zelfde N, zaad en aantal polynomen per modus; A = gewone LP-grens (100 pmax), B = enkelvoudig tot pmax^2, C = cofactor tot LP^2 (DLP, split met rho)
+
+=== modus A: F=3000 pmax=60139 LP=6013900 k=7; 6016 polynomen, zeef+scan 1.84 s (0.31 ms/polynoom), kandidaten 3434 (0.57/polynoom)
+  vol 636, enkelvoudig partieel (< LP) 2798, priem-cofactor boven LP 0, DLP 0 (te groot 0, split mislukt 0, splittijd 0.00 s)
+  relaties bij 6016 polynomen: vol 636 + cykels enkelvoudig 109 + extra cykels via DLP 0 = 745
+  groei (polynomen: vol, cykels enkel, cykels totaal): 19: 3, 0, 0; 1150: 146, 2, 2; 2326: 263, 15, 15; 3612: 387, 49, 49; 4800: 524, 68, 68; 6016: 636, 109, 109
+
+=== modus B: F=3000 pmax=60139 LP=6013900 k=7; 6002 polynomen, zeef+scan 2.67 s (0.44 ms/polynoom), kandidaten 27602 (4.60/polynoom)
+  vol 640, enkelvoudig partieel (< LP) 8517, priem-cofactor boven LP 18445, DLP 0 (te groot 0, split mislukt 0, splittijd 0.00 s)
+  relaties bij 6002 polynomen: vol 640 + cykels enkelvoudig 460 + extra cykels via DLP 0 = 1100
+  groei (polynomen: vol, cykels enkel, cykels totaal): 3: 0, 0, 0; 1208: 153, 20, 20; 2394: 270, 84, 84; 3616: 392, 190, 190; 4800: 529, 310, 310; 6002: 640, 460, 460
+
+=== modus C: F=3000 pmax=60139 LP=6013900 k=7; 6000 polynomen, zeef+scan 5.55 s (0.93 ms/polynoom), kandidaten 275626 (45.94/polynoom)
+  vol 640, enkelvoudig partieel (< LP) 9506, priem-cofactor boven LP 207799, DLP 32114 (te groot 25567, split mislukt 0, splittijd 12.35 s)
+  relaties bij 6000 polynomen: vol 640 + cykels enkelvoudig 490 + extra cykels via DLP 1333 = 2463
+  groei (polynomen: vol, cykels enkel, cykels totaal): 1: 0, 0, 0; 1200: 152, 23, 27; 2400: 271, 92, 147; 3600: 390, 198, 401; 4800: 529, 327, 917; 6000: 640, 490, 1823
+
+Winst bij gelijk zeefwerk (6000 polynomen): A 745 relaties, C 2463 relaties -> factor 3.31 in relaties; maar zeef+scan kost in C 3.02x zoveel tijd (meer kandidaten door de lagere drempel, Python-scan) plus 12.4 s splitten.
+  Netto in relaties per seconde: A 405.3/s, C 137.6/s -> factor 0.34.
+  Extrapolatie (vol lineair, cykels kwadratisch in het aantal polynomen) tot 3024 relaties: A 18672 polynomen, C 6746 polynomen -> DLP spaart 64 % zeefwerk op 60 cijfers.
+  Alleen een hogere enkelvoudige grens (B, LP = pmax^2): 1100 relaties, 11770 polynomen nodig -> spaart 37 %.
+
+Lezing. Literatuur: DLP geeft bij 80-100 cijfers een factor 2-2,5 in zeefwerk (Lenstra-Manasse 1994, Contini 1997); op 60 cijfers is de winst kleiner omdat de grafiek van grote
+priemen nog dun is (cykels ~ kwadratisch in het aantal partiëlen). Onze implementatie betaalt de lagere drempel in Python-scantijd; in een C-scan met resieving verdwijnt die kostenpost grotendeels.
+
+tijd 32.9 s

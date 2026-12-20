@@ -1,0 +1,37 @@
+# Ronde 21 idee 4: parameterraster voor de eigen SIQS (code/siqs.py): F = factorbasisgrootte, M = halve zeefbreedte; s (aantal q's in a) vast per tabel
+# 2 processen, machine met 2 kernen waarop ook de nice-10 RSA-100-run draait (tijden ~1,5x hoger dan zonder); zelfde N en zaad per cijferlengte; t = totale tijd (zeef + lin. alg.)
+
+=== 54 cijfers: basis F0 = 1900, M0 = 65536, s = 7
+ F/F0 M/M0      F       M   t tot   zeef lin.alg  polyn   rel  rel/pol  ms/pol  ok
+  0.5  0.5    950   32768    2.02   1.90    0.09  28864   974    0.034    0.07  True
+  0.5    1    950   65536    2.11   2.00    0.09  18816   975    0.052    0.11  True
+  0.5    2    950  131072    2.46   2.36    0.08  12032   977    0.081    0.20  True
+    1  0.5   1900   32768    1.39   0.96    0.41  10289  1925    0.187    0.09  True
+    1    1   1900   65536    1.44   0.97    0.44   6645  1925    0.290    0.15  True
+    1    2   1900  131072    1.36   0.92    0.41   3894  1929    0.495    0.24  True
+    2  0.5   3800   32768    3.37   0.91    2.41   4823  3826    0.793    0.19  True
+    2    1   3800   65536    3.34   0.75    2.53   3001  3829    1.276    0.25  True
+    2    2   3800  131072    3.44   0.79    2.60   1770  3828    2.163    0.44  True
+  snelste: F x1, M x2: 1.36 s tegen basis 1.44 s (winst 1.06x)
+  fit ln t = 0.328 + 0.315 u + 0.047 v + 1.386 u^2 + 0.021 v^2 + -0.092 uv  (u = ln F/F0, v = ln M/M0)
+  minimum van de fit: F x0.85, M x0.23, voorspelde t = 1.31 s (basis 1.39 s)
+
+=== 60 cijfers: basis F0 = 3000, M0 = 98304, s = 8
+ F/F0 M/M0      F       M   t tot   zeef lin.alg  polyn   rel  rel/pol  ms/pol  ok
+    1    1   3000   98304    5.06   3.42    1.60  19487  3029    0.155    0.18  True
+    2    1   6000   98304   12.77   2.37   10.32   9298  6028    0.648    0.26  True
+  0.5    1   1500   98304    7.63   7.32    0.28  52768  1524    0.029    0.14  True
+    1    2   3000  196608    5.22   3.70    1.47  12188  3024    0.248    0.30  True
+    1  0.5   3000   49152    5.21   3.64    1.52  32320  3025    0.094    0.11  True
+  snelste: F x1, M x1: 5.06 s tegen basis 5.06 s (winst 1.00x)
+
+Lezing. Bekende vuistregels (Contini 1997, Silverman 1987): F ~ L_N[1/2, 1/2]^{~0,9}, M ~ 10^5-10^6; de tabel in siqs.py volgt die orde. De fit hierboven is een eerste-orde-correctie
+op de tabel; extrapolatie naar 100 cijfers (F = 30 000, M = 524 288) is alleen een schatting: de optimale factor verschuift met de cijferlengte (grotere F helpt meer als de
+Dickman-u groter is) en de lineaire algebra (Python, O(F^2)) weegt bij 100 cijfers zwaarder, dus een grotere F is daar duurder dan de zeeftijd alleen suggereert.
+
+tijd 56.9 s
+
+Extrapolatie uit de meting. Zeeftijd daalt met grotere F (54 cijfers: 0,96 -> 0,75 s bij F x2; 60 cijfers: 3,42 -> 2,37 s, d.w.z. -31 %), maar de lineaire algebra
+(Gauss in Python-ints) groeit als F^2.69 (60 cijfers: 1,60 s -> 10,32 s bij F x2). Voor 100 cijfers (F = 30 000) voorspelt dat 782 s = 13 min algebra
+(ronde 19.6 schatte 12-27 min) en bij F x2 84 min: de tabelkeuze is dus al optimaal gegeven de Python-algebra, en de echte winst (~30 % op de zeeftijd van 11-13 u = 3-4 u)
+komt pas vrij met een snellere lineaire algebra (blok-Lanczos of gestructureerde Gauss). M is vlak: +-5 % tussen x0,5 en x2 op beide lengtes.

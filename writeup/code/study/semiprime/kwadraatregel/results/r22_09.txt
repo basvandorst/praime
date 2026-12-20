@@ -1,0 +1,40 @@
+# Ronde 22 idee 9: tweede-orde-komeet tot 10^7 — R(2n) = aantal schrijfwijzen 2n = m + m' (m ≤ m' oneven semipriemen), via FFT-convolutie (C, 2^24 punten, 268 MB)
+# Variant A: m = p·q met p < q oneven priem (zoals het veld); variant B: ook kwadraten p². R(2n) is exact voor 2n ≤ 10^7 (alle m ≤ 2n geteld).
+# Kolommen: minR per band met het 2n waar hij valt; gemiddelde R; R-aandeel per restklasse 2n mod 3 met de voorspelling ℓ·Σ_{r1+r2≡c} f_r1 f_r2 uit de klassenfracties f_r van de semipriemen;
+# idem max/min over de klassen mod 5 en mod 7. Heuristiek R ≈ 2n·ρ(n)² met ρ de semipriemdichtheid per geheel getal.
+
+=== variant A (p<q): 1555366 oneven semipriemen ≤ 10000000; FFT-convolutie 1.6 s
+even getallen 2n ≤ 10000000 zonder schrijfwijze m + m' (m ≤ m'): 24; grootste 82
+  lijst: 4 6 8 10 12 14 16 18 20 22 24 26 28 32 34 38 40 44 46 52 58 62 64 82 
+band 2n            minR (bij 2n)     gem R     | R-aandeel 2n mod 3: 0,1,2 (verwacht uit klassenfracties) | mod 5 verhouding max/min (verw.) | mod 7 max/min (verw.)
+  klassenfracties mod 3: 0.154 0.423 0.423 ; mod 5: 0.096 0.226 0.226 0.226 0.226 ; mod 7: 0.070 0.155 0.155 0.155 0.155 0.155 0.155
+      1000-2000            31 (1068)       57.3 | 0.993 1.004 1.003 (1.145 0.928 0.927) | 1.015 (1.087) | 1.017 (1.051)
+     10000-20000          345 (10132)      552.5 | 1.045 0.979 0.976 (1.145 0.928 0.927) | 1.021 (1.087) | 1.009 (1.051)
+    100000-200000        3052 (100316)     4825.6 | 1.092 0.954 0.954 (1.145 0.928 0.927) | 1.050 (1.087) | 1.028 (1.051)
+   1000000-2000000      25691 (1000196)    41217.8 | 1.125 0.938 0.937 (1.145 0.928 0.927) | 1.073 (1.087) | 1.042 (1.051)
+   3000000-4000000      70681 (3000106)    90808.8 | 1.135 0.933 0.933 (1.145 0.928 0.927) | 1.079 (1.087) | 1.046 (1.051)
+   5000000-10000000    113477 (5006156)   184582.9 | 1.143 0.929 0.929 (1.145 0.928 0.927) | 1.085 (1.087) | 1.050 (1.051)
+  R(2n) tegen 2·n·ρ(n)² (ρ = dichtheid per geheel getal in [0,9n;1,1n]; 2n ≤ 10^7 exact):  2n=200000: R=6316, 2nρ²=6199, verh. 1.019;  2n=2000000: R=53975, 2nρ²=53125, verh. 1.016;  2n=5000000: R=126617, 2nρ²=124142, verh. 1.020;  2n=9800000: R=237234, 2nρ²=230981, verh. 1.027;
+
+=== variant B (p·q én p²): 1555811 oneven semipriemen ≤ 10000000; FFT-convolutie 1.5 s
+even getallen 2n ≤ 10000000 zonder schrijfwijze m + m' (m ≤ m'): 15; grootste 62
+  lijst: 4 6 8 10 12 14 16 20 22 26 28 32 38 52 62 
+band 2n            minR (bij 2n)     gem R     | R-aandeel 2n mod 3: 0,1,2 (verwacht uit klassenfracties) | mod 5 verhouding max/min (verw.) | mod 7 max/min (verw.)
+  klassenfracties mod 3: 0.154 0.423 0.423 ; mod 5: 0.096 0.226 0.226 0.226 0.226 ; mod 7: 0.070 0.155 0.155 0.155 0.155 0.155 0.155
+      1000-2000            36 (1068)       61.7 | 0.996 0.996 1.008 (1.145 0.927 0.928) | 1.012 (1.087) | 1.017 (1.051)
+     10000-20000          354 (10132)      563.7 | 1.047 0.973 0.980 (1.145 0.927 0.928) | 1.024 (1.087) | 1.011 (1.051)
+    100000-200000        3073 (100316)     4852.0 | 1.092 0.952 0.955 (1.145 0.927 0.928) | 1.051 (1.087) | 1.028 (1.051)
+   1000000-2000000      25749 (1002434)    41282.5 | 1.125 0.937 0.938 (1.145 0.927 0.928) | 1.073 (1.087) | 1.042 (1.051)
+   3000000-4000000      70706 (3000106)    90899.3 | 1.135 0.932 0.933 (1.145 0.927 0.928) | 1.079 (1.087) | 1.046 (1.051)
+   5000000-10000000    113561 (5006156)   184705.0 | 1.143 0.928 0.929 (1.145 0.927 0.928) | 1.085 (1.087) | 1.050 (1.051)
+  R(2n) tegen 2·n·ρ(n)² (ρ = dichtheid per geheel getal in [0,9n;1,1n]; 2n ≤ 10^7 exact):  2n=200000: R=6346, 2nρ²=6216, verh. 1.021;  2n=2000000: R=54046, 2nρ²=53171, verh. 1.016;  2n=5000000: R=126721, 2nρ²=124208, verh. 1.020;  2n=9800000: R=237369, 2nρ²=231064, verh. 1.027;
+
+tijd 3.4 s
+
+Duiding. Boven 82 (A) resp. 62 (B) komt geen uitzondering meer voor tot 10^7: elk even getal ≥ 84 is de som van twee oneven semipriemen p·q (p < q), elk even getal ≥ 64 als p² mag.
+De uitzonderingen zijn exact die van ronde 21.8 (≤ 3·10^5), er komt er geen bij. min R(2n) groeit mee met het gemiddelde (≈ 0,61 × gem bij 5–10·10^6).
+De banden mod 3, 5, 7 convergeren naar de voorspelling uit de klassenfracties (bij 5–10·10^6: 1,143 tegen 1,145; 1,085 tegen 1,087; 1,050 tegen 1,051):
+de tweede-orde-komeet heeft dus alleen de restklassenstructuur van de semipriemen zelf (geen singuliere reeks zoals bij priem-Goldbach, waar 3 | n een factor 2 geeft).
+Bekende theorie: Chen (1973, elk groot even getal = priem + (priem of semipriem)); de som van twee semipriemen is een zwakkere, elementair bereikbare variant; de grens 82 is hier alleen numeriek vastgesteld (niet online geverifieerd).
+
+rekentijd 3.4 s

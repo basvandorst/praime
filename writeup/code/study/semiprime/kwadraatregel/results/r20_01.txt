@@ -1,0 +1,64 @@
+# Ronde 20 idee 1: schaalwet w(M) per as-paar; vensters van N opeenvolgende oneven semipriemen vanaf M; w = PCA-strookbreedte (dwars/langs), rho = |corr|
+Let op: w is niet schaal-invariant (een steile lijn y = M x krijgt w/M); daarom ook w_std = w na herschaling van beide assen naar bereik 1. |rho| is wel schaal-invariant.
+Afleiding: (b^2,a^2): y = x + m, strook W breed, lengte ~ a_max^2 ~ (M/6)^2 -> w = W/(2(a_max^2 - a_min^2)) ~ 18 W/M^2, W ~ N/dichtheid ~ N ln M/ln ln M -> gamma = 2 (min log-correctie).
+           (b,a): hyperbool-band, dwars = sagitta ~ sqrt(M), langs ~ M/6 -> gamma = 1/2.   (ln p, ln q): y = ln m - x, dwars W/M, langs ~ (1/2) ln M -> gamma = 1 (min log).
+           (1/p, q): q = m x, waaier door de oorsprong met hoekspreiding W/M -> gamma = 1.   (b^k,a^k), k>2: randen y = (x^(2/k)+m)^(k/2), gebogen; grootste punten domineren.
+
+=== N = 1000
+as-paar                 M=1000      M=3000     M=10000     M=30000    M=100000    M=300000   gamma   rho(M=3e5)
+(b, a)                3.30e-02    2.65e-02    1.86e-02    1.32e-02    8.06e-03    4.95e-03   0.334     0.999983  w_std(3e5)=4.95e-03
+(b^2, a^2)            2.51e-03    1.47e-03    4.35e-04    8.14e-05    9.11e-06    1.20e-06   1.374     1.000000  w_std(3e5)=1.20e-06
+(sqrt b, sqrt a)      1.16e-01    9.69e-02    8.70e-02    7.74e-02    5.64e-02    4.62e-02   0.158     0.999154  w_std(3e5)=4.63e-02
+(b^3, a^3)            1.92e-03    1.34e-03    6.60e-04    2.91e-04    1.00e-04    3.50e-05   0.713     1.000000  w_std(3e5)=3.50e-05
+(b^4, a^4)            1.82e-03    1.30e-03    6.52e-04    2.48e-04    7.92e-05    2.75e-05   0.756     1.000000  w_std(3e5)=2.75e-05
+(ln p, ln q)          3.02e-01    1.54e-01    5.77e-02    2.05e-02    5.93e-03    1.98e-03   0.896     0.999994  w_std(3e5)=1.98e-03
+(p, q)                3.30e-02    2.65e-02    1.86e-02    1.32e-02    8.06e-03    4.95e-03   0.334     0.523546  w_std(3e5)=6.32e-01
+(1/p, q)              1.64e-04    9.77e-05    2.68e-05    4.77e-06    5.18e-07    6.59e-08   1.409     0.999969  w_std(3e5)=1.00e-02
+(ln b, ln a)          3.04e-01    2.80e-01    2.96e-01    3.19e-01    2.58e-01    2.83e-01   0.013     0.975445  w_std(3e5)=3.05e-01
+(b^2, a^2 b)          2.36e-04    1.69e-04    8.45e-05    3.01e-05    8.42e-06    2.86e-06   0.800     0.991618  w_std(3e5)=7.21e-02
+(b^3, a^2 b)          1.30e-03    9.08e-04    4.57e-04    2.02e-04    6.86e-05    2.37e-05   0.712     1.000000  w_std(3e5)=2.37e-05
+(ln p, ln a)          3.89e-01    2.33e-01    1.24e-01    8.75e-02    6.83e-02    6.05e-02   0.332     0.998037  w_std(3e5)=6.07e-02
+(p^2, q^2)            1.29e-03    9.25e-04    4.86e-04    2.31e-04    8.05e-05    2.86e-05   0.675     0.264397  w_std(3e5)=8.56e-01
+(b^2/a, a)            3.28e-02    2.55e-02    1.74e-02    1.20e-02    7.50e-03    4.66e-03   0.344     0.999974  w_std(3e5)=4.66e-03
+  kleinste w bij M=3e5: (1/p, q) w=6.59e-08 rho=0.999969, (b^2, a^2) w=1.20e-06 rho=1.000000, (b^2, a^2 b) w=2.86e-06 rho=0.991618
+  kleinste w_std bij M=3e5 (schaal-eerlijk): (b^2, a^2) w_std=1.20e-06 rho=1.000000, (b^3, a^2 b) w_std=2.37e-05 rho=1.000000, (b^4, a^4) w_std=2.75e-05 rho=1.000000
+  hoogste |rho| bij M=3e5: (b^2, a^2) rho=1.0000000, (b^3, a^2 b) rho=1.0000000, (b^4, a^4) rho=1.0000000
+  steilste gamma: (1/p, q) gamma=1.41, (b^2, a^2) gamma=1.37, (ln p, ln q) gamma=0.90
+
+=== N = 100
+as-paar                 M=1000      M=3000     M=10000     M=30000    M=100000    M=300000   gamma   rho(M=3e5)
+(b, a)                4.17e-02    3.27e-02    2.31e-02    1.40e-02    7.06e-03    4.47e-03   0.406     0.999987  w_std(3e5)=4.47e-03
+(b^2, a^2)            4.32e-03    7.14e-04    8.54e-05    1.01e-05    1.00e-06    1.27e-07   1.845     1.000000  w_std(3e5)=1.27e-07
+(sqrt b, sqrt a)      1.06e-01    1.06e-01    1.02e-01    7.13e-02    4.01e-02    3.41e-02   0.224     0.999429  w_std(3e5)=3.41e-02
+(b^3, a^3)            6.01e-03    2.78e-03    9.72e-04    3.44e-04    1.06e-04    3.55e-05   0.909     1.000000  w_std(3e5)=3.55e-05
+(b^4, a^4)            5.58e-03    2.37e-03    8.02e-04    2.77e-04    8.42e-05    2.81e-05   0.935     1.000000  w_std(3e5)=2.81e-05
+(ln p, ln q)          8.41e-02    2.47e-02    7.22e-03    2.19e-03    6.40e-04    1.95e-04   1.058     1.000000  w_std(3e5)=1.95e-04
+(p, q)                4.17e-02    3.27e-02    2.31e-02    1.40e-02    7.06e-03    4.47e-03   0.406     0.521772  w_std(3e5)=6.37e-01
+(1/p, q)              2.69e-04    4.07e-05    4.48e-06    5.35e-07    5.36e-08    6.35e-09   1.876     1.000000  w_std(3e5)=9.54e-04
+(ln b, ln a)          1.99e-01    2.29e-01    2.93e-01    2.39e-01    1.46e-01    1.60e-01   0.066     0.986296  w_std(3e5)=1.65e-01
+(b^2, a^2 b)          7.53e-04    2.72e-04    8.25e-05    2.89e-05    8.80e-06    2.92e-06   0.974     0.989612  w_std(3e5)=7.22e-02
+(b^3, a^2 b)          4.51e-03    2.09e-03    7.06e-04    2.41e-04    7.23e-05    2.40e-05   0.930     1.000000  w_std(3e5)=2.40e-05
+(ln p, ln a)          1.41e-01    9.03e-02    8.35e-02    6.99e-02    5.12e-02    5.14e-02   0.172     0.998540  w_std(3e5)=5.15e-02
+(p^2, q^2)            3.54e-03    1.99e-03    8.12e-04    2.66e-04    6.38e-05    2.35e-05   0.910     0.239770  w_std(3e5)=8.66e-01
+(b^2/a, a)            3.82e-02    2.66e-02    1.88e-02    1.26e-02    7.54e-03    4.69e-03   0.365     0.999977  w_std(3e5)=4.69e-03
+  kleinste w bij M=3e5: (1/p, q) w=6.35e-09 rho=1.000000, (b^2, a^2) w=1.27e-07 rho=1.000000, (b^2, a^2 b) w=2.92e-06 rho=0.989612
+  kleinste w_std bij M=3e5 (schaal-eerlijk): (b^2, a^2) w_std=1.27e-07 rho=1.000000, (b^3, a^2 b) w_std=2.40e-05 rho=1.000000, (b^4, a^4) w_std=2.81e-05 rho=1.000000
+  hoogste |rho| bij M=3e5: (b^2, a^2) rho=1.0000000, (b^3, a^2 b) rho=1.0000000, (b^4, a^4) rho=1.0000000
+  steilste gamma: (1/p, q) gamma=1.88, (b^2, a^2) gamma=1.84, (ln p, ln q) gamma=1.06
+
+=== Controle (b^2,a^2): exact w = W/(2(a_max^2 - a_min^2)) tegen gemeten; W en 18W/M^2
+  M=   1000 W=  5106 a_max=  1016 a_min=  33  gemeten w=2.508e-03  exact=2.476e-03  18W/M^2=9.191e-02  W/(N ln M)=0.739
+  M=   3000 W=  5130 a_max=  1357 a_min=  56  gemeten w=1.468e-03  exact=1.395e-03  18W/M^2=1.026e-02  W/(N ln M)=0.641
+  M=  10000 W=  5250 a_max=  2542 a_min= 101  gemeten w=4.347e-04  exact=4.069e-04  18W/M^2=9.450e-04  W/(N ln M)=0.570
+  M=  30000 W=  5544 a_max=  5921 a_min= 174  gemeten w=8.140e-05  exact=7.914e-05  18W/M^2=1.109e-04  W/(N ln M)=0.538
+  M= 100000 W=  5646 a_max= 17602 a_min= 319  gemeten w=9.113e-06  exact=9.114e-06  18W/M^2=1.016e-05  W/(N ln M)=0.490
+  M= 300000 W=  6106 a_max= 51017 a_min= 549  gemeten w=1.202e-06  exact=1.173e-06  18W/M^2=1.221e-06  W/(N ln M)=0.484
+
+=== Randkromming (b^k,a^k), M=1e4, N=1000: max afstand van de theoretische bovenrand tot zijn koorde, gedeeld door de koordelengte
+  k=1    relatieve sagitta van de rand = 1.77e-02
+  k=1.5  relatieve sagitta van de rand = 3.07e-03
+  k=2    relatieve sagitta van de rand = 4.70e-17  (exact recht)
+  k=3    relatieve sagitta van de rand = 6.36e-04
+  k=4    relatieve sagitta van de rand = 5.89e-04
+
+tijd 1.5 s

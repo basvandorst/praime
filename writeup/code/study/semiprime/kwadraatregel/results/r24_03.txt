@@ -1,0 +1,42 @@
+# Ronde 24 idee 3: LP-factor k (LP = k*pmax) en zeefdrempel (THR in bits, + = strenger) met de C-pijplijn (resieve, p >= 1024) van 23.3; 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607, 3000 polynomen per run, zelfde zaad; 1 kern naast de nice-10 RSA-100-run.
+# Modus A: een grote priem < k*pmax; C: cofactor < (k*pmax)^2 (dubbele grote priemen, cofactor gesplitst met rho in C); B: een grote priem tot pmax^2 (k = pmax). Relaties = vol + cykels (union-find op de grote priemen).
+
+modus      k  THR kand/poly  vol enkel dubbel  onbr. cykels  rel zeef ms verw ms  rel/s poly->3024 s->3024 factor
+A/py     100    0      0.61  325  1402      0    111     34  359   0.231   0.009  498.3      17380     4.2   1.00   (referentie siqs.py)
+A          3    0      0.16  322    98      0     54      0  322   0.230   0.101  324.4      28174     9.3   0.45
+A         10    0      0.26  324   369      0     93      5  329   0.238   0.107  317.9      24829     8.6   0.49
+A         30    0      0.46  325   890      0    179     23  348   0.223   0.099  360.6      19209     6.2   0.68
+A        100    0      0.61  325  1402      0    111     34  359   0.227   0.100  366.0      17380     5.7   0.73
+C          3    0      8.20  329   778    161  23334     77  406   0.227   0.118  392.4      13454     4.6   0.90
+C         10    0     13.99  329  1829   1507  38304    136  465   0.232   0.143  413.9      10976     4.1   1.02
+C         30    0     23.85  329  3042   5288  62893    180  509   0.241   0.194  389.8       9857     4.3   0.97
+C        100    0     48.57  329  4799  16103 124476    247  576   0.254   0.345  320.4       8687     5.2   0.80
+B       pmax   -2      6.93  329 16945      0   3521    143  472   0.231   0.116  453.8      10770     3.7   1.12
+B       pmax    0      4.90  329 13398      0    961    133  462   0.227   0.113  452.9      11068     3.8   1.11
+B       pmax    2      3.41  329  9852      0     60    115  444   0.222   0.107  449.7      11680     3.8   1.09
+A        100   -2      1.02  327  2184      0    536     59  386   0.222   0.101  399.0      14717     4.7   0.88
+A        100    2      0.36  325   742      0      6     13  338   0.221   0.095  356.5      21659     6.8   0.61
+C         10   -2     19.94  329  1836   2330  55333    147  476   0.224   0.151  422.9      10658     4.0   1.04
+C         10    2      9.81  329  1808    798  26493    121  450   0.225   0.123  430.3      11464     4.0   1.04
+
+Beste instelling: modus B, k = None, THR = -2 bit: zeeffase-factor 1.12 t.o.v. siqs.py (A/py, LP = 100 pmax, standaarddrempel).
+Voorspelling met die factor: 84 cijfers zeef 1310 s -> 1172 s; RSA-100 zeef ~11,5 u (gemeten fit 20.6/21.6) -> 10.3 u, plus algebra ~4 min (gestructureerde Gauss 22.3) of ~2,6 min (Lanczos 23.4).
+  C-diagnose ('A', 3, 0.0): cofactor te groot 54, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 474
+  C-diagnose ('A', 10, 0.0): cofactor te groot 93, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 786
+  C-diagnose ('A', 30, 0.0): cofactor te groot 179, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 1394
+  C-diagnose ('A', 100, -2.0): cofactor te groot 536, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 3047
+  C-diagnose ('A', 100, 0.0): cofactor te groot 111, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 1838
+  C-diagnose ('A', 100, 2.0): cofactor te groot 6, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 1073
+  C-diagnose ('B', None, -2.0): cofactor te groot 3521, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 20795
+  C-diagnose ('B', None, 0.0): cofactor te groot 961, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 14688
+  C-diagnose ('B', None, 2.0): cofactor te groot 60, priem-cofactor 0, rho-splitsing 0 (mislukt 0); kandidaten 10241
+  C-diagnose ('C', 3, 0.0): cofactor te groot 1530, priem-cofactor 21650, rho-splitsing 315 (mislukt 0); kandidaten 24602
+  C-diagnose ('C', 10, -2.0): cofactor te groot 8420, priem-cofactor 45008, rho-splitsing 4235 (mislukt 0); kandidaten 59828
+  C-diagnose ('C', 10, 0.0): cofactor te groot 1807, priem-cofactor 35524, rho-splitsing 2480 (mislukt 0); kandidaten 41969
+  C-diagnose ('C', 10, 2.0): cofactor te groot 41, priem-cofactor 26148, rho-splitsing 1102 (mislukt 0); kandidaten 29428
+  C-diagnose ('C', 30, 0.0): cofactor te groot 2543, priem-cofactor 56908, rho-splitsing 8730 (mislukt 0); kandidaten 71552
+  C-diagnose ('C', 100, 0.0): cofactor te groot 8150, priem-cofactor 103445, rho-splitsing 28984 (mislukt 0); kandidaten 145707
+Lezing: k verschuift de afweging tussen meer partiële relaties (meer cykels, kwadratisch) en meer onbruikbare kandidaten (elk ~3-6 us in C); de drempel verschuift hoeveel kandidaten de zeef doorlaat.
+Kanttekening: één getal, 3000 polynomen per run (cykels groeien kwadratisch, dus de extrapolatie bevoordeelt runs met veel partiëlen minder dan een volledige run zou doen), timing ±20 % naast de nice-run; de zeefkern zelf is in geen variant anders.
+
+tijd 21.1 s

@@ -1,0 +1,71 @@
+# Ronde 23 idee 5: drietraps-portefeuille; 200 getallen per regime, p priem in [1e7, 2.6e7], q = nextprime(r p (1+jitter)); 64-bit Montgomery, 1 kern naast de nice-10 RSA-100-run
+# elke trap apart gemeten (beste van 2), daarna verwachte tijd per volgorde = gemiddelde over de getallen van de cumulatieve tijd tot de eerste treffer, rho (twee verweven ketens) altijd als laatste
+
+=== regime D (q/p = 10): n van 5.59e+15 tot 3.93e+15
+trap               ok/200  us gem.  P gemeten  P Dickman
+p-1 B1=300          23/200     1.91      0.115      0.078
+p-1 B1=700          46/200     4.25      0.230      0.170
+p-1 B1=1500         68/200     9.01      0.340      0.277
+p+1 B1=300          13/200     3.05      0.065      0.078
+p+1 B1=700          29/200     6.65      0.145      0.170
+p+1 B1=1500         42/200    13.85      0.210      0.277
+ECM B1=50 1k        36/200    14.16      0.180      0.552
+ECM B1=100 1k       75/200    18.05      0.375      0.657
+ECM B1=300 1k      118/200    32.85      0.590      0.786
+ECM B1=50 2k        67/200    26.21      0.335      0.799
+ECM B1=100 2k      123/200    29.91      0.615      0.882
+ECM B1=300 2k      166/200    46.38      0.830      0.954
+rho (2 ketens)     200/200    44.58      1.000      1.000
+rho alleen: 44.58 us
+beste 1 trap + rho: p-1 B1=700 -> 38.32 us (factor 1.16)
+beste 2 trappen + rho: p-1 B1=700, p+1 B1=300 -> 39.97 us (factor 1.12)
+beste 3 trappen + rho: p-1 B1=700, ECM B1=100 1k, p+1 B1=300 -> 41.79 us (factor 1.07)
+OPTIMUM: p-1 B1=700 -> rho: 38.32 us (factor 1.16 t.o.v. rho alleen)
+referentie 22.5 (p-1 B1=700 -> rho): 38.32 us
+overlap: p-1(700), p+1(700), ECM(100,1k): minstens een slaagt bij 112/200, twee of meer bij 33/200
+
+=== regime B (q/p = 100): n van 4.17e+16 tot 2.61e+16
+trap               ok/200  us gem.  P gemeten  P Dickman
+p-1 B1=300          11/200     1.92      0.055      0.066
+p-1 B1=700          31/200     4.26      0.155      0.145
+p-1 B1=1500         53/200     9.00      0.265      0.240
+p+1 B1=300          18/200     3.05      0.090      0.066
+p+1 B1=700          33/200     6.66      0.165      0.145
+p+1 B1=1500         54/200    13.78      0.270      0.240
+ECM B1=50 1k        41/200    14.16      0.205      0.497
+ECM B1=100 1k       84/200    18.32      0.420      0.600
+ECM B1=300 1k      120/200    33.85      0.600      0.739
+ECM B1=50 2k        70/200    26.16      0.350      0.746
+ECM B1=100 2k      123/200    28.92      0.615      0.840
+ECM B1=300 2k      164/200    49.68      0.820      0.931
+rho (2 ketens)     200/200    45.17      1.000      1.000
+rho alleen: 45.17 us
+beste 1 trap + rho: p-1 B1=1500 -> 41.90 us (factor 1.08)
+beste 2 trappen + rho: p-1 B1=1500, ECM B1=100 1k -> 40.48 us (factor 1.12)
+beste 3 trappen + rho: p+1 B1=300, p-1 B1=1500, ECM B1=100 1k -> 39.51 us (factor 1.14)
+OPTIMUM: p+1 B1=300 -> p-1 B1=1500 -> ECM B1=100 1k -> rho: 39.51 us (factor 1.14 t.o.v. rho alleen)
+referentie 22.5 (p-1 B1=700 -> rho): 42.49 us
+overlap: p-1(700), p+1(700), ECM(100,1k): minstens een slaagt bij 116/200, twee of meer bij 28/200
+
+=== regime B (q/p = 1e4): n van 7.49e+18 tot 3.87e+18
+trap               ok/200  us gem.  P gemeten  P Dickman
+p-1 B1=300          10/200     1.93      0.050      0.059
+p-1 B1=700          24/200     4.27      0.120      0.125
+p-1 B1=1500         44/200     9.03      0.220      0.204
+p+1 B1=300           8/200     3.09      0.040      0.059
+p+1 B1=700          19/200     6.70      0.095      0.125
+p+1 B1=1500         34/200    13.86      0.170      0.204
+ECM B1=50 1k        25/200    14.43      0.125      0.434
+ECM B1=100 1k       67/200    18.82      0.335      0.531
+ECM B1=300 1k      117/200    34.46      0.585      0.667
+ECM B1=50 2k        58/200    27.27      0.290      0.679
+ECM B1=100 2k      114/200    32.34      0.570      0.779
+ECM B1=300 2k      167/200    50.15      0.835      0.889
+rho (2 ketens)     200/200    45.09      1.000      1.000
+rho alleen: 45.09 us
+beste 1 trap + rho: p-1 B1=700 -> 43.67 us (factor 1.03)
+beste 2 trappen + rho: p-1 B1=700, p+1 B1=300 -> 44.61 us (factor 1.01)
+beste 3 trappen + rho: p-1 B1=1500, ECM B1=100 1k, p+1 B1=300 -> 46.95 us (factor 0.96)
+OPTIMUM: p-1 B1=700 -> rho: 43.67 us (factor 1.03 t.o.v. rho alleen)
+referentie 22.5 (p-1 B1=700 -> rho): 43.67 us
+overlap: p-1(700), p+1(700), ECM(100,1k): minstens een slaagt bij 91/200, twee of meer bij 17/200

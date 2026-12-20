@@ -1,0 +1,17 @@
+# Ronde 27 idee 3: 72 cijfers met siqs_v2 (skip 256 / frac 2,5 / rs 4096 / scan cB / solver struct), 2 processen naast de nice-10 RSA-100-run
+N = 167647541714080631277790792060082631561366766684498879799386834629067337 (72 cijfers); siqs.py (siqs_schaal.txt): zeef 55,7 s + lin.alg. 17,8 s = 73,5 s
+factor 187939548949198479331142296758378031 -> ok: p*q = N; zeef 36.1 s, lin.alg. (struct) 8.7 s, kern totaal 44.8 s (wandklok incl. processtart/join 44.9 s)
+relaties 6824 (vol 2900, gecombineerd 3924, partieel 209322) uit 118728 polynomen; 189 rel/s, 0.304 ms/polynoom; F = 6800, M = 196608, s = 10, k = 53
+factor t.o.v. siqs.py: zeef x1.54, totaal x1.64 (26.2 voorspelde x1,40 zeef / x1,53 totaal op basis van de 66-factor)
+
+L-fit t = C * L_N[1/2, c] (kerntijd zeef + algebra):
+  siqs.py 48-84 : C = 2.216e-10 s, c = 0.917; voorspeld 84 cijfers     1125 s, 100 cijfers    7.6 u
+  siqs.py 54-72 : C = 7.976e-10 s, c = 0.864; voorspeld 84 cijfers      755 s, 100 cijfers    4.2 u
+  v2 54-72      : C = 3.055e-09 s, c = 0.801; voorspeld 84 cijfers      388 s, 100 cijfers    1.7 u
+  v2 60-72      : C = 1.542e-09 s, c = 0.826; voorspeld 84 cijfers      425 s, 100 cijfers    2.1 u
+  (kleine-x-fit: c ligt bij 60-72 cijfers onder 1 omdat vaste kosten en processtart meewegen; de 84-84-ijking van siqs.py gaf c = 1,04)
+
+RSA-100-schatting via gemeten verhouding op 72 cijfers: 11,5 u zeef (fit 20.6) x 0.65 = 7.5 u zeef + 2,6-3,8 min algebra; via 26.2 (66-factor) 8,2 u; direct uit de v2-fit zie boven.
+Kanttekening: een getal, 2 processen die de CPU delen met de nice-10 RSA-100-run; timing +-20 %.
+
+tijd 45.0 s

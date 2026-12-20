@@ -1,0 +1,16 @@
+# Ronde 28 idee 3: dichte GF(2)-eliminatie in C (M4RI, groepen van 8 kolommen, geschiedenis meegevoerd) tegen Python (dicht / gestructureerd + dicht, 22.3)
+
+=== 60 cijfers: 3024 relaties x 3001 kolommen, gemiddeld rijgewicht 26.8; zeef 2.57 s, struct-Gauss in Python 0.85 s
+  Python dicht: 1.61 s, 68 afhankelijkheden; gestructureerd + dicht: 0.83 s (1997 x 1973 na reductie), 26 afh.
+  C dicht (M4RI): 0.025 s, rang 2956, 64 afhankelijkheden (max 64 opgehaald), 40/40 exact nul, factor ok; geheugen 2 MB; factor t.o.v. Python dicht x64, t.o.v. struct x33
+  gestructureerd (Python 0.21 s, 1997 rijen) + C dicht 0.012 s: samen 0.22 s
+
+=== synthetisch 20024 x 20001 (pmax 481373, gem. rijgewicht 27.5 met doel 27 (verschillende kolommen); echte 60-cijfer-matrix 26.8); opbouw 0.4 s
+  C dicht (M4RI): 11.01 s, rang 18412, 64 afh. opgehaald, 40/40 exact nul; geheugen 100 MB
+
+Schaling (dicht ~ n^3): 30 024 x 30 001 (RSA-100, F = 30 000) ~ 37 s C dicht (geheugen 225 MB, hier niet gedraaid: > 120 MB); na gestructureerde reductie (x0,63 in rijen/kolommen, 22.3) ~ 9 s + reductie; Python: dicht 13 min (21.4), struct 3,8 min (22.3), Lanczos 2,6 min (23.4).
+F x 2 bij 100 cijfers (60 000 kolommen): C dicht ~ 5.0 min (901 MB), na reductie ~ 1.2 min (~357 MB); Python struct zou ~19 min kosten (F^2,3, 27.4), Lanczos ~10 min (O(n^2)).
+Gevolg: met C-algebra is F x 2 bij RSA-100 netto winst: zeef 31 % sneller (21.4/27.4) = 7,1-7,8 u (28.2) x 0,69 = 4.9-5.4 u, algebra enkele minuten i.p.v. 84 min (21.4). Kanttekening: de 31 % is op 60 cijfers gemeten; bij 100 cijfers is het optimum van F onbekend (tabelwaarde 30 000 is al ruim), en meer relaties nodig (60 024) kost ook zeeftijd die in de 31 % zit.
+Bekende theorie: M4RI (Arlazarov e.a. 1970, Bard 2006); nieuw is alleen de meting op onze matrices.
+
+tijd 18.2 s

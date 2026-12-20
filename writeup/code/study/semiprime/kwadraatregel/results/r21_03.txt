@@ -1,0 +1,38 @@
+# Ronde 21 idee 3: regime D (p ~ 1e7, q ~ 1e8, n ~ 1e15), 20 getallen, 64-bit C; tijd per getal (gemiddeld, herhaald tot >= 20 ms), slaagkans, verwachte tijd met rho als terugval
+# rho: Brent, Montgomery, c = 1 dan 3; SQUFOF: vermenigvuldigers 1,3,5,7,11,15,21,33, met Shanks-wachtrij (B = 4L) en zonder (cap 30 n^(1/4)+300); p-1: stage 1 priemmachten <= B1, grondtal 3; p+1: Lucas-ladder, zaden A = 5, 7, 11
+
+j   p          q          | rho us/it    | SQUFOF us/it | p-1 1e3       p-1 1e4       p-1 1e5       | p+1 1e3       p+1 1e4       p+1 1e5      
+0   10000019   107310011  |   63.3  4543 |    8.8  1558 |     6.2 -        83.9 +   p   767.2 +   p |    29.9 -       275.3 -      3062.0 -    
+1   10174103   115810027  |   30.6  2239 |   36.6  6532 |     6.2 -        61.0 -       712.9 -     |    29.3 -       273.9 -      2385.8 +   q
+2   10422403   126690019  |   17.6  1471 |   77.0 11633 |     6.2 -        61.4 +   p   844.4 +   p |    30.0 -       295.3 +   p  1019.1 +   q
+3   10744949   139950023  |   28.3  2111 |  234.4 41476 |     6.3 +   p    61.9 +   p   701.6 +   p |     9.8 +   p    91.5 +   p  1013.0 +   p
+4   11141609   155590003  |   41.0  4031 |   14.3  2512 |     6.2 -        82.4 -       700.1 -     |    29.3 -       266.1 -      2986.5 -    
+5   11612501   173610007  |   20.2  1983 |  162.4 28774 |    10.8 -        60.5 +   p   720.3 +   p |    29.5 +   p    88.2 +   p  3008.9 -    
+6   12157627   194010053  |   39.8  3903 |   83.7 14427 |     6.2 -       101.3 +   p   761.8 +   p |    28.9 -        89.5 +   q  1001.8 +   q
+7   12776921   216790031  |   31.2  2431 |   58.1 10225 |     6.2 -        60.5 -       703.7 +   p |    29.8 -       270.8 -       999.6 +   p
+8   13470403   241950013  |   35.8  3071 |    5.3   926 |     6.3 -        60.6 +   p   713.8 +   p |    29.2 -        92.2 +   p   999.6 +   p
+9   14238137   269489999  |   31.0  2431 |   31.9  5627 |     6.2 -        61.0 +   p   731.2 +   p |     9.6 +   q   177.3 +   p  2995.5 -    
+10  15080033   299410043  |   65.5  5439 |  299.9 52469 |     6.3 -        60.8 -       704.3 +   p |    19.9 +   p   181.1 +   p  3011.4 +   p
+11  15996103   331710023  |   38.0  3711 |   97.4 17050 |     6.3 -        61.6 +   q  1185.7 +   q |    29.8 -       269.1 -      1010.8 +   p
+12  16986421   366390019  |   35.6  3071 |  127.8 22790 |     6.3 +   p    61.6 +   p   703.5 +   p |     9.8 +   p    94.0 +   p  1002.9 +   p
+13  18050911   403450007  |   69.6  3327 |  608.2 108121 |     6.3 -        61.3 -       725.7 -     |    31.9 -        91.7 +   q  1071.5 +   q
+14  19189631   442890017  |   32.5  2495 |   78.6  9034 |     9.6 -        66.7 +   q   841.9 +   q |    30.4 +   p    94.7 +   q  2058.7 +   p
+15  20402513   484710019  |  131.5 10047 |   56.2  9926 |     6.2 -        94.2 +   p   825.5 +   p |     9.7 +   q   176.1 +   q  1974.6 +   q
+16  21689611   528910007  |   66.1  4799 |  103.9 17731 |     6.3 -        61.1 +   p   792.8 +   p |    30.6 -       180.0 +   p  1034.5 +   q
+17  23050901   575490011  |   62.4  4863 |  353.9 62641 |     6.3 +   p    61.9 +   p   723.0 +   p |    11.4 +   p    88.5 +   p  1046.2 +   p
+18  24486401   624450017  |   57.4  4159 |  110.1 19579 |     6.3 -        62.8 +   p   706.3 +   p |     9.5 +   p    89.8 +   p  1174.7 +   p
+19  25996121   675790009  |   65.3  5439 |  465.7 79602 |     6.2 -        60.5 +   p   704.1 +   p |    29.2 -       205.7 +   p  1005.4 +   p
+
+Samenvatting (20 getallen):
+  rho:    geslaagd 20/20, gemiddeld 48.1 us, 3778 iteraties (1.14 sqrt p), 12.7 ns/iteratie
+  SQUFOF (met wachtrij): geslaagd 20/20, gemiddeld 150.7 us, 26132 iteraties (4.44 n^(1/4)), 5.8 ns/iteratie
+  SQUFOF (zonder wachtrij, ronde 19.4-versie): geslaagd 20/20, gemiddeld 213.0 us, 39681 iteraties (6.74 n^(1/4)), 5.4 ns/iteratie
+  p-1 B1=1000  : geslaagd  3/20 (Dickman-verwachting p: rho(2.35), q: rho(2.73)), gemiddeld 6.6 us (3032 mulmods), verwacht met rho-terugval 47.5 us (rho alleen 48.1)
+  p-1 B1=10000 : geslaagd 15/20 (Dickman-verwachting p: rho(1.76), q: rho(2.04)), gemiddeld 67.4 us (30158 mulmods), verwacht met rho-terugval 79.4 us (rho alleen 48.1)
+  p-1 B1=100000: geslaagd 17/20 (Dickman-verwachting p: rho(1.41), q: rho(1.64)), gemiddeld 763.5 us (298682 mulmods), verwacht met rho-terugval 770.7 us (rho alleen 48.1)
+  p+1 B1=1000  : geslaagd  9/20 (3 zaden), gemiddeld 23.4 us, verwacht met rho-terugval 49.9 us
+  p+1 B1=10000 : geslaagd 15/20 (3 zaden), gemiddeld 169.5 us, verwacht met rho-terugval 181.6 us
+  p+1 B1=100000: geslaagd 16/20 (3 zaden), gemiddeld 1693.1 us, verwacht met rho-terugval 1702.8 us
+  SQUFOF met rho-terugval: 150.7 us
+
+Theorie: rho ~ sqrt(pi p/2) iteraties (Brent-overhead ~2-4x), SQUFOF ~ 1.8 n^(1/4) iteraties (Gower-Wagstaff), p-1 slaagt als p-1 of q-1 B1-glad is (Dickman rho(u)), p+1 idem voor p+1 bij juist Jacobi-symbool (kans 1/2 per zaad).

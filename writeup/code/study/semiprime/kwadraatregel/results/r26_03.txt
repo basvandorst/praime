@@ -1,0 +1,51 @@
+# Ronde 26 idee 3: polynoomselectie, 60 cijfers, N = 286108702098741403466724893009054797377586801413151624462607, 3000 polynomen per variant, pijplijn 23.3 modus B (resieve p >= 1024), 1 kern naast de nice-10 RSA-100-run.
+# dev = |ln(a / A_ideaal)| met A_ideaal = sqrt(2kN)/M; Q(x) = a x^2 + 2 b x + c heeft |Q| <= M sqrt(kN/2) * (max(a/A, A/a)) ruwweg: een factor e^dev op de grootte van de te zeven waarden.
+
+== huidig (laatste q dichtst bij A/prod): 24 a-waarden, 3000 polynomen, s = 8, A_ideaal = 2.036e+25, q-grootte doel 1457; dev gemiddeld 0.009, max 0.037; q-factoren 139..13163
+   relaties vol 329, enkelvoudig 13398, kandidaten 14688; per polynoom: vol 0.1097, vol+enkel 4.576; 1.19 s = 0.397 ms/polynoom, 388 rel/s (vol+cykels); extrapolatie polynomen tot F+24: 11068
+   dev-bak        a-waarden  polyn.  vol/poly  (vol+enkel)/poly kand/poly
+   [0.00,0.05)           24    3000    0.1097             4.576      4.90
+
+== a doelbewust e^0,35 te groot: 24 a-waarden, 3000 polynomen, s = 8, A_ideaal = 2.036e+25, q-grootte doel 1457; dev gemiddeld 0.347, max 0.371; q-factoren 197..18691
+   relaties vol 327, enkelvoudig 13306, kandidaten 14653; per polynoom: vol 0.1090, vol+enkel 4.544; 1.21 s = 0.403 ms/polynoom, 354 rel/s (vol+cykels); extrapolatie polynomen tot F+24: 12262
+   dev-bak        a-waarden  polyn.  vol/poly  (vol+enkel)/poly kand/poly
+   [0.20,0.35)           16    1976    0.1073             4.483      4.82
+   [0.35,0.50)            8    1024    0.1123             4.663      5.00
+
+== a doelbewust e^0,7 te groot: 24 a-waarden, 3000 polynomen, s = 8, A_ideaal = 2.036e+25, q-grootte doel 1457; dev gemiddeld 0.695, max 0.700; q-factoren 197..26489
+   relaties vol 308, enkelvoudig 13131, kandidaten 14718; per polynoom: vol 0.1027, vol+enkel 4.480; 1.22 s = 0.405 ms/polynoom, 343 rel/s (vol+cykels); extrapolatie polynomen tot F+24: 12122
+   dev-bak        a-waarden  polyn.  vol/poly  (vol+enkel)/poly kand/poly
+   [0.50,0.70)           24    3000    0.1027             4.480      4.91
+
+== a doelbewust e^0,7 te klein: 24 a-waarden, 3000 polynomen, s = 8, A_ideaal = 2.036e+25, q-grootte doel 1457; dev gemiddeld 0.668, max 0.700; q-factoren 67..6551
+   relaties vol 204, enkelvoudig 11738, kandidaten 13930; per polynoom: vol 0.0680, vol+enkel 3.981; 1.20 s = 0.402 ms/polynoom, 214 rel/s (vol+cykels); extrapolatie polynomen tot F+24: 17487
+   dev-bak        a-waarden  polyn.  vol/poly  (vol+enkel)/poly kand/poly
+   [0.35,0.50)            2     256    0.0586             3.848      4.35
+   [0.50,0.70)           22    2744    0.0689             3.993      4.67
+
+== q-factoren 3x kleiner (pool): 24 a-waarden, 3000 polynomen, s = 8, A_ideaal = 2.036e+25, q-grootte doel 486; dev gemiddeld 0.782, max 1.372; q-factoren 317..60139
+   relaties vol 186, enkelvoudig 11815, kandidaten 14030; per polynoom: vol 0.0620, vol+enkel 4.000; 1.57 s = 0.525 ms/polynoom, 154 rel/s (vol+cykels); extrapolatie polynomen tot F+24: 17619
+   dev-bak        a-waarden  polyn.  vol/poly  (vol+enkel)/poly kand/poly
+   [0.05,0.10)            1     128    0.0859             4.820      5.12
+   [0.20,0.35)            1     128    0.0625             4.078      4.45
+   [0.35,0.50)            3     384    0.0807             4.289      4.76
+   [0.50,0.70)            3     384    0.0625             4.039      4.69
+   [0.70,1.00)           10    1280    0.0523             3.895      4.61
+   [1.00,1.50)            6     696    0.0647             3.849      4.71
+
+== q-factoren 3x groter (pool): 24 a-waarden, 3000 polynomen, s = 8, A_ideaal = 2.036e+25, q-grootte doel 4372; dev gemiddeld 3.242, max 3.904; q-factoren 67..8741
+   relaties vol 160, enkelvoudig 9215, kandidaten 13729; per polynoom: vol 0.0533, vol+enkel 3.125; 1.62 s = 0.539 ms/polynoom, 118 rel/s (vol+cykels); extrapolatie polynomen tot F+24: 22883
+   dev-bak        a-waarden  polyn.  vol/poly  (vol+enkel)/poly kand/poly
+   [1.50,9.00)           24    3000    0.0533             3.125      4.58
+
+variant                                   dev gem  vol/poly  (vol+enkel)/poly  x huidig  ms/poly  rel/s poly tot F+24
+huidig (laatste q dichtst bij A/prod)       0.009    0.1097             4.576     1.000    0.397    388         11068
+a doelbewust e^0,35 te groot                0.347    0.1090             4.544     0.993    0.403    354         12262
+a doelbewust e^0,7 te groot                 0.695    0.1027             4.480     0.979    0.405    343         12122
+a doelbewust e^0,7 te klein                 0.668    0.0680             3.981     0.870    0.402    214         17487
+q-factoren 3x kleiner (pool)                0.782    0.0620             4.000     0.874    0.525    154         17619
+q-factoren 3x groter (pool)                 3.242    0.0533             3.125     0.683    0.539    118         22883
+Theorie (bekend, Contini 1997 / Carrier-Wagstaff 2003): bij a = A e^d zijn de zeefwaarden gemiddeld een factor cosh(d)-achtig groter, dus een vaste dev kost ~ e^{|d|} in grootte en ~ u-afhankelijk in gladheid (Dickman: rho(u) daalt ~ u^-u, bij u ~ 9 kost 10 % grootte ~ 3-4 % opbrengst).
+Lezing: de huidige keuze (laatste q = dichtst bij A/prod van de andere q's) haalt al dev < 0,04, dus een Carrier-Wagstaff-achtige strakkere keuze kan niets meer winnen; de kosten van een scheve a zijn hieronder direct gemeten.
+
+tijd 8.0 s

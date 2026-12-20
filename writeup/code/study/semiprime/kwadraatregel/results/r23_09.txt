@@ -1,0 +1,48 @@
+# Ronde 23 idee 9: Chen-komeet R_c(2n) = #{2n = priem + oneven semipriem} tot 10^7 (FFT 2^24), naast Goldbach R_G en tweede-orde R_2. 664578 oneven priemen, 1555366 oneven semipriemen (p<q) <= 10000000.
+# klassenfracties priemen mod 3: 0.000 0.500 0.500, mod 5: 0.000 0.250 0.250 0.250 0.250; semipriemen mod 3: 0.154 0.423 0.423, mod 5: 0.096 0.226 0.226 0.226 0.226
+# twee FFT's 1.7 s
+
+=== Chen-komeet R_c (priem + semipriem, geordend: elk paar één keer): even 2n <= 10000000 zonder schrijfwijze: 8; grootste 30
+  lijst: 4 6 8 10 12 14 16 30 
+  band 2n            minR (bij 2n)    gem R    | mod 3: aandeel per klasse (verwacht) | mod 5: max/min (verwacht)
+      1000-2000           54 (1050)      92.5 | 1.038 0.993 0.970 (1.269 0.866 0.865 ) | 1.010 (1.168)
+     10000-20000         402 (10174)     671.0 | 1.156 0.926 0.918 (1.269 0.866 0.865 ) | 1.085 (1.168)
+    100000-200000       2850 (101162)    4950.5 | 1.216 0.894 0.891 (1.269 0.866 0.865 ) | 1.129 (1.168)
+   1000000-2000000     21424 (1004642)   37745.3 | 1.251 0.875 0.874 (1.269 0.866 0.865 ) | 1.155 (1.168)
+   5000000-10000000    88939 (5008282)  159114.6 | 1.267 0.867 0.866 (1.269 0.866 0.865 ) | 1.167 (1.168)
+
+=== Goldbach-komeet R_G (oneven priem + oneven priem, r <= r'): even 2n <= 10000000 zonder schrijfwijze: 1; grootste 4
+  lijst: 4 
+  band 2n            minR (bij 2n)    gem R    | mod 3: aandeel per klasse (verwacht) | mod 5: max/min (verwacht)
+      1000-2000           16 (1112)      36.6 | 1.485 0.789 0.725 (1.500 0.750 0.750 ) | 1.330 (1.334)
+     10000-20000          92 (10006)     202.4 | 1.498 0.763 0.739 (1.500 0.750 0.750 ) | 1.339 (1.334)
+    100000-200000        570 (100094)    1266.4 | 1.500 0.754 0.746 (1.500 0.750 0.750 ) | 1.336 (1.334)
+   1000000-2000000      3963 (1002002)    8630.6 | 1.500 0.751 0.749 (1.500 0.750 0.750 ) | 1.334 (1.334)
+   5000000-10000000    15785 (5007644)   34261.9 | 1.500 0.751 0.749 (1.500 0.750 0.750 ) | 1.334 (1.334)
+
+=== tweede-orde-komeet R_2 (semipriem + semipriem, m <= m'): even 2n <= 10000000 zonder schrijfwijze: 24; grootste 82
+  lijst: 4 6 8 10 12 14 16 18 20 22 24 26 28 32 34 38 40 44 46 52 58 62 64 82 
+  band 2n            minR (bij 2n)    gem R    | mod 3: aandeel per klasse (verwacht) | mod 5: max/min (verwacht)
+      1000-2000           31 (1068)      57.3 | 0.993 1.004 1.003 (1.145 0.928 0.927 ) | 1.015 (1.087)
+     10000-20000         345 (10132)     552.5 | 1.045 0.979 0.976 (1.145 0.928 0.927 ) | 1.021 (1.087)
+    100000-200000       3052 (100316)    4825.6 | 1.092 0.954 0.954 (1.145 0.928 0.927 ) | 1.050 (1.087)
+   1000000-2000000     25691 (1000196)   41217.8 | 1.125 0.938 0.937 (1.145 0.928 0.927 ) | 1.073 (1.087)
+   5000000-10000000   113477 (5006156)  184582.9 | 1.143 0.929 0.929 (1.145 0.928 0.927 ) | 1.085 (1.087)
+
+heuristiek R_c ~ 2n * rho_p(n) * rho_s(n) (dichtheden per geheel getal bij n; som over alle r + m = 2n, r priem, m semipriem; beide oneven: factor 2 voor pariteit):
+  2n = 1000000: R_c = 26387, 2 * 2n * rho_p * rho_s = 25337, verh. 1.041
+  2n = 5000000: R_c = 110872, 2 * 2n * rho_p * rho_s = 106870, verh. 1.037
+  2n = 9800000: R_c = 202815, 2 * 2n * rho_p * rho_s = 195730, verh. 1.036
+
+tijd 5.2 s
+
+Duiding. Chen-komeet R_c(2n) = #{2n = r + m, r oneven priem, m = p·q oneven semipriem (p < q)}: tot 10^7 zijn alleen 4, 6, 8, 10, 12, 14, 16 en 30 niet zo te schrijven
+(30 = 5 + 25 valt weg omdat 25 = 5² buiten de p<q-definitie valt; mét kwadraten is 16 de laatste uitzondering). Chen (1973) bewijst dit voor alle voldoende grote even getallen
+met P₂ = priem of product van twee priemen; de telling hier is de numerieke variant met uitsluitend semipriemen. De banden volgen de gemengde heuristiek exact:
+mod 3 1,267 : 0,867 : 0,866 tegen voorspeld 1,269 : 0,866 : 0,865 (priemen mijden klasse 0, semipriemen bijna niet: 0,154), mod 5 max/min 1,167 tegen 1,168 — precies tussen
+de Goldbach-komeet (1,500 : 0,750 : 0,750, singuliere reeks) en de tweede-orde-komeet (1,145 : 0,928 : 0,927, alleen klassenfracties). De grootte volgt 2·2n·ρ_p(n)·ρ_s(n) op 1,04
+(Goldbach heeft gemiddeld factor 1 met de singuliere reeks; het overschot van 4 % is de gemiddelde correlatiefactor tussen 'r priem' en '2n − r semipriem': ∏_ℓ over de klassen,
+hoofdterm ℓ = 3: 3·(0·0,154 + ½·0,423 + ½·0,423)/1 = 1,27 in klasse 0 enz., gemiddeld over klassen exact 1 — het resterende 4 % is tweede orde, niet onderzocht).
+min R_c groeit mee met het gemiddelde (0,56 × gem bij 5–10·10^6), zoals bij de andere twee kometen. Nieuw is alleen de telling en de bandvergelijking van de drie kometen naast elkaar.
+
+rekentijd 5.3 s

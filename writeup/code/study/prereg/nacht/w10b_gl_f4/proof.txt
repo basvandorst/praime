@@ -1,0 +1,85 @@
+W10b proof of the even-q composition parity laws (2026-12-17). Status labels at the end.
+
+Setting. q = 2^r, lambda(f) = (-1)^Omega(f) on F_q[t] (completely multiplicative, constants have lambda = 1).
+L in F_q[t] of degree d, F monic of degree k, s(F) = coefficient of t^(k-1) = sum of the roots of F.
+chi(x) = (-1)^Tr_{F_q/F_2}(x).
+
+Step 1 (norm). P monic irreducible of degree m, alpha a root, Q = q^m. If P(L) is squarefree, Omega(P(L)) equals the
+number of irreducible factors of L(x) - alpha over F_Q (the norm N_{F_Q/F_q} is a bijection between monic irreducible
+factors of L - alpha over F_Q and those of P(L) over F_q, because alpha generates F_Q).
+
+Step 2 (Berlekamp). For f squarefree of degree n over a finite field F_Q of characteristic 2, with roots x_i,
+beta(f) = sum_{i<j} x_i x_j / (x_i + x_j)^2 lies in F_Q, delta = sum_{i<j} x_i/(x_i + x_j) satisfies delta^2 + delta = beta
+and is fixed exactly by the even permutations of the roots; Frobenius is even iff Tr_{F_Q/F_2}(beta) = 0. Frobenius
+sign = (-1)^(n - #factors). Hence #factors = n + Tr_{F_Q/F_2}(beta(f)) mod 2.
+Combined: lambda(P(L)) = (-1)^d * (-1)^Tr_{F_Q/F_2}(B(alpha)), B(alpha) := beta(L - alpha).
+(Exponent d, not d*m: a factor (-1)^d per irreducible factor of F, i.e. lambda(F)^d after multiplying out.)
+
+Step 3 (B is a rational function with controlled poles). beta * disc is a symmetric polynomial in the roots, so
+B in F_q[alpha][1/disc(L - alpha)], and disc(L - alpha) = const * Res(L - alpha, L').
+ (a) L' = c nonzero constant: disc constant, B in F_q[alpha].
+ (b) L' = A^2 (always the case in char 2; A = sqrt(L')): disc = const * Res_x(A, L - alpha)^2 = const * R(alpha)^2,
+     R(t) = Res_x(A(x), L(x) - t). B has poles only at roots gamma of R, of order <= 2 mu(gamma).
+
+Step 4 (reduction mod Artin-Schreier). For y in F_q(alpha) regular at all points of degree m considered,
+Tr_{F_Q/F_2}(y(alpha)^2 + y(alpha)) = 0. Fold every even-order principal part c/(alpha - gamma)^(2e) into
+sqrt(c)/(alpha - gamma)^e and every even-degree monomial c alpha^(2e) into sqrt(c) alpha^e; repeat. Result:
+B == Btilde mod wp(F_q(alpha)) with Btilde = (const) + (odd-degree polynomial part) + (odd-order poles, order <= 2mu - 1).
+
+Step 5 (key lemma: the polynomial part of Btilde is affine). Let K = F_q((1/alpha)), M = K(x) with L(x) = alpha. M/K is
+totally ramified of degree d (v_M(x) = -1, v_M(alpha) = -d). The roots of L(X) - alpha are x_j = x + z_j, z_j the
+d - 1 roots of g(z) = (L(x+z) - L(x))/z = sum_{k=1..d} (D_k L)(x) z^(k-1) (D_k = Hasse derivatives).
+Coefficient of z^j has valuation a_j >= -(d - 1 - j) (degree bound for D_{j+1}L), a_{d-1} = v(l_d) = 0, and
+a_0 = v_M(L'(x)) = -2a with a = deg A (a = 0 in case (a)). Newton polygon: max_j v_M(z_j) <= max_{j>=1} (a_0 - a_j)/j
+<= d - 2 - 2a, and sum_j v_M(z_j) = a_0 - a_{d-1} = -2a.
+Herbrand function of M/K in Serre's normalisation (embeddings sigma_j: x -> x_j, pi = 1/x,
+i(sigma_j) = v_M(sigma_j pi - pi) = v_M(z_j) + 2): largest lower break l = max v(z_j) + 1 <= d - 1 - 2a, and the largest
+upper break of the Galois closure is
+   u_max = phi(l) = (1/d)(l + sum_{j}(i(sigma_j) - 1)) = (l + d - 1 - 2a)/d <= (2d - 2 - 4a)/d < 2.
+The sign character eps of Gal(L - alpha) cuts out K2 = F_q(alpha)(delta), an abelian extension, so by Hasse-Arf its break
+at infinity is an integer <= u_max, i.e. Swan_infinity(eps) <= 1. For an Artin-Schreier extension y^2 + y = Btilde whose
+polynomial part has odd degree D >= 1 the break at infinity is D. Hence D <= 1: polynomial part = b0 + b1 alpha.
+(If K2 is trivial or a constant-field extension, Btilde is a constant; still affine.)
+
+Step 6 (summation). Tr_{F_Q/F_2} = Tr_{F_q/F_2} o Tr_{F_Q/F_q}; summing Btilde over the conjugates of alpha:
+   Tr_{F_Q/F_q} Btilde(alpha) = m b0 + b1 s(P) + sum_gamma sum_{e odd <= 2mu-1} c_{gamma,e} S_e(P, gamma),
+   S_e(P, gamma) = sum_{P(alpha)=0} (alpha - gamma)^(-e),
+and (S_1, ..., S_{2mu-1}) at gamma are read off from P'/P mod (t - gamma)^(2mu - 1). By CRT over the roots of R,
+all of these are an F_q-linear function of P' P^(-1) mod R^2/rad(R). Multiplying over the irreducible factors of F
+(P'/P, s, m, Omega are additive) gives, for F coprime to R:
+
+THEOREM (even q, any L with L' != 0; L' = A^2). There are b0, b1 in F_q and an F_q-linear form ell on
+F_q[t]/(R^2/rad R) such that
+   lambda(F(L)) = lambda(F)^d * chi(k b0 + b1 s(F) + ell(F' F^(-1) mod R^2/rad R)).
+If R is squarefree, R^2/rad R = R.
+
+COROLLARY GL_q (L' = c != 0 constant, d >= 2, so d even, R = 1):
+   lambda(F(L)) = chi(k b0 + b1 s(F)) = lambda(L)^(k+1) * lambda(L + s(F))
+(put F = t and F = t + a to identify chi(b0) = lambda(L), chi(b0 + b1 a) = lambda(L + a)). In particular
+a -> lambda(L) lambda(L + a) is an additive character of F_q. For q = 2 this is W3b's GL:
+lambda(L)^(k + F_{k-1}) lambda(L+1)^(F_{k-1}).
+For d = 1 the law is lambda(F(L)) = lambda(F) (the lambda(F)^d factor); GL needs d >= 2.
+
+COROLLARY AL_q (additive). L = b + sum_{i=0..e} a_i t^(2^i) in F_q[t], a_0 a_e != 0 (F_2-linearized plus constant;
+includes F_q-linearized L = sum a_i t^(q^i)). The roots of L(x) = alpha form a coset y + V, V = ker(L - b) an F_2-space
+of dim e; x -> x^Q maps the coset to itself by an affine F_2-map (V is Frobenius-stable since L has F_q coefficients).
+AGL(e, 2) is generated by translations and transvections; a translation is 2^(e-1) transpositions, a transvection fixes
+a hyperplane and swaps 2^(e-2) pairs: all even for e >= 3 (agl_check.txt). So #factors of L - alpha == 2^e == 0 mod 2
+and lambda(P(L)) = +1 for every irreducible P, hence lambda(F(L)) = +1 for all F, once deg L = 2^e >= 8
+(F_q-linearized: degree >= 16 for q = 4, >= 64 for q = 8; F_2-linearized: >= 8 for every even q).
+For e = 2 (degree 4) AGL(2,2) = S4 has odd elements and -1 occurs (train2, T7: 68/200); then only GL_q applies.
+
+Answer to (iii) over F_2 (W3b's "no simple rule for odd d with nonconstant L'"): the rule is the THEOREM with q = 2:
+lambda(F(L)) = lambda(F)^d * (-1)^(k e0 + s(F) e1 + ell(F'/F mod R^2/rad R)); the odd-d obstruction was the factor
+lambda(F)^d (not a function of the coefficients of F alone), plus the dependence on F mod R^2/rad(R).
+
+STATUS.
+ GL_q, its character corollary: PROVED (modulo standard facts: Berlekamp's discriminant theorem, the Herbrand-function
+   description of the upper breaks of the Galois closure of a separable local extension, Hasse-Arf, the conductor of
+   Artin-Schreier extensions). Note this proof of the degree bound is different from W6a's (theirs not re-read).
+ AL_q: PROVED (elementary; only Step 1-2 parity and the AGL parity count).
+ THEOREM for nonconstant L' (q even): PROVED at the same level as GL_q. The pole-order statement (<= 2 mu) uses
+   disc = const R^2; the local argument at infinity is identical with a = deg A.
+ Computer checks: Moebius validation of the factor counter (validate.txt), AGL parity (agl_check.txt), and the
+   registered tests T1-T9 (all consistent with the theorem; the only failure, C4b, is the theorem's own prediction that
+   modulus R is insufficient when R has repeated roots).

@@ -1,0 +1,20 @@
+# Ronde 22 idee 3: gestructureerde Gauss voor de SIQS-matrix (code/siqs.py), 54 en 60 cijfers; 2 processen naast de nice-10 RSA-100-run
+# stappen: (1) singleton-kolommen -> rij weg; (2) kolommen met gewicht <= 12 elimineren met de lichtste rij als pivot, stop bij vulling > 1,5x; (3) dichte eliminatie (Python-ints) op de rest
+
+=== 54 cijfers: F = 1900, relaties 1927 (vol 1256, gecombineerd 671), zeef 1.0 s, solve() 0.45 s
+  dichte eliminatie: 1927 x 1901, gem. rijgewicht 22.6, 0.45 s, 68 afhankelijkheden, 40/40 exact, factor ok
+  gestructureerd: singletons 113 rijen weg -> 1814 x 1748; 550 lichte kolommen geelimineerd -> 1264 x 1198 (gem. gewicht 34.6), ingekort tot 1222 rijen; reductie 0.08 s
+  dichte eliminatie op de rest: 0.17 s, 26 afhankelijkheden, 26/26 exact, factor ok; totaal 0.24 s tegen 0.45 s: factor 1.83
+
+=== 60 cijfers: F = 3000, relaties 3025 (vol 1961, gecombineerd 1064), zeef 3.5 s, solve() 1.57 s
+  dichte eliminatie: 3025 x 3001, gem. rijgewicht 24.5, 1.53 s, 80 afhankelijkheden, 40/40 exact, factor ok
+  gestructureerd: singletons 200 rijen weg -> 2825 x 2747; 850 lichte kolommen geelimineerd -> 1975 x 1897 (gem. gewicht 37.6), ingekort tot 1921 rijen; reductie 0.19 s
+  dichte eliminatie op de rest: 0.55 s, 26 afhankelijkheden, 26/26 exact, factor ok; totaal 0.74 s tegen 1.53 s: factor 2.08
+
+Extrapolatie naar 100 cijfers (F = 30 000, huidige Gauss ~ 13 min volgens ronde 21.4; dichte kosten ~ rijen x kolommen x rijen / 64 ~ F^3, gemeten F^2,7):
+  54 cijfers: kolommen 1901 -> 1198 (x0.63), rijen 1927 -> 1222; dichte tijd zou met F^2,7 schalen naar x0.29 -> 100 cijfers ~ 3.7 min + reductie (~3 s lineair-ish); F x2: 24 min i.p.v. 84
+  60 cijfers: kolommen 3001 -> 1897 (x0.63), rijen 3025 -> 1921; dichte tijd zou met F^2,7 schalen naar x0.29 -> 100 cijfers ~ 3.8 min + reductie (~4 s lineair-ish); F x2: 24 min i.p.v. 84
+
+Kanttekening: de reductie zelf is Python met sets en loopt ~ F^1,3; de echte winst zit in blok-Lanczos/Wiedemann (O(F^2) ijle vermenigvuldigingen), niet hier geimplementeerd.
+
+tijd 9.7 s

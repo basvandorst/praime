@@ -1,0 +1,2 @@
+#!/bin/sh
+curl -s --max-time 20 "https://www.primepuzzles.net/puzzles/puzz_$1.htm" | /home/bas/.claude/jobs/5b6f08f5/tmp/v/bin/python -I -c "import sys,re,html;s=sys.stdin.buffer.read().decode('latin-1');s=re.sub(r'(?is)<(script|style).*?</\1>','',s);s=re.sub(r'(?i)<br\s*/?>|</p>|</tr>','\n',s);s=re.sub(r'<[^>]+>',' ',s);s=html.unescape(s);s=re.sub(r'[ \t\r]+',' ',s);s=re.sub(r'\n\s*\n+','\n',s);print(s.split('Records | Conjectures')[0])"
