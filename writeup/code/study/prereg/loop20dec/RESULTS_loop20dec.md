@@ -190,3 +190,21 @@ Exactly symmetric about t = 1/2 (mirror). Outside the window the deficit is 22 %
 Not a one- or two-lattice effect (rough7.py, 2^20): with only the primes ≤ 13 sieving and a_13 varied, e(a_13 = 0) is 1.11 times the mean over a_13 ≠ 0 (an excess, e ≈ 7·10⁻⁵); with primes ≤ 17 and (a_13, a_17) ∈ {(0,0), (0,r), (r,0), (r,r)}: 0.00020, 0.00019, 0.00017, 0.00017, the all-pinned case the largest. Together with the single-prime responses of 8: the deficit is collective; it appears only when many lattices share the anchor, and partial pinning gives an excess.
 
 Not done: a check with W = 210 (the run used the singular-series tail from 13 with W = 210, which leaves out p = 11 and is invalid; to redo with a tail from 11).
+
+### 8c. The mechanism is the mirror symmetry (rough9.py)
+
+Three two-class sieves in the origin window [1, x] (odd n; two classes removed per odd prime ≤ z, so equal density; main term with the exact truncated two-class singular series of each configuration; block weights; 10 realisations each):
+
+| x = 2^20 | z = 64 | z = 128 |
+|---|---|---|
+| (A) classes {a_p, −a_p}: pattern mirror-symmetric about 0, not multiplicatively closed, 0 survives | 0.1547 ± 0.0012 | 0.3083 ± 0.0028 |
+| (B) classes {a_p, b_p} random: no symmetry | 0.1693 ± 0.0025 | 0.3290 ± 0.0029 |
+| (C) classes {0, a_p}: the anchor class without symmetry | 0.1730 ± 0.0031 | 0.3269 ± 0.0018 |
+| A/B | 0.914 | 0.937 |
+| C/B | 1.02 | 0.99 |
+
+The symmetric sieve has the deficit (5σ at both z), the anchor class alone has none. So the origin deficit is produced by the mirror symmetry of the pattern about the window's edge, not by multiplicative closure and not by the removed class 0 as such. The primes are mirror-symmetric about 0 (the pattern of ±p), which is why the window [1, x] and no other window has it; the one-class pinned sieve is the extreme case (all classes 0 is the only symmetric one-class configuration), and its deficit is larger (15–24 %) than the two-class symmetric sieve's (6–9 %).
+
+Why a ray from a symmetry point has less four-point energy (sketch of the derivation). Write the pair count as the Möbius sum R(h) = Σ_{d₁,d₂ | P} μ(d₁)μ(d₂) N(d₁, d₂, h), N = #{n ∈ [1, X] : n in the removed class of d₁, n + h in that of d₂}, X = x − h; each N is X/m plus a counting error e_m(c) ∈ (−1, 1) for the solution class c mod m = [d₁, d₂]. E(h) is the Möbius sum of the errors. For a mirror-symmetric pattern the term (d₁, d₂) with class c has a partner, the mirrored term with class c′ = −c − h mod m (for the pinned sieve it is the term (d₂, d₁)), same sign and same m, and the two errors add to e_m(c) + e_m(c′) = e_{2X+h+1}(c) − e_{h+1}(c): the error of one count over the long interval [−X−h, X] minus the error over the short straddle interval [−h, 0]. Two hit-tests on intervals of length X become one hit-test on an interval of length 2X: for a modulus m ≳ X the variance drops from 2(X/m)(1 − X/m) to (2X/m)(1 − 2X/m), a reduction of 2(X/m)², second order in X/m, so the deficit comes from the moduli m = [d₁, d₂] comparable to the window; for m ≪ X the errors are O(1) and nothing is gained; for m ≫ X nothing either. A generic window has no partner terms. This explains: (i) the collectivity (the partner of a term exists only if every prime in d₁d₂ is pinned symmetrically, so unpinning one prime removes the pairing from most terms with large m; sections 8, 8b), (ii) the absence of the effect for one or two lattices (m ≪ X), (iii) the symmetric two-class result (the pairing is between the sign choices ±a_p), (iv) the doubled energy of the centred window (both partners inside the window add coherently instead of pairing), (v) the slow decay with the shift k (the pairing survives for moduli m ≳ kx, and the straddle interval grows). To be turned into numbers: the Möbius sum over pairs with m ~ X with the signs μ(d₁)μ(d₂), and its dependence on u = ln x/ln z (strongest at u ≈ 3, 1–3 % at u = 2, which is the primes).
+
+Status: computed, not blind (10 realisations per cell, two z). The derivation is a sketch.
