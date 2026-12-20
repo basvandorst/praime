@@ -359,3 +359,13 @@ z = 13, X = 4096, Q = 30030 (Q/X = 7.3): direct energy at y = 0 is 2899, the mea
 | y = 0 energy / E₀ | 0.20 | 0.40 | 0.61 | 0.70 | 0.84 | 0.84 | 0.94 | 0.91 |
 
 The identity is confirmed numerically (all three columns tend to 1). The claim of 8g that the deficit sits in clusters of width 1/X is wrong: the off-diagonal sum converges no faster than the diagonal, and both need ‖φ‖ up to ~50/X for 90 %. The deficit has the same frequency content as the energy itself; it is a coherence between pair frequencies across the whole spectrum of the window (the tail of G_{X−h} is 1/φ), not a low-frequency effect. 8g's qualitative points (i)–(v) stand only as far as they do not use the cluster restriction. The decay of the deficit with the shift y (profile, 8b) must then come from the phases e((m1 − m2)y/Q) averaging out over the broad set of (m1, m2) pairs with weight M, which is a statement about the shape of M, not about small φ.
+
+### 8m. Half of the deficit is the interference of mirror frequencies (rough25.py, continued)
+
+Within |m| ≤ 640 at z = 13, X = 4096 (which captures 96 % of Δ_direct), the 1,280 mirror pairs (m, −m) out of 1.6 million off-diagonal pairs carry 52 % of the deficit; the pairs with |m1 + m2| ≤ 2 carry 63 %, and the share then stays at 0.60–0.66 up to |m1 + m2| ≤ 32. Bands |m1 − m2| ≤ b grow slowly and irregularly (0.04, −0.14, −0.12, 0.19, 0.36, 0.64, 0.28, 0.62, 0.81, 0.92 for b = 1 … 512). At z = 17, X = 8192, the computed range |m| ≤ 640 (‖φ‖X ≤ 10) captures 49 % of Δ_direct, of which the mirror pairs are 31 points, i.e. 63 % of what is captured.
+
+For an even real pattern ŝ(−k) = ŝ(k), so T_{−m} = conj T_m and V_{−m}(h) = conj V_m(h) (checked numerically). The mirror contribution is therefore the one-dimensional sum
+
+Δ_mirror(y) = 2 Re Σ_{m > 0} e(2m(y+1)/Q) Σ_h V_m(h)²,
+
+which averages to zero over y, and is negative at y = 0 because the phases of V_m(h) = G_{X−h}(m/Q) T_m(h) (the geometric sum carries e(πm(X−h−1)/Q)) make Σ_h V_m(h)² point away from the positive axis. This is the quantitative form of the symmetry statement of 8c–8d: at the symmetry point the component at pair frequency φ and the one at −φ are complex conjugates and interfere; anywhere else the relative phase e(2φy) turns and the interference averages out. The other half of the deficit sits in pairs (m1, m2) with m1 + m2 ≠ 0 and is not yet characterised.
