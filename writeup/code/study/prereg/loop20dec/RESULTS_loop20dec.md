@@ -246,7 +246,7 @@ The prime 2 plays no role: at x = 2^20, z = 128, the all-parity P-rough numbers 
 
 Exhaustive small toys (period P2 = 2∏p, every window start y mod P2, exact periodic main term C(h)(x − h), per-window density normalisation, no block weights): z = 13, x = 4096 (30,030 windows): e(0)/mean = 0.828, quantile 0.15; z = 17, x = 8192 (510,510 windows): 0.815, quantile 0.073; all-parity z = 13: 1.44 (quantile 0.96), z = 17: 0.781 (quantile 0.05). Window-to-window scatter sd/mean = 0.15–0.20, so in these toys the origin window is only about one sd below the mean and the sign is not stable (the z = 13 all-parity case is an excess). The extreme windows are the symmetric ones: centred at 0 or at P (the two even symmetry points) 1.7–2.2× the mean, centred at P/2 (odd rough on one side mirrored into even rough on the other) 0.55×, the minimum over all windows. The window starting at P (even rough numbers from their symmetry point) gives 0.93–0.97 at z = 13, 0.78 at z = 17. Alignment of the window start with the lattices (p | y, or the number of primes dividing y) changes e by less than 1 %. Lesson: the small periodic toys show the symmetric-window structure but have too much scatter for the 1–20 % origin deficit; the x ≥ 2^18 toys with 12–64 translates (7–13 sd1) are the instrument.
 
-### 8g. What the deficit is, exactly (derivation plan; nothing here is computed yet)
+### 8g. What the deficit is, exactly (derivation plan; the cluster restriction below is refuted in 8l, the identity stands)
 
 Take f(n) = 1_{(n, P) = 1} with P = ∏_{p ≤ z} p (weights left out), the window [y+1, y+X], and the exact periodic pair density C(h). Ramanujan's expansion f(n) = Σ_{d | P} (μ(d)/d) Σ_{(a, d) = 1} e(an/d) = Σ_θ c_θ e(θn) over the Farey fractions θ = a/d, d | P, with c_θ = μ(d)/d. Then
 
@@ -344,3 +344,18 @@ Two-class symmetric sieve (8c) in these units: Δ_D = 1.46 % of D (z = 64) and 2
 3. **Mechanism.** Not derived. The pairing of mirrored counts, written down first, predicts 51–56 % and is wrong. The exact expression is a quadruple sum over Farey fractions a/d, d | P, with Möbius weights, restricted at y = 0 to clusters of width 1/x around ±α (8g); its evaluation is the next task.
 4. **The primes' case u = 2.** Not settled by this pipeline: the value ranges from 0 to 1.7 % of D with the normalisation (the primes' own count fluctuations enter the weights), and the zone 2.0 < u < 2.3 that would connect it to the solid regime by continuity has the kink of the density at z² inside the window, which no normalisation handles at x ≥ 2^20 (at 2^18 the projection method shows the deficit continuing to u = 2.25). The claim of 8d–8e that the toy at u = 2 reproduces the primes' deficit was a block-weight artefact and is withdrawn; X34's 1.0–1.4 % of D stands as measured there, neither reproduced nor refuted here.
 5. **Negative results of the day (sections 1–7).** The raw residual energy cannot see the deficit (resolution 3 % of D); count rigidity, nested smoothness and the p | h class ratios show no fingerprint beyond density; the blind test at 2^22 failed on its first prediction; no random sieve of finite depth is the HL reference (Mertens' factor); the "redundant primes above √x" mechanism has the wrong sign.
+
+### 8l. The Fourier decomposition of 8g, computed on the periodic toy (rough25.py)
+
+For the periodic pattern (period Q = 2∏p), constant weights and the exact periodic main term, E_y(h) = Σ_{m ≠ 0} e(m(y+1)/Q) G_{X−h}(m/Q) T_m(h) with T_m(h) = Σ_k ŝ(k) ŝ(m−k) e((m−k)h/Q), and Σ_h E_y(h)² = Σ_{m1, m2} e((m1 − m2)(y+1)/Q) M(m1, m2), M = V V^H, V_m(h) = G_{X−h}(m/Q) T_m(h). The mean over y is the diagonal Σ_m M(m, m); the origin deficit is the off-diagonal sum at y = 0. Here m/Q is the pair frequency φ of 8g, so |m| ≤ mmax means ‖φ‖ ≤ (mmax/Q), and ‖φ‖ ≤ 1/X is |m| ≤ Q/X.
+
+z = 13, X = 4096, Q = 30030 (Q/X = 7.3): direct energy at y = 0 is 2899, the mean over 6006 windows 3809 (sd 944), Δ_direct = −909 (−23.9 % in this raw statistic). Truncated sums, as fractions of the exact values:
+
+| mmax | 5 | 10 | 20 | 40 | 80 | 160 | 320 | 640 |
+|---|---|---|---|---|---|---|---|---|
+| ‖φ‖X ≤ | 0.7 | 1.4 | 2.7 | 5.5 | 11 | 22 | 44 | 87 |
+| diagonal / mean energy | 0.25 | 0.35 | 0.52 | 0.64 | 0.74 | 0.83 | 0.89 | 0.93 |
+| off-diagonal / Δ_direct | 0.38 | 0.18 | 0.24 | 0.44 | 0.44 | 0.83 | 0.72 | 0.96 |
+| y = 0 energy / E₀ | 0.20 | 0.40 | 0.61 | 0.70 | 0.84 | 0.84 | 0.94 | 0.91 |
+
+The identity is confirmed numerically (all three columns tend to 1). The claim of 8g that the deficit sits in clusters of width 1/X is wrong: the off-diagonal sum converges no faster than the diagonal, and both need ‖φ‖ up to ~50/X for 90 %. The deficit has the same frequency content as the energy itself; it is a coherence between pair frequencies across the whole spectrum of the window (the tail of G_{X−h} is 1/φ), not a low-frequency effect. 8g's qualitative points (i)–(v) stand only as far as they do not use the cluster restriction. The decay of the deficit with the shift y (profile, 8b) must then come from the phases e((m1 − m2)y/Q) averaging out over the broad set of (m1, m2) pairs with weight M, which is a statement about the shape of M, not about small φ.
