@@ -219,9 +219,9 @@ Cosets (rough11.py, W = 4620, lags h ≡ 0 mod 4). The pattern restricted to n �
 
 Units. e = ΣE²/ΣD is the sieve's fluctuation energy in units of the Poisson scale D, and it is small (0.02–0.25): a sieve is rigid. The primes' ε is 1.0–1.4 % of D. In the same units (rough12.py, 16 translates, Δ_D = 100(e_far − e_pinned)):
 
-| u | x = 2^19 | 2^20 | 2^21 | 2^22 |
-|---|---|---|---|---|
-| 2.0 (z = √x) | 0.56 ± 0.16 | 0.53 ± 0.11 | 0.55 ± 0.10 | 0.63 ± 0.12 |
-| 2.5 (z = x^0.4) | 0.34 ± 0.10 | 1.18 ± 0.06 | 1.69 ± 0.08 | 1.62 ± 0.05 |
+| u | x = 2^18 | 2^19 | 2^20 | 2^21 | 2^22 | 2^23 |
+|---|---|---|---|---|---|---|
+| 2.0 (z = √x) | 0.82 ± 0.13 | 0.56 ± 0.16 | 0.53 ± 0.11 | 0.55 ± 0.10 | 0.63 ± 0.12 | 0.40 ± 0.09 |
+| 2.5 (z = x^0.4) | | 0.34 ± 0.10 | 1.18 ± 0.06 | 1.69 ± 0.08 | 1.62 ± 0.05 | |
 
-(% of D; relative to e_far: −2.2 to −2.5 % at u = 2, −3 to −14 % at u = 2.5.) At u = 2, where the pinned pattern in [1, x] is {1} ∪ {primes in (√x, x]}, the deficit is 0.57 ± 0.06 % of D and flat in x over three octaves, 1.2–1.3 sd1 of one generic window. At u = 2.5 it grows with x to 1.6–1.7 % of D (5–8 sd1). The primes' 1.0–1.4 % of D is measured against the full singular series with Λ weights and a different decomposition (X34), the toy's 0.57 % against depth-√x translates with block weights, and X35 cycle 3 puts the two references 0.4–0.6 % of D apart, so the two numbers are of the same order but not yet comparable to better than a factor 2–3. A common pipeline for the primes and the toy is the next step.
+(% of D; relative to e_far: −2.2 to −2.5 % at u = 2, −3 to −14 % at u = 2.5.) At u = 2, where the pinned pattern in [1, x] is {1} ∪ {primes in (√x, x]}, the deficit is 0.4–0.8 % of D over five octaves (mean 0.58, no clear trend; 2^18 highest, 2^23 lowest), 1–1.6 sd1 of one generic window. At u = 2.5 it grows with x to 1.6–1.7 % of D (5–8 sd1). The primes' 1.0–1.4 % of D is measured against the full singular series with Λ weights and a different decomposition (X34), the toy's 0.57 % against depth-√x translates with block weights, and X35 cycle 3 puts the two references 0.4–0.6 % of D apart, so the two numbers are of the same order but not yet comparable to better than a factor 2–3. A common pipeline for the primes and the toy is the next step.
