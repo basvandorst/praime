@@ -225,3 +225,17 @@ Units. e = ΣE²/ΣD is the sieve's fluctuation energy in units of the Poisson s
 | 2.5 (z = x^0.4) | | 0.34 ± 0.10 | 1.18 ± 0.06 | 1.69 ± 0.08 | 1.62 ± 0.05 | |
 
 (% of D; relative to e_far: −2.2 to −2.5 % at u = 2, −3 to −14 % at u = 2.5.) At u = 2, where the pinned pattern in [1, x] is {1} ∪ {primes in (√x, x]}, the deficit is 0.4–0.8 % of D over five octaves (mean 0.58, no clear trend; 2^18 highest, 2^23 lowest), 1–1.6 sd1 of one generic window. At u = 2.5 it grows with x to 1.6–1.7 % of D (5–8 sd1). The primes' 1.0–1.4 % of D is measured against the full singular series with Λ weights and a different decomposition (X34), the toy's 0.57 % against depth-√x translates with block weights, and X35 cycle 3 puts the two references 0.4–0.6 % of D apart, so the two numbers are of the same order but not yet comparable to better than a factor 2–3. A common pipeline for the primes and the toy is the next step.
+
+### 8e. Primes and toy in one pipeline (rough13.py, x = 2^20, z = √x = 1024, block weights, W = 2310, 12 translates)
+
+| set, window, main term | e |
+|---|---|
+| (a) odd primes in [1, x], S_z | 0.23332 |
+| (b) odd primes in [1, x], full S | 0.23270 |
+| (c) pinned z-rough numbers in [1, x], S_z (the toy) | 0.23154 |
+| (d) z-rough numbers in far windows, S_z | 0.23803 ± 0.00163 |
+| (e) primes in far windows, full S | 0.54945 ± 0.00453 |
+
+In % of D: primes − toy at the origin +0.18 (the sets differ by the primes ≤ √x and by the number 1); the reference shift full S − S_z is −0.06 for the primes in this statistic (X35 cycle 3 found +0.4–0.6 in the bilinear statistic: the W-conditioning absorbs most of it here); toy deficit (d) − (c) = 0.65; primes against the toy's far reference (d) − (a) = 0.47. Far prime windows (e) are 2.4× the origin value and are no reference (the off-diagonal part scales with the weights; section 1).
+
+So, in one pipeline, the primes in [1, x] have 0.47 % of D less energy than generic √x-rough sets, and the √x-rough numbers pinned at 0 have 0.65 % less: the primes' origin deficit is the u = 2 case of the pinned-sieve deficit, to the resolution of this statistic (0.16 % of D). Primality plays no role: the deficit is a property of the sieve pattern {n : (n, P_z) = 1} in a window that starts at its symmetry point, a finite deterministic quantity for every (x, z). The remaining question is its value and its mechanism as a function of (x, u), with the data of 8–8d: 0.4–0.8 % of D at u = 2 over 2^18–2^23, 1.2–1.7 % at u = 2.5 for x ≥ 2^20, 9–24 % of the sieve's own energy at u ≈ 3.
