@@ -306,3 +306,25 @@ Conditioning modulus (x = 2^20, z = 128, block weights, 12 translates; the singu
 x = 2^22, Buchstab-weighted pinned window against constant-weight translates (12): u = 2.93 (z = 181): +1.56 ± 0.04 % of D; u = 2.50 (z = 445): +1.14 ± 0.06; u = 2.20 (z = 1024): −0.81 ± 0.11; u = 2.10 (z = 1448): −1.98 ± 0.17; u = 2.00 (z = 2048): +0.29 ± 0.16. Same picture as at 2^20: a deficit of 1.1–1.6 % of D for u = 2.5–2.9, an excess in the kink zone 2.04–2.2 (not trusted), and at u = 2 a value between 0 and 0.3 % of D with Λ-type weights.
 
 Projection method (8i) at x = 2^22, 12 translates: u = 2.93: pinned 1.55 (constant weights) / 1.57 (Buchstab); u = 2.50: 1.07 / 1.62; u = 2.00: pinned 1.17 / 0.62, primes 1.11 (constant) / 0.63 (Λ) % of D. So at u = 2 the projected statistic gives 0.6–1.2 % of D at 2^22 and 0.8–1.6 at 2^20, the unprojected Λ-weighted one 0.0–0.3, block weights 0.4–0.8. Summary for the primes' case in this pipeline: 0 to 1.6 % of D, normalisation-dependent; for u ≥ 2.3: 1.1–1.6 % of D at u = 2.5–2.9 at both x, agreed by all normalisations.
+
+### 8k. The deficit curve at three x, and the lag range (rough17.py at 2^18 and 2^22: r17_x18.txt, r17_x22.txt; rough24.py)
+
+Block weights, 10–12 translates, Δ_D in % of D (relative deficit in brackets):
+
+| x = 2^18 | z | 29 | 37 | 47 | 59 | 73 | 89 | 109 | 127 | 149 | 179 | 211 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | u | 3.71 | 3.46 | 3.24 | 3.06 | 2.91 | 2.78 | 2.66 | 2.58 | 2.49 | 2.41 | 2.33 |
+| | Δ_D | 0.08 | 0.22 | 0.48 | 0.69 | 1.13 | 1.17 | 0.69 | 0.03 | −0.56 | −1.43 | −1.65 |
+| | rel | −13 | −18 | −20 | −21 | −22 | −18 | −8 | 0 | +5 | +12 | +12 |
+
+| x = 2^22 | z | 89 | 109 | 127 | 157 | 199 | 257 | 331 | 421 | 541 | 701 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| | u | 3.40 | 3.25 | 3.15 | 3.02 | 2.88 | 2.75 | 2.63 | 2.52 | 2.42 | 2.33 |
+| | Δ_D | 0.57 | 0.77 | 0.89 | 1.25 | 1.75 | 2.00 | 2.03 | 1.77 | 1.22 | 0.27 |
+| | rel | −24 | −23 | −24 | −25 | −25 | −23 | −19 | −14 | −9 | −2 |
+
+With 8h (x = 2^20): the maximum is 1.17 % of D at u ≈ 2.8–2.9 (2^18), 1.5 at u ≈ 2.6–2.9 (2^20), 2.0 at u ≈ 2.6–2.75 (2^22): it grows with x, by a factor 1.3 per two octaves (∝ x^0.19 or ∝ ln² x; three points cannot tell). The relative deficit at the maximum is 22–25 % at all three x. The zero crossing moves down in u with x: 2.58, 2.31, ≤ 2.33, and the excess beyond it is the kink zone (z²/x = 6 % at 2^18, z = 127; the block weights fail earlier in u at smaller x). Between u = 2.3 and the maximum the curve is the solid part; above the maximum the deficit falls with u roughly as e_far does (the relative deficit stays 20–25 %), i.e. there the deficit is a fixed fraction of the sieve's own energy, and it is the sieve's energy that vanishes as u grows.
+
+Lag range (x = 2^20, z = 128, block weights): H = x/2: Δ_D = 1.04 ± 0.04 (−17.5 %); x/4: 1.12 ± 0.03 (−20.3 %); x/8: 1.08 ± 0.03 (−20.4 %); x/16: 0.91 ± 0.03 (−17.4 %). In units of D the deficit is independent of the lag range to 10–20 %: it is spread over h in proportion to D, as 8b's bins showed.
+
+Two-class symmetric sieve (8c) in these units: Δ_D = 1.46 % of D (z = 64) and 2.07 (z = 128) at x = 2^20, larger than the one-class pinned sieve at the same z (0.31, 1.07).
