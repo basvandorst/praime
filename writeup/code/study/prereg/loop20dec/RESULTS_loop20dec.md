@@ -284,3 +284,17 @@ To compute Δ one restricts the quadruple sum to the clusters: enumerate the Far
 | Buchstab, far constant | | | −1.10 | | −1.39 | | −1.95 | | −0.03 |
 
 For u < 2.3 the sign depends on the weighting: both give an excess of 0.5–2.3 % of D for 2.04 ≤ u ≤ 2.2, where the kink of the density at n = z² lies inside the window and neither normalisation follows the true local density; at u = 2 (z = √x, the kink at the window's end, the pattern = {1} ∪ primes in (√x, x]) the block weights give a deficit of 0.74 % of D and the Λ-type weights 0.00 ± 0.13 against constant-weight translates. The block weights divide by the primes' own block counts, which removes part of their long-wavelength fluctuation but not that of the smooth far windows, so the block-weight value at u = 2 is biased low. **Correction to 8d–8e.** The u = 2 rows of 8d (0.4–0.8 % of D) and the 0.47 % of D of 8e are block-weight results and are not confirmed with Λ-type weights: in this statistic the primes in [1, x] (Λ weights) have the same energy as generic √x-rough sets at x = 2^20 (−0.03 ± 0.13 % of D). Whether the pinned-sieve deficit extends to u = 2 is open; the toy establishes it for 2.3 ≤ u ≤ 3.4 only. The primes' ε of 1.0–1.4 % of D (X34, against the full singular series with the linear part fitted) is a different statistic and is not reproduced or refuted by this pipeline.
+
+### 8i. A third normalisation: projecting out the smooth modes (rough22.py)
+
+Instead of weights, constant (or Λ-type) weights everywhere and, per window, the least-squares removal of the modes main(h)·t^k/(1 − t), t = h/x, k = 0..5, from E(h) before squaring (a density profile d₀(1 + g(n)) changes the pair main term by S(h) times a smooth function of h). The same operation on the pinned window and on the 12 far translates, x = 2^20 (Δ in % of D, far − pinned):
+
+| z | 64 | 128 | 257 | 409 | 541 | 709 | 887 | 1021 |
+|---|---|---|---|---|---|---|---|---|
+| u | 3.33 | 2.86 | 2.50 | 2.31 | 2.20 | 2.11 | 2.04 | 2.00 |
+| pinned, constant weights, projected | 0.30 | 1.14 | 0.95 | 0.05 | −0.80 | −0.18 | −0.04 | 1.61 |
+| pinned, Buchstab weights, projected | 0.30 | 1.14 | 1.26 | 0.14 | −0.63 | −0.42 | −0.71 | 0.81 |
+| primes, constant weights, projected | | | | | | | | 1.49 |
+| primes, Λ weights, projected | | | | | | | | 0.79 |
+
+(se of the far mean 0.02–0.18.) For u ≥ 2.3 the projection reproduces the weight methods (0.30, 1.14, 1.0–1.3, 0.1). For 2.04 ≤ u ≤ 2.2 it leaves a small excess (−0.04 to −0.8) where the raw constant-weight energy is 10–20× the far value, so the result there is the residue of a large removal. At u = 2 the primes in [1, x] come out 0.8 (Λ weights) to 1.5 (constant weights) % of D below the √x-rough translates, and the pinned toy 0.8–1.6 %; without projection the Λ-weighted primes gave 0.0 ± 0.13 (8h) and the block weights 0.5–0.7 (8d–8e). The spread between normalisations at u = 2 is about 1 % of D, the size of the effect, so this pipeline gives the primes' origin deficit only as "between 0 and 1.5 % of D", consistent with X34's 1.0–1.4 % but not a measurement of it. For 2.3 ≤ u ≤ 3.4 all three normalisations agree to 0.1–0.3 % of D and the toy's deficit curve of 8h stands.
