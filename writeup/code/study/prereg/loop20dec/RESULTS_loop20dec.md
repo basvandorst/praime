@@ -172,3 +172,21 @@ Not additive over primes (rough4.py, x = 2^20, z = 128, 12-class samples for p >
 Reading. 1_{gcd(n, P) = 1} = Σ_{d | P} μ(d) 1_{d | n}: a Möbius sum of lattices that all pass through 0. In a window starting at the anchor every lattice's counting error has the same sign structure (the anchor itself lies just outside), and the errors of different (d₁, d₂) add coherently in E(h) = Σ μ(d₁)μ(d₂)·[error of counting n ≡ 0 (d₁), n ≡ −h (d₂)]; a random-class sieve has the same lattices with independent offsets, incoherent errors, and the mean energy. Σ_h E² for the anchored configuration is a specific value of an explicit function on the torus ∏ Z/p (the class vector), and the deficit is the sum of its non-trivial Fourier modes, which all take the value 1 at the all-zero vector. That sum is computable prime by prime and in closed form; the single-prime table says the low modes alone do not give it (the sum of single-prime responses overshoots eleven-fold), so the mixed modes (several primes) carry it with the opposite sign. This is the derivation for the next loop: an exact finite computation on a deterministic set, no primes involved, whose u = 2 case is the primes' origin deficit.
 
 Status: computed, not blind; three x, two normalisations, two references, all from the scripts in this folder (rough1.py constant/Buchstab weights, rough2.py block weights and references, rough3.py profile and symmetric window, rough4.py single-prime responses).
+
+### 8b. More on the toy (rough5.py–rough7.py)
+
+More of the (x, z) grid (block weights; 10 translates, 10 random): 2^18, z = 64: pinned 0.0289 against 0.0372 ± 0.0003 and 0.0370 (−22 %); 2^22, z = 64: 0.0086 against 0.0107 and 0.0108 (−20 %). Cases with e below about 0.02 (z = 32 anywhere; e = 0.001–0.02) scatter between −18 % and +3 % and are not trusted: the residual there comes from five primes only. Cases where the first block of 2^15 contains the whole region n < z² (2^16 with z ≥ 128; 2^18 with z = 128, which gave −1.4 %) are not trusted either: the gradient is not removed. The trusted set: −9 % (2^16, 64), −22 % (2^18, 64), −15, −18, −9, −3 % (2^20; 64, 128, 256, 1024), −20, −24, −23, −9, −1.3 % (2^22; 64, 128, 256, 512, 2048).
+
+Where in h (rough6.py, 2^20, z = 128, 16 bins, pinned/random): 0.90 in the first bin (h ≤ x/32), 0.75–0.78 for x/32 < h ≤ x/4, rising to 0.81–0.88 for h > x/4. Spread over all h, strongest at intermediate h.
+
+Shape against the anchor position (rough5.py, 2^20, z = 128; all classes equal to the anchor y0 = t·x mod p, window [1, x], e/far):
+
+| t | −1 | −1/2 | −1/4 | −1/8 | −1/32 | 0 | 1/32 | 1/8 | 1/4 | 3/8 | 1/2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| e/far | 0.872 | 0.818 | 0.783 | 0.777 | 0.778 | 0.820 | 0.799 | 0.851 | 1.070 | 1.356 | 1.888 |
+
+Exactly symmetric about t = 1/2 (mirror). Outside the window the deficit is 22 % for anchors between x/32 and x/4 away, 18 % at x/2, 13 % at x, and the value at t = 0 (0.820) is a little above its neighbours, probably the first block's residual gradient. Inside the window e/far ≈ 0.78 + 4.4 t² up to the centre: the energy grows with the square of the length of the mirror-symmetric part.
+
+Not a one- or two-lattice effect (rough7.py, 2^20): with only the primes ≤ 13 sieving and a_13 varied, e(a_13 = 0) is 1.11 times the mean over a_13 ≠ 0 (an excess, e ≈ 7·10⁻⁵); with primes ≤ 17 and (a_13, a_17) ∈ {(0,0), (0,r), (r,0), (r,r)}: 0.00020, 0.00019, 0.00017, 0.00017, the all-pinned case the largest. Together with the single-prime responses of 8: the deficit is collective; it appears only when many lattices share the anchor, and partial pinning gives an excess.
+
+Not done: a check with W = 210 (the run used the singular-series tail from 13 with W = 210, which leaves out p = 11 and is invalid; to redo with a tail from 11).
