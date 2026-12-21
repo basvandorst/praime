@@ -13,7 +13,7 @@
 | $\pi(x) \bmod \ell$ by a Wolstenholme identity; $\pi(x) \bmod 3$ in $O(x^{5/9}\log x)$ "breaking Tao's $O(x^{2/3})$" (Thm 2) | proven, live to $10^9$ | identity not checked; the complexity claim is **not a barrier break**: $x^{5/9} > x^{1/2+o(1)}$ of Lagarias–Odlyzko for the full $\pi(x)$ |
 | 2-adic tower, $\pi(x) \bmod 4$ "lock" at $x^{7/15}$, Dimension–Trace obstruction (Thm 3) | proven, live to $10^8$ | identity not checked; (b) is a reduction, not an algorithm; (c) is a heuristic without proof |
 | $x^{0.4027}$ crossing $=$ Buchstab root $\theta^{\ast} = 0.40268565$ (§3.1) | resolved | **checked**: $\theta^{\ast} = 0.4026856525$; classical, and already in `EXPERIMENTS.md` (X36 post-hoc paragraph) with the caveat that the data grid is too coarse; the document adds no data |
-| Local Residue Conservation in $\mathbb{F}_q[t]$ explains the 2.7 % $\mathbb{F}_3[t]$ deficit ($-2.73$ % on $k_{lin}=0$) (Thm 4) | proven, live $q=3,4,5$ | mechanism sound (degree-1 moduli have trivial $L$-functions); the number is **computed (unverified)** and is the one concrete, testable addition to X33 |
+| Local Residue Conservation in $\mathbb{F}_q[t]$ explains the 2.7 % $\mathbb{F}_3[t]$ deficit ($-2.73$ % on $k_{lin}=0$) (Thm 4) | proven, live $q=3,4,5$ | mechanism sound (degree-1 moduli have trivial $L$-functions); the number is **computed (unverified)** and was the one concrete, testable addition to X33; **tested 21 Dec** (section 7): the residue-class law is exact, the pair-sum split holds to 3 digits at odd $n$ (not exactly), and the "collapse on $k_{lin}=0$" is the known fact that coprime shifts carry no pair excess, so it does not explain the 2.7 % residual |
 | X36 reproduced from $6E_1(\alpha)$ and "switched off" by a Mellin carrier; "100 % spectral" (§3.2) | resolved | **unverifiable** from the text (no code, no data); a post-hoc spectral narrative |
 | Buchstab ghost-comb amplification $A(\theta,\theta_1)$, 1571/1571 twins, $73.3\sigma$ cubic operator, "Selberg's parity barrier dissolves" (Thm 5) | proven, $73.3\sigma$ | formula $A(\theta,\theta_1)$ **derived and checked** (1.616 measured vs 1.569 predicted); the interpretation is **overstated**: the statistic is a factor test costing more than trial division, as the document concedes for factoring |
 | 55-digit truncated Weil form: 49+ zeros from $\{2,3,5,7,11\}$, horizon law $X_{\max} \approx 7c$, attack on "H3" (§5) | live, open | numerics **computed (unverified)**; the method is Connes–van Suijlekom's; the H3 argument proves nothing yet (the document agrees) |
@@ -78,9 +78,38 @@ independent of $X$. Measured by the document at $X = 500000$, $\theta = 0.45$: $
 
 Seven refuted hypotheses, kept for the record: (i) an apparent 40 % screening of zeros in the 4-point Mellin scan (phase lag; midpoint coupling gives $\beta = 2.00 \pm 0.05$); (ii) nonlinear 2-zero harmonics (sign flips between $L_0 = 32$k and 64k); (iii) pure stretch $(n+h)/n$ as the cause of the X36 cliff (cross-window value 0.391); (iv) $L(1, \chi_{-n})$ magnitude separating primes from semiprimes (0.66934 vs 0.66899; parity sits in $R_2(n) \in \{0,1,2\}$, 0/5541 errors); (v) a Fermat wave $\cos(2\pi(2^{n-1} \bmod n)/n)$ against twins ($-0.020 \pm 0.015$); (vi) splitting into $\varphi(q)$ Dirichlet $L$-functions to beat the zero count (spectral conservation); (vii) 3D Voronoi or Perron on $\zeta^2 \zeta(2s)$ ($Z^{3/5}$, $Z^{1/2}$: slower than Lemma 1.3). Items (vi) and (vii) are analytical remarks rather than tests.
 
+## 7. Theorem 4 tested (21 December 2026)
+
+Script: [`monograph_thm4_check.py`](monograph_thm4_check.py), independent code (polynomials over $\mathbb{F}_q$ by trial division, singular series with the tail of degree $\ge n$ in closed form to degree 80), at $(q,n) = (3,5), (3,6), (3,7), (3,9), (5,4), (5,5)$. Three layers.
+
+**Layer 1, residue classes (exact, as claimed).** For every linear $P = t - a$ the $\Lambda$-weighted count of degree-$n$ prime powers in the classes mod $P$ is $[1, (q^n-1)/(q-1), \dots]$ at all six points, to the integer. The unweighted irreducible counts are uniform at odd $n$ ($[0,156,156]$ at $(3,7)$) and not at even $n$ ($[0,56,60]$ at $(3,6)$; $[0,36,39,39,36]$ at $(5,4)$: the prime squares fall into the square classes). The mechanism (degree-$0$ $L$-functions) is right.
+
+**Layer 2, the pair-sum split (approximate, not exact).** Sanity first: $\sum_{h \ne 0} S(h) = q^n - n - q/(q-1)$ to $2 \cdot 10^{-4}$ at $(3,7)$ and $(3,9)$, X31's sum rule. The document's two identities, per linear $P$:
+
+| $(q,n)$ | $\frac1N\sum_{P \mid h}\psi_2 - \sum_{P \mid h} S$ (claim $0$) | $\frac1N\sum_{P \nmid h}\psi_2 - \sum_{P \nmid h} S$ (claim $q/(q-1)$) |
+|---|---|---|
+| (3,5) | $+0.065$ | $1.487$ |
+| (3,6) | $+0.150$ | $1.499$ |
+| (3,7) | $+0.0077$ | $1.5003$ |
+| (3,9) | $+0.0081$ | $1.5003$ |
+| (5,4) | $+0.087$ | $1.2506$ |
+| (5,5) | $+0.0069$ | $1.2495$ |
+
+The same numbers for every linear $P$ (the affine symmetry $t \mapsto t + a$). So the split is right to about three digits at odd $n \ge 7$ and visibly off at even $n$ and small $n$; "exact summation" is an overstatement, "verified to 4 digits" holds for the second column at odd $n$ only. In X31's unweighted units the total $\sum_h E(h)/\mathrm{base}$ is $1.490, 1.488, 1.242$ at $(3,7), (3,9), (5,5)$ against $q/(q-1)$, as X31 found.
+
+**Layer 3, the "collapse $9.000 \to -0.141$ on $k_{lin} = 0$" (misread baseline).** The pair excess by number of distinct linear factors of the shift, $\sum_{h : k_{lin}(h) = k} E(h)/\mathrm{base}$:
+
+| $(q,n)$ | shifts per class | $k_{lin} = 0$ | $1$ | $2$ | $3$ | $4$ |
+|---|---|---|---|---|---|---|
+| (3,7) | 648, 972, 486, 80 | $+0.011$ | $-0.043$ | $+1.556$ | $-0.034$ | |
+| (3,9) | 5832, 8748, 4374, 728 | $+0.002$ | $-0.010$ | $+1.514$ | $-0.019$ | |
+| (5,5) | 1024, 1280, 640, 160, 20 | $+0.31$ | $-1.46$ | $+3.82$ | $-2.01$ | $+0.57$ |
+
+At $q = 3$, odd $n$, the whole pair excess sits on the shifts with exactly two distinct linear factors, and the $648$ coprime shifts carry none (X33 logged the same at $(3,9)$ and $(3,11)$ on 18 December). Pair superposition therefore predicts a four-point excess near $0$ on $k_{lin} = 0$, not $9$: the "collapse" compares the class to the all-shift coefficient $6q/(q-1) = 9$, which is the wrong baseline. The residual X33 calls the 2.7 % deficit is defined *after* superposition and, by X33's own profile in Poisson units at $n = 11$ ($0.024, 0.015, 0.029, 0.045$ for $k_{lin} = 0..3$), lives in every class and is largest where all three linear primes divide the shift. The document's $-2.73$ % is therefore not an explanation of X33's number; what the document's four-point statistic is, and how $-0.141$ became $-2.73$ %, cannot be reconstructed from the text (no definition, no code). At $q = 5$ the class pattern is different (alternating), so the $q = 3$ pattern is not the general law either. Layer 3 is **not confirmed**; the open point of X33 stays open.
+
 ## What this means for the repo
 
 1. **One claim would matter if true**: Lemma 1.3, $G(Z) = \#\{a < b,\ abr^2 \le Z\}$ in $O(Z^{5/12} \log Z)$. Everything else in Section 1 is elementary and now checked. Test: implement $D_{half}$ and the two hull branches with a Sladkey-type enumeration, compare with the direct $\sum_r D(Z/r^2)$ on $Z = 10^8 \dots 10^{12}$, and measure the exponent; then run the prior-art gate on "$\pi(x) \bmod 2$ in $O(x^{5/12})$" and "$Q(y) \bmod 2$, $M(y) \bmod 2$ in $O(y^{1/4+\epsilon})$" (Polymath4 paper and wiki, Helfgott, Oliveira e Silva, Pawlewicz).
-2. **One claim closes an open point of X33 if it holds**: Theorem 4's $-2.73$ % at $q = 3$, $n = 7$ from exact residue bookkeeping. A bounded recomputation (2,187 monics, 2,186 shifts) decides it.
+2. **Theorem 4 does not close X33** (section 7, tested): its residue-class law is exact and its pair split approximately right, but its "collapse" is the known absence of pair excess on coprime shifts, measured against the wrong baseline; the 2.7 % residual beyond superposition is untouched.
 3. **The Buchstab root is ours already** (EXPERIMENTS.md, X36 post-hoc). The open question is the data: whether $\kappa_g$ crosses 1 at $0.4027$ or at $0.395$; a finer grid, not a document, settles it.
 4. The rest (§3.2, §4's interpretation, §5) is either unreproducible from the text or overstated in its wording ("shattering", "holography", "parity barrier dissolves"). Use the document as a list of ideas, not as a source of facts; nothing from it goes into `FACTS.md` or `FINDINGS.txt` without a check of our own.
