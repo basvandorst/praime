@@ -7,7 +7,7 @@ Mean over y keeps m1 = m2; the deficit at y = 0 is the off-diagonal sum. Test: h
 usage: rough25.py z X"""
 import numpy as np, sys, math
 from sympy import primerange
-z = int(sys.argv[1]); X = int(sys.argv[2]); H = X // 2
+z = int(sys.argv[1]); X = int(sys.argv[2]); H = X // 2; MM = int(sys.argv[3]) if len(sys.argv) > 3 else 640
 odd_p = list(primerange(3, z + 1)); P = 1
 for p in odd_p: P *= p
 Q = 2 * P
@@ -41,7 +41,7 @@ def T(m):
     return t[1:H + 1]
 # sanity: a_j construction
 mtest = 7; jtest = 11; assert abs((np.roll(sh[::-1], mtest + 1) * sh)[jtest] - sh[(mtest - jtest) % Q] * sh[jtest]) < 1e-12
-mmaxs = [5, 10, 20, 40, 80, 160, 320, 640]
+mmaxs = [m for m in (5, 10, 20, 40, 80, 160, 320, 640, 1280, 2560) if m <= MM]
 Mmax = mmaxs[-1]
 ms = np.array([m for m in range(-Mmax, Mmax + 1) if m != 0])
 L = (X - hs).astype(np.float64)
@@ -56,3 +56,28 @@ for mm in mmaxs:
     Msub = Mfull[np.ix_(sel, sel)]; phsub = ph[np.ix_(sel, sel)]
     diag = np.real(np.trace(Msub)); tot = np.real(np.sum(Msub * phsub)); off = tot - diag
     print(f"{mm:5d}  {diag/mean_all:8.4f}   {off/Delta_direct:8.4f}   {tot/E0:8.4f}")
+# ---- structure of the off-diagonal sum: mirror pairs (m2 = -m1), and bands |m1 - m2| <= b
+sel = np.abs(ms) <= Mmax
+W_ = np.real(Mfull * ph)                     # contribution of (m1, m2) to the y = 0 energy
+idx = {m: i for i, m in enumerate(ms)}
+mirror = sum(W_[idx[m], idx[-m]] for m in ms)
+print(f"mirror pairs (m, -m): {mirror/Delta_direct:+.4f} of Delta_direct; all off-diagonal within |m| <= {Mmax}: {(np.sum(W_) - np.trace(W_))/Delta_direct:+.4f}")
+dm = np.abs(ms[:, None] - ms[None, :])
+for b in (1, 2, 4, 8, 16, 32, 64, 128, 256, 512):
+    band = np.sum(W_[(dm <= b) & (dm > 0)])
+    print(f"  band |m1-m2| <= {b:4d}: {band/Delta_direct:+.4f} of Delta_direct")
+sm = ms[:, None] + ms[None, :]
+for b in (0, 1, 2, 4, 8, 16, 32):
+    band = np.sum(W_[(np.abs(sm) <= b) & (dm > 0)])
+    print(f"  anti-band |m1+m2| <= {b:3d}: {band/Delta_direct:+.4f} of Delta_direct")
+# ---- mirror term as a 1-D sum and its shift profile
+pos = ms > 0
+Vp = V[pos]; mp = ms[pos]
+assert np.max(np.abs(V[~pos][::-1] - np.conj(Vp))) < 1e-6 * np.max(np.abs(Vp)), "V_{-m} != conj V_m"
+S2 = np.sum(Vp ** 2, axis=1)              # sum_h V_m(h)^2, m > 0
+def mirror_at(y): return 2 * np.real(np.sum(S2 * np.exp(2j * np.pi * 2 * mp * (y + 1) / Q)))
+print("mirror term 2 Re sum_{m>0} e(2m(y+1)/Q) sum_h V_m(h)^2, / Delta_direct, at y = 0, X/8, X/4, X/2, X, 2X, 4X:",
+      ' '.join(f"{mirror_at(y)/Delta_direct:+.3f}" for y in (0, X // 8, X // 4, X // 2, X, 2 * X, 4 * X)))
+print("direct Delta(y)/Delta_direct at the same y:", ' '.join(f"{(energy_direct(int(y % Q)) - mean_all)/Delta_direct:+.3f}" for y in (0, X // 8, X // 4, X // 2, X, 2 * X, 4 * X)))
+cum = np.cumsum(2 * np.real(S2 * np.exp(2j * np.pi * 2 * mp / Q)))
+print("mirror term at y=0 restricted to m <= 5, 10, 20, 40, 80, 160, 320, 640 (/ Delta_direct):", ' '.join(f"{cum[min(k, len(cum)) - 1]/Delta_direct:+.3f}" for k in (5, 10, 20, 40, 80, 160, 320, 640)))
