@@ -100,3 +100,17 @@ print(f"R_m >= 0 for all m: {np.all(Rm >= -1e-9 * np.max(Rm))}; sum R_m = {Rm.su
 # the mirror term as a function of the window centre distance c = y + (X+1)/2, in units of X
 cs = np.array([0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0]) * X
 print("mirror term / Delta_direct at window centre c/X = " + ' '.join(f"{c/X:g}:{2*np.sum(Rm*np.cos(4*np.pi*mp*c/Q))/Delta_direct:+.3f}" for c in cs))
+# ---- the real coefficients w_m(h) = V_m(h) e(-m(X-1)/2Q): sign structure and the per-h cosine series
+Wc = np.real(Vp * np.exp(-2j * np.pi * mp[:, None] * (X - 1) / (2 * Q)))     # m > 0 rows, h columns
+imag_part = np.max(np.abs(np.imag(Vp * np.exp(-2j * np.pi * mp[:, None] * (X - 1) / (2 * Q))))) / np.max(np.abs(Wc))
+print(f"w_m(h) real: max imaginary residue {imag_part:.1e}; fraction of (m,h) with w > 0: {np.mean(Wc > 0):.3f}; positive share of sum |w|: {np.sum(Wc[Wc>0])/np.sum(np.abs(Wc)):.3f}")
+print("  by m-range, positive share of sum |w|: " + ' '.join(f"m<={mm}:{np.sum(np.maximum(Wc[:mm],0))/np.sum(np.abs(Wc[:mm])):.3f}" for mm in (5, 20, 80, 320, 640)))
+# per-h: E_c(h) = 2 sum_m w_m cos(2 pi m c/Q); rms over c = sqrt(2 sum w^2); ratio |E_c(h)|/rms at c = X/2 (ray), 0, X/4
+def Ec(c): return 2 * np.sum(Wc * np.cos(2 * np.pi * mp[:, None] * c / Q), axis=0)
+rms = np.sqrt(2 * np.sum(Wc ** 2, axis=0))
+for c, name in ((X // 2, 'ray c=X/2'), (0, 'centred c=0'), (X // 4, 'c=X/4'), (X, 'c=X')):
+    r = Ec(c) / rms
+    print(f"  {name:12s}: mean over h of (E_c(h)/rms_h)^2 = {np.mean(r**2):.3f}; in h-quarters: " + ' '.join(f"{np.mean(r[i*H//4:(i+1)*H//4]**2):.3f}" for i in range(4)))
+cs = np.arange(0, 8 * X + 1, X // 8)
+prof = [float(np.mean((Ec(c) / rms) ** 2)) for c in cs]
+print("  per-lag normalised profile mean_h (E_c/rms)^2 at c/X = 0, 1/8, ..., 8: " + ' '.join(f"{p:.2f}" for p in prof))
