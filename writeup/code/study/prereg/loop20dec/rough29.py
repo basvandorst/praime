@@ -50,3 +50,27 @@ print("band x/8 < h <= x/4, even lags, quartiles of the generic variance m2(h): 
 for i, (lo, hi) in enumerate([(-np.inf, qq[0]), (qq[0], qq[1]), (qq[1], qq[2]), (qq[2], np.inf)]):
     m = band & (m2 > lo) & (m2 <= hi)
     print(f"  quartile {i+1} (mean m2 {m2[m].mean():.3g}, n={m.sum()}): ray {np.sum(Ep[m]**2)/np.sum(m2[m]):.3f}  centred {np.sum(Ec[m]**2)/np.sum(m2[m]):.3f}  control {np.sum(Ef[0][m]**2)/np.sum(m2[m]):.3f}  share 3|h {np.mean(hs[m] % 3 == 0):.2f}")
+# 8p profile: shifted windows [kx+1, (k+1)x] of the pinned pattern, same band and quartiles; ray/translates per quartile and a linear fit E^2 = a + b m2
+print("shifted windows [kx+1,(k+1)x]: ray/translates by quartile (band x/8<h<=x/4, even lags) and fit E^2 = a + b m2 over the band's lags")
+qs = [band & (m2 > lo) & (m2 <= hi) for lo, hi in [(-np.inf, qq[0]), (qq[0], qq[1]), (qq[1], qq[2]), (qq[2], np.inf)]]
+for k in (0, 0.125, 0.25, 0.5, 1, 2, 4, 16, 64):
+    y0 = int(k * x); Ek = Evec(blockweight(sieve(y0)), y0, x)
+    A_ = np.vstack([np.ones(band.sum()), m2[band]]).T; coef, *_ = np.linalg.lstsq(A_, Ek[band] ** 2, rcond=None)
+    print(f"  k={k:<6g}: " + ' '.join(f"{np.sum(Ek[m]**2)/np.sum(m2[m]):.3f}" for m in qs) + f"   a = {coef[0]/1e6:.2f}e6, b = {coef[1]:.3f}")
+# CORRECTION CHECK: quartiles by the noisy m2 select on noise. Redo with (a) fresh translates as control, (b) quartiles by the deterministic full singular series S_full(h) (p >= 3).
+from sympy import primerange as _pr
+logS = np.zeros(len(hs))
+for p in _pr(3, z + 1):
+    logS += np.where(hs % p == 0, -np.log(1 - 1 / p), np.log((1 - 2 / p) / (1 - 1 / p) ** 2))
+Sfull = np.exp(logS)
+fresh = [Evec(blockweight(sieve(y0)), y0, x) for y0 in rng.integers(1 << 28, 1 << 30, 4)]
+print("fresh translates (not in m2), quartiles by noisy m2:", ' | '.join(' '.join(f"{np.sum(F[m]**2)/np.sum(m2[m]):.3f}" for m in qs) for F in fresh))
+qS = np.quantile(Sfull[band], [0.25, 0.5, 0.75])
+qsS = [band & (Sfull > lo) & (Sfull <= hi) for lo, hi in [(-np.inf, qS[0]), (qS[0], qS[1]), (qS[1], qS[2]), (qS[2], np.inf)]]
+print("quartiles by S_full(h) (deterministic), n per quartile:", [int(m.sum()) for m in qsS], "mean S:", [f"{Sfull[m].mean():.2f}" for m in qsS])
+print("  ray      :", ' '.join(f"{np.sum(Ep[m]**2)/np.sum(m2[m]):.3f}" for m in qsS))
+print("  centred  :", ' '.join(f"{np.sum(Ec[m]**2)/np.sum(m2[m]):.3f}" for m in qsS))
+print("  fresh x4 :", ' | '.join(' '.join(f"{np.sum(F[m]**2)/np.sum(m2[m]):.3f}" for m in qsS) for F in fresh))
+for k in (0.25, 1, 4, 64):
+    y0 = int(k * x); Ek = Evec(blockweight(sieve(y0)), y0, x)
+    print(f"  k={k:<5g}  :", ' '.join(f"{np.sum(Ek[m]**2)/np.sum(m2[m]):.3f}" for m in qsS))

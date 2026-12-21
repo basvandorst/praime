@@ -412,6 +412,33 @@ Fine profile in the window centre (rough28b.py, exact, z = 13, even lags, c from
 5. **Negative results of the day (sections 1–7).** The raw residual energy cannot see the deficit (resolution 3 % of D); count rigidity, nested smoothness and the p | h class ratios show no fingerprint beyond density; the blind test at 2^22 failed on its first prediction; no random sieve of finite depth is the HL reference (Mertens' factor); the "redundant primes above √x" mechanism has the wrong sign.
 
 
+### 8p. A selection artefact caught, and the mild dependence of the deficit on S(h) (rough29.py, last blocks)
+
+First version (withdrawn). Within the band x/8 < h ≤ x/4 the even lags were split into quartiles of the generic variance m2(h), the mean of E(h)² over 16 translates; the pinned window gave ray/translates 1.30, 0.93, 0.76, 0.57 by quartile and the centred window 3.09, 2.18, 1.82, 1.33 (2^20, z = 128; 1.36, 0.92, 0.73, 0.55 and 3.26, 2.18, 1.75, 1.30 at 2^22, z = 256), which was read as "the pinned window's discrepancy is blind to the arithmetic of the lag". That reading was wrong: m2(h) from 16 samples of a heavy-tailed E(h)² has a relative error of about 35 %, so quartiles of m2 select on noise, and any window not in the average shows the same pattern. Four fresh translates: 1.55–1.65, 1.09–1.17, 0.92–0.99, 0.75–0.78. The one translate used as control earlier was inside the average and therefore flat (0.97). Shifted windows of the pinned pattern at k = 0.125 … 64 showed the pattern too, which should have given it away at once.
+
+Corrected version, quartiles by the deterministic full singular series S(h) (p ≥ 3; quartile means 0.66, 0.72, 1.08, 1.59), x = 2^20, z = 128, 16 translates for m2, fresh translates as control:
+
+| quartile of S(h) | 1 (smallest) | 2 | 3 | 4 (largest) |
+|---|---|---|---|---|
+| ray [1, x] | 0.831 | 0.831 | 0.789 | 0.732 |
+| centred | 1.943 | 1.941 | 1.846 | 1.772 |
+| fresh translates (4) | 0.95–1.02 | 0.96–1.04 | 0.97–1.01 | 0.97–1.05 |
+| k = 1/4 | 0.809 | 0.781 | 0.759 | 0.759 |
+| k = 1 | 0.914 | 0.898 | 0.875 | 0.818 |
+| k = 4 | 1.079 | 1.082 | 1.061 | 0.961 |
+| k = 64 | 1.058 | 1.064 | 1.056 | 1.045 |
+
+What remains is a mild trend: the deficit grows from 17 % at the smallest singular series to 27 % at the largest (the class split of 8o, 15 % against 25 % for 3 ∤ h and 3 | h, is the same fact), and the centred excess shrinks slightly with S(h). Lesson for the method: never bin by a noisy estimate and then test a new object in those bins; bin by a deterministic quantity, and use a control that is not part of the estimate.
+
+## 9. Summary of the night of 20 December (sections 8–8o)
+
+1. **A deterministic toy has the origin deficit.** The sieve pinned at class 0 (the z-rough numbers) in the window [1, x] has less residual four-point energy than its translates and than random-class sieves of equal density. Established for 2.3 ≤ u = ln x/ln z ≤ 3.4 at x = 2^18, 2^20, 2^22 by three normalisations (block weights, Buchstab weights, projection of smooth modes), robust in the conditioning modulus W (2 … 30030) and in the lag range (x/2 … x/16), 7–13 sd1 of a single window. In the primes' unit it is at most 1.4, 1.5, 2.0, 2.0 % of D at u ≈ 2.6–2.9 for x = 2^18, 2^20, 2^22, 2^23 (about 1.0–1.1 at 2^16–2^17 with the projection method), which is 20–25 % of the sieve's own energy at every x. The shift profile (intact to y = x/4, gone by 4x–16x) is block 7's.
+2. **Which configurations have it.** Every one- or two-class sieve pattern is mirror-symmetric about one point mod P; the deficit is a function of the distance of the window from that point. A two-class sieve with classes {a, −a} has it (1.5–2.1 % of D), {0, a} does not. Removing one prime from the pinned set removes most of it (non-additive); a coset n ≡ 1 (mod 4) keeps a third to a half; the prime 2 is irrelevant.
+3. **Mechanism.** Not derived. The pairing of mirrored counts, written down first, predicts 51–56 % and is wrong. The exact expression is the off-diagonal part of a quadratic form in the pair frequencies (8g, 8l); computed on the periodic toy, the deficit has the same spectral spread as the energy (not low-frequency clusters, as 8g guessed). For the mirror pairs (a third to all of the deficit in the toys) the structure is explicit (8o): Δ_mirror(c) = 2 Σ_{m>0} R_m cos(4πmc/Q) with R_m ≥ 0, a positive-definite function of the window centre c, maximal for the centred window and negative on the ray; the remainder sits in near-anti-diagonal pairs and is open. As a function of the window centre the energy has a peak of height 1.6–2.2 within X/4 of the symmetry point (the windows overlapping their mirror image, uniform over lags), and the ray and the windows just beyond it are 20–25 % below the generic level, concentrated in the lags with large S(h), reaching the generic level by 4–16 X in the big toy (8b); the quantity to derive is this dip and its rise.
+4. **The primes' case u = 2.** Not settled by this pipeline: the value ranges from 0 to 1.7 % of D with the normalisation (the primes' own count fluctuations enter the weights), and the zone 2.0 < u < 2.3 that would connect it to the solid regime by continuity has the kink of the density at z² inside the window, which no normalisation handles at x ≥ 2^20 (at 2^18 the projection method shows the deficit continuing to u = 2.25). The claim of 8d–8e that the toy at u = 2 reproduces the primes' deficit was a block-weight artefact and is withdrawn; X34's 1.0–1.4 % of D stands as measured there, neither reproduced nor refuted here.
+5. **Negative results of the day (sections 1–7).** The raw residual energy cannot see the deficit (resolution 3 % of D); count rigidity, nested smoothness and the p | h class ratios show no fingerprint beyond density; the blind test at 2^22 failed on its first prediction; no random sieve of finite depth is the HL reference (Mertens' factor); the "redundant primes above √x" mechanism has the wrong sign.
+
+
 ### 8p. The pinned window's discrepancy is nearly blind to the arithmetic of the lag (rough29.py, last block)
 
 Within one magnitude band, x/8 < h ≤ x/4, even lags, split by quartile of the generic variance m2(h) = mean over 16 translates of E(h)² (x = 2^20, z = 128, block weights; the share of lags with 3 | h in the quartiles is 0.07, 0.17, 0.35, 0.74, so the quartiles are the arithmetic of h):
