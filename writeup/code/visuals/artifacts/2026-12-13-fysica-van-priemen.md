@@ -1,4 +1,4 @@
-# De fysica van priemen (the physics of primes)
+# The physics of primes (Dutch: De fysica van priemen)
 
 Page of 13 December 2026. Kind: interactive explainer; everything is computed in the browser (a sieve to 400,000, a direct sum for the structure factor, a Riemann-Siegel-type evaluator for the zeros).
 

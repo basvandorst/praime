@@ -1,4 +1,4 @@
-# Priemgatengalerij (gallery of prime gaps)
+# Gallery of prime gaps (Dutch: Priemgatengalerij)
 
 Page of 10 December 2026. Kind: gallery of twenty 2D canvases. Seventeen panels are computed live from the 664,579 primes to $10^7$; three use the output of an own segmented sieve in C to $10^{11}$ ($\pi(10^{11}) = 4{,}118{,}054{,}813$ checked, about two minutes).
 

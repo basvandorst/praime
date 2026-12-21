@@ -1,4 +1,4 @@
-# Priemmijden (prime avoidance game)
+# Prime avoidance game (Dutch: Priemmijden)
 
 Page of 11 December 2026. Kind: two-player game with a built-in solver. Players alternately append a digit not used before; whoever creates a contiguous substring that is a prime (not starting with 0) loses.
 

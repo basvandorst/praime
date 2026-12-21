@@ -1,4 +1,4 @@
-# Afkapbare priemen (truncatable primes)
+# Truncatable primes (Dutch: Afkapbare priemen)
 
 Page of 12 December 2026. Kind: interactive 3D tree (WebGL). Each node is a prime; a child appends one digit on the right (right-truncatable) or on the left (left-truncatable). The bulk of the page is an embedded data table of the trees.
 

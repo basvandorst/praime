@@ -1,4 +1,4 @@
-# Priemgetallen: wat we ontdekten
+# Primes: what we found (Dutch: Priemgetallen: wat we ontdekten)
 
 Page of 18 December 2026. Kind: report in plain language of the agent session of 16-18 December 2026 (57 agents, two at a time; every prediction sealed with a sha256 before the count). Cards per finding with example, pre-registered conjecture and confirmation; two bar charts of blind measurements; a grid of 1-600 with primes and twin pairs.
 

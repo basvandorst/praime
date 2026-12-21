@@ -1,4 +1,4 @@
-# Priemen in 3D (primes in 3D)
+# Primes in 3D (Dutch: Priemen in 3D)
 
 Page of 11 December 2026. Kind: interactive WebGL gallery, "ninety spatial shapes for the primes, in nine groups". Primes sieved to 2 million in the browser; every shape has its own link and keeps its settings in the link. Each caption states one fact about the primes that the shape makes visible.
 

@@ -1,4 +1,4 @@
-# Priemgetallen met een etiket (primes with a label)
+# Primes with a label (Dutch: Priemgetallen met een etiket)
 
 Page of 25 November 2026. Kind: short results page with a walk figure and a status list. Each prime gets the label "number of roots of $x^3 - x - 1$ modulo $p$" (0, 1 or 3; only $p = 23$ gives 2).
 

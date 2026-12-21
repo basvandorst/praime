@@ -1,4 +1,4 @@
-# Priemgaten in 3D (prime gaps in 3D)
+# Prime gaps in 3D (Dutch: Priemgaten in 3D)
 
 Page of 11 December 2026. Kind: interactive WebGL gallery of thirty-six shapes for the prime gaps. Each gap is a block, arc, disc, step or wall coloured by size; hovering shows the numbers, clicking highlights all gaps of that size. Primes sieved to 2 million in the browser. Two cross-links lead to factoring pages, not covered here.
 

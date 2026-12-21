@@ -1,4 +1,4 @@
-# Tien experimenten (ten experiments)
+# Ten experiments (Dutch: Tien experimenten)
 
 Page of 10 December 2026. Kind: report with ten interactive charts and tables; every prediction and pass mark was fixed before any code ran. Six passed, four failed, two of the four through an error in the page author's own prediction.
 

@@ -1,4 +1,4 @@
-# De afgeleide van een getal
+# The derivative of a number (Dutch: De afgeleide van een getal)
 
 Page of 14 December 2026. Kind: short explainer (one page, no interaction).
 

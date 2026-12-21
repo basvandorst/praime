@@ -1,4 +1,4 @@
-# Priemen zonder Riemann
+# Primes without Riemann (Dutch: Priemen zonder Riemann)
 
 Page of 14 December 2026. Kind: technical results page with tables and two SVG charts. Thesis: most control over the prime distribution sits in the arithmetic (local plus archimedean) layer, which names no zero of $\zeta$; the page measures how far that layer reaches and where its ceiling is.
 

@@ -1,4 +1,4 @@
-# Priemstippen op ruitjespapier (prime dots on graph paper)
+# Prime dots on graph paper (Dutch: Priemstippen op ruitjespapier)
 
 Page of 25 November 2026. Kind: short results page with one figure and a status list. Primes $p = a^2 + b^2$ are drawn as the lattice points $(a, b)$, and a wave is laid over the plane.
 

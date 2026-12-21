@@ -1,4 +1,4 @@
-# Drie lagen, een muur
+# Three layers, one wall (Dutch: Drie lagen, een muur)
 
 Page of 14 December 2026. Kind: synthesis page (one screen, no interaction). The map of the session of 13-14 December: the map $n \mapsto$ its prime factors has three "resolution layers": predict (where are the primes), decide (is $n$ prime), factor (what are the factors). The third layer is factoring content and is only listed here, not summarised.
 

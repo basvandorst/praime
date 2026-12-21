@@ -1,4 +1,4 @@
-# Wat verraadt een priemgetal? (what gives a prime away?)
+# What gives a prime away? (Dutch: Wat verraadt een priemgetal?)
 
 Page of 22 November 2026. Kind: written analysis (a document, no interaction) of the 93 "indicators" of an earlier interactive table of the numbers 1 to 256, in which every number is drawn as a row of dots under each indicator. The analysis re-ran the table's own code outside the browser, scored every indicator as a prime detector, searched for pairs of indicators that detect primes exactly, and followed the best pair into a computational hunt for a Baillie-PSW counterexample.
 

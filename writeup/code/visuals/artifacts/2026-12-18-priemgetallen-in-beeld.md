@@ -1,4 +1,4 @@
-# Priemgetallen in beeld
+# Primes in pictures (Dutch: Priemgetallen in beeld)
 
 Page of 18 December 2026. Kind: interactive explainer (poster style) of four findings of the 16-18 December session, with the primes sieved live in the browser.
 

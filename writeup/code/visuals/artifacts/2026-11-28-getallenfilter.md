@@ -1,4 +1,4 @@
-# Getallenfilter (number filter)
+# Number filter (Dutch: Getallenfilter)
 
 Page of 28 November 2026. Kind: interactive experiment. Twenty variants of an iterative rule send a number through a chain of steps until it stops; the rules are drawn from the three layers of the prime distribution described in the repo's logic note (local: sieve, residue classes, twins, $k$-tuples, polynomials; archimedean: density $1 / \ln n$; spectral: zeta zeros). The result table (variant, whether it stops, end number, step chain) is generated at run time.
 

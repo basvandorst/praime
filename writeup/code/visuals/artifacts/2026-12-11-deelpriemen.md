@@ -1,4 +1,4 @@
-# Deelpriemen (substring primes)
+# Substring primes (Dutch: Deelpriemen)
 
 Page of 11 December 2026. Kind: interactive tool. Cut a number into contiguous digit substrings and test each for a property; count the numbers that contain no substring with that property.
 

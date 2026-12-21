@@ -1,4 +1,4 @@
-# Hoogtepunten: de twaalf mooiste vondsten (highlights: the twelve best finds)
+# Highlights: the twelve best finds (Dutch: Hoogtepunten: de twaalf mooiste vondsten)
 
 Page of 9 December 2026. Kind: static gallery of thirteen images with captions, selected from three earlier galleries of 134-140 images each. Three items (a layered grid of factorisations, a count of squares mod $m$, a structure factor of the $(a, b)$ field) and two single lines (an own quadratic sieve timing for RSA-100, a fitted "maker line" for semiprimes) concern factoring and are not summarised here.
 
