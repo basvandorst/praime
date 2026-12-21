@@ -81,3 +81,22 @@ print("mirror term 2 Re sum_{m>0} e(2m(y+1)/Q) sum_h V_m(h)^2, / Delta_direct, a
 print("direct Delta(y)/Delta_direct at the same y:", ' '.join(f"{(energy_direct(int(y % Q)) - mean_all)/Delta_direct:+.3f}" for y in (0, X // 8, X // 4, X // 2, X, 2 * X, 4 * X)))
 cum = np.cumsum(2 * np.real(S2 * np.exp(2j * np.pi * 2 * mp / Q)))
 print("mirror term at y=0 restricted to m <= 5, 10, 20, 40, 80, 160, 320, 640 (/ Delta_direct):", ' '.join(f"{cum[min(k, len(cum)) - 1]/Delta_direct:+.3f}" for k in (5, 10, 20, 40, 80, 160, 320, 640)))
+# ---- anti-diagonal bands: B(d) = sum over pairs with m1 + m2 = d of the y=0 contribution
+print("B(d)/Delta_direct for d = 0, +-1, +-2, ..., and cumulative over |d| <= D:")
+Bd = {}
+for d in range(-64, 65):
+    mask = (sm == d) & (dm > 0)
+    Bd[d] = float(np.sum(W_[mask]))
+print("  d:    " + ' '.join(f"{d:+d}:{Bd[d]/Delta_direct:+.3f}" for d in (0, 1, -1, 2, -2, 3, -3, 4, -4, 6, -6, 8, -8, 12, -12, 16, -16, 24, 32, 48, 64)))
+cumd = [sum(Bd[d] for d in Bd if abs(d) <= D) / Delta_direct for D in (0, 1, 2, 4, 8, 16, 32, 64)]
+print("  cumulative |d| <= 0,1,2,4,8,16,32,64: " + ' '.join(f"{c:+.3f}" for c in cumd))
+# ---- phase of sum_h V_m(h)^2: claim e(m(X-1)/Q) exactly (T_m(h) = e(mh/2Q) * real)
+S2p = S2  # m > 0
+pred = np.exp(2j * np.pi * mp * (X - 1) / Q)
+ratio = S2p / pred
+print(f"phase check: max |Im(S2_m e(-m(X-1)/Q))| / |S2_m| = {np.max(np.abs(np.imag(ratio)) / np.maximum(np.abs(S2p), 1e-300)):.2e}; min Re ratio / |S2| = {np.min(np.real(ratio) / np.maximum(np.abs(S2p), 1e-300)):.4f}")
+Rm = np.real(ratio)
+print(f"R_m >= 0 for all m: {np.all(Rm >= -1e-9 * np.max(Rm))}; sum R_m = {Rm.sum():.6g}; mirror term at y=0 = 2 sum R_m cos(2 pi m (X+1)/Q) = {2*np.sum(Rm*np.cos(2*np.pi*mp*(X+1)/Q)):.6g} vs {mirror:.6g}")
+# the mirror term as a function of the window centre distance c = y + (X+1)/2, in units of X
+cs = np.array([0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0]) * X
+print("mirror term / Delta_direct at window centre c/X = " + ' '.join(f"{c/X:g}:{2*np.sum(Rm*np.cos(4*np.pi*mp*c/Q))/Delta_direct:+.3f}" for c in cs))
