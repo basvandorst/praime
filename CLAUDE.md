@@ -77,7 +77,7 @@ Key files:
   - **In short:** facts only, no names. What was claimed, asked or held as the record; the proof or construction in a few numbered steps; what it proves or beats. Keep it short.
   - Then: Puzzle link, Status, The question, Record vs ours, How we found it, The math, Validation (a script that checks every claim).
 - Link every code or data file you mention, with a path relative to the write-up (`code/x.py`, `data/x.txt`).
-- Write mathematics in GitHub's LaTeX syntax: `$...$` inline, `$$...$$` on its own lines for displayed formulas, `` $`...`$ `` when the inline formula contains characters that clash with Markdown (see https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions). Inside tables use `\mid`, not `|`. No Unicode math (x², Σ, √) in new text.
+- Write mathematics in GitHub's LaTeX syntax: `$...$` inline, `$$...$$` on its own lines for displayed formulas, `` $`...`$ `` when the inline formula contains characters that clash with Markdown (see https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions). Inside tables use `\mid`, not `|`. Emphasis markers must not touch a `$` (`*$x$*` does not render; write `$x$ *text*` or drop the emphasis); for `^*` write `^{\ast}`. No Unicode math (x², Σ, √) in new text.
 - Status line:
   - A beaten record or an answer: add a row to `README.md` under the newest Results heading and update the count in the table heading.
   - A partial result: start with `open`. No row in `README.md`.
