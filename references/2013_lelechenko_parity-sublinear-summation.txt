@@ -1,0 +1,597 @@
+Source: https://arxiv.org/abs/1305.1639 (A. V. Lelechenko, Parity of the number of primes in a given interval and algorithms of the sublinear summation, v3, 20 Sep 2013). Text extracted with pypdf, 21 Dec 2026.
+
+arXiv:1305.1639v3  [math.NT]  20 Sep 2013
+PARITY OF THE NUMBER OF PRIMES IN A GIVEN
+INTERVAL AND ALGORITHMS OF THE SUBLINEAR
+SUMMATION
+ANDREW V. LELECHENKO
+Abstract. Recently Tao, Croot and Helfgott [9] invented an al-
+gorithm to determine the parity of the number of primes in a given
+interval in O(x1/2−c+ε) steps for some absolute constant c. We pro-
+pose a slightly diﬀerent approach, which leads to the implicit value
+of c.
+To achieve this aim we discuss the summation of multiplicative
+functions, developing sublinear algorithms and proving several gen-
+eral theorems.
+1. Introduction
+How many operations are required to ﬁnd any prime p > x (not
+necessary the closest) for given x?
+A direct approach is to apply AKS primality test [1], which was im-
+proved by Lenstra and Pomerance [6] to run in time O(log6+ε x), on
+consecutive integers starting with x. Such method leads to an algorithm
+with average complexity O(log7+ε x), because in average we should run
+AKS log x times before a next prime encounters.
+But in the worst case available estimates of the complexity are much
+bigger; they depend on upper bounds of the gaps between primes. The
+best currently known result on the gaps between primes is by Baker,
+Harman and Pintz [2]: for large enough x there exists at least one
+prime in the interval
+[x, x + x0.525+ε].
+Thus we obtain that the worst case of an algorithm may need up to
+O(x0.525+ε) ≫ x1/2
+operations.
+One can propose another algorithm, which is distinct from the point-
+wise testing. Suppose that there is a test, which allows to determine
+whether a given interval [a, b] ⊂ [x, 2x] contains at least one prime
+in A(x) operations. Then (starting with interval [x, 2x]) we are able to
+ﬁnd a prime p > x in A(x) log x operations using a dichotomy.
+2010 Mathematics Subject Classiﬁcation. 11Y11, 11Y16, 11Y70.
+Key words and phrases. prime-counting function, summation of multiplicative
+functions, sublinear summation.
+1
+2 ANDREW V. LELECHENKO
+A test to determine whether a given interval contains at least one
+prime can be built atop Lagarias/emdash.cyrOdlyzko formula for π(x) [7], which
+provides an algorithm with O(x1/2+ε) ≫ x1/2 complexity. See [9] for
+more detailed discussion.
+In [9] Tao, Croot and Helfgott oﬀer a hypothesis that there exists
+an algorithm to compute π(x) in O(x1/2−c+ε) operations, where c > 0
+is some absolute constant. This implies that a prime p > x can be
+found in O(x1/2−c+ε) ≪ x1/2 steps. Authors prove the following weaker
+theorem [9, Th. 1.2].
+Theorem 1 (Tao, Croot and Helfgott, 2012). There exists an absolute
+constant c > 0, such that one can (deterministically) decide whether
+a given interval [a, b] in [x, 2x] of length at most x1/2+c contains an
+odd number of primes in time O(x1/2−c+o(1)).
+The aim of our paper is to prove the following result.
+Theorem 2. Let [a, b] ⊂ [x, 2x], b − a ⩽ x1/2+c, c is an arbitrary
+constant such that 0 < c ⩽ 1/2. Then a parity of #{p ∈ [a, b]} can be
+determined in time
+O(xmax(c,7/15)+ε).
+In Section 2 we discuss a general approach to sum up multiplicative
+functions on given intervals. In Section 3 we consider cases when such
+summation can be done in a sublinear time. Finally, in Section 4
+Theorem 2 is proven.
+2. The general summation algorithm
+Consider the summation ∑
+n⩽x
+f(n),
+where f is a multiplicative function, from the complexity’s point of
+view.
+Generally speaking, a property of the multiplicativity does not im-
+pose signiﬁcant restrictions on pointwise computational complexity.
+Multiplicative functions can be both easily-computable (e. g., f(n) =
+= nk for every k) and hardly-computable: e. g.,
+f(pα) =
+{
+2, if there are pα consecutive zeroes in digits of π
+1, otherwise,
+Luckily the vast majority of multiplicative functions, which have
+applications in the number theory, are relatively easily-computable.
+Deﬁnition 1. A multiplicative function f is called easily-computable,
+if for any prime p, integer α > 0 and real ε > 0 the value of f(pα) can
+be computed in time O(pεαm) for some absolute constant m, depending
+only on f.
+PARITY OF THE NUMBER OF PRIMES AND SUBLINEAR SUMMATIONS 3
+Example 1. The (two-dimensional) divisor function τ2(pα) = α + 1,
+the (two-dimensional) unitary divisor function τ ∗ 2 (pα) = 2, the totient
+function ϕ(pα) = pα − pα−1, the sum-of-divisors function σ(pα) =
+= (pα+1 − 1)/(p − 1), the M¨obius function µ(pα) = [α < 2](−1)α are
+examples of easily-computable multiplicative functions for any m > 0.
+Example 2. Let a(n) be the number of non-isomorphic abelian groups
+of order n. Then a(pα) = P (α), where P (n) is a number of partitions
+of n. It is known [5, Note I.19], that P (n) is computable in O(n3/2)
+operations. Thus function a(n) is an easily-computable multiplicative
+function with m = 3/2.
+The number of rings of n elements is known to be multiplicative, but
+no explicit formula exists currently for α /greaterorequalslant 4. See OEIS [10] sequences
+A027623, A037289 and A037290 for further discussions.
+Example 3. The Ramanujan tau function τR is a rare example of
+an important number-theoretical multiplicative function, which is not
+easily-computable. The best known result is due to Charles [3]: a value
+of τR(pα) can be computed by p and α in O(p3/4+ε + α) operations.
+Surely pointwise product and sum of easily-computable functions are
+also easily-computable ones. The following statement shows that the
+Dirichlet convolution
+(f ⋆ g)(n) =
+∑
+d|n
+f(d)g(n/d)
+also saves a property of easily-computability.
+Lemma 1. If f and g are easily-computable multiplicative functions,
+then
+h := f ⋆ g
+is also easily-computable.
+Proof. By deﬁnition of easily-computable functions there exists m such
+that f(pα) and g(pα) can be both computed in O(pεαm) time.
+By deﬁnition of the Dirichlet convolution
+h(pα) =
+α∑
+a=0
+f(pa)g(pα−a).
+This means that computation of h(pα) requires
+α∑
+a=0
+O(pεam + pε(α − a)m) ≪ pεαm+1
+operations. □
+Firstly, consider a trivial summation algorithm: calculate values of
+function pointwise and sum them up. For an easily-computable multi-
+plicative function the majority of time will be spend on the factoring
+4 ANDREW V. LELECHENKO
+sum(ﬀ, x) =
+Σ = 0
+A ←{k}x k=1
+B ←{1}x k=1
+for prime p ⩽ √x
+F ←{ﬀ(p, α)}log x/ log p α=1
+for k ← p, 2p, . . . , ⌊x/p⌋p
+α ← max{a | pa|k}
+A[k] ← A[k]/pα
+B[k] ← B[k] · F [α]
+for n ← 1, . . . , x
+if A[n] ⁄= 1 ⇒ B[n] ← B[n] · ﬀ(n, 1)
+for n ← 1, . . . , x
+Σ ← Σ + B[n]
+return Σ
+Listing 1. Pseudocode of Algorithm M. Here ﬀ(p, α)
+stands for the routine that eﬀectively computes f(pα).
+numbers from 1 to x one-by-one. But no polynomial-time factoring
+algorithm is currently known; the best algorithms (e. g., GNFS [11])
+have complexities about
+exp
+(
+(c + ε)(log n)
+1
+3 (log log n)
+2
+3
+)
+,
+which is very expensive.
+We propose a faster general method like the sieve of Eratosthenes.
+We shall refer to it as to Algorithm M.
+Algorithm M. Consider an array A of length x, ﬁlled with integers
+from 1 to x, and an array B of the same length, ﬁlled with 1. Values
+of f(n) will be computed in the corresponding cells of B.
+For each prime p ⩽ √x cache values of f(p), f(p2), . . . , f(p⌊log x/ log p⌋)
+and take integers
+k = p, 2p, 3p, . . . , ⌊x/p⌋p
+one-by-one; for each of them determine α such that pα ‖ k and re-
+place A[k] by A[k]/pα and B[k] by B[k] · f(pα).
+After such steps cells of A contain 1 or primes p > √x. So for each n
+such that A[n] ⁄= 1 multiply B[n] by f(A[n]).
+Now array B contains computed values of f(1), . . . , f(n). Sum up
+its cells to end the algorithm.
+Algorithm M can be encoded in pseudocode as it is shown in List-
+ing 1.
+Note that (similarly to the sieve of Eratosthenes) instead of the con-
+tinuous array of length x one can manipulate with the set of arrays
+PARITY OF THE NUMBER OF PRIMES AND SUBLINEAR SUMMATIONS 5
+of length Ω(√x). Inner cycles can be run independently of the order;
+they can be paralleled easily. Also one can compute several easily-
+computable functions simultaneously with a slight modiﬁcation of Al-
+gorithm M.
+Lemma 2. If f is an easily-computable multiplicative function then
+Algorithm M runs in time O(x1+ε).
+Proof. The description of Algorithm M shows that its running time is
+asymptotically lesser than
+∑
+p⩽√x
+pε
+∑
+α⩽log x/ log p
+αm + ∑
+p⩽√x
+x
+p +
+∑
+√x<p⩽x
+pε ≪ x1+ε.
+□
+3. The fast summation
+Deﬁnition 2. We say that function f sums up with the deceleration a,
+if the function F (x) = ∑ n⩽x f(n) can be computed in O(xa+ε) time.
+Denote the deceleration of f as dec f. Notation dec f = a means
+exactly that there exists a method to sum up function f with the decel-
+eration a (not necessarily there is no faster method).
+Example 4. Lemma 2 shows that any easily-computable multiplicative
+function sums up with the deceleration 1.
+Example 5. Function f(n) = nk, k ∈ Z+, sums up in time O(1),
+because there is an explicit formula for F (x) using Bernoulli numbers.
+Thus its deceleration is equal to 0. Note that Dirichlet series of f
+is ζ(s − k), including case ζ(s) when k = 0.
+One can check that the same can be said about f(n) = χ(n)nk,
+where χ is an arbitrary multiplicative character modulo m. We just
+split F (x) into m sums of powers of the elements of arithmetic progres-
+sions. In this case Dirichlet series equals to L(s − k, χ).
+Example 6. The characteristic function of k-th powers, k ∈ N, sums
+up in O(1) trivially, so its deceleration equals to 0. Dirichlet series of
+such function is ζ(ks).
+Consider now f such that f(nk) = χ(n) and f(n) = 0 otherwise,
+where χ is a multiplicative character. Then
+∞∑
+n=1
+f(n)
+ns = L(ks, χ).
+Such function f also sums up in O(1), because F (x) = ∑ n⩽x1/k χ(n)
+(see Example 5).
+Generally, if function f has Dirichlet series F(s) and function g has
+Dirichlet series F(ks) then dec g = (dec f)/k.
+6 ANDREW V. LELECHENKO
+Example 7. Consider Mertens function M(x) := ∑ n⩽x µ(n). In [4]
+an algorithm of computation of M(x) is proposed with time complex-
+ity O(x2/3 log1/3 log x) and memory consumption O(x1/3 log2/3 log x).
+We obtain dec µ = 2/3.
+Note that Dirichlet series of µ equals to 1/ζ(s).
+One can see that a function µk such that µk(nk) = µ(n) and µk(n) =
+= 0 otherwise sums up with the deceleration 2/(3k). Its Dirichlet series
+is 1/ζ(ks).
+Example 8. In [9] an algorithm of computation of T2(x) := ∑ n⩽x τ2(n)
+in O(x1/3+ε) time is described. Another algorithm with the same com-
+plexity may be found in [8], accompanied with detailed account and
+pseudocode implementation. Thus dec τ2 = 1/3.
+Theorem 3. Let f and g be two easily-computable multiplicative func-
+tions, which sums up with decelerations a := dec f and b := dec g such
+that a + b < 2. Then h := f ⋆ g sums up with the deceleration
+dec h = 1 − ab 2 − a − b.
+Proof. Let
+F (x) :=
+∑
+n⩽x
+f(n), G(x) :=
+∑
+n⩽x
+g(n), H(x) :=
+∑
+n⩽x
+h(n).
+By deﬁnition of the Dirichlet convolution
+H(x) =
+∑
+n⩽x
+∑
+d1d2=n
+f(d1)g(d2) =
+∑
+d1d2⩽x
+f(d1)g(d2).
+Rearrange items:
+∑
+d1d2⩽x
+=
+∑
+d1⩽xc
+d2⩽x/d1
++
+∑
+d1⩽x/d2
+d2⩽x1−c
+−
+∑
+d1⩽xc
+d2⩽x1−c
+,
+where an absolute constant c ∈ (0, 1) will be deﬁned below in (2). Now
+(1) H(x) =
+∑
+d⩽xc
+f(d)G
+(x
+d
+)
++
+∑
+d⩽x1−c
+g(d)F
+(x
+d
+)
+− F (xc)G(x1−c).
+As far as we can calculate f(1), . . . , f(xc) with Algorithm M in O(xc+ε)
+steps, we can compute the ﬁrst sum at the right side of (1) in time
+O(xc+ε) + ∑
+d⩽xc
+O
+(x
+d
+)b+ε
+≪ xb+ε ∑
+d⩽xc
+d−b−ε ≪
+≪ xb+εxc(1−b−ε) ≪ xc+b(1−c)+ε.
+Similarly the second sum can be computed in O(x1−c+ac+ε) operations.
+The last item of (1) can be computed in time O(xac+ε + xb(1−c)+ε).
+PARITY OF THE NUMBER OF PRIMES AND SUBLINEAR SUMMATIONS 7
+It remains to select c such that c + b(1 − c) = 1 − c + ac. Thus
+(2) c = 1 − b 2 − a − b,
+which implies the deceleration (1 − ab)/(2 − a − b). □
+Example 9. Function σk(n) maps n into the sum of k-th powers of
+its divisors. Thus σk(n) = ∑ d|n dk, which is the Dirichlet convolution
+of f(n) = nk and 1(n) = 1. So Example 5 and Theorem 3 shows
+that dec σk = 1/2.
+Example 10. Consider r(n) = #{(k, l) | k2+l2 = n}. It is well-known
+that r(n)/4 is a multiplicative function, and 1 4R(x) := ∑ n⩽x r(n)/4
+is the number of integer points in the ﬁrst quadrant of the circle of
+radius √x. Then R(x) can be naturally computed in O(x1/2) steps,
+so dec r = 1/2.
+Dirichlet series of r(n)/4 equals to ζ(s)L(s, χ4), where χ4 is the
+single non-principal character modulo 4. This representation shows
+that r(·)/4 = χ4 ⋆ 1. Thus Example 5 together with Theorem 3 gives
+us another way to estimate the deceleration of r.
+Example 11. By M¨obius inversion formula for the totient function we
+have
+ϕ(n) =
+∑
+d|n
+dµ(n/d).
+This representation implies that dec ϕ = 3/4 (see Example 7 for dec µ).
+Jordan’s totient functions have the same deceleration, because
+Jk(n) =
+∑
+d|n
+dkµ(n/d).
+Theorem 4. Let f be an easily-computable multiplicative function.
+Consider
+fk := f ⋆ ··· ⋆ f/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+k factors
+.
+Then
+dec fk = 1 − 1 − dec f k .
+Proof. Follows from iterative applications of Lemma 1 and Theorem 3
+and from the identities
+1 − a2
+2 − 2a = 1 − 1 − a 2 ,
+1 − a(k + a − 1)/k
+2 − 1 + (1 − a)/k − a = 1 − 1 − a k + 1.
+□
+8 ANDREW V. LELECHENKO
+Example 12. For the multidimensional divisor function τk represen-
+tations
+τ2k = τ2 ⋆ . . . ⋆ τ2/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+k factors
+,
+τ2k+1 = τ2 ⋆ . . . ⋆ τ2/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+k factors
+⋆1
+imply that by Example 8 and Theorem 4 function τ2k sums up with the
+deceleration 1 − 2/(3k), and τ2k+1 with the deceleration 1 − 2/(3k + 2).
+In other words
+(3) dec τk =
+{
+1 − 4/(3k), k is even,
+1 − 4/(3k + 1), k is odd.
+Considering
+τ−k = µ ⋆ ··· ⋆ µ/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+k factors
+,
+we obtain by Example 7 and Theorem 4 that dec τ−k = 1 − 1/(3k).
+Theorems 3 and 4 cannot provide the deceleration lower than 1/2
+even in the best case. To overcome this barrier we should develop
+better instruments.
+Theorem 5. Let f and g be two easily-computable multiplicative func-
+tions, which sums up with decelerations a := dec f and b := dec g such
+that a + b < 2. Let
+(4) h(n) :=
+∑
+dk1 1 dk2 2 =n
+f(d1)g(d2).
+Then h sums up with the deceleration
+dec h = 1 − ab (1 − a)k2 + (1 − b)k1 .
+Proof. Following the outline of the proof of Theorem 3 we obtain iden-
+tity
+H(x) =
+∑
+d⩽xc/k1
+f(d)G
+(
+k2
+√
+x/dk1
+)
++
+∑
+d⩽x(1−c)/k2
+g(d)F
+(
+k1
+√
+x/dk2
+)
+−
+− F (xc/k1)G(x(1−c)/k2).
+PARITY OF THE NUMBER OF PRIMES AND SUBLINEAR SUMMATIONS 9
+Thus we need y(x) operations to calculate H(x), where
+y(x) ≪
+∑
+d⩽xc/k1
+( x
+dk1
+)b/k2
++
+∑
+d⩽x(1−c)/k2
+( x
+dk2
+)a/k1
++
++ xac/k1 + xb(1−c)/k2 ≪
+≪ xb/k2+(1−bk1/k2)·c/k1 + xa/k1+(1−ak2/k1)·(1−c)/k2+
++ xac/k1 + xb(1−c)/k2.
+Substitution
+c = (1 − b)k1
+(1 − a)k2 + (1 − b)k1
+completes the proof. □
+In terms of Dirichlet series identity (4) means that
+H(s) = F(k1s)G(k2s)
+where
+F(s) =
+∞∑
+n=1
+f(n)
+ns , G(s) =
+∞∑
+n=1
+g(n)
+ns , H(s) =
+∞∑
+n=1
+h(n)
+ns .
+One can prove (similarly to Lemma 1) that convolutions of form (4)
+save a property of the easily-computability.
+Example 13. Function τ ∗ 2 sums up with the deceleration 7/15, because
+τ ∗ 2 (n) = ∑
+d2|n
+µ(d)τ2(n/d2).
+Example 14. As soon as
+τ 2 2 (n) = ∑
+d2|n
+µ(d)τ4(n/d2),
+we obtain dec τ 2 2 = 5/9.
+The discussion in Examples 5, 6, 7 leads to the following general
+statement.
+Theorem 6. Let f be a multiplicative function such that
+(5)
+∞∑
+n=1
+f(n)
+ns =
+M1∏
+m=1
+ζ(kms)±1
+M2∏
+m=1
+zm(lms − nm),
+where each of zm is either ζ or L(·, χ), M1, M2, km, lm, nm ∈ N. Then f
+sums up in sublinear time: its deceleration is strictly less than 1.
+Theorem 6 clearly shows that the concept of fast summation can be
+easily generalized over various quadratic ﬁelds. Following theorem is
+an example of such kind of results.
+10 ANDREW V. LELECHENKO
+Theorem 7. Consider the ring of Gaussian integers Z[i]. Let
+tk : Z[i] → Z
+be a k-dimensional divisor function on this ring. Let
+Tk(x) :=
+∑
+N(α)⩽x
+tk(α),
+where N(a + ib) = a2 + b2. Then Tk(x) can be computed in sublinear
+time.
+Proof. It is well-known that
+1
+4
+∑
+α∈Z[i]
+tk(α)
+N s(α) = ζk(s)Lk(s, χ4) =
+∞∑
+n=1
+f(n)
+ns ,
+where
+f(n) :=
+∑
+N(α)=n
+tk(α).
+But by Theorem 4
+dec χ4 ⋆ ··· ⋆ χ4/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+k factors
+= 1 − 1/k.
+By (3) we obtain that for even k
+dec f = 1 − (1 − 1/k)
+(
+1 − 4/(3k)
+)
+1/k + 4/(3k) = 1 − 4 7k
+and for odd k
+dec f = 1 − (1 − 1/k)
+(
+1 − 4/(3k + 1)
+)
+1/k + 4/(3k + 1) = 1 − 4 7k + 1.
+□
+4. Proof of the Theorem 2
+The proof follows the outline of the proof of [9, Th. 1.2], but uses
+improved bound for the complexity of the computation of
+T ∗ 2 (x) := ∑
+n⩽x
+τ ∗ 2 (n).
+Proof. Trivially we have
+∑
+a⩽n⩽b
+τ ∗ 2 (n) = T ∗ 2 (b) − T ∗ 2 (a − 1).
+As soon as τ ∗ 2 (n) = 2ω(n), where ω(n) = ∑ p|n 1, all summands in the
+left side are divisible by 4, beside those, which corresponds to n = pj.
+PARITY OF THE NUMBER OF PRIMES AND SUBLINEAR SUMMATIONS 11
+Moving to the congruence modulo 4, we obtain
+2
+O(log x)∑
+j=1
+#
+{
+p ∈
+[
+a1/j, b1/j]} ≡ T ∗ 2 (b) − T ∗ 2 (a − 1) (mod 4).
+As far as a > x and b−a ⩽ O(x1/2+c), then for j > 1 interval [ a1/j, b1/j]
+contains O(xc) elements; thus all such summands can be computed
+in O(xc+ε) steps using AKS primality test [1]. The right side of the
+congruence is computable in O(x7/15+ε) operations due to Example 13.
+The discussion above shows that the desired quantity
+#
+{
+p ∈ [a, b]
+}
+≡ T ∗ 2 (b) − T ∗ 2 (a − 1) 2 −
+−
+O(log x)∑
+j=2
+#
+{
+p ∈
+[
+a1/j, b1/j]} (mod 2)
+can be computed in O(xmax(c,7/15)+ε) steps. □
+5. Conclusion
+Further development of algorithms of the sublinear summation (e. g.,
+summation of µ in arithmetic progressions) will lead to the generaliza-
+tion of Theorem 6 over broader classes of functions. Also one can
+investigate summation of f such that its Dirichlet series is an inﬁnite,
+but sparse product of form (5).
+References
+[1] Agrawal M., Kayal N., Saxena N. PRIMES is in P // Ann. Math. /emdash.cyr 2004. /emdash.cyr
+Vol. 160, no. 2. /emdash.cyr P. 781–793.
+[2] Baker R. C., Harman G., Pintz J. The diﬀerence between consecutive primes
+II // Proc. Lond. Math. Soc. /emdash.cyr 2001. /emdash.cyr Vol. 83, no. 3. /emdash.cyr P. 532–562.
+[3] Charles D. X. Computing the Ramanujan tau function // Ramanujan J. /emdash.cyr
+2006. /emdash.cyr Vol. 11, no. 2. /emdash.cyr P. 221–224.
+[4] Del´eglise M., Rivat J. Computing the summation of the M¨obius function //
+Exp. Math. /emdash.cyr 1996. /emdash.cyr Vol. 5, no. 4. /emdash.cyr P. 291–295.
+[5] Flajolet P., Sedgewick R. Analytic combinatorics. /emdash.cyr Cambridge University
+Press, 2009. /emdash.cyr 824 p.
+[6] Jr. H. W. Lenstra, Pomerance C. Primality test-
+ing with Gaussian periods. /emdash.cyr 2011. /emdash.cyr nov. /emdash.cyr URL:
+http://www.math.dartmouth.edu/~carlp/aks041411.pdf.
+[7] Lagarias J. C., Odlyzko A. M. Computing π(x): An analytic method // J.
+Algorithms. /emdash.cyr 1987. /emdash.cyr Vol. 8, no. 2. /emdash.cyr P. 173–191.
+[8] Sladkey R. A Successive approximation algorithm for computing the divisor
+summatory function. /emdash.cyr 2012. /emdash.cyr URL: http://arxiv.org/pdf/1206.3369v1.
+[9] Tao T., III E. Croot, Helfgott H. Deterministic methods to ﬁnd primes //
+Math. Comp. /emdash.cyr 2012. /emdash.cyr Vol. 81, no. 278. /emdash.cyr P. 1233–1246.
+[10] The on-line encyclopedia of integer sequences / Ed. by N. J. A. Sloane. /emdash.cyr URL:
+http://oeis.org.
+12 ANDREW V. LELECHENKO
+[11] The development of the number ﬁeld sieve / Ed. by A. K. Lenstra,
+H. W. Lenstra. /emdash.cyr Springer Verlag, 1993. /emdash.cyr Vol. 1554 of Lecture Notes in Math-
+ematics.
+I. I. Mechnikov Odessa National University
+E-mail address: 1@dxdy.ru
