@@ -30,7 +30,23 @@ Ec = Evec(wc, -x // 2 - 1, x)
 Ef = np.array([Evec(blockweight(sieve(y0)), y0, x) for y0 in rng.integers(1 << 28, 1 << 30, nrep)])
 m2 = (Ef ** 2).mean(0)
 def rep(E, name):
-    r = E ** 2 / m2
-    print(f"  {name:28s}: mean_h r = {r.mean():.3f}; quarters of h: " + ' '.join(f"{r[i*H//4:(i+1)*H//4].mean():.3f}" for i in range(4)) + f"; sum E^2 / sum mean = {np.sum(E**2)/np.sum(m2):.3f}")
+    r = (E ** 2 / np.maximum(m2, 1e-300))[1::2]; Hq = len(r)
+    print(f"  {name:28s}: mean_h r = {r.mean():.3f}; quarters of h: " + ' '.join(f"{r[i*Hq//4:(i+1)*Hq//4].mean():.3f}" for i in range(4)) + f"; sum E^2 / sum mean = {np.sum(E**2)/np.sum(m2):.3f}")
 print(f"x=2^{j} z={z}, {nrep} translates; r(h) = E(h)^2 / mean_translates E(h)^2")
 rep(Ep, 'ray [1, x]'); rep(Ec, 'centred [-x/2, x/2)'); rep(Ef[0], 'one translate (control)')
+# deficit by singular-series class of the lag (even lags), sum-based within each group
+ev = hs % 2 == 0
+Sv = S * 2  # S_z tail times the factor 2 for even h (W part aside): only the ranking matters
+q = np.quantile(Sv[ev], [0.25, 0.5, 0.75])
+groups = {'S lowest quarter': ev & (Sv <= q[0]), 'S second': ev & (Sv > q[0]) & (Sv <= q[1]), 'S third': ev & (Sv > q[1]) & (Sv <= q[2]), 'S top quarter': ev & (Sv > q[2]),
+          '3 | h': ev & (hs % 3 == 0), '3 nmid h': ev & (hs % 3 != 0), '15 | h': ev & (hs % 15 == 0), 'gcd(h,105)=1': ev & (np.gcd(hs, 105) == 1)}
+print("sum-based ray/translates and centred/translates by lag class (even lags):")
+for k, m in groups.items():
+    print(f"  {k:18s} n={m.sum():6d}: ray {np.sum(Ep[m]**2)/np.sum(m2[m]):.3f}   centred {np.sum(Ec[m]**2)/np.sum(m2[m]):.3f}   control {np.sum(Ef[0][m]**2)/np.sum(m2[m]):.3f}")
+# within a narrow magnitude band, split even lags by the generic variance m2(h) (quartiles): sum-based ray/translates per quartile
+band = ev & (hs > x // 8) & (hs <= x // 4)
+qq = np.quantile(m2[band], [0.25, 0.5, 0.75])
+print("band x/8 < h <= x/4, even lags, quartiles of the generic variance m2(h): ray/translates, centred/translates, control")
+for i, (lo, hi) in enumerate([(-np.inf, qq[0]), (qq[0], qq[1]), (qq[1], qq[2]), (qq[2], np.inf)]):
+    m = band & (m2 > lo) & (m2 <= hi)
+    print(f"  quartile {i+1} (mean m2 {m2[m].mean():.3g}, n={m.sum()}): ray {np.sum(Ep[m]**2)/np.sum(m2[m]):.3f}  centred {np.sum(Ec[m]**2)/np.sum(m2[m]):.3f}  control {np.sum(Ef[0][m]**2)/np.sum(m2[m]):.3f}  share 3|h {np.mean(hs[m] % 3 == 0):.2f}")

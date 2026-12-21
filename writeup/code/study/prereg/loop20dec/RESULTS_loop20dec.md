@@ -411,3 +411,16 @@ Fine profile in the window centre (rough28b.py, exact, z = 13, even lags, c from
 4. **The primes' case u = 2.** Not settled by this pipeline: the value ranges from 0 to 1.7 % of D with the normalisation (the primes' own count fluctuations enter the weights), and the zone 2.0 < u < 2.3 that would connect it to the solid regime by continuity has the kink of the density at z² inside the window, which no normalisation handles at x ≥ 2^20 (at 2^18 the projection method shows the deficit continuing to u = 2.25). The claim of 8d–8e that the toy at u = 2 reproduces the primes' deficit was a block-weight artefact and is withdrawn; X34's 1.0–1.4 % of D stands as measured there, neither reproduced nor refuted here.
 5. **Negative results of the day (sections 1–7).** The raw residual energy cannot see the deficit (resolution 3 % of D); count rigidity, nested smoothness and the p | h class ratios show no fingerprint beyond density; the blind test at 2^22 failed on its first prediction; no random sieve of finite depth is the HL reference (Mertens' factor); the "redundant primes above √x" mechanism has the wrong sign.
 
+
+### 8p. The pinned window's discrepancy is nearly blind to the arithmetic of the lag (rough29.py, last block)
+
+Within one magnitude band, x/8 < h ≤ x/4, even lags, split by quartile of the generic variance m2(h) = mean over 16 translates of E(h)² (x = 2^20, z = 128, block weights; the share of lags with 3 | h in the quartiles is 0.07, 0.17, 0.35, 0.74, so the quartiles are the arithmetic of h):
+
+| quartile of m2(h) | mean m2 (10⁶) | ray/translates | centred/translates | control | ray E² (10⁶) | centred E² (10⁶) |
+|---|---|---|---|---|---|---|
+| 1 (lowest) | 4.03 | 1.30 | 3.09 | 0.97 | 5.3 | 12.4 |
+| 2 | 6.04 | 0.93 | 2.18 | 0.96 | 5.6 | 13.2 |
+| 3 | 8.03 | 0.76 | 1.82 | 0.95 | 6.1 | 14.6 |
+| 4 (highest) | 12.4 | 0.57 | 1.33 | 0.96 | 7.1 | 16.5 |
+
+The generic discrepancy variance is proportional to the pair density S(h) (it triples from the first to the fourth quartile); the pinned window's squared discrepancy rises only from 5.3 to 7.1, and the centred window's from 12.4 to 16.5. So the window at the symmetry point has an excess in the lags of small singular series (+30 %) and a deficit in those of large singular series (−43 %), with the net −19 % coming from the variance weighting; its fluctuation is about E² ≈ 4.4·10⁶ + 0.22·m2(h), a lag-blind part plus a fifth of the generic one, where a generic window has E² ≈ m2(h). This is the sharpest structural fact of the night: at the symmetry point the pair-count fluctuations do not scale with the pair density. It constrains the mechanism directly: whatever produces the ray's discrepancy is largely insensitive to the residue classes of h, unlike the Poisson-like fluctuation of generic windows. (Status: computed at one (x, z); the 2^22 check follows.)
