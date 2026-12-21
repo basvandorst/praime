@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priemgetallen: wat we ontdekten</title>
+<meta name="claude:search" content="Een eenvoudige Nederlandstalige samenvatting van een onderzoekssessie over de verdeling van priemgetallen. Per ontdekking staat in gewone taal wat het is, of het bewezen, blind getoetst, nog open of al bekend is, en wat er misging. Bovenaan staat een raster van de getallen tot 600 met de priemgetallen en tweelingparen gemarkeerd, met kaarten per ontdekking en een grafiek van blinde metingen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101218);--ink:light-dark(#15171c,#eef0f4);--soft:light-dark(#5a5f6b,#a9afbb);--line:light-dark(#e4e6ea,#2a2e38);--red:light-dark(#d7263d,#ff5a6e);--blue:light-dark(#1d4ed8,#7aa2ff);--field:light-dark(#f1f3f6,#181b23);--faint:light-dark(#eceef2,#20242e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:20px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:19px;color:var(--soft);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.grid i{aspect-ratio:1;border-radius:2px;background:var(--faint)}
+.grid i.p{background:var(--ink)}
+.grid i.t{background:var(--red)}
+.cap{font-size:14px;color:var(--soft);margin-top:10px}
+.cap b{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.fig strong{display:block;font:700 clamp(30px,4vw,44px)/1 Outfit,sans-serif}
+.fig span{color:var(--soft);font-size:15px}
+.field{background:var(--field)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--bg);border-radius:10px;padding:18px}
+.step b{display:block;font:700 19px Outfit,sans-serif;margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:10px;color:#fff}
+.tag.bewezen{background:var(--blue)}
+.tag.blind{background:var(--red)}
+.tag.open{background:var(--soft)}
+.tag.bekend{background:light-dark(#8a6d00,#c9a43a)}
+.card .num{font:700 18px Outfit,sans-serif;color:var(--red)}
+.card .note{font-size:14.5px;color:var(--soft);margin:0}
+.kv{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:8px 12px;font-size:15px;margin:12px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.kv dt{font-weight:600;color:var(--soft)}
+.kv dd{margin:0}
+.ex{background:var(--bg);border-radius:10px;padding:16px 18px;margin-top:16px;max-width:none}
+.field .exb{background:var(--bg);border-radius:10px;padding:16px 18px}
+.cbar{margin:14px 0 6px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14.5px;margin-bottom:6px}
+.track{height:14px;background:var(--faint);border-radius:7px;position:relative}
+.dot{position:absolute;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--red);transform:translateX(-50%)}
+.err{position:absolute;top:5px;height:4px;background:var(--red);opacity:.35;border-radius:2px}
+.three{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px;max-width:72ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.small{font-size:14px;color:var(--soft)}
+@media(max-width:480px){.kv{grid-template-columns:minmax(0,1fr);gap:2px}.kv dd{margin-bottom:8px}}
+@media(max-width:820px){.hero,.cards,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap hero">
+<div>
+<h1>Wat we ontdekten over priemgetallen</h1>
+<p class="lead">In één lange sessie (16 tot 18 december 2026) zochten 56 agents naar wetten in de verdeling van priemgetallen. Elke voorspelling werd eerst vastgelegd en pas daarna getoetst. Dit is de oogst, in gewone taal.</p>
+<div class="figs">
+<div class="fig"><strong>56</strong><span>agents, steeds 2 tegelijk</span></div>
+<div class="fig"><strong>10¹⁹</strong><span>hoogte waarop onze formule voor opeenvolgende priemen blind klopte</span></div>
+<div class="fig"><strong>3,3 → 2,7</strong><span>het extraatje per groepje van vier priemen is geen vast getal: het zakt</span></div>
+<div class="fig"><strong>6.440</strong><span>controles van de pariteitswet, 0 fouten</span></div>
+</div>
+</div>
+<div>
+<div class="grid" id="grid" aria-label="Raster van de getallen 1 tot 600"></div>
+<p class="cap">De getallen 1 tot 600, dertig per rij. Donker = priemgetal, <b>rood</b> = tweelingpaar (twee priemen met verschil 2, zoals 11 en 13). Hoe vaak zulke paren voorkomen, en hoe sterk dat aantal wiebelt, was de hoofdvraag.</p>
+</div>
+</div>
+</section>
+
+<section class="band field">
+<div class="wrap">
+<h2>Zo werkten we</h2>
+<div class="steps">
+<div class="step"><b>1. Eerst voorspellen</b>Elke wet werd met een PASS/FAIL-regel opgeschreven en verzegeld met een vingerafdruk (sha256), vóór er gerekend werd.</div>
+<div class="step"><b>2. Dan blind meten</b>Pas daarna werden de priemgetallen geteld, op plekken waar nog niemand had gekeken.</div>
+<div class="step"><b>3. Eerlijk oordelen</b>Mislukt is ook een uitkomst. Fouten worden niet weggepoetst, alleen met een gedateerde toevoeging rechtgezet.</div>
+</div>
+<p class="ex"><b>Voorbeeld.</b> Op 18 december om 10:07 legden we vast: "de samenhang tussen twee sprongen van priemgetallen is −0,0122". Om 10:25 was de telling bij 1,5·10¹⁹ klaar: −0,012233. Gehaald. Dezelfde dag voorspelden we ook dat het extraatje met 0,168 per stap zou dalen. Gemeten werd 0,071. Gefaald, en dat blijft zo staan.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>De ontdekkingen</h2>
+<div class="cards" id="cards"></div>
+<p class="small" style="margin-top:16px">Bewezen = er is een wiskundig bewijs dat een tweede agent heeft nagelopen. Blind getoetst = de voorspelling klopte op nieuwe data, maar een bewijs ontbreekt. Al bekend = achteraf bleek het al in de literatuur te staan. Bij elke ontdekking staat een klein voorbeeld, het vermoeden dat we vooraf opschreven, en waarmee het bevestigd is.</p>
+</div>
+</section>
+
+<section class="band field">
+<div class="wrap">
+<h2>Het extraatje is geen vast getal</h2>
+<p>In de polynoomwereld met coëfficiënten 0 en 1 is het extraatje precies 3 per groepje van vier. Bij gewone priemgetallen dachten we eerst aan één getal (2,66). Dat beeld klopt niet. Het extraatje zakt naarmate de getallen groter worden, en het hangt af van de afstand tussen de paren. Elke stip is het gemiddelde van een groep metingen; de zwarte streep is 3.</p>
+<p class="exb"><b>Voorbeeld.</b> 11 en 13 liggen 2 uit elkaar, 17 en 19 ook. Samen een groepje van vier: twee paren met dezelfde afstand. De klassieke formule zegt hoeveel van zulke dubbele paren er horen te zijn. Er zijn er iets meer. Dat "iets meer", in een vaste maat, is het extraatje.<br><b>Vermoeden.</b> Het extraatje is 3, net als bij polynomen. <b>Uitslag.</b> Verworpen: we meten 3,3 bij kleine getallen en 2,7 bij grote.</p>
+<div class="cbar" id="cbar"></div>
+<p>Per afstand (klein naar groot, bij x rond 2·10⁸): <b>3,40 · 3,10 · 2,49 · 1,90</b>. Een gelijk extraatje voor alle afstanden is met grote marge verworpen.</p>
+<p>Wat we nu weten: een deel van <b>3,57</b> volgt uit de nulpunten van de zètafunctie en is begrepen. Daar gaat iets af dat met x groeit, en dat steeds ongeveer <b>1,4 procent</b> van de toevalsterm is. In de polynoomwereld met coëfficiënten 0, 1, 2 vonden we onafhankelijk hetzelfde, daar 2,7 procent. Niemand heeft dit afgeleid. <span id="ctrl">Een controleproef, op kunstmatige priemen waarvoor de klassieke formule exact geldt, loopt nog.</span></p>
+<p class="small">Bron: X29 (banden), X34 (ontleding, zes vastgelegde voorspellingen: vier gehaald, twee gefaald), X33 (polynomen), eerdere race X23.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Wat misging</h2>
+<ul>
+<li>Twee geraden telformules faalden (X2 C3, X3 CONJ_1).</li>
+<li>De voorspelling "faalkans 1/q" bij het twist-polygoon klopte niet: 0 gevonden tegen 120 verwacht bij q = 19.</li>
+<li>Een controletoets faalde door een verkeerde meetregel (X11, achteraf verklaard).</li>
+<li>Controleurs vonden fouten in formuleringen, onder meer een foute Euler-factor. Alles is met gedateerde toevoegingen gecorrigeerd.</li>
+<li>Een paar dingen bleken al bekend: de ordinariteit van Carlitz (Shiomi, Böckle-Thakur), een periodeformule (1986) en race-aantallen mod t³ (2003).</li>
+<li>Een paar tests waren niet volledig blind; dat staat bij die tests vermeld.</li>
+<li>Twee theoretische afleidingen van het extraatje (3,31 en 3,37) bleken fout.</li>
+<li>Het beeld "één vast getal, gelijk voor alle afstanden" is verworpen (X29).</li>
+<li>Een vastgelegde voorspelling voor het tempo van de daling faalde: voorspeld −0,168 per stap, gemeten −0,071 (X32).</li>
+<li>Drie pogingen om het tekort in de polynoomwereld in een wet te vangen faalden (X33), en twee bij gewone getallen (X34).</li>
+<li>Een bug in onze eigen code (karakters mod 7 en 16) liet de gepubliceerde formule voor opeenvolgende priemen slechter lijken dan hij is. Gevonden, hersteld, alle getallen opnieuw berekend.</li>
+<li>Een constante die we nieuw dachten (3/8 voor drietallen) bleek al bekend en zelfs bewezen (De la Bretèche, 2024).</li>
+</ul>
+</div>
+<div>
+<h2>Nog open</h2>
+<ul>
+<li>Waar komt het tekort van 1 à 3 procent van de toevalsterm vandaan, en blijft het extraatje dalen? Het lijkt te horen bij kleine priemen: het is groot bij coëfficiënten 0, 1, 2 en verdwijnt bij veel coëfficiënten.</li>
+<li>Is de formule voor opeenvolgende priemen echt nieuw? Het idee staat informeel in een blogcommentaar van Tao (2017); één hoofdstuk (Lichtblau 2019) was niet te lezen.</li>
+<li>Is de pariteitswet nieuw? De recensie van Kim en Koepf (2010) noemt alleen speciale families; het volledige artikel is nog niet gelezen.</li>
+<li>Het criterium voor de voorspelbare L als A dubbele factoren heeft.</li>
+<li>De χ(b₀)-wet bij even d met l<sub>d−1</sub> = 0.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<script>
+{
+  const N = 600;
+  const isP = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+  const cells = [];
+  for (let n = 1; n <= N; n++) {
+    const p = isP(n), t = p && (isP(n - 2) || isP(n + 2));
+    cells.push(`<i class="${t ? 't' : p ? 'p' : ''}" title="${n}"></i>`);
+  }
+  document.getElementById('grid').innerHTML = cells.join('');
+
+  const finds = [
+    { tag: 'blind', label: 'Blind getoetst', t: 'Opeenvolgende priemgetallen',
+      d: 'Opeenvolgende priemgetallen eindigen minder vaak op hetzelfde cijfer dan toeval zegt (ontdekt door Lemke Oliver en Soundararajan, 2016). Wij maakten een formule die zegt hoeveel minder.',
+      vb: 'Neem alle priemgetallen tot een miljoen. Na een priemgetal dat op 1 eindigt, eindigt het volgende in 16% van de gevallen weer op 1, maar in 33% op 7. Toeval zou 25% geven.',
+      hyp: 'Onze formule geeft het juiste percentage, ook bij enorm grote getallen.',
+      bev: 'Bij 10¹⁹ (een 1 met 19 nullen): voorspeld 21,311% zelfde cijfer, geteld 21,309%. De gepubliceerde formule gaf 21,565%. In twee blinde rondes 19 tot 1004 keer nauwkeuriger.' },
+    { tag: 'blind', label: 'Blind getoetst', t: 'Ook de sprongen tussen priemgetallen',
+      d: 'Dezelfde formule voorspelt de sprongen tussen opeenvolgende priemgetallen.',
+      vb: 'Van 113 naar 127 is een sprong van 14, daarna van 127 naar 131 een sprong van 4. Groot gevolgd door klein komt vaker voor dan toeval. Twee gelijke sprongen achter elkaar (47, 53, 59: twee keer 6) zijn juist zeldzaam.',
+      hyp: 'De formule zegt hoe sterk twee sprongen samenhangen en hoe vaak ze gelijk zijn.',
+      bev: 'Bij 1,5·10¹⁹: samenhang voorspeld −0,012200, geteld −0,012233. Gelijke sprongen voorspeld 1,2820%, geteld 1,2824%. Acht regels vastgelegd, alle acht gehaald.' },
+    { tag: 'blind', label: 'Blind getoetst', t: 'Het wiebel-model',
+      d: 'Hardy en Littlewood voorspelden in 1923 hoeveel priemparen er zijn. De echte telling wiebelt daar omheen. Wij vonden een formule voor hoe sterk die wiebel gemiddeld is.',
+      vb: 'Tweelingparen (verschil 2, zoals 11 en 13) tot een miljoen: voorspeld ongeveer 8.250, geteld 8.169. Tot tien miljoen: voorspeld ongeveer 58.750, geteld 58.980. De ene keer te weinig, de andere keer te veel.',
+      hyp: 'De gemiddelde grootte van de wiebel bestaat uit drie stukken: een bekende term, een extraatje per groepje van vier, en ruis van de nulpunten van de zètafunctie.',
+      bev: 'In de polynoomwereld: voorspeld 2,70152, gemeten 2,70307. Bij gewone getallen klopt de opbouw, maar het extraatje is geen vast getal (zie onder).' },
+    { tag: 'blind', label: 'Blind getoetst', t: 'Waar de 3 vandaan komt',
+      d: 'In de polynoomwereld met coëfficiënten 0 en 1 is het extraatje precies 3. Dat getal is geen eigenschap van viertallen, maar een optelsom over paren.',
+      vb: 'Het viertal 11, 13, 17, 19 bevat zes paren: 11 en 13, 11 en 17, 11 en 19, 13 en 17, 13 en 19, 17 en 19. Elk paar komt een fractie vaker voor dan de klassieke formule zegt en draagt ½ bij.',
+      hyp: 'Extraatje = som over de zes paren: 6 × ½ = 3. Bij q mogelijke coëfficiënten wordt dat 6q/(q−1).',
+      bev: 'Blind getoetst op graad 20 tot 24: afwijking hooguit 0,18, toegestaan 0,22. Bij oneven q zakt het echte getal onder de som (bij q = 3 tot 76%). Dat tekort is nog onverklaard.' },
+    { tag: 'bekend', label: 'Blind getoetst, theorie bekend', t: 'Korte vensters',
+      d: 'Tel priemgetallen in een kort venster en schuif het venster op. Het aantal schommelt, maar rustiger dan bij loten.',
+      vb: 'Vensters van 100 getallen vlak onder tien miljoen bevatten gemiddeld 6,2 priemgetallen. Bij loten zou de spreiding (variantie) ook 6,2 zijn. Geteld: 3,9.',
+      hyp: 'De theorie van Montgomery en Soundararajan geeft de spreiding en de scheefheid zonder vrije parameter, met de constante 2,4151.',
+      bev: 'Zes nieuwe vensters tot 10¹²: constante gemeten 2,4078. Scheefheid in 30 nieuwe vensters tot 2·10¹² binnen 0,2 procent.' },
+    { tag: 'blind', label: 'Blind getoetst', t: 'Bij Möbius geen extraatje',
+      d: 'De Möbiusfunctie geeft elk getal een teken: +1 bij een even aantal verschillende priemfactoren, −1 bij een oneven aantal, 0 als een priemfactor dubbel voorkomt.',
+      vb: '6 = 2 × 3 krijgt +1. 30 = 2 × 3 × 5 krijgt −1. 12 = 2 × 2 × 3 krijgt 0.',
+      hyp: 'Het vermoeden van Chowla: die tekens gedragen zich als kop of munt. Dan moet onze meting precies 1 geven, zonder extraatje.',
+      bev: 'Bij 2²⁸ (ruim 268 miljoen) wijkt de meting 0,00012 af van 1. Het extraatje hoort dus bij priemgetallen, niet bij de meetmethode.' },
+    { tag: 'bewezen', label: 'Bewezen', t: 'De pariteitswet',
+      d: 'Polynomen met coëfficiënten 0 en 1 kun je in factoren ontbinden, net als getallen. Eén formule zegt of F(L) een even of oneven aantal onontbindbare factoren heeft, zonder te ontbinden.',
+      vb: 'x² + x + 1 is niet te ontbinden: 1 factor, oneven. x² + 1 = (x + 1)(x + 1): 2 factoren, even. De wet zegt dat woord "even" of "oneven" vooraf.',
+      hyp: 'De formule geldt voor elke even q en elke L met L′ = A².',
+      bev: 'Wiskundig bewijs, nagelopen door een tweede agent. Daarnaast 6.440 gevallen echt ontbonden: 0 fouten. Of de wet nieuw is, staat nog niet vast.' },
+    { tag: 'bewezen', label: 'Bewezen', t: 'Twee keer zo vaak onontbindbaar',
+      d: 'Een gevolg van de pariteitswet voor de kans dat P(L) onontbindbaar is.',
+      vb: 'Onontbindbaar betekent precies 1 factor, dus een oneven aantal. Zegt de wet "even", dan kan het polynoom nooit onontbindbaar zijn. Alle onontbindbare zitten dus in de "oneven" helft.',
+      hyp: 'In die helft is de kans ongeveer twee keer zo groot als je naïef verwacht, met een exacte formule voor de uitzonderingen.',
+      bev: 'Bewezen uit de pariteitswet en blind nageteld.' },
+    { tag: 'bewezen', label: 'Bewezen', t: 'Het teken χ(b₀)',
+      d: 'In de pariteitswet zit een los teken (+1 of −1). Dat blijkt simpel uit te rekenen.',
+      vb: 'Bij oneven graad d is het teken het Jacobi-symbool (q/d). Voor q = 2: bij d = 7 is het +1, want 3 × 3 = 9 = 2 + 7. Bij d = 5 is het −1, want geen kwadraat geeft rest 2 bij deling door 5.',
+      hyp: 'Oneven d: het Jacobi-symbool. Even d: een korte formule met de twee hoogste coëfficiënten.',
+      bev: 'Bewezen, en onafhankelijk nagerekend in 312 gevallen: 0 fouten.' },
+    { tag: 'blind', label: 'Blind getoetst', t: 'Welke L volledig voorspelbaar zijn',
+      d: 'Een exact criterium (een spoorvoorwaarde) dat zegt welke L zich helemaal voorspelbaar gedragen, als A geen dubbele factoren heeft.',
+      vb: 'De toets: laat eerst het criterium "voorspelbaar" of "niet" zeggen, reken daarna het gedrag echt uit en vergelijk.',
+      hyp: 'Het criterium wijst precies de voorspelbare L aan.',
+      bev: 'Graad 17: 536 van 536 goed. Graad 19: 1.304 van 1.304 goed. Een bewijs ontbreekt nog.' },
+    { tag: 'bewezen', label: 'Bewezen', t: 'Wet R',
+      d: 'Een gesloten formule voor het Möbius-teken van h⁴ + c in de polynoomwereld.',
+      vb: 'Normaal lijkt zo\'n teken op kop of munt. Voor h⁴ + c ligt het vast door een formule: de munt is vals. Daardoor wijkt het aantal onontbindbare gevallen af van de standaardschatting (Bateman en Horn).',
+      hyp: 'De formule geeft het teken exact, voor elke h.',
+      bev: 'Bewezen. Het is een speciaal geval van een stelling van Conrad, Conrad en Gross; deze uitgeschreven vorm vonden we nergens.' },
+    { tag: 'bekend', label: 'Bewezen, deels bekend', t: 'Het twist-polygoon',
+      d: 'Bij elke L-functie over F_q hoort een knikkende lijn (het Newton-polygoon) die zegt hoe deelbaar de nulpunten zijn. Wij vonden een ondergrens voor die lijn.',
+      vb: 'Zie het als een vloer: de lijn mag erop liggen of erboven, nooit eronder.',
+      hyp: 'De vloer geldt in alle gevallen, en een hulpformule (G_q = L_BT) zegt waar hij ligt.',
+      bev: 'Bewezen. Nageteld: 6.478.237 van 6.478.237 gevallen liggen op of boven de vloer. Achteraf een geval van een bekende ongelijkheid; de berekening voor deze kromme is eigen werk.' },
+    { tag: 'blind', label: 'Blind getoetst', t: 'Superafstoting van nulpunten',
+      d: 'Nulpunten van zètafuncties stoten elkaar af. Bij q = 2 doen ze dat sterker dan het standaardmodel (willekeurige matrices) zegt.',
+      vb: 'Waar het standaardmodel 100 paren nulpunten vlak bij elkaar verwacht, tellen wij er ongeveer 75.',
+      hyp: 'De Hardy-Littlewood-reeks verklaart het hele verschil; de oorzaak zijn priemmachten.',
+      bev: 'Blind getoetst. Bij getallenlichamen was dit effect al bekend.' }
+  ];
+  document.getElementById('cards').innerHTML = finds.map(f =>
+    `<div class="card"><span class="tag ${f.tag}">${f.label}</span><h3>${f.t}</h3><p>${f.d}</p><dl class="kv"><dt>Voorbeeld</dt><dd>${f.vb}</dd><dt>Vermoeden</dt><dd>${f.hyp}</dd><dt>Bevestiging</dt><dd>${f.bev}</dd></dl></div>`
+  ).join('');
+
+  const pts = [
+    ['rond 10⁵', 3.26, 0.06], ['rond 4·10⁶', 3.00, 0.06], ['rond 3·10⁷', 2.75, 0.06],
+    ['rond 8·10⁷', 2.67, 0.06], ['rond 2·10⁸', 2.71, 0.06]
+  ];
+  const lo = 1.5, hi = 4.0, pc = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + '%';
+  document.getElementById('cbar').innerHTML = pts.map(([x, c, s]) =>
+    `<div class="row"><span>x = ${x}</span><div class="track"><div class="err" style="left:${pc(c - s)};width:calc(${pc(c + s)} - ${pc(c - s)})"></div><div class="three" style="left:${pc(3)}"></div><div class="dot" style="left:${pc(c)}"></div></div><span>${c.toFixed(2).replace('.', ',')}</span></div>`
+  ).join('') + `<div class="row small"><span></span><span>schaal 1,5 tot 4; streep = 3; balk = spreiding van losse metingen</span><span></span></div>`;
+}
+</script>
+</body>
+</html>

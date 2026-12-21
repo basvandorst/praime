@@ -64,6 +64,7 @@ button:hover { border-color:var(--accent); }
 .win-row { display:flex; align-items:center; gap:6px; margin-bottom:4px; }
 .win-row span { color:var(--muted); font-weight:700; width:10px; text-align:center; }
 .win-row select { flex:1; min-width:0; }
+.win-row input { flex:1; min-width:0; }
 .node.lap2 .body { opacity:.5; }
 .psi-ring { pointer-events:none; }
 .psi-ring path, .psi-ring circle { fill:none; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
@@ -129,6 +130,7 @@ svg.dragging { cursor:grabbing; }
 .chain-opts label { margin:0; }
 .step-label { fill:#fef3c7; font-weight:700; paint-order:stroke; stroke:#0b1220; stroke-width:3px; pointer-events:none; text-anchor:middle; dominant-baseline:central; }
 .node.source .body { stroke:#38bdf8; stroke-width:3; }
+.node.target .body { stroke:#fff; stroke-width:3; stroke-dasharray:3 2; }
 .node.mexp .body { fill:#be185d; stroke:#fbcfe8; stroke-width:2; }
 .node.mersenne.mexp .body { fill:#7c3aed; stroke:#f472b6; stroke-width:3; }
 .key-mexp { color:#f472b6; }
@@ -145,6 +147,7 @@ svg.dragging { cursor:grabbing; }
 #stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; }
 .stat { background:#1b2a40; padding:9px; border-radius:8px; }
 .stat b { display:block; font-size:20px; color:#fff; }
+#matchStat { grid-column:span 2; }
 .stat span { color:var(--muted); font-size:11px; }
 .note { color:var(--muted); font-size:12px; margin-top:10px; }
 @media(max-width:900px) {
@@ -227,6 +230,9 @@ svg.dragging { cursor:grabbing; }
         <div class="win-row"><span>−</span><select id="nearMinus" autocomplete="off" aria-label="Numbers below destination"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select><span>+</span><select id="nearPlus" autocomplete="off" aria-label="Numbers above destination"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
         <p class="win-hint">Set both to 0 to count only exact hits (destination itself is prime).</p>
         <label class="inline"><input id="highlightNear" type="checkbox" checked autocomplete="off"> <span>Color arrows that land <span class="winPhrase">within ±2 of a prime</span></span></label>
+        <label for="targetA" style="margin-top:10px">Your two numbers</label>
+        <div class="win-row"><input id="targetA" type="number" min="1" step="1" inputmode="numeric" placeholder="first" aria-label="First number" autocomplete="off"><input id="targetB" type="number" min="1" step="1" inputmode="numeric" placeholder="second" aria-label="Second number" autocomplete="off"></div>
+        <p class="win-hint">An arrow matches when its destination is one of these numbers. The share of matching arrows is shown in the experiment results as “% match”, next to what chance alone would give. The two numbers get a dashed white ring on the circle.</p>
       </div>
       <div class="panel group">
         <h3>Lines and labels</h3>
@@ -431,7 +437,11 @@ const experiments = [
 ["Zero decoder with k divisibility facts","the decoder of 134 on the numbers with no prime factor among the first k primes (Parameter k, up to 25, i.e. the primes up to 97). A share ρ of all numbers survives, and zeros with γ ≤ 0.23·π·ρ·x suffice: a sieve removes what a sieve can, and the zeros decide what no sieve can see, prime or product of two large primes","riemann-facts",""],
 ["Zero decoder on a band of zeros at any height","next n > p that the decoder calls prime, read from one band of 10,000 zeta zeros chosen with the band slider, from the lowest zeros up to Odlyzko’s tables near the 10²²-th zero (height 1.37·10²¹). With c the centre of the band and w a cosine fade over the outer sevenths of the band, r(x) = −(2π√x/Ŵ(0)) · Σ w(γ) · e^(i(γ − c) ln x) = Σ Λ(m) · √(x/m) · e^(−ic ln m) · Ŵ(ln(x/m))/Ŵ(0): every prime power m carries the known phase e^(−ic ln m), computed exactly from c and ln m. The decoder of 134 on these complex samples: the next 12 candidates searched exactly, the candidates over the next 12 envelope widths 2πn/W as unknowns with a coin’s spread, the 8 best decision histories kept; candidates are the numbers with no factor among the first k primes (Parameter k, up to 4); the primes below the circle are known, at start 1 nothing is","riemann-band",""],
 ["Next Mersenne exponent","next prime q > p with 2^q − 1 prime. Every factor of 2^q − 1 has the form 2kq + 1 and is ≡ ±1 (mod 8); those with k up to 100,000·(q/7000)² (at least 1,000) are tried first and remove about half of the primes. Each prime left gets the Lucas–Lehmer test: s₀ = 4, s ← s² − 2 mod 2^q − 1, and 2^q − 1 is prime exactly when s_(q−2) = 0. Above q = 4,200 the squarings use a floating-point FFT (the irrational-base transform of GIMPS), with the rounding checked at every step, and every exponent it finds is tested again in exact integer arithmetic. So every arrow lands on a Mersenne exponent, by theorem: 2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, … Destinations beyond the circle are left out, not wrapped. Set the indicator to Mersenne exponents to count them (destinations up to 150,000: also 19937, 21701, 23209, 44497, 86243, 110503 and 132049. Only the primes inside the circle are tested; above 3,000 the tests run in the background on the spare cores of this computer; one test takes about 4 seconds near 44,497 and about 15 near 100,000)","mersenne-next","6101"],
-["Integer congruence (OEIS A366029)","next k > p with (k − 1)^(2^k − 2) ≡ 1 (mod (2^k − 1)·k²): a rule on the integer k alone, without primes. Every Mersenne exponent satisfies it: when 2^k − 1 is prime, Fermat gives the congruence mod 2^k − 1, and mod k² the power is 1 − (2^k − 2)·k, which is 1 because k divides 2^k − 2. So the congruence is two Fermat tests: 2^k ≡ 2 (mod k), and (k − 1)^(2^k − 2) ≡ 1 (mod 2^k − 1). It also holds for every k = 2^m + 1 with 2^k ≡ 2 (mod k), because then the base k − 1 is a power of 2 and 2 has order k mod 2^k − 1: 257, 65537 and all larger Fermat numbers. Up to 4,500 the only term that is not a Mersenne exponent is 257. Each k costs as much as the Lucas–Lehmer test of 142, so this is a primality test of 2^k − 1 under another name. A small factor f of 2^k − 1 decides most k at once (the congruence must hold mod f too); the rest run in the background like 142, and every term found is checked again in exact integer arithmetic (destinations up to 150,000). Destinations beyond the circle are left out, not wrapped","a366029",""]
+["Integer congruence (OEIS A366029)","next k > p with (k − 1)^(2^k − 2) ≡ 1 (mod (2^k − 1)·k²): a rule on the integer k alone, without primes. Every Mersenne exponent satisfies it: when 2^k − 1 is prime, Fermat gives the congruence mod 2^k − 1, and mod k² the power is 1 − (2^k − 2)·k, which is 1 because k divides 2^k − 2. So the congruence is two Fermat tests: 2^k ≡ 2 (mod k), and (k − 1)^(2^k − 2) ≡ 1 (mod 2^k − 1). It also holds for every k = 2^m + 1 with 2^k ≡ 2 (mod k), because then the base k − 1 is a power of 2 and 2 has order k mod 2^k − 1: 257, 65537 and all larger Fermat numbers. Up to 4,500 the only term that is not a Mersenne exponent is 257. Each k costs as much as the Lucas–Lehmer test of 142, so this is a primality test of 2^k − 1 under another name. A small factor f of 2^k − 1 decides most k at once (the congruence must hold mod f too); the rest run in the background like 142, and every term found is checked again in exact integer arithmetic (destinations up to 150,000). Destinations beyond the circle are left out, not wrapped","a366029",""],
+["Product with the next prime","p·p₊: p times the next prime","prod-next"],
+["Product with the previous prime","p·p₋: p times the prime before it","prod-prev"],
+["Product with p + k","p(p + k); for k = 2 this is (p + 1)² − 1, the product of a twin pair","prod-plus"],
+["Product with p − k","p(p − k); for k = 2 this is (p − 1)² − 1","prod-minus"]
 ];
 const $ = id => document.getElementById(id);
 const svg = $("graph"), NS = "http://www.w3.org/2000/svg";
@@ -1785,6 +1795,10 @@ function transform(p,code,k,N,S,C){
  case "riemann-band": y=riemannBand(p,S,k);break;
  case "mersenne-next": y=nextMersenneExponent(p,N);break;
  case "a366029": y=nextA366(p,N);break;
+ case "prod-next": y=BigInt(p)*BigInt(nextPrime(p));break;
+ case "prod-prev": {let q=p-1;while(q>=2&&!prime(q))q--;y=q>=2?BigInt(p)*BigInt(q):null;break;}
+ case "prod-plus": y=BigInt(p)*BigInt(p+k);break;
+ case "prod-minus": y=p>k?BigInt(p)*BigInt(p-k):null;break;
  }
  if(y===null)return null;
  if(typeof y!=="bigint"){if(!Number.isFinite(y))return null;y=BigInt(Math.trunc(y));}
@@ -1874,7 +1888,7 @@ function render(){
    g.addEventListener("click",()=>{if(!view.moved)selectNode(n);});
    svg.appendChild(g);state.nodes[n]=g;
  }
- $("stats").innerHTML=`<div class="stat"><b>${C}</b><span>Numbers on circle${dbl?" (+"+C+" next lap)":""}</span></div><div class="stat"><b>${chain&&state.chain?state.chain.visited.size:ps.length}</b><span>${srcMode==="primes"?"Prime sources":srcMode==="mexps"?"Mersenne exponent sources":srcMode==="ints"?"Number sources":chain?"Numbers visited in chain":"Source (start number)"}</span></div><div class="stat"><b>${state.edges.length}</b><span>Valid connections</span></div><div class="stat"><b>${new Set(state.edges.map(e=>e.to)).size}</b><span>Unique destinations</span></div><div class="stat"><b>${(()=>{let c=0;for(let n=S;n<=N;n++)if(isFib(n))c++;return c;})()}</b><span>Fibonacci numbers on circle</span></div><div class="stat"><b id="shownCount">${state.edges.length}</b><span>Lines after filter</span></div><div class="stat"><b id="nearCount">0</b><span>Land <span class="winPhrase">within ±2 of a prime</span></span></div><div class="stat"><b id="nearExp">0</b><span>Expected by chance</span></div><div class="stat"><b id="nearMatched">0</b><span>Expected, matched on residue mod 30</span></div>`;
+ $("stats").innerHTML=`<div class="stat"><b>${C}</b><span>Numbers on circle${dbl?" (+"+C+" next lap)":""}</span></div><div class="stat"><b>${chain&&state.chain?state.chain.visited.size:ps.length}</b><span>${srcMode==="primes"?"Prime sources":srcMode==="mexps"?"Mersenne exponent sources":srcMode==="ints"?"Number sources":chain?"Numbers visited in chain":"Source (start number)"}</span></div><div class="stat"><b>${state.edges.length}</b><span>Valid connections</span></div><div class="stat"><b>${new Set(state.edges.map(e=>e.to)).size}</b><span>Unique destinations</span></div><div class="stat"><b>${(()=>{let c=0;for(let n=S;n<=N;n++)if(isFib(n))c++;return c;})()}</b><span>Fibonacci numbers on circle</span></div><div class="stat"><b id="shownCount">${state.edges.length}</b><span>Lines after filter</span></div><div class="stat"><b id="nearCount">0</b><span>Land <span class="winPhrase">within ±2 of a prime</span></span></div><div class="stat"><b id="nearExp">0</b><span>Expected by chance</span></div><div class="stat"><b id="nearMatched">0</b><span>Expected, matched on residue mod 30</span></div><div class="stat" id="matchStat" hidden><b id="matchPct">0%</b><span id="matchLabel"></span></div>`;
  $("details").textContent="Click any number to see its lines.";
  applyView();
  mersFlush();
@@ -1894,7 +1908,10 @@ function selectNode(n){
 }
 function applyHighlight(){
  const n=state.selected,dir=$("direction").value,showAll=$("showAll").checked,lf=state.srcMode==="chain"?"all":$("lineFilter").value;
- let passed=0,nearN=0,nearE=0,nearM=0;const hn=$("highlightNear").checked;
+ let passed=0,nearN=0,nearE=0,nearM=0,matchN=0,matchE=0;const hn=$("highlightNear").checked;
+ const tg=targets(),TM=state.near,tf=new Uint8Array(TM?TM.W:0),tpre=new Uint32Array(TM?TM.W+1:1);
+ if(TM){tg.forEach(v=>{if(v>=TM.S&&v<=TM.E)tf[v-TM.S]=1;});for(let i=0;i<TM.W;i++)tpre[i+1]=tpre[i]+tf[i];}
+ (state.targetNodes||[]).forEach(g=>g.classList.remove("target"));state.targetNodes=tg.map(v=>state.nodes[v]).filter(Boolean);state.targetNodes.forEach(g=>g.classList.add("target"));
  state.edges.forEach(e=>{
    const pass=lf==="all"||(lf==="up"?e.to>e.from:e.to<e.from);if(pass)passed++;
    const isOut=pass&&n!==null&&e.from===n&&dir!=="in",isIn=pass&&n!==null&&e.to===n&&dir!=="out";
@@ -1903,6 +1920,7 @@ function applyHighlight(){
    const nearOn=pass&&hn&&e.near&&!isOut&&!isIn;
    if(pass&&e.near)nearN++;
    if(pass){nearE+=chanceFor(e,lf,state.near.nf,state.near.pre);nearM+=chanceMatched(e,lf,state.near.nf,state.near.pre30);}
+   if(pass&&TM&&tg.length){if(tf[e.to-TM.S])matchN++;matchE+=chanceFor(e,lf,tf,tpre);}
    e.element.classList.toggle("near",nearOn);
    e.element.classList.toggle("dim",n!==null&&!isOut&&!isIn);
    e.element.setAttribute("marker-end",isOut?"url(#arrow-out)":isIn?"url(#arrow-in)":nearOn?"url(#arrow-near)":"url(#arrow)");
@@ -1913,6 +1931,7 @@ function applyHighlight(){
  });
  const sc=$("shownCount");if(sc)sc.textContent=passed;
  const nc=$("nearCount");if(nc){nc.textContent=passed?`${nearN} (${Math.round(nearN/passed*100)}%)`:"0";$("nearExp").textContent=passed?`${nearE.toFixed(1)} (${Math.round(nearE/passed*100)}%)`:"0";const nm=$("nearMatched");if(nm)nm.textContent=passed?`${nearM.toFixed(1)} (${Math.round(nearM/passed*100)}%)`:"0";}
+ const ms=$("matchStat");if(ms){ms.hidden=!tg.length;if(tg.length){const off=tg.filter(v=>!TM||v<TM.S||v>TM.E);$("matchPct").textContent=passed?Math.round(matchN/passed*1000)/10+"%":"0%";$("matchLabel").textContent=`% match: ${matchN} of ${passed} arrows land on ${tg.join(" or ")}`+(passed?`; ${matchE.toFixed(2)} (${Math.round(matchE/passed*1000)/10}%) expected by chance`:"")+(off.length?`; ${off.join(" and ")} ${off.length>1?"are":"is"} not on this circle`:"");}}
  const h=$("emptyHint"),R=state.range;let msg="";
  if(mersPending()&&!state.edges.length)msg="Testing 2^q − 1 in the background; the arrows appear when the tests finish.";else
  if(R&&R.primes&&!state.edges.length)msg=$("overflow").value==="skip"
@@ -1925,6 +1944,7 @@ function applyHighlight(){
  renderTable();
 }
 function updateVisibility(){applyHighlight();}
+function targets(){return [...new Set(["targetA","targetB"].map(id=>$(id).value.trim()).filter(v=>v!=="").map(Number).filter(v=>Number.isInteger(v)&&v>=1))];}
 const MERSENNE=new Set([3,7,31,127,8191,131071,524287,2147483647]);
 const MEXP=new Set([2,3,5,7,13,17,19,31,61,89,107,127,521,607,1279,2203,2281,3217,4253,4423,9689,9941,11213,19937,21701,23209,44497,86243,110503,132049,216091,756839,859433,1257787,1398269,2976221,3021377,6972593,13466917,20996011,24036583,25964951,30402457,32582657,37156667,42643801,43112609,57885161,74207281,77232917,82589933,136279841]);
 function indMode(){return $("indicator").value;}
@@ -2112,6 +2132,7 @@ $("showAll").addEventListener("change",updateVisibility);
 $("direction").addEventListener("change",applyHighlight);
 $("lineFilter").addEventListener("change",applyHighlight);
 $("highlightNear").addEventListener("change",applyHighlight);
+["targetA","targetB"].forEach(id=>$(id).addEventListener("input",()=>{if(state.circle)applyHighlight();}));
 ["nearMinus","nearPlus"].forEach(id=>$(id).addEventListener("change",()=>{if(!state.circle)return;if(state.srcMode==="chain"&&$("chainStop").value==="miss"){render();return;}computeNear();applyHighlight();if(state.selected!==null)selectNode(state.selected);}));
 $("csvBtn").addEventListener("click",downloadCSV);
 $("mgenBtn").addEventListener("click",mgenToggle);

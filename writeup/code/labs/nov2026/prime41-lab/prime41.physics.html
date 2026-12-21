@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime gap heap</title>
+<meta name="description" content="Balls fall on one spot in the middle and pile up into a heap, with no box around them. Either one ball for every gap between consecutive primes, its diameter the gap, or round after round a prime number of balls: 2, 3, 5, 7, 11, … each round in its own colour. Speed and friction are yours.">
+<style>
+:root { color-scheme: dark; --bg:#0b1220; --panel:#121e30; --muted:#9fb0c6; --edge:#26364c; --gold:#fbbf24; --accent:#38bdf8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:#edf4ff; font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif; }
+header, main { max-width:1120px; margin:0 auto; padding:16px; }
+header { padding-bottom:0; }
+h1 { font-size:22px; margin:6px 0 6px; }
+a { color:var(--accent); }
+p { margin:6px 0; }
+.panel { background:var(--panel); border:1px solid var(--edge); border-radius:12px; padding:12px 14px; margin:12px 0; }
+.controls { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:flex-end; margin:0 0 10px; }
+.ctl { display:flex; flex-direction:column; gap:4px; min-width:0; max-width:100%; }
+.ctl label { color:var(--muted); font-size:12.5px; }
+input[type=range] { width:180px; max-width:100%; accent-color:#fbbf24; }
+select, button { background:#0e1828; color:#edf4ff; border:1px solid #40536d; border-radius:7px; padding:6px 10px; font:inherit; max-width:100%; }
+button { cursor:pointer; }
+.stage { background:#0e1828; border:1px solid var(--edge); border-radius:12px; overflow:hidden; position:relative; }
+canvas { display:block; width:100%; touch-action:manipulation; }
+.status { font-size:15px; margin:10px 2px 0; min-height:22px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px 14px; margin-top:10px; }
+.cell { background:#0e1828; border:1px solid var(--edge); border-radius:9px; padding:8px 10px; }
+.cell .k { color:var(--muted); font-size:12px; }
+.cell .v { font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; }
+.note { color:var(--muted); font-size:13px; }
+.legend { display:flex; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:12.5px; margin-top:8px; }
+.sw { display:inline-block; width:11px; height:11px; vertical-align:-1px; margin-right:5px; border-radius:50%; }
+.tip { position:absolute; pointer-events:none; background:rgba(9,15,27,.94); border:1px solid #40536d; border-radius:8px; padding:6px 9px; font-size:12.5px; display:none; z-index:2; }
+</style>
+</head>
+<body>
+<header>
+<h1>Prime gap heap</h1>
+<p>No box this time: the balls fall on one spot in the middle and pile up on the floor. Choose what falls. <b>Prime gaps:</b> one ball for every gap between consecutive primes, in order, its diameter the gap (2 → 3 is a ball of 1, 3 → 5 a ball of 2, 7 → 11 a ball of 4). <b>Prime numbers of balls:</b> round 1 drops 2 balls, round 2 drops 3, then 5, 7, 11, 13, …, all of one size, each round in its own colour, so the heap shows its rounds as layers.</p>
+</header>
+<main>
+<section class="panel">
+<div class="controls">
+<div class="ctl"><label for="mode">What falls</label><select id="mode"><option value="gap">one ball per prime gap</option><option value="count">a prime number of balls per round</option></select></div>
+<div class="ctl"><label for="sp">Speed: <b id="spv">6</b></label><input id="sp" type="range" min="1" max="20" step="1" value="6"></div>
+<div class="ctl"><label for="fr">Friction: <b id="frv">0.5</b></label><input id="fr" type="range" min="0" max="10" step="1" value="5"></div>
+<button id="restart">Restart</button><button id="pause">Pause</button>
+</div>
+<div class="stage" id="stage"><canvas id="cv"></canvas><div class="tip" id="tip"></div></div>
+<div class="legend" id="leg"></div>
+<div class="grid" id="nums"></div>
+<div class="status" id="st"></div>
+<p class="note">Every ball is a real prime gap, or belongs to a round of a real prime size, computed from a sieve of the primes up to 100,000. A ball is let go just above the top of the heap when nothing else is moving over the middle, with a tiny shift to the side, alternately to the left and to the right (ball 1 left, ball 2 right, ball 3 left, …), so a ball that lands on top rolls off the other side from the one before; a restart gives the same heap. The physics is simple: gravity, a floor, balls that push each other apart (heavier balls move less), friction between balls and on the floor (a contact sticks while it slides less than the friction times its overlap), and a speed limit so that balls cannot pass through each other. It stops at 2,500 balls to stay smooth. The heap is a picture, not a measurement.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-US');
+const NMAX=100000,SV=new Uint8Array(NMAX+1),PR=[];
+for(let i=2;i<=NMAX;i++){if(!SV[i]){PR.push(i);for(let j=i*i;j<=NMAX;j+=i)SV[j]=1;}}
+const CAPN=2500,GRAV=420,DT=1/240;
+const GPAL={1:'#e2e8f0',2:'#fbbf24',4:'#38bdf8',6:'#34d399',8:'#f472b6',10:'#a78bfa',12:'#fb923c',14:'#f87171'};
+const gapCol=g=>GPAL[g]||(g<=20?'#ef4444':g<=30?'#dc2626':'#b91c1c');
+const RPAL=['#fbbf24','#38bdf8','#34d399','#f472b6','#a78bfa','#fb923c','#f87171','#e2e8f0','#22d3ee','#a3e635'];
+const X=new Float64Array(CAPN),Y=new Float64Array(CAPN),PX=new Float64Array(CAPN),PY=new Float64Array(CAPN),R=new Float64Array(CAPN),TAG=new Int32Array(CAPN);
+let S=null,paused=false;
+function reset(){
+  S={mode:$('mode').value,n:0,t:0,next:0,round:0,leftInRound:0,cnt:{},maxR:1,done:false,cam:null,roundStart:[0]};
+  paused=false;$('pause').textContent='Pause';
+}
+function nextBall(){
+  if(S.mode==='gap'){const i=S.n;return {r:(PR[i+1]-PR[i])/2,tag:i};}
+  if(S.leftInRound===0){S.round++;S.leftInRound=PR[S.round-1];S.roundStart[S.round]=S.n;}
+  return {r:1,tag:S.round};
+}
+function trySpawn(){
+  if(S.n>=CAPN){S.done=true;return;}
+  if(S.mode==='gap'&&S.n+1>=PR.length){S.done=true;return;}
+  const peek=S.mode==='gap'?(PR[S.n+1]-PR[S.n])/2:1;
+  let top=0;for(let i=0;i<S.n;i++)if(Math.abs(X[i])<peek+R[i]&&Math.hypot(X[i]-PX[i],Y[i]-PY[i])<0.03&&Y[i]+R[i]>top)top=Y[i]+R[i];
+  for(let i=0;i<S.n;i++)if(Math.abs(X[i])<peek+R[i]+0.5&&Y[i]+R[i]>top+0.05)return;
+  const y0=top+peek+1.5;
+  const b=nextBall(),i=S.n,jit=(i%2===0?-1:1)*0.03*b.r;
+  X[i]=jit;Y[i]=y0;PX[i]=jit;PY[i]=y0;R[i]=b.r;TAG[i]=b.tag;S.n++;if(S.mode==='count')S.leftInRound--;
+  if(b.r>S.maxR)S.maxR=b.r;const key=S.mode==='gap'?(PR[b.tag+1]-PR[b.tag]):b.tag;S.cnt[key]=(S.cnt[key]||0)+1;
+}
+const STAMP=new Int32Array(CAPN);let stampN=1;
+function fric(i,j,ux,uy,ov,wi,wj,mu){
+  const tx=-uy,ty=ux,rvx=(X[i]-PX[i])-(j>=0?X[j]-PX[j]:0),rvy=(Y[i]-PY[i])-(j>=0?Y[j]-PY[j]:0),dt=rvx*tx+rvy*ty,a=Math.abs(dt);
+  if(a<1e-12)return;const c=a<mu*ov?dt:dt*Math.min(mu*ov/a,1);
+  X[i]-=tx*c*wi;Y[i]-=ty*c*wi;if(j>=0){X[j]+=tx*c*wj;Y[j]+=ty*c*wj;}
+}
+function step(mu){
+  const n=S.n,vcap=0.4;
+  for(let i=0;i<n;i++){let vx=(X[i]-PX[i])*0.998,vy=(Y[i]-PY[i])*0.998-GRAV*DT*DT;const v=Math.hypot(vx,vy);if(v>vcap){vx*=vcap/v;vy*=vcap/v;}PX[i]=X[i];PY[i]=Y[i];X[i]+=vx;Y[i]+=vy;}
+  const cs=S.mode==='gap'?12:2.2,grid=new Map(),cx=x=>Math.floor(x/cs),cy=y=>Math.floor(y/cs),key=(a,b)=>a*1000003+b;
+  for(let i=0;i<n;i++){const r=R[i];if(2*r<=cs){const k=key(cx(X[i]),cy(Y[i]));let a=grid.get(k);if(!a){a=[];grid.set(k,a);}a.push(i);}
+    else for(let a=cx(X[i]-r);a<=cx(X[i]+r);a++)for(let b=cy(Y[i]-r);b<=cy(Y[i]+r);b++){const k=key(a,b);let L=grid.get(k);if(!L){L=[];grid.set(k,L);}L.push(i);}}
+  for(let it=0;it<4;it++){
+    for(let q=0;q<n;q++){const i=(it&1)?n-1-q:q,r=R[i],big=2*r>cs,e=big?r+cs/2:cs;const st=++stampN;
+      for(let a=cx(X[i]-e);a<=cx(X[i]+e);a++)for(let b=cy(Y[i]-e);b<=cy(Y[i]+e);b++){const L=grid.get(key(a,b));if(!L)continue;
+        for(const j of L){if(j===i||STAMP[j]===st||((it&1)?j>i:j<i))continue;STAMP[j]=st;const dx=X[j]-X[i],dy=Y[j]-Y[i],rr=R[i]+R[j],d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;
+          const d=Math.sqrt(d2),ov=rr-d,ux=dx/d,uy=dy/d,mi=R[i]*R[i],mj=R[j]*R[j],wi=mj/(mi+mj),wj=mi/(mi+mj);
+          X[i]-=ux*ov*wi;Y[i]-=uy*ov*wi;X[j]+=ux*ov*wj;Y[j]+=uy*ov*wj;if(mu>0)fric(i,j,ux,uy,ov,wi,wj,mu);}}}
+    for(let i=0;i<n;i++){if(Y[i]<R[i]){const ov=R[i]-Y[i];Y[i]=R[i];if(mu>0)fric(i,-1,0,1,ov,1,0,mu);}}
+  }
+  S.t+=DT;
+}
+function heapStats(){let minX=0,maxX=0,top=0;for(let i=0;i<S.n;i++){if(X[i]-R[i]<minX)minX=X[i]-R[i];if(X[i]+R[i]>maxX)maxX=X[i]+R[i];if(Y[i]+R[i]>top)top=Y[i]+R[i];}return {minX,maxX,top};}
+let VIEW={sc:1,ox:0,oy:0};
+function draw(){
+  const cv=$('cv'),dpr=window.devicePixelRatio||1,cw=cv.parentNode.clientWidth,hpx=Math.min(620,Math.round(window.innerHeight*0.7));
+  const W2=Math.round(cw*dpr),H2=Math.round(hpx*dpr);if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2;}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0e1828';g.fillRect(0,0,cw,hpx);
+  const hs=heapStats(),half=Math.max(Math.abs(hs.minX),Math.abs(hs.maxX),12)*1.15,tall=Math.max(hs.top,8)*1.25+6*S.maxR;
+  const want=Math.min((cw-20)/(2*half),(hpx-30)/tall);S.cam=S.cam?S.cam+(want-S.cam)*0.06:want;const sc=S.cam;
+  const ox=cw/2,oy=hpx-20;VIEW={sc,ox,oy};
+  g.strokeStyle='#40536d';g.lineWidth=2;g.beginPath();g.moveTo(0,oy+1);g.lineTo(cw,oy+1);g.stroke();
+  g.strokeStyle='rgba(251,191,36,.35)';g.setLineDash([3,5]);g.lineWidth=1;g.beginPath();g.moveTo(ox,0);g.lineTo(ox,oy);g.stroke();g.setLineDash([]);
+  for(let i=0;i<S.n;i++){const r=R[i]*sc;g.fillStyle=S.mode==='gap'?gapCol(2*R[i]):RPAL[(TAG[i]-1)%RPAL.length];const x=ox+X[i]*sc,y=oy-Y[i]*sc;if(r<1.3){g.fillRect(x-r,y-r,Math.max(1,2*r),Math.max(1,2*r));}else{g.beginPath();g.arc(x,y,r-0.3,0,7);g.fill();}}
+  stats(hs);
+}
+function stats(hs){
+  const n=S.n,w=hs.maxX-hs.minX,slope=w>0?Math.atan2(hs.top,w/2)*180/Math.PI:0;
+  let cells;
+  if(S.mode==='gap'){const last=n-1;cells=[['balls',fmt(n)],['last gap',n?`${PR[last+1]-PR[last]}: ${fmt(PR[last])} → ${fmt(PR[last+1])}`:'–'],['biggest ball',n?`gap ${2*S.maxR}`:'–'],['twin balls (gap 2)',fmt(S.cnt[2]||0)],['heap: height × width',`${hs.top.toFixed(0)} × ${w.toFixed(0)}`],['average slope',n>30?`${slope.toFixed(0)}°`:'–']];}
+  else{cells=[['balls',fmt(n)],['round',S.round?`${S.round}: ${fmt(PR[S.round-1])} balls`:'–'],['balls in all rounds so far',fmt(PR.slice(0,S.round).reduce((a,b)=>a+b,0))],['still to come this round',fmt(S.leftInRound)],['heap: height × width',`${hs.top.toFixed(0)} × ${w.toFixed(0)}`],['average slope',n>30?`${slope.toFixed(0)}°`:'–']];}
+  $('nums').innerHTML=cells.map(c=>`<div class="cell"><div class="k">${c[0]}</div><div class="v">${c[1]}</div></div>`).join('');
+  if(S.mode==='gap'){const gs=Object.keys(S.cnt).map(Number).sort((a,b)=>a-b);$('leg').innerHTML=gs.slice(0,11).map(g=>`<span><span class="sw" style="background:${gapCol(g)}"></span>gap ${g}: ${fmt(S.cnt[g])}</span>`).join('')+(gs.length>11?`<span>… up to gap ${gs[gs.length-1]}</span>`:'');}
+  else{const rs=[];for(let k=Math.max(1,S.round-9);k<=S.round;k++)rs.push(`<span><span class="sw" style="background:${RPAL[(k-1)%RPAL.length]}"></span>round ${k}: ${fmt(PR[k-1])}</span>`);$('leg').innerHTML=rs.join('');}
+  let s;
+  if(S.done)s=`Stopped at ${fmt(n)} balls${S.mode==='gap'?`: every gap between the primes from 2 to ${fmt(PR[n])}`:`, in round ${S.round} (${fmt(PR[S.round-1])} balls)`}. Restart, or change the friction and watch the slope change.`;
+  else if(S.mode==='gap')s=`Falling: gap ${fmt(n)}. The heap grows from the many small gaps; now and then a big gap lands on top and rolls down the side.`;
+  else s=`Round ${S.round} of a prime number of balls: ${fmt(PR[S.round-1])} this time. After k rounds the heap holds the sum of the first k primes, about k² ln k / 2.`;
+  $('st').innerHTML=s;
+}
+function loop(){
+  if(!paused&&S){const sp=+$('sp').value,mu=(+$('fr').value)/10*3,t0=performance.now();for(let k=0;k<sp*3;k++){step(mu);if(!S.done&&S.t>=S.next){trySpawn();S.next=S.t+0.05;}if(performance.now()-t0>26)break;}}
+  draw();requestAnimationFrame(loop);
+}
+$('sp').addEventListener('input',()=>{$('spv').textContent=$('sp').value;});
+$('fr').addEventListener('input',()=>{$('frv').textContent=(+$('fr').value/10).toFixed(1);});
+$('mode').addEventListener('change',reset);$('restart').addEventListener('click',reset);
+$('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Go on':'Pause';});
+$('cv').addEventListener('mousemove',e=>{const b=$('cv').getBoundingClientRect(),x=(e.clientX-b.left-VIEW.ox)/VIEW.sc,y=(VIEW.oy-(e.clientY-b.top))/VIEW.sc,tp=$('tip');let hit=-1;
+  for(let i=S.n-1;i>=0;i--){const dx=X[i]-x,dy=Y[i]-y;if(dx*dx+dy*dy<=R[i]*R[i]){hit=i;break;}}
+  if(hit<0){tp.style.display='none';return;}
+  tp.innerHTML=S.mode==='gap'?`gap <b>${PR[TAG[hit]+1]-PR[TAG[hit]]}</b>: ${fmt(PR[TAG[hit]])} → ${fmt(PR[TAG[hit]+1])}`:`round ${TAG[hit]}: one of ${fmt(PR[TAG[hit]-1])} balls`;
+  tp.style.display='block';tp.style.left=Math.min(b.width-200,e.clientX-b.left+12)+'px';tp.style.top=(e.clientY-b.top+12)+'px';});
+$('cv').addEventListener('mouseleave',()=>{$('tip').style.display='none';});
+reset();loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+const fs=require('fs');
+let html=fs.readFileSync(process.argv[2],'utf8');let js=html.match(/<script>\n([\s\S]*)<\/script>/)[1];
+const a=js.indexOf('const Z30='),b=js.indexOf('let sieveCache');const $=id=>({value:1576});const m=new Function('$',js.slice(a,b)+';return {zetaZeros,zeroSumTaper,zeroSum,ZS};')($);
+const K=1000000,G=m.zetaZeros(K);
+let t=Date.now();for(let x=1000000;x<1000470;x++)m.zeroSum(G,K,0.1*Math.PI*x,Math.log(x));console.log('470 plain sums',Date.now()-t,'ms; blocks',m.ZS.nb,'width',m.ZS.W.toFixed(0),'top',m.ZS.top.toFixed(0));
+t=Date.now();for(let x=1000000;x<1000470;x++)m.zeroSumTaper(G,K,0.1*Math.PI*x,Math.log(x));console.log('470 tapered sums',Date.now()-t,'ms');
+t=Date.now();let n=0;for(let x=1000000;x<1000470;x++){m.zeroSum(G,K,0.09*Math.PI*x,Math.log(x));n+=m.ZS.i;}console.log('470 plain sums at 0.9T',Date.now()-t,'ms');
+let dsum=0;for(let x=1000000;x<1000470;x++){const T=0.1*Math.PI*x;m.zeroSum(G,K,T,Math.log(x));const jt=Math.min(m.ZS.nb,Math.floor(T/m.ZS.W));dsum+=m.ZS.i-m.ZS.idx[jt];}console.log('direct terms per call',(dsum/470).toFixed(0));
+t=Date.now();let acc=0;for(let r=0;r<470;r++){for(let i=500000;i<501400;i++)acc+=Math.cos(G[i]*13.8)+Math.sin(G[i]*13.8);}console.log('470 x 1400 cos+sin',Date.now()-t,'ms');
+t=Date.now();for(let r=0;r<470;r++){for(let j=0;j<200;j++){acc+=Math.cos(j*1565.5*1e-4*r)+Math.sin(j*1565.5*1e-4*r);}}console.log('470 x 200 block phases',Date.now()-t,'ms');

@@ -1,0 +1,16 @@
+module.exports=[
+['48 tukey10 + tree 1, 8/32',{taper:'tukey10',tree:1,U:8,NS:32}],
+['51 tukey10 + edge(2) + tree 1, 8/32',{taper:'tukey10',nuis:2,tree:1,U:8,NS:32}],
+['52 tukey10 + edge(2, at 0.95 of edge) + tree 1',{taper:'tukey10',nuis:2,nuisF:0.95,tree:1,U:8,NS:32}],
+['53 tukey10 + tree 2, 8/32, look 12',{taper:'tukey10',tree:2,U:8,NS:32,look:12}],
+['54 tukey10 + tree 1, 10/48',{taper:'tukey10',tree:1,U:10,NS:48}],
+['55 tukey10 + tree 1, 8/32, window 0.3',{taper:'tukey10',tree:1,U:8,NS:32,win:0.3}],
+['56 tukey10 + tree 1, 8/32, ridge 0.1',{taper:'tukey10',tree:1,U:8,NS:32,ridge:0.1}],
+['57 tukey10 + tree 1, 8/32, ridge 0.01',{taper:'tukey10',tree:1,U:8,NS:32,ridge:0.01}],
+['58 tukey05 + tree 1, 8/32',{taper:'tukey05',tree:1,U:8,NS:32}],
+['59 tukey15 + tree 1, 8/32',{taper:'tukey15',tree:1,U:8,NS:32}],
+['60 tukey03 + edge(2) + tree 1, 8/32',{taper:'tukey03',nuis:2,tree:1,U:8,NS:32}],
+['61 tukey10 + tree 1, 8/32, look 16',{taper:'tukey10',tree:1,U:8,NS:32,look:16}],
+['62 tukey10 + tree 1, 8/32, fill mean',{taper:'tukey10',tree:1,U:8,NS:32,fill:'mu'}],
+['63 tukey10 + tree 1, 12/48',{taper:'tukey10',tree:1,U:12,NS:48}],
+];

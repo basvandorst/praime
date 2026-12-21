@@ -1,0 +1,10 @@
+const fs=require('fs');
+let html=fs.readFileSync(process.argv[2],'utf8');let js=html.match(/<script>\n([\s\S]*)<\/script>/)[1];
+js=js.replace("function zeroSumBuild(G,K,L,T){","function zeroSumBuild(G,K,L,T){globalThis.NB=(globalThis.NB||0)+1;");
+js=js.replace("function zeroSumTaper(G,K,T,L){","function zeroSumTaper(G,K,T,L){globalThis.NT=(globalThis.NT||0)+1;");
+js=js.replace("function decStepLinear(st,c){","function decStepLinear(st,c){globalThis.NL=(globalThis.NL||0)+1;");
+js=js.replace("function decCommit(st,c,v){","function decCommit(st,c,v){globalThis.NC=(globalThis.NC||0)+1;globalThis.ND=(globalThis.ND||0)+st.D.size;");
+const a=js.indexOf('const Z30='),b=js.indexOf('let sieveCache');const $=id=>({value:1576});const m=new Function('$',js.slice(a,b)+';return {zetaZeros,riemannDecode};')($);
+const K=1000000,G=m.zetaZeros(K);const isP=n=>{if(n%2===0)return n===2;for(let q=3;q*q<=n;q+=2)if(n%q===0)return false;return n>1};
+const S=1000000,t=Date.now();for(let p=S;p<=S+400;p++)if(isP(p))m.riemannDecode(p,S,K,4,true);
+console.log(`ms ${Date.now()-t}; block rebuilds ${globalThis.NB}; tapered sums ${globalThis.NT}; linear solves ${globalThis.NL}; commits ${globalThis.NC}, kernel updates in commits ${globalThis.ND}`);

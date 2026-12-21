@@ -1,0 +1,18 @@
+module.exports=[
+['00 baseline',{}],
+['15 tree depth 1',{tree:1}],
+['21 twin swap test, lag 6',{swapLag:6}],
+['22 twin swap test, lag 10',{swapLag:10}],
+['23 twin swap, lag 10, window 20',{swapLag:10,swapW:20}],
+['24 twin swap lag 10 + tree 1',{swapLag:10,tree:1}],
+['25 swap for gaps 2 and 4, lag 10',{swapLag:10,swapGaps:[2,4]}],
+['26 swap gaps 2,4,6 lag 10 + tree 1',{swapLag:10,swapGaps:[2,4,6],tree:1}],
+['27 swap lag 10, no look-ahead at all',{swapLag:10,look:0}],
+['28 samples include x=c',{sampleAt:'both',right:1}],
+['29 samples include x=c, c+1',{sampleAt:'both',right:2}],
+['30 samples include x=c..c+3, 8 unknowns',{sampleAt:'both',right:4,U:8}],
+['31 tree 1 + samples include x=c',{tree:1,sampleAt:'both',right:1}],
+['32 tree 2 look 12',{tree:2,look:12}],
+['33 tree 1 window 0.3',{tree:1,win:0.3}],
+['34 tree 1, 8 unknowns 32 samples',{tree:1,U:8,NS:32}],
+];

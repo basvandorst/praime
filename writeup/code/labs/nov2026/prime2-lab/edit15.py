@@ -1,0 +1,29 @@
+s=open('lx.js').read()
+def rep(a,b,c=1):
+    global s
+    assert s.count(a)==c,(a[:50],s.count(a)); s=s.replace(a,b)
+rep('"famplus","famminus"]','"famplus","famminus","expclass","per10","per2"]')
+rep('"spectrum","sqwalk","curve"]','"spectrum","sqwalk","curve","expclass","per10","per2"]')
+br=r''' else if(name==="expclass"||name==="per10"||name==="per2"){const Pr=Math.round(P),M=name==="expclass"?(Pr%4===0?Pr:12):name==="per10"?(Pr>=20?Pr:40):(Pr%8===0?Pr:24),base=name==="per10"?10:2,K=200;
+  const mm=(a,b,q)=>((a*(b>>>15))%q*32768+a*(b&32767))%q,pw=(b,e,q)=>{let r=1;b%=q;while(e>0){if(e&1)r=mm(r,b,q);b=mm(b,b,q);e=Math.floor(e/2);}return r;};
+  const prop=name==="expclass"?p=>{const lim=p<29?2**p-1:Infinity;for(let k=1;k<=K;k++){const q=2*k*p+1,r8=q%8;if(q>=lim)break;if((r8!==1&&r8!==7)||q%3===0||q%5===0||q%7===0)continue;if(pw(2,p,q)===1)return false;}return true;}:p=>{let m=p-1;while(m%2===0)m/=2;return pw(base,m,p)!==1;};
+  const cl=[],ci=new Int32Array(M).fill(-1);for(let r=1;r<M;r++)if(gcd(r,M)===1){ci[r]=cl.length;cl.push({r,up:0,dn:0,ex:0});}
+  const side=new Int8Array(N+1),rk=new Int32Array(N+1);let tu=0,tn=0;for(let p=3;p<=N;p++){if(!isP(p)||ci[p%M]<0||(base===10&&p===5))continue;const c=cl[ci[p%M]];if(prop(p)){side[p]=1;rk[p]=c.up++;tu++;}else{side[p]=-1;rk[p]=c.dn++;}tn++;}
+  for(const e of MEXP)if(e>2&&e<=N&&ci[e%M]>=0)cl[ci[e%M]].ex++;
+  let T=1,mu=1,md=1;for(const c of cl)T=Math.max(T,c.up+c.dn);const C=cl.length,bw=Math.max(2,Math.ceil(Math.sqrt(1.5*T/C)));for(const c of cl){mu=Math.max(mu,Math.ceil(c.up/bw));md=Math.max(md,Math.ceil(c.dn/bw));}
+  out.parity=new Uint8Array(N+1);for(let p=3;p<=N;p++)if(side[p]>0)out.parity[p]=1;
+  out.dw=1;hid(C*(bw+2),mu+md+3,n=>!side[n]?null:[ci[n%M]*(bw+2)+1+rk[n]%bw,side[n]>0?mu-Math.floor(rk[n]/bw):mu+2+Math.floor(rk[n]/bw)]);
+  const fk=cl.map(c=>{for(let k=1;k<400;k++){const q=2*k*c.r+1,r8=(2*k*(c.r%4)+1)%8;if(r8!==1&&r8!==7)continue;let ok=true;for(const l of [3,5,7,11,13])if(M%l===0&&q%l===0)ok=false;if(ok)return k;}return 0;});
+  out.cb={M,base,K,cl,fk,tu,tn,nex:cl.reduce((a,c)=>a+c.ex,0)};out.tip=n=>side[n]?` · class ${n%M} (mod ${M}); ${name==="expclass"?(side[n]>0?"2^p − 1 has no factor 2kp + 1 with k ≤ "+K:"2^p − 1 has a small factor"):(side[n]>0?"even":"odd")+" period of 1/p in base "+base}`:"";}
+ return out;}'''
+rep(' return out;}',br,1)
+notes=r''' if((L==="expclass"||L==="per10"||L==="per2")&&o.cb){const b=o.cb,sh=c=>100*c.up/Math.max(1,c.up+c.dn),srt=b.cl.map((c,i)=>({...c,fk:b.fk[i],s:sh(c)})).sort((x,y)=>y.s-x.s),avg=b.tu/b.tn,lst=a=>a.map(c=>`${c.r}: ${c.s.toFixed(1)}%`).join(", ");
+  if(L==="expclass"){const wsum=srt.reduce((a,c)=>a+c.s,0),ex=c=>(b.nex*c.s/wsum).toFixed(1),row=c=>`${c.r} (first possible factor ${2*c.fk}p + 1): ${c.s.toFixed(1)}%, exponents ${c.ex} (${ex(c)} expected)`;
+   return {expclass:`The puzzle method, applied to the exponents: check them modulo small numbers. Every prime p up to ${NN} stands in the column of its remainder mod ${b.M} (the period P; multiples of 4). It goes up, light, when 2^p − 1 has no factor 2kp + 1 with k ≤ ${b.K}, and down, dark, when it has one; ${pc(b.tu,b.tn)} go up. Every Mersenne exponent goes up. The columns are not equal, and the reason is a chain of small steps. A factor of 2^p − 1 is 2kp + 1, it is ≡ ±1 (mod 8), and it is prime; so for each remainder of p some k can never occur, because 2kp + 1 would be ≡ 3 or 5 (mod 8) or a multiple of 3, 5, …. A small k that can occur is a likely factor: 2kp + 1 divides 2^p − 1 about once in k times when it is prime. The remainder that allows k = 1 is hit hardest. Columns from best to worst: ${srt.length<=8?srt.map(row).join("; "):srt.slice(0,4).map(row).join("; ")+"; …; "+srt.slice(-4).map(row).join("; ")}. The known rule (Wagstaff) only separates p ≡ 1 from p ≡ 3 (mod 4); the remainder mod 3 matters as much: for p ≡ 7 (mod 12) the first possible factor is 10p + 1, for p ≡ 11 (mod 12) it is 2p + 1. The expected numbers of exponents are the ${b.nex} odd exponents up to N shared out by these survival rates; with so few exponents the counts can only be compared roughly.`};}
+  const pure1=srt.filter(c=>c.dn===0&&c.up>0).map(c=>c.r),pure0=srt.filter(c=>c.up===0&&c.dn>0).map(c=>c.r),mix=srt.filter(c=>c.up>0&&c.dn>0);
+  return {[L]:`One remainder does all the work. Every prime p up to ${NN} stands in the column of its remainder mod ${b.M} (the period P${L==="per10"?"; below 20 it is read as 40":"; multiples of 8, otherwise 24"}). It goes up, light, when the period of 1/p in base ${b.base} is even, and down, dark, when it is odd${b.base===2?" (even means: p divides some number 2^n + 1; odd means it divides none)":""}. ${pc(b.tu,b.tn)} go up${b.base===2?"; the exact share is 17/24 = 70.8% (Hasse)":"; the exact share is 2/3"}. Some columns go one way only. Up only: ${pure1.length?pure1.join(", "):"none"}. Down only: ${pure0.length?pure0.join(", "):"none"}. Mixed: ${mix.length?lst(mix):"none"}. The rule behind it: if ${b.base} is not a square modulo p, the period is even, and whether ${b.base} is a square depends only on p mod ${b.base===2?8:40}. If ${b.base} is a square and p ≡ 3 (mod 4), the period divides (p − 1)/2, an odd number, so it is odd. Only the primes ≡ 1 (mod 4) for which ${b.base} is a square are left open, and no remainder settles those: a larger modulus splits the mixed columns again and again. `+(L==="per10"?`This is how one formula beat two puzzle records: a prime ≡ 17 (mod 40) always has an even period.`:`For the Mersenne numbers the same rule says which primes can divide a number 2^n + 1 at all.`)};}
+ return {};}'''
+i=s.rindex(' return {};}'); s=s[:i]+notes+s[i+len(' return {};}'):]
+open('lx.js','w').write(s)
+o=open('opts.txt').read().rstrip('\n')+'\nexpclass|Exponents by remainder: up if 2^p − 1 resists (mod P)\nper10|Period of 1/p even or odd, by remainder (base 10)\nper2|Period of 1/p even or odd, by remainder (base 2)\n'
+open('opts.txt','w').write(o)

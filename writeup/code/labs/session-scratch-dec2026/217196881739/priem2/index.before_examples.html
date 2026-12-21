@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priemgetallen in beeld</title>
+<meta name="claude:search" content="Een uitleg in plaatjes, voor iedereen, van wat ons onderzoek naar priemgetallen vond. Je schuift met regelaars en ziet echte priemgetallen, live in je browser uitgerekend: laatste cijfers die niet graag herhalen, sprongen tussen priemgetallen die elkaar afwisselen, en tellingen in vensters die rustiger wiebelen dan toeval. Lijkt op een interactieve museumplaat of wetenschapsposter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e6e1);--soft:light-dark(#5a5f6b,#a3a7b0);--line:light-dark(#d9dbe0,#2a2f39);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#5ea8ec);--panel:light-dark(#f4f5f7,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 14px;max-width:18ch}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700;margin:0 0 10px}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:19px;color:var(--soft)}
+.hero{border-bottom:1px solid var(--line)}
+#strip{width:100%;height:clamp(220px,34vw,360px);display:block;margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+section+section{border-top:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ctl button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.grid4{display:grid;grid-template-columns:3em repeat(4,minmax(0,1fr));gap:4px;font-size:15px;max-width:460px}
+.grid4 div{display:grid;place-items:center;min-height:52px;border-radius:6px}
+.grid4 .h{min-height:30px;color:var(--soft);font-weight:600}
+.big{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1}
+.note{font-size:14px;color:var(--soft)}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--soft)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar span{grid-column:1/-1}}
+.heat{display:grid;gap:3px;font-size:13px}
+.heat div{aspect-ratio:1;display:grid;place-items:center;border-radius:4px}
+.heat .h{color:var(--soft);aspect-ratio:auto;min-height:22px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+#cols{display:flex;align-items:flex-end;gap:2px;height:130px;margin:10px 0 4px;border-bottom:1px solid var(--line)}
+#cols i{flex:1;background:var(--blue);border-radius:2px 2px 0 0;min-height:1px}
+#sq{width:100%;max-width:420px;aspect-ratio:1;display:block}
+input[type=range]{width:100%;max-width:420px;height:44px;accent-color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:18px}
+.facts div{border-top:3px solid var(--ink);padding-top:10px}
+.facts strong{display:block;font-size:30px;line-height:1.1}
+a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>Priemgetallen zijn minder toevallig dan ze lijken</h1>
+<p class="lead">Een priemgetal is alleen deelbaar door 1 en zichzelf: 2, 3, 5, 7, 11, 13 enzovoort. Ze lijken willekeurig verspreid. Maar als je goed kijkt, houden ze zich aan stille afspraken. Hieronder zie je die afspraken met echte priemgetallen, die je browser nu zelf uitrekent.</p>
+<svg id="strip" role="img" aria-label="Getallenlijn met priemgetallen als stippen en bogen die de sprong naar het volgende priemgetal tonen"></svg>
+<p class="note">Elke boog is een sprong naar het volgende priemgetal. Hoe hoger de boog, hoe groter de sprong.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap two">
+<div>
+<h2>Ze herhalen hun laatste cijfer niet graag</h2>
+<p>Op 2 en 5 na eindigt elk priemgetal op 1, 3, 7 of 9. Als het puur toeval was, zou het volgende priemgetal in een kwart van de gevallen op hetzelfde cijfer eindigen. Dat gebeurt veel minder vaak.</p>
+<p>Kies hoe ver je telt. In de tabel zie je per laatste cijfer (links) hoe vaak het volgende priemgetal op 1, 3, 7 of 9 eindigt. Rood is minder dan toeval, blauw is meer.</p>
+<div class="ctl" id="dctl"></div>
+<div class="grid4" id="dgrid"></div>
+</div>
+<div>
+<div class="big" id="dsame">…</div>
+<p class="note" id="dsame2">zelfde laatste cijfer (toeval: 25%)</p>
+<p>Hoe verder je telt, hoe zwakker het effect, maar het verdwijnt heel langzaam. Wij maakten een formule die het precies voorspelt, en toetsten die blind tot 10¹⁹ (een 1 met 19 nullen):</p>
+<div class="bars" id="dbars"></div>
+<p class="note">Bron: blinde toets X21 bij 10¹⁹. De gepubliceerde formule is die van Lemke Oliver en Soundararajan (2016).</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Na een grote sprong komt vaak een kleine</h2>
+<p>Kijk naar twee sprongen achter elkaar. Als priemgetallen los van elkaar vielen, zou de tweede sprong niets met de eerste te maken hebben. Maar ze wisselen elkaar af: na een grote sprong komt vaker een kleine, en twee gelijke sprongen achter elkaar zijn zeldzaam.</p>
+<p>Elk vakje is een paar sprongen (eerste sprong naar rechts, tweede naar beneden). Rood: minder vaak dan toeval. Blauw: vaker.</p>
+<div class="heat" id="gheat"></div>
+<div class="key"><span style="--c:var(--red)">minder dan toeval</span><span style="--c:var(--blue)">meer dan toeval</span></div>
+</div>
+<div>
+<div class="big" id="geq">…</div>
+<p class="note">zo vaak komen twee gelijke sprongen achter elkaar voor, vergeleken met toeval (priemgetallen tot 5 miljoen)</p>
+<p>Ook dit voorspelt onze formule, tot op vier cijfers achter de komma. Bij 1,5 · 10¹⁹ is de samenhang tussen twee sprongen:</p>
+<div class="bars" id="gbars"></div>
+<p class="note">Bron: blinde toets X30 in drie nieuwe vensters (2 · 10¹⁷ tot 1,5 · 10¹⁹), alle acht regels geslaagd. Getoond is de grootte van de samenhang (ze is negatief: groot volgt op klein).</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Tellingen in een venster wiebelen rustiger dan toeval</h2>
+<p>Leg een venster op de getallenlijn en tel de priemgetallen erin (grote priemgetallen tellen iets zwaarder mee). Schuif het venster op en tel opnieuw. Het aantal wiebelt. De staafjes hieronder zijn 60 vensters naast elkaar.</p>
+<div class="ctl" id="wctl"></div>
+<div id="cols" aria-label="Aantallen in opeenvolgende vensters"></div>
+<p class="note" id="wcap"></p>
+</div>
+<div>
+<p>Hoe hard wiebelt het? Toeval zou meer wiebelen. Een oude formule (Goldston, Montgomery, Soundararajan) zegt precies hoeveel minder, met de vaste constante 2,415. Hier de spreiding per venster, uitgerekend tot 5 miljoen:</p>
+<div class="bars" id="wbars"></div>
+<div class="facts">
+<div><strong>2,4078</strong>gemeten constante, 6 nieuwe vensters tot 10¹²</div>
+<div><strong>2,4151</strong>wat de theorie zegt</div>
+</div>
+<p class="note" style="margin-top:12px">Bron: snelle toets X31, vooraf vastgelegd, 0,3% verschil. Bij kleine getallen (zoals hier links) zit er nog wat extra ruis op.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Waarom het extraatje geen 3 is maar 2,66</h2>
+<p>Neem vier priemgetallen in twee paren met dezelfde afstand: n en n+h, m en m+h. Zulke viertallen komen iets vaker voor dan de oude theorie zegt. Dat extraatje zit op drie lijnen in het vierkant van alle keuzes voor n en m: waar twee van de vier priemgetallen vlak naast elkaar liggen.</p>
+<p>Schuif aan de afstand h. De middelste lijn blijft lang. De twee zijlijnen worden korter en verdwijnen als h groter is dan de helft.</p>
+<input type="range" id="th" min="0" max="95" value="20" aria-label="Afstand h als deel van het geheel">
+<p class="note" id="thcap"></p>
+</div>
+<div>
+<svg id="sq" role="img" aria-label="Vierkant van alle keuzes voor n en m, met drie gemarkeerde lijnen"></svg>
+<p>Bij veeltermen (de polynoomwereld) is de ruimte rond, zonder randen: alle drie lijnen tellen altijd volledig mee, en het extraatje is precies 3. Bij gewone getallen is er een rand en worden de zijlijnen korter. Gemiddeld kom je dan onder de 3 uit: wij meten 2,66.</p>
+<p class="note">Status: de verwerping van 3 is blind getoetst (X23). De uitleg met drie lijnen is een vermoeden uit X29 en X31, dat nog verder getoetst wordt.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p>Alle cijfers hierboven komen uit vooraf vastgelegde toetsen: eerst de voorspelling met een vingerafdruk (hash) vastzetten, dan pas rekenen. Het volledige overzicht met mislukkingen staat op de pagina <a href="https://claude.ai/artifact/Bf1MEZ1KHa2Pebr8xWgBkp">Priemgetallen: wat we ontdekten</a>.</p>
+</div></section>
+</main>
+
+<script>
+{
+const N=5000000,HMAX=1000;
+const comp=new Uint8Array(N+HMAX+2);comp[0]=comp[1]=1;
+for(let i=2;i*i<=N+HMAX+1;i++)if(!comp[i])for(let j=i*i;j<=N+HMAX+1;j+=i)comp[j]=1;
+const pr=[];for(let i=2;i<=N;i++)if(!comp[i])pr.push(i);
+const lam=new Float32Array(N+HMAX+2);
+for(let i=2;i<=N+HMAX+1;i++)if(!comp[i]){const l=Math.log(i);for(let q=i;q<=N+HMAX+1;q*=i)lam[q]=l}
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const fmt=(x,d)=>x.toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mix=r=>{const t=Math.max(-1,Math.min(1,r));const c=t<0?'var(--red)':'var(--blue)';const a=Math.round(Math.abs(t)*100);return `color-mix(in srgb,${c} ${a}%,var(--panel))`};
+const bars=(el,rows,max)=>{el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><i style="width:${(r[1]/max*100).toFixed(1)}%;background:${r[3]||'var(--soft)'}"></i><b>${r[2]}</b></div>`).join('')};
+
+const strip=document.getElementById('strip');
+const drawStrip=()=>{
+const w=strip.clientWidth,h=strip.clientHeight,top=w<560?60:120;
+const ps=pr.filter(p=>p<=top),x=v=>16+(w-32)*(v-1)/(top-1),base=h-40;
+const maxg=8,sc=(base-20)/maxg;
+let s=`<line x1="16" x2="${w-16}" y1="${base}" y2="${base}" stroke="${css('--line')}" stroke-width="2"/>`;
+for(let i=0;i+1<ps.length;i++){const a=x(ps[i]),b=x(ps[i+1]),g=ps[i+1]-ps[i],hh=Math.min(g,maxg)*sc,col=g<=2?css('--red'):g>=6?css('--blue'):css('--ink');
+s+=`<path d="M${a},${base} Q${(a+b)/2},${base-hh*2} ${b},${base}" fill="none" stroke="${col}" stroke-width="2.5" opacity=".85"/>`;
+if(b-a>18)s+=`<text x="${(a+b)/2}" y="${base-hh-6}" text-anchor="middle" font-size="12" fill="${css('--soft')}">${g}</text>`}
+for(const p of ps)s+=`<circle cx="${x(p)}" cy="${base}" r="5" fill="${css('--ink')}"/><text x="${x(p)}" y="${base+22}" text-anchor="middle" font-size="12" fill="${css('--ink')}">${p}</text>`;
+s+=`<text x="${w-16}" y="18" text-anchor="end" font-size="13" fill="${css('--soft')}">rood: sprong 2 (tweelingen) · blauw: sprong 6 of meer</text>`;
+strip.innerHTML=s};
+const roS=new ResizeObserver(drawStrip);roS.observe(strip);
+
+const D=[1,3,7,9],lims=[1e3,1e4,1e5,1e6,5e6];
+const dctl=document.getElementById('dctl');
+dctl.innerHTML=lims.map((l,i)=>`<button id="d${i}" aria-pressed="${i==4}">tot ${l.toLocaleString('nl-NL')}</button>`).join('');
+const digits=L=>{const m=D.map(()=>D.map(()=>0));let same=0,tot=0;for(let i=3;i+1<pr.length&&pr[i+1]<=L;i++){const a=D.indexOf(pr[i]%10),b=D.indexOf(pr[i+1]%10);m[a][b]++;tot++;if(a==b)same++}
+let g='<div class="h"></div>'+D.map(d=>`<div class="h">→${d}</div>`).join('');
+m.forEach((r,a)=>{const rs=r.reduce((u,v)=>u+v,0);g+=`<div class="h">${D[a]}</div>`+r.map(v=>{const p=v/rs;return `<div style="background:${mix((p-.25)/.12)}">${fmt(p*100,0)}%</div>`}).join('')});
+document.getElementById('dgrid').innerHTML=g;document.getElementById('dsame').textContent=fmt(same/tot*100,1)+'%';
+document.getElementById('dsame2').textContent=`zelfde laatste cijfer bij ${tot.toLocaleString('nl-NL')} paren (toeval: 25%)`};
+dctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...dctl.children].forEach(c=>c.setAttribute('aria-pressed',c==b));digits(lims[+b.id.slice(1)])});
+digits(5e6);
+bars(document.getElementById('dbars'),[['gemeten',21.309,'21,309%','var(--ink)'],['onze formule',21.311,'21,311%','var(--blue)'],['gepubliceerde formule',21.565,'21,565%','var(--red)'],['toeval',25,'25%']],25);
+
+const G=[2,4,6,8,10,12,14,16,18,20],cnt=G.map(()=>G.map(()=>0)),mg=new Map();let pairs=0,eq=0;
+for(let i=2;i+2<pr.length;i++){const a=pr[i+1]-pr[i],b=pr[i+2]-pr[i+1];mg.set(a,(mg.get(a)||0)+1);pairs++;if(a==b)eq++;const ia=G.indexOf(a),ib=G.indexOf(b);if(ia>=0&&ib>=0)cnt[ib][ia]++}
+let ind=0;for(const v of mg.values())ind+=(v/pairs)**2;
+document.getElementById('geq').textContent=fmt(eq/pairs/ind,2)+' ×';
+const fr=g=>(mg.get(g)||0)/pairs;
+const heat=document.getElementById('gheat');heat.style.gridTemplateColumns=`2.2em repeat(${G.length},minmax(0,1fr))`;
+heat.innerHTML='<div class="h"></div>'+G.map(g=>`<div class="h">${g}</div>`).join('')+cnt.map((r,ib)=>`<div class="h">${G[ib]}</div>`+r.map((v,ia)=>{const e=fr(G[ia])*fr(G[ib])*pairs,q=v/e;return `<div title="${G[ia]} dan ${G[ib]}: ${fmt(q,2)} × toeval" style="background:${mix((q-1)/.6)}">${fmt(q,1)}</div>`}).join('')).join('');
+bars(document.getElementById('gbars'),[['gemeten',0.012233,'0,0122','var(--ink)'],['onze formule',0.012200,'0,0122','var(--blue)'],['eenvoudige formule',0.003523,'0,0035','var(--red)'],['toeval',0,'0']],0.0125);
+
+const hs=[10,30,100,300,1000],wctl=document.getElementById('wctl');
+wctl.innerHTML=hs.map((h,i)=>`<button id="w${i}" aria-pressed="${i==2}">venster ${h}</button>`).join('');
+const win=h=>{let S=0;for(let m=1;m<=h;m++)S+=lam[m];let acc=0;for(let n=0;n<N;n++){const d=S-h;acc+=d*d;S+=lam[n+h+1]-lam[n+1]}
+const v=acc/N/h,cr=Math.log(N)-1,th=Math.log(N/h)-2.4151;
+bars(document.getElementById('wbars'),[['als priemgetallen los vielen',cr,fmt(cr,2)],['gemeten tot 5 miljoen',v,fmt(v,2),'var(--ink)'],['formule',th,fmt(th,2),'var(--blue)']],cr);
+const start=4000000,cs=[];for(let k=0;k<60;k++){let c=0;for(let m=start+k*h+1;m<=start+(k+1)*h;m++)if(!comp[m])c++;cs.push(c)}
+const mx=Math.max(...cs,1);document.getElementById('cols').innerHTML=cs.map(c=>`<i style="height:${(c/mx*100).toFixed(1)}%" title="${c}"></i>`).join('');
+document.getElementById('wcap').textContent=`60 vensters van ${h} getallen vanaf 4.000.000. Aantal priemgetallen per venster: van ${Math.min(...cs)} tot ${mx}.`};
+wctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...wctl.children].forEach(c=>c.setAttribute('aria-pressed',c==b));win(hs[+b.id.slice(1)])});
+win(100);
+
+const sq=document.getElementById('sq'),th=document.getElementById('th');
+const drawSq=()=>{const w=sq.clientWidth,t=th.value/100,p=20,L=w-2*p,e=L*(1-t);
+const X=v=>p+v*L,Y=v=>p+L-v*L,u=1-t;
+let s=`<rect x="${p}" y="${p}" width="${L}" height="${L}" fill="none" stroke="${css('--line')}"/>`;
+s+=`<rect x="${p}" y="${p+L-e}" width="${e}" height="${e}" fill="${css('--panel')}" stroke="${css('--soft')}"/>`;
+s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(u)}" y2="${Y(u)}" stroke="${css('--red')}" stroke-width="6" stroke-linecap="round"/>`;
+if(u>t){s+=`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(u)}" y2="${Y(u-t)}" stroke="${css('--blue')}" stroke-width="6" stroke-linecap="round"/>`;
+s+=`<line x1="${X(0)}" y1="${Y(t)}" x2="${X(u-t)}" y2="${Y(u)}" stroke="${css('--blue')}" stroke-width="6" stroke-linecap="round"/>`}
+s+=`<text x="${p+L/2}" y="${w-4}" text-anchor="middle" font-size="13" fill="${css('--soft')}">n</text><text x="8" y="${p+L/2}" font-size="13" fill="${css('--soft')}">m</text>`;
+sq.innerHTML=s;const g=Math.max(0,1-2*t)/(1-t);
+document.getElementById('thcap').textContent=`h is ${th.value}% van het geheel. Zijlijnen elk ${fmt(g*100,0)}% van de middellijn.`};
+th.addEventListener('input',drawSq);const roQ=new ResizeObserver(drawSq);roQ.observe(sq);
+new MutationObserver(()=>{drawStrip();drawSq()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>

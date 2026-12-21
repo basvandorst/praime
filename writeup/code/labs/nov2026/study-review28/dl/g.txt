@@ -1,0 +1,2516 @@
+arXiv:math/0412313v1  [math.NT]  16 Dec 2004
+NOTES ON P AIR CORRELA TION OF ZEROS AND PRIME
+NUMBERS
+D. A. GOLDSTON
+These notes are based on my four lectures given at the Newton I nstitute in April 2004 during
+the Recent Perspectives in Random Matrix Theory and Number T heory W orkshop. Their purpose
+is to introduce the reader to the analytic number theory nece ssary to understand Montgomery’s
+work on the pair correlation of the zeros of the Riemann zeta- function and subsequent work on
+how this relates to prime numbers. A very brief introduction to Selberg’s work on the moments
+of S(T ) is also given.
+1. Introduction and Some Personal History
+In 1973 Montgomery’s paper [27], “The Pair Correlation of Zeros of t he Zeta
+Function” appeared in the AMS series of Proceedings of Symposia in P ure Mathe-
+matics, and a new ﬁeld of study was born — slowly. I ﬁrst came across this paper in
+1977, and was probably the only person at Berkeley to read it. Most zeta-function
+people (as some of us refer to ourselves) recognized the importan ce of this work
+and the new phenomena discovered, but it was not clear what to do n ext. At
+ﬁrst, the main interest was in using Montgomery’s conjectures to r eﬁne the classi-
+cal results on primes obtained assuming the Riemann Hypothesis. Ga llagher and
+Mueller [12] wrote an important paper on this in 1978, followed by furt her results
+from Heath-Brown [21]. In 1981 I wrote my Ph.D. thesis on this topic. A few years
+later Montgomery and I [18] obtained an equivalence between the pa ir correlation
+conjecture and primes. However, this work attracted little atten tion — probably
+because the results were obtained using Montgomery’s conjectur es. Then, in the
+early 1980’s everything changed: Odlyzko [31] computed statistic s on the zeros and
+convinced even the most skeptical that after almost a century of intensive study a
+totally new, unsuspected, and fundamental property of the zet a-function had been
+discovered. The ﬁeld has since had a ﬂood of activity, with the gener alization of
+Montgomery’s work to higher correlations by Hejhal [23] and Rudnic k-Sarnak [32],
+the interpretation of these results in terms of mathematical phys ics by Berry and
+Bogomolny-Keating [1, 2], the function ﬁeld case of Katz-Sarnak [26 ], the random
+matrix model for moments of the zeta-function of Keating and Sna ith culminating
+in [4], and a profusion of new work.
+In these notes, I will discuss Montgomery’s results and their relatio ns to primes.
+As a unifying tool, I will use Montgomery’s explicit formula [27] to prove a number
+of later results that were originally obtained by other methods. This approach was
+ﬁrst made use of in part of my Ph.D. thesis, and was based on a sugge stion of
+Montgomery in a letter. At that time Heath-Brown had just ﬁnished his paper
+Date: September 12, 2018.
+The author was supported by the Focused Research Group grant (0244660) from NSF and the
+American Institute of Mathematics. This paper will appear i n “Recent Perspectives in Random
+Matrix Theory and Number Theory” to be published by Cambridg e University Press.
+1
+<<PAGE>>
+2 D. A. GOLDSTON
+which covered the same ground, and I saw no need to publish this mat erial beyond
+the summary that appeared in [15]. My goal, in line with the emphasis of the
+workshop on reaching out to beginners in the ﬁeld, is to provide some of the main
+ideas used without technicalities and at the same time supply simple det ails which
+would be accepted without comment by experts. I have intentionally left out many
+things to keep these notes focused. The last section on Selberg’s t heory of S(T )
+and log ζ(s) is somewhat diﬀerent from the previous ones, and I have decided t o
+state only the main results and present a few of the ideas that are u sed.
+I would like to thank Andrew Ledoan for the many improvements he su ggested
+for these notes.
+2. Basic F acts and Notation
+Following Riemann, we use the complex variable s = σ +it. The Riemann
+zeta-function ζ(s) is deﬁned, for σ >1, by either the Dirichlet series or the Euler
+product
+(2.1) ζ(s) =
+∞∑
+n=1
+1
+ns =
+∏
+p
+(
+1 − 1
+ps
+)−1
+.
+Here p will always denote a prime, so the product is over all the prime number s.
+To extract information about primes from the Euler product, we co mpute the
+logarithmic derivative of the zeta-function and use the power serie s for − log(1 −z),
+to obtain, for σ >1,
+(2.2) ζ′
+ζ (s) := ζ′(s)
+ζ(s) = d
+ds logζ(s) = d
+ds
+( ∞∑
+m=1
+∑
+p
+1
+mpms
+)
+= −
+∞∑
+n=1
+Λ(n)
+ns ,
+where the von Mangoldt function Λ( n) is given by
+(2.3) Λ( n) =
+{
+logp, if n =pm, p prime, m ≥ 1,
+0, otherwise.
+The Chebyshev function ψ(x) is the counting function for Λ( n) given by
+(2.4) ψ(x) =
+∑
+n≤x
+Λ(n).
+Because of the simple relationship with the zeta-function, it is prefe rable to use Λ(n)
+in place of the indicator function for the primes, and ψ(x) in place of the counting
+functionπ(x) for the number of primes up to x. If needed, one can usually recover
+π(x) from ψ(x) by simple arguments. The Prime Number Theorem (PNT) states
+that as x → ∞
+(2.5) ψ(x) ∼x, or π(x) ∼ x
+logx.
+The PNT with the error term obtained by de la Vall´ ee Poussin in 1899 is , for a
+small constant c,
+(2.6) ψ(x) = x +O
+(
+xe−c√log x
+)
+,
+which on returning to π(x) gives (c may diﬀer from equation to equation)
+(2.7) π(x) = li(x) +O
+(
+xe−c√log x
+)
+,
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 3
+where the logarithmic integral
+li(x) =
+∫ x
+2
+du
+logu
+is the actual main term in the theorem. For the error term above, w e have for any
+constantA> 0
+(2.8) e−c√log x ≪ 1
+(logx)A.
+Here, the Vinogradov notation ≪ is equivalent to “big oh” of the right-hand side.
+This estimate is freely used when the PNT is invoked.
+We frequently need the Dirichlet series for ζ(s)−1, which from the Euler product
+is
+(2.9) 1
+ζ(s) =
+∞∑
+n=1
+µ(n)
+ns
+for σ> 1, where the M¨ obius function is deﬁned by µ(1) = 1 and
+(2.10) µ(n) =
+{
+(−1)m, if n =p1p2 · · ·pm, pi’s distinct,
+0, if p2|n, some p.
+The zeta-function has a simple pole with residue 1 at s = 1, trivial zeros at
+s = −2n,n = 1, 2, 3,... , and complex zeros
+(2.11) ρ =β +iγ, 0<β < 1.
+The inequality β < 1 is the key result needed in the analytic proofs of the PNT.
+The zeros are positioned symmetrically with the real line and the “ 1
+2 -line” 1
+2 +it,
+so that ρ, ¯ρ, 1 −ρ, and 1 − ¯ρ are all zeros. The Riemann Hypothesis (RH) is the
+conjecture that β = 1
+2 , and thus ρ = 1
+2 +iγ. For example, the ﬁrst 6 zeros in the
+upper half of the critical strip are
+1
+2 +i14.13472..., 1
+2 +i21.02203..., 1
+2 +i25.01085...,
+1
+2 +i30.42487..., 1
+2 +i32.93506..., 1
+2 +i37.58617....
+(2.12)
+To count the number of complex zeros in a given region, we deﬁne
+(2.13) n(T ) = |{γ : 0 <γ ≤T }|, N (T ) = n(T + 0) +n(T − 0)
+2 ,
+where |A| denotes the number of elements of the set A. Note that N (T ) counts any
+zerosγ =T with weight one-half, which arises naturally in the theory; therefor e we
+always use N (T ) in preference to n(T ). The Riemann-von Mangoldt formula for
+N (T ), obtained by applying the argument principle to ζ and using the functional
+equation (see [8], [25], [39]), is
+(2.14) N (T ) = T
+2π log T
+2πe + 7
+8 +R(T ) +S(T ),
+where
+(2.15) R(T ) ≪ 1
+T
+and
+(2.16) S(T ) = 1
+π argζ
+(1
+2 +iT
+)
+≪ logT.
+<<PAGE>>
+4 D. A. GOLDSTON
+In fact, R(T ) is continuous, diﬀerentiable, and can be expanded into a series in
+inverse powers of T . We see that (2.14) provides a remarkably precise formula for
+the number of zeros up to height T , with the ﬁner details of the vertical distribution
+of zeros wrapped up in the study of S(T ). In particular we have
+(2.17) N (T ) ∼ T
+2π logT.
+Another consequence of (2.14) – (2.16) which we make frequent us e of is the sharp
+estimate
+(2.18) N (T + 1) −N (T ) =
+∑
+T <γ≤T +1
+1 ≪ logT.
+3. Explicit Formulas
+To study the relationship between the zeros of the zeta-function and primes you
+need to be able to work with explicit formulas. There are many such fo rmulas but
+the best known is the Riemann-von Mangoldt explicit formula, which st ates that,
+for x> 1,
+(3.1) ψ0(x) = x −
+∑
+ρ
+xρ
+ρ − log 2π − 1
+2 log
+(
+1 − 1
+x2
+)
+,
+where ψ0(x) = 1
+2 (ψ(x + 0) + ψ(x − 0)). By (2.14), the sum is not absolutely
+convergent and the terms are added with ρ and ¯ρ grouped together. The explicit
+formula also contains this information, since on taking x → 1+ and letting x =eu
+we see that
+(3.2)
+∑
+ρ
+eρu
+ρ = 1
+2 log 1
+u +O(1) as u → 0+.
+For applications we usually use the truncated version of (3.1),
+(3.3) ψ(x) = x −
+∑
+|γ|≤T
+xρ
+ρ +O
+(x
+T (logxT )2
+)
++O
+(
+(logx) min
+(
+1, x
+T ||x||
+))
+,
+where ||x|| denotes the distance of x to the closest integer, and the last term reﬂects
+the jumps of ψ(x) at the primes and prime powers. As an example of an application
+of (3.3), assuming RH we have
+xρ
+ρ ≪ x
+1
+2
+|γ|,
+and so by (2.12) and (2.18), with [ x] denoting the integer part of x,
+∑
+|γ|≤T
+1
+|γ| = 2
+∑
+1<γ≤T
+1
+γ ≤
+[T ]+1∑
+n=1
+1
+n
+∑
+n<γ≤n+1
+1 ≪
+∑
+n≤2T
+log 2n
+n ≪ (logT )2.
+Thus, taking T =x in (3.3) we have
+(3.4) ψ(x) = x +O
+(
+x
+1
+2 (logx)2
+)
+.
+It can also be proved that this estimate implies RH, and therefore is e quivalent to
+the RH. 1 Equation (3.4) is due to von Koch in 1901 and has never been improved .
+1Even the seemingly weaker estimate ψ(x) = x +O
+(
+x
+1
+2 +ǫ
+)
+for any ǫ> 0 is equivalent to RH.
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 5
+We next apply (3.4) to the problem of large gaps between primes. Let pn denote
+then-th prime number. The highest power of a prime ≤x is the largest k for which
+2k ≤x, so k = [log 2x]. By the PNT,
+ψ(x) =
+∑
+p≤x
+logp +
+∑
+2≤m≤log2 x
+∑
+pm≤x
+logp
+=
+∑
+p≤x
+logp +
+∑
+p≤√x
+logp +O
+(
+π
+(
+x
+1
+3
+)
+(logx)2
+)
+=
+∑
+p≤x
+logp +O
+(
+x
+1
+2
+)
+.
+Thus (3.4) continues to hold when we only sum over primes. For 1 ≤ h ≤ x, we
+have by (3.4) and diﬀerencing that
+∑
+x<p≤x+h
+logp =h +O
+(
+x
+1
+2 (logx)2
+)
+.
+On taking h = Cx
+1
+2 (logx)2, with the constant C being larger than the implicit
+absolute constant in the error term, we conclude that the sum on t he left is positive
+and ≫h, and thus the interval ( x,x +h] must contain ≫ h
+log x primes. If pn is the
+ﬁrst prime in ( x,x +h), then
+(3.5) pn+1 −pn<h ≪pn
+1
+2 (logpn)2.
+An explicit formula that also exhibits the close connection between ze ros and
+primes is the Landau formula, which states that (for x ﬁxed) as T → ∞
+(3.6)
+∑
+0<γ≤T
+xρ = −T Λ(x)
+2π +O(logT ).
+Here we deﬁne Λ( x) to be zero for real non-integer x. Formally this is obtained by
+diﬀerentiating (3.1) with respect to x. The exponential sum over the zeros encodes
+the information on which integers are primes or prime powers. Equat ion (3.6) is
+not particularly useful, but Fujii [10] and independently Gonek [19] h ave developed
+uniform versions which can be used in applications.
+An explicit formula of at least historic interest is the Cram´ er explicit f ormula,
+which states that for Im( z)> 0
+∑
+γ>0
+eρz = ez
+2πi
+∞∑
+n=2
+Λ(n)
+n
+( 1
+z − logn + 1
+logn
+)
++ 1
+2πi
+∞∑
+n=2
+Λ(n)
+n
+( 1
+z + logn − 1
+logn
+)
++
+(1
+4 + γ + log 2π
+2πi
+)(
+1 + 1
+z
+)
++ 1
+2πi
+Γ ′
+Γ
+( z
+2πi
+)
++ 1
+2ez
+− z
+2πi
+∫ 1
+0
+esz log |ζ(z)|ds − 1
+2πiz
+∫ ∞
+0
+t
+et − 1
+dt
+t +z.
+(3.7)
+On taking z = − logτ +iy, 0 <y ≤ 1, and letting τ → ∞ Cram´ er [7] proved that
+(3.8) −2πRe
+∑
+γ>0
+eρ(− log τ +iy) =
+∞∑
+n=2
+Λ(n)
+n
+(
+y
+(
+log τ
+n
+)2
++y2
+)
+−π +O
+( 1
+logτ
+)
+.
+<<PAGE>>
+6 D. A. GOLDSTON
+He used (3.8) and related formulas in a series of papers starting in 19 20 to prove
+results on primes. One such result is that on RH
+(3.9) pn+1 −pn ≪pn
+1
+2 logpn.
+This only saves a logarithm over the trivial use of (3.4) in (3.5) but is th e best result
+known on RH. We will later assume a much stronger hypothesis and on ly improve
+(3.9) by a half-power of a logarithm. On the other hand, Cram´ er co njectured [7]
+that the gaps between consecutive primes are always much smaller t han this size.
+Recent work indicates that Cram´ er’s original conjecture may be slightly too strong,
+but all evidence still suggests
+(3.10) pn+1 −pn ≪ (logpn)2.
+At one time I had a fondness for Cram´ er’s formula and made use of it in my thesis,
+but I later decided that nothing was to be gained by its use except co mplicated
+arguments. The proof of (3.9), for instance, can now be done fro m a smoothed
+version of (3.1) in just a few lines. However, there have been a numb er of recent
+papers on the structure of Cram´ er’s formula (see [24]).
+Most of these explicit formulas are based on evaluating the contour integral
+I = 1
+2πi
+∫ c+i∞
+c−i∞
+−ζ′
+ζ (s)Kz(s)ds,
+where the kernel Kz(s) is a meromorphic function. Frequently Kz(s) = K(s +z)
+or Kz(s) = K(zs). If c> 1 the Dirichlet series for ζ′
+ζ (s) converges absolutely and
+I =
+∞∑
+n=2
+Λ(n) ˆKz(n), ˆKz(n) = 1
+2πi
+∫ c+i∞
+c−i∞
+Kz(s)n−sds.
+One then obtains an explicit formula by moving the contour to the left , thus en-
+countering poles at s = 1 and at the zeros of ζ(s), as well as any poles of Kz(s).
+Another explicit formula frequently used is the Weil explicit formula, w hich con-
+tains a general weight function and has the advantage of allowing th e relationships
+between terms to be explicitly exhibited. Our approach here, howev er, is to use
+explicit formulas only as tools for studying zeros and primes. Theref ore we will
+take the opposite path and stay speciﬁc. The formula we will base ou r work on is
+due to Montgomery [27].
+Proposition 1. Assume the Riemann Hypothesis. For x ≥ 1,
+2x
+1
+2 −it∑
+γ
+xiγ
+1 + (t −γ)2 = −
+∞∑
+n=1
+Λ(n)an(x)
+nit + 2x1−it
+(1
+2 +it
+)(3
+2 −it
+)
++x− 1
+2 (log(|t| + 2) +O(1)) +O
+( x−2
+|t| + 2
+)
+,
+(3.11)
+where
+(3.12) an(x) = min
+((n
+x
+)1
+2
+,
+(x
+n
+)3
+2
+)
+.
+Proof. This proposition is proved by using an explicit formula from Landau’s 19 09
+Handbuch [28], which states that (unconditionally) for x> 1, x ̸=pm,
+(3.13)
+∑
+n≤x
+Λ(n)
+ns = −ζ′
+ζ (s) + x1−s
+1 −s −
+∑
+ρ
+xρ−s
+ρ −s +
+∞∑
+n=1
+x−2n−s
+2n +s
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 7
+provideds ̸= 1, s ̸=ρ,s ̸= −2n.2 Rewriting (3.13), we have
+(3.14)
+∑
+ρ
+xρ
+ρ −s = −xs
+(ζ′
+ζ (s) +
+∑
+n≤x
+Λ(n)
+ns
+)
++ x
+1 −s +
+∞∑
+n=1
+x−2n
+2n +s.
+This equation holds independently of RH, but assuming RH we have ρ = 1
+2 +iγ.
+Letting s = 3
+2 +it and using (2.2), the above equation simpliﬁes to read
+−x
+1
+2
+∑
+γ
+xiγ
+1 +i(t −γ) =xit∑
+n>x
+Λ(n)an(x)
+nit + x
+− 1
+2 −it +
+∞∑
+n=1
+x−2n
+2n + 3
+2 +it.
+On the other hand, if s = − 1
+2 +it in (3.14) we have
+x
+1
+2
+∑
+γ
+xiγ
+1 −i(t −γ) = −xit∑
+n≤x
+Λ(n)an(x)
+nit −x− 1
+2 +itζ′
+ζ
+(
+− 1
+2 +it
+)
++ x
+3
+2 −it +
+∞∑
+n=1
+x−2n
+2n − 1
+2 +it.
+Subtracting the latter from the former and using
+ζ′
+ζ
+(
+− 1
+2 +it
+)
+= − log(|t| + 2) +O(1),
+which follows easily from the functional equation, we obtain the prop osition. By
+continuity the values x = 1,p m no longer need to be excluded. The role of RH in
+Proposition 1 is notational. Recently, a new notation has emerged wh ich is very
+convenient. We write the complex zeros of the zeta function as ρ = 1
+2 +iγ, γ ∈ C,
+so that γ is complex when that zero is oﬀ the 1
+2 -line. Thus, the RH becomes the
+statement that γ is real. With this notation we see that the proof is unchanged,
+and Proposition 1 holds unconditionally. We will not make any further u se of this
+notation since the size of the terms in our sums over zeros become im portant and
+the RH is often needed.
+4. Montgomery’s theorem
+We ﬁrst examine Montgomery’s explicit formula heuristically and see wh at each
+term means. The weight in the sum over zeros concentrates the su m to zeros in a
+short bounded interval around t, and therefore behaves similarly to
+∑
+t<γ≤t+1
+xiγ.
+By (2.18), if this sum is substantially smaller than log t then we will have detected
+cancelation from xiγ. If x = 1 or is close to 1 no cancelation can occur, and
+this is reﬂected by the term x−1/2 log(|t| + 2) in (3.11). The sum over primes is
+concentrated around x, and therefore behaves similarly to
+∑
+1
+2 x<n≤2x
+Λ(n)
+nit .
+2If s = 0 we get (3.1). Landau used (3.13) to prove Riemann’s origin al explicit formula for
+π(x).
+<<PAGE>>
+8 D. A. GOLDSTON
+The expected value of the original sum over primes is obtained by the PNT and
+equals the remaining term
+2x1−it
+(1
+2 +it
+)(3
+2 −it
+).
+How does one extract information from (3.11)? Montgomery was int erested in
+studying the distribution of the diﬀerences of pairs of zeros, and f or this it is clear
+one needs to square the absolute value of the sum over zeros. It w ould be nice to
+be able to obtain this distribution in an interval of length one around t, but the
+pointwise dependence on t in the Dirichlet sum over primes is intractable. To cir-
+cumvent this problem, we also integrate with respect to t to obtain our distribution
+in a longer range. To this end we consider
+∫ T
+0
+⏐
+⏐
+⏐
+⏐
+∑
+γ
+xiγ
+1 + (t −γ)2
+⏐
+⏐
+⏐
+⏐
+2
+dt.
+Since the weight in the sum will be small when |t −γ| is large, which is the case
+over most of the integration range unless 0 < γ ≤ T , we may restrict the sum to
+this range with a small error. With the sum restricted to the zeros 0 < γ ≤ T ,
+we may extend the integration range to ( −∞, ∞) with a small error. Using (2.18),
+Montgomery showed
+∫ T
+0
+⏐
+⏐
+⏐
+⏐
+∑
+γ
+xiγ
+1 + (t −γ)2
+⏐
+⏐
+⏐
+⏐
+2
+dt =
+∫ ∞
+−∞
+⏐
+⏐
+⏐
+⏐
+∑
+0<γ≤T
+xiγ
+1 + (t −γ)2
+⏐
+⏐
+⏐
+⏐
+2
+dt +O
+(
+(logT )3)
+.
+Multiplying out the integral on the right-hand side, we ﬁnd
+∫ ∞
+−∞
+⏐
+⏐
+⏐
+⏐
+∑
+0<γ≤T
+xiγ
+1 + (t −γ)2
+⏐
+⏐
+⏐
+⏐
+2
+dt = π
+2
+∑
+0<γ,γ ′≤T
+xi(γ−γ′)w(γ −γ′),
+where the weight
+(4.1) w(u) = 4
+4 +u2
+is obtained on evaluating the integral either by residues, convolutio n, or otherwise.
+We thus deﬁne for x> 0
+(4.2) F (x,T ) =
+∑
+0<γ,γ ′≤T
+xi(γ−γ′)w(γ −γ′) = 2
+π
+∫ ∞
+−∞
+⏐
+⏐
+⏐
+⏐
+∑
+0<γ≤T
+xiγ
+1 + (t −γ)2
+⏐
+⏐
+⏐
+⏐
+2
+dt.
+Then
+(4.3) F (x,T ) ≥ 0, F (x,T ) = F
+(1
+x,T
+)
+,
+and
+(4.4) F (x,T ) = 2
+π
+∫ T
+0
+⏐
+⏐
+⏐
+⏐
+∑
+γ
+xiγ
+1 + (t −γ)2
+⏐
+⏐
+⏐
+⏐
+2
+dt +O
+(
+(logT )3)
+.
+The next step is to use Proposition 1 to evaluate F (x,T ). Denoting (3.11) by
+L(x,t ) = R(x,t ),
+we have just shown that
+(4.5)
+∫ T
+0
+⏐
+⏐L(x,t )
+⏐
+⏐2
+dt = 2πxF (x,T ) +O(x(logT )3).
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 9
+ForR(x,T ), we compute the mean-square of each term. For the Dirichlet ser ies,
+we use a standard mean value theorem of Montgomery and Vaughan [29], which
+states that
+(4.6)
+∫ T
+0
+⏐
+⏐
+⏐
+⏐
+∞∑
+n=1
+an
+nit
+⏐
+⏐
+⏐
+⏐
+2
+dt =
+∞∑
+n=1
+|an|2(
+T +O(n)
+)
+.
+Hence
+∫ T
+0
+⏐
+⏐
+⏐
+⏐
+∞∑
+n=1
+Λ(n)an(x)
+nit
+⏐
+⏐
+⏐
+⏐
+2
+dt =
+∞∑
+n=1
+⏐
+⏐Λ(n)an(x)
+⏐
+⏐2
+(T +O(n))
+=xT (logx +O(1)) +O
+(
+x2 logx
+)
+,
+by Stieltjes integration and the PNT (with remainder). The remaining terms are
+elementary: ∫ T
+0
+⏐
+⏐
+⏐
+⏐
+2x1−it
+( 1
+2 +it)( 3
+2 −it)
+⏐
+⏐
+⏐
+⏐
+2
+dt ≪x2,
+∫ T
+0
+⏐
+⏐
+⏐x− 1
+2 (log(|t| + 2) +O(1))
+⏐
+⏐
+⏐
+2
+dt = T
+x
+(
+(logT )2 +O(logT )
+)
+,
+and ∫ T
+0
+⏐
+⏐
+⏐
+⏐
+x−2
+|t| + 2
+⏐
+⏐
+⏐
+⏐
+2
+dt ≪x−4.
+We thus have two main terms, the Dirichlet series term for (log T )3/2 ≤x ≤o(T )
+and the term log( |t|+2) which dominates for 1 ≤x ≤ (logT )3/4. In the intermediate
+range all terms are o(xT logT ). By the Cauchy-Schwarz inequality, the largest term
+among these provides the main term in an asymptotic formula. There fore,
+∫ T
+0
+|R(x,t )|2dt =xT (logx +o(logT )) +O(x2 logx) + T
+x (logT )2(1 +o(1)),
+and we conclude that
+(4.7) F (x,T ) = T
+2π logx +o(T logT ) +O(x logx) + T
+2πx2 (logT )2(1 +o(1)).
+Following Montgomery, we set
+(4.8) x =T α
+and normalize by deﬁning
+(4.9) F (α) = F (α,T ) =
+(T
+2π logT
+)−1 ∑
+0<γ,γ ′≤T
+T iα(γ−γ′)w(γ −γ′).
+Thus we have arrived at Montgomery’s theorem.
+Theorem 1. Assume the Riemann Hypothesis. Then F (α) is real, even, and non-
+negative. Further, uniformly for 0 ≤α ≤ 1 −ǫ, we have
+(4.10) F (α) = α +o(1) + (1 +o(1))T −2α logT.
+The error term O(x logx) in (4.7) can be improved to O(x) by using a sieve
+bound for prime twins [18], which shows the theorem holds for
+(4.11) 0 ≤α ≤ 1.
+A detailed analysis of the above proof has recently been done by Tsz Ho Chan,
+with all second order terms obtained.
+<<PAGE>>
+10 D. A. GOLDSTON
+5. Application to simple zeros and small gaps between zeros
+The function F (α) is useful for evaluating sums over diﬀerences of zeros. Let
+r(u) ∈L1, and deﬁne the Fourier transform by
+(5.1) ˆ r(α) =
+∫ ∞
+−∞
+r(u)e(αu)du, e (u) = e2πiu.
+If ˆr(α) ∈L1, we have almost everywhere
+(5.2) r(u) =
+∫ ∞
+−∞
+ˆr(α)e(−uα)dα.
+On multiply (4.9) by ˆr(α) and integrating, we obtain
+(5.3)
+∑
+0<γ,γ ′≤T
+r
+(
+(γ −γ′) logT
+2π
+)
+w(γ −γ′) = T
+2π logT
+∫ ∞
+−∞
+ˆr(α)F (α)dα.
+Using Theorem 1, we can evaluate the right-hand side provided ˆ r(α) has support
+in [ −1, 1]. Thus, we can evaluate sums over diﬀerences of zeros on the clas s of
+functions whose Fourier transforms are supported in [ −1, 1]. Using the Fourier pair
+(5.4) k(u) =
+(sinπλu
+πλu
+)2
+, ˆk(α) = 1
+λ max
+(
+1 − |α|
+λ , 0
+)
+(λ> 0)
+we have for 0 <λ ≤ 1
+∑
+0<γ,γ ′≤T
+(
+sin( λ
+2 (γ −γ ′) logT )
+λ
+2 (γ −γ′) logT
+)2
+w(γ −γ′)
+=
+(
+1
+λ
+∫ λ
+−λ
+(
+1 − |α|
+λ
+)
+F (α)dα
+)
+T
+2π logT
+∼
+(
+2
+λ
+∫ λ
+0
+(
+1 − α
+λ
+)(
+α +T −2α logT
+)
+dα
+)
+T
+2π logT
+∼
+(1
+λ + λ
+3
+) T
+2π logT.
+(5.5)
+This result has an important application to simple zeros of ζ(s).
+Theorem 2. Assume the Riemann Hypothesis. At least two thirds of the zer os of
+the Riemann zeta-function are simple in the sense that as T → ∞
+(5.6) Ns(T ) :=
+∑
+0<γ≤T
+ρ simple
+1 ≥
+(2
+3 −o(1)
+)
+N (T ).
+Proof. The sum in (5.5) over pairs of zeros counts distinct zeros weighted b y
+their multiplicity. Thus a double pole gets counted 4 times, a triple zero 9 times,
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 11
+etc. Denoting the multiplicity of ρ bymρ, we have
+∑
+0<γ≤T
+mρ =
+∑
+0<γ,γ ′≤T
+γ=γ′
+1
+≤
+∑
+0<γ,γ ′≤T
+(
+sin
+(λ
+2 (γ −γ ′)
+logT )
+λ
+2 (γ −γ′) logT
+)2
+w(γ −γ′)
+≤ (1 +o(1))
+(1
+λ + λ
+3
+) T
+2π logT.
+Choosing λ = 1, we have
+(5.7)
+∑
+0<γ≤T
+mρ ≤
+(4
+3 +ǫ
+) T
+2π logT.
+But ∑
+0<γ≤T
+ρ simple
+1 ≥
+∑
+0<γ≤T
+(2 −mρ),
+and applying (2.17) completes the proof.
+It is possible to make very small improvements in the value 2
+3 in Theorem 2. It
+would be a major advance to be able to prove that almost all the zero s are simple,
+even on RH. Conrey, Ghosh, and Gonek [6] have proved using a diﬀer ent method
+that assuming RH and the Generalized Lindel¨ of Hypothesis,
+Ns(T ) ≥
+(19
+27 −ǫ
+)
+N (T ).
+Montgomery also proved that there are gaps between zeros close r than the av-
+erage. He used the transform pair (5.4) with their roles reversed t o obtain
+lim inf
+n→∞
+(γn+1 −γn) logγn
+2π ≤ 0.669....
+Consider the Fourier pair
+(5.8) h(u) =
+(sinπu
+πu
+)2( 1
+1 −u2
+)
+, ˆ
+h(α) = max
+(
+1 − |u| + sin 2π|u|
+2π , 0
+)
+,
+where h(u) is the Selberg minorant of the characteristic function of the inter val
+[−1, 1] in the class of functions with Fourier transforms with support in [ −1, 1]. We
+prove
+Theorem 3. Assume the Riemann Hypothesis. We have
+(5.9) lim inf
+n→∞
+(γn+1 −γn) logγn
+2π ≤ 0.6072....
+Proof. Taker(u) = h
+(u
+λ
+)
+. Then r(u) is a minorant of the characteristic function
+of the interval [ −λ,λ ]. Thus
+∑
+0<γ≤T
+mρ + 2
+∑
+0<γ−γ′≤ 2πλ
+log T
+1 ≥
+∑
+0<γ,γ ′≤T
+h
+(
+(γ −γ′) logT
+2πλ
+)
+w(γ −γ′)
+=
+(T
+2π logT
+)∫ 1
+λ
+− 1
+λ
+λˆh(λα)F (α)dα.
+<<PAGE>>
+12 D. A. GOLDSTON
+Assumeλ< 1. Since the integrand is positive we obtain a lower bound by decreasin g
+the integration range to [ −1, 1]. We can assume
+∑
+0<γ≤T
+mρ ∼ T
+2π logT,
+since otherwise we would have inﬁnitely many multiple zeros and the the orem holds
+for this reason. Thus
+∑
+0<γ−γ′≤ 2πλ
+log T
+1 ≥
+(1
+2 −ǫ
+) T
+2π logT
+(
+λ − 1 + 2λ
+∫ 1
+0
+αh(λα)dα
+)
+.
+By an easy numerical calculation, we ﬁnd that the right-hand side is p ositive for
+λ> 0.6072... , which proves the result.
+By a diﬀerent method (on RH), Montgomery and Odlyzko [30] improve d on this
+result and obtained the upper bound 0 .5179. Conrey, Ghosh, and Gonek [5] later
+replaced this by 0 .5172.
+6. Montgomery’s Conjectures
+What if α> 1? It is not diﬃcult to see from the proof of Montgomery’s theorem
+that for x ≥T
+(6.1) F (x,T ) = 1
+2πx
+∫ T
+0
+⏐
+⏐
+⏐
+∞∑
+n=1
+Λ(n)an(x)
+nit − 2x1−it
+(1
+2 +it
+)(3
+2 −it
+)
+⏐
+⏐
+⏐
+2
+dt +o(T logT ).
+We saw that the diagonal terms in the sum contribute T
+2π logx, while the expected
+value term contributes cx. On the other hand, we have the trivial bound
+(6.2) F (x,T ) ≤F (0,T ) ∼ T
+2π log2T,
+where the last relation follows from Theorem 1 (or unconditionally fro m (2.14)).
+Thus F (x,T ) never gets as large as x for x ≫ T (logT )2, and therefore the oﬀ-
+diagonal terms in the sum over primes must almost perfectly cancel the expected
+value term.
+Montgomery proceeded by multiplying out the integrand in (6.1) and in tegrat-
+ing term by term. For the oﬀ-diagonal terms, one needs to assume the Hardy-
+Littlewood k-tuple conjecture [20] for 2-tuples (or prime pairs) with a strong e rror
+term. This conjecture states that for 0 <k ≤N
+(6.3)
+∑
+n≤N
+Λ(n)Λ(n +k) = S(k)N +O
+(
+N
+1
+2 +ǫ
+)
+,
+where
+(6.4) S(k) =
+
+
+
+
+
+
+
+2C2
+∏
+p|k
+p>2
+(p − 1
+p − 2
+)
+, if k is even, n ̸= 0;
+0, if k is odd;
+and
+(6.5) C2 =
+∏
+p>2
+(
+1 − 1
+(p − 1)2
+)
+.
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 13
+Montgomery stated that this conjecture “would allow us to carry o ut our program”
+for x ≤T ≤x2−ǫ and obtain
+F (x,T ) ∼ T
+2π logT.
+Further, there is no reason to expect any change in behavior for b ounded α ≥ 2.
+On this basis Montgomery made the following conjecture.
+Strong Pair Correlation Conjecture (SPC). For any ﬁxed bounded M ,
+(6.6) F (α) = 1 + o(1), for 1 ≤α ≤M.
+A question left unanswered by (6.6) is the rate at which the function M =M (T )
+tends to inﬁnity.
+With regard to Montgomery’s heuristics for making SPC, the argume nt that
+(6.3) implies SPC in the range 1 ≤ α ≤ 2 −ǫ was carried out by Bolanz in a
+1987 Diplomarbeit (in 131 pages). 3 At the cost of slightly weaker but acceptable
+error terms, one can greatly simplify Bolanz’s proof by smoothing (6 .1) (see [16]).
+In section 9, we will see that one can go further by never multiplying o ut the
+integrand in (6.1).
+With SPC and Theorem 1 we can now evaluate almost any sum over diﬀer ences
+of zeros. In particular, Montgomery was lead to make the following n ow famous
+conjecture.4
+Pair Correlation Conjecture (PCC). For any ﬁxed β >0,
+(6.7) N (T,β ) :=
+(T
+2π logT
+)−1 ∑
+0<γ,γ ′≤T
+0<γ ′−γ≤ 2πβ
+log T
+1 ∼
+∫ β
+0
+1 −
+(sinπu
+πu
+)2
+du.
+The density here for the number of pairs of zeros within β of the average spacing
+between zeros is where the connection with random matrix theorem ﬁrst occured.
+One can now replace Theorems 2 and 3 with completely satisfactory r esults.
+From the PCC we immediately see that the following conjecture is true .
+Small Gaps Conjecture (SGC). We have
+(6.8) lim inf
+n→∞
+(γn+1 −γn) logγn
+2π = 0.
+We also have
+Simple Zeros Conjecture (SZC). We have
+(6.9) N ∗(T ) :=
+(T
+2π logT
+)−1 ∑
+0<γ≤T
+mρ ∼ 1.
+Technically this is a conjecture on the average multiplicity which implies a lmost all
+the zeros are simple, but there is no need to make this distinction her e. Another
+related conjecture that follows immediately from the PCC is that
+(6.10) N (T,β ) = o(1), as β → 0+;
+3This thesis only proves the result in the range x ≤ T ≤ x
+3
+2 − ǫ, but Bolanz extended the result
+to the wider range (written communication).
+4The SPC conjecture doesn’t explicitly say anything about pa ir correlation, and was often not
+distinguished from the PCC. It is also sometimes called Mont gomery’sF (α) conjecture.
+<<PAGE>>
+14 D. A. GOLDSTON
+this conjecture and SZC together are sometimes refereed to as t he Essential Sim-
+plicity Conjecture (ESC). Of course, the PCC itself implies a stronge r repulsion
+between zeros: as β → 0+,
+(6.11) N (T,β ) ≪β3.
+We now prove the following result.
+Theorem 4. Assume the Riemann Hypothesis. SPC implies PCC and SZC.
+First, we need a simple consequence of Theorem 1 to handle the rang e when
+α ≥M .
+Lemma 1. Assume the Riemann Hypothesis. We have uniformly for any B, pos-
+sibly depending on T ,
+(6.12)
+∫ B+1
+B
+F (α)dα ≤ 3.
+Proof. With B =C − 1
+2 , we have
+∫ C+ 1
+2
+C− 1
+2
+F (α)dα ≤ 2
+∫ C+1
+C−1
+(
+1 − |α −C|
+)
+F (α)dα
+= 2
+T
+2π logT
+∑
+0<γ,γ ′≤T
+T iC(γ−γ′)
+(
+sin
+(1
+2 (γ −γ ′) logT
+)
+1
+2 (γ −γ′) logT
+)2
+w(γ −γ′)
+≤ 2
+T
+2π logT
+∑
+0<γ,γ ′≤T
+(
+sin
+(1
+2 (γ −γ ′) logT
+)
+1
+2 (γ −γ′) logT
+)2
+w(γ −γ′)
+≤ 8
+3 +ǫ,
+by (5.5).
+Proof of Theorem 4. For SZC, we repeat the calculation in (5.5) but now assume
+λ ≥ 1 and use SPC for that range to ﬁnd
+(6.13)
+∑
+0<γ,γ ′≤T
+(
+sin
+(λ
+2 (γ −γ ′) logT
+)
+λ
+2 (γ −γ′) logT
+)2
+w(γ −γ′) ∼
+(
+1 + 1
+3λ2
+) T
+2π logT.
+The result now follows on letting λ → ∞.
+To prove the PCC, we use the Fejer kernel from (5.4) and apply (5.3 ) to get
+∫ ∞
+−∞
+F (α)
+(sin(πβα)
+πβα
+)2
+dα
+=
+(T
+2π logT
+)−1 ∑
+0<γ,γ ′≤T
+|γ′−γ|≤ 2πβ
+log T
+1
+β
+(
+1 −
+⏐
+⏐
+⏐
+⏐
+(γ −γ′) logT
+2πβ
+⏐
+⏐
+⏐
+⏐
+)
+w(γ −γ′)
+= 1
+βN ∗(T ) + 2
+β2
+∫ β
+0
+N (T,u )du +O
+(β(1 +β)
+(logT )2
+)
+,
+(6.14)
+where the error term comes from removing the factor w(γ−γ′). By SZC, N ∗(T ) ∼ 1.
+We now evaluate the left-hand side using Theorem 1 in the range |α| ≤ 1, SPC in
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 15
+1< |α| ≤ M , and Lemma 1 in |α|>M . On letting M → ∞, we have
+(6.15)
+∫ β
+0
+N (T,u )du ∼ β2
+2 +
+∫ β
+0
+(u −β)
+(sinπu
+πu
+)2
+du.
+Since
+1
+h
+∫ β
+β−h
+N (T,u )du ≤N (T,β ) ≤ 1
+h
+∫ β+h
+β
+N (T,u )du,
+we obtain the PCC on diﬀerencing (6.15).
+7. Gallagher and Mueller’s Work on Pair Correlation
+A few years after Montgomery’s work, Gallagher and Mueller [12] pr oved a num-
+ber of interesting results on pair correlation. Their starting point is the counting
+function N (T,β ) in (6.7), but rather than assuming it satisﬁes the PCC they as-
+sumed
+(7.1) N (T,β ) ∼
+∫ β
+0
+1 −µ(α)dα,
+uniformly for 0 ≤β0 ≤β ≤β1< ∞, as T → ∞, where µ is a real, even, continuous,
+L1 function. Thus they assumed an asymptotic density function for p air correlation,
+whereµ(α) measures the deviation from a uniform distribution corresponding to a
+totally random distribution of zeros. They then proved the following result.
+Theorem 5. With N ∗(T ) given in (6.9), we have
+(7.2)
+∫ ∞
+−∞
+µ(α)dα ∼N ∗(T ).
+In particular, PCC implies SZC.
+From this we see that ∫ ∞
+−∞
+µ(α)dα ≥ 1,
+which shows that if the zeros of the zeta-function have an asympt otic pair correla-
+tion density, then the zeros must repulse each other somewhat. F urther evidence
+of this was later obtained by Gallagher [11].
+That the PCC implies SZC follows from
+∫ ∞
+−∞
+(sinπα
+πα
+)2
+dα = 1.
+The notable feature here is that this result holds unconditionally. On e can obtain
+this result on RH by ﬁrst using Theorem 1 to prove (5.5), and then ev aluating
+the oﬀ-diagonal terms in the sum over zeros by partial summation w ithN (T,β ) to
+determine the diagonal terms N ∗(T ). Gallagher and Mueller replaced Theorem 1
+by a result of Fujii [9] (also obtained by Selberg) on S(T ). Let
+(7.3) R(T,h ) =
+∫ T
+0
+(S(t +h) −S(t))2dt.
+Fujii proved that
+(7.4) R(T,h ) ≪T log(2 +h logT ) if 1
+logT ≪h ≪ 1,
+<<PAGE>>
+16 D. A. GOLDSTON
+and
+(7.5) R(T,h ) ∼ T
+π2 log(h logT ) if h logT → ∞, h ≪ 1.
+Proof of Theorem 5. We have
+∫ T
+0
+(N (t +h) −N (t))2dt =
+∫ T
+0
+( ∑
+t<γ≤t+h
+1
+)2
+dt
+∼
+(
+hN ∗(T ) + 4π
+logT
+∫ h log T
+2π
+0
+N (T,u )du
+)(T
+2π logT
+)
+.
+(This is (6.14) from a diﬀerent perspective.) By (2.14), the left-han d side is also
+∼T
+(
+h logT
+2π
+)2
++R(T,h ).
+On substituting N (T,u ) from (7.1) and letting h logT → ∞ and h → 0 so that
+(7.5) applies, the theorem follows.
+Gallagher and Mueller proved that for h = 2πβ
+log T
+(7.6) R(T,h ) ∼T
+∫ ∞
+−∞
+min(|α|,β )µ(α)dα,
+a result essentially equivalent to PCC.
+Gallagher and Mueller also studied some consequences of (7.1) for pr imes. In
+particular they proved that the error in the PNT can be improved on assuming
+(7.1) and RH to
+(7.7) ψ(x) = x +o
+(
+x
+1
+2 (logx)2
+)
+,
+and obtained an asymptotic formula for a weighted second moment f or primes
+in short intervals ﬁrst studied by Selberg [34]. Their proof is quite com plicated,
+since the approach in using (7.1) requires partial summation to evalu ate sums over
+diﬀerences of zeros, introducing many complications to handle the “ edges” of the
+summation. An interesting consequence is a form of Theorem 1 obta ined for µ(α).
+Assuming RH and also SZC, Gallagher and Mueller proved
+(7.8) ˆ µ(α) = 1 − |α|, |α| ≤ 1.
+The PCC density agrees with this, and has ˆ µ(α) = 0 elsewhere.
+Related to this, there is an alternative form of the PCC which has bee n found
+useful when generalizing to higher correlations. Starting from (5.3 ), and supposing
+ˆr(α) has support in [ −1, 1], we have by Theorem 1 on RH that
+∫ ∞
+−∞
+ˆr(α)F (α)dα =r(0) +
+∫ ∞
+−∞
+ˆr(α) (F (α) − 1) dα
+∼r(0) + ˆr(0) −
+∫ 1
+−1
+(1 − |α|)ˆr(α)dα
+=r(0) +
+∫ ∞
+−∞
+r(α)
+(
+1 −
+(sinπα
+πα
+)2)
+dα,
+(7.9)
+by Plancherel’s formula. The second line is still true if F (α) ∼ 1 for |α| ≥ 1 even
+if ˆr(α) does not have support in [ −1, 1]. It is no accident that the PCC density
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 17
+occurs in the integrand. The conclusion is that assuming RH, Theore m 1 implies
+that
+(7.10)
+∑
+0<γ,γ ′≤T
+r
+(
+(γ−γ′) logT
+2π
+)
+w(γ−γ′) ∼r(0)+
+∫ ∞
+−∞
+r(α)
+(
+1 −
+(sinπα
+πα
+)2)
+dα,
+for all r with ˆr having support in [ −1, 1]. Moreover, PCC is equivalent to the
+conjecture that (7.10) holds for all test functions r in some dense subset of L1.
+Here, the factor w(γ −γ′) may be removed, if desired.
+8. Heath-Brown’s Results on Primes
+In [21] Heath-Brown proved a number of results on primes using Mon tgomery’s
+F (α) function. By (6.2), the trivial bound for F (α) is
+(8.1) F (α) ≤ (1 +o(1)) logT.
+Heath-Brown showed that any improvement in the order of magnitu de of this bound
+would have important implications for primes. First, he proved that t he improve-
+ment in the error in the PNT (7.7) also holds if one assumes RH and F (α) = o(logT )
+uniformly for 1 ≤α ≤M , for any bounded M . It should be pointed out that fur-
+ther improvements in the error depend not only on the size of F (α) but also on the
+growth of M (T ).
+Heath-Brown next proved a number of results on gaps between pr imes, which
+take their strongest form if we assume
+(8.2) F (α) ≪ 1,
+for various ranges of α. With regard to Cram´ er’s bound (3.9), he proved that,
+assuming RH and (8.2), for α in any small interval around α = 2
+(8.3) pn+1 −pn ≪
+√
+pn logpn.
+Assuming F (α) ∼ 1 in this range one can improve (8.3) on RH to little oh [22] 5.
+(This also follows from a result in the next section.) Next, assuming (8 .2) for
+1 ≤α ≤ 2 +ǫ and RH,
+(8.4)
+∑
+pn≤x
+pn+1−pn≥H
+(pn+1 −pn) ≪ x logx
+H .
+This becomes non-trivial as soon as H
+log x → ∞. On integrating with respect to H,
+we obtain
+(8.5)
+∑
+pn≤x
+(pn+1 −pn)2 ≪x(logx)2.
+Previously Selberg [34], improving on earlier work of Cram´ er [7], obta ined these
+results on RH alone with an extra log x in each bound. Finally, Heath-Brown
+proved on RH and F (α) ∼ 1 that in any interval around α = 1
+(8.6) lim inf
+n→∞
+(pn+1 −pn
+logpn
+)
+= 0,
+so that there exist small gaps much smaller than the average gap be tween primes.
+This result can be made to depend on the size of the error term in the asymptotic
+formula for F (α) for α in a neighborhood of 1. If the error term is a logarithm
+5The unusual order of the listed authors was due to a typo in the manuscript.
+<<PAGE>>
+18 D. A. GOLDSTON
+smaller than the main term, then one actually gets that there are inﬁ nitely often
+primes a bounded distance apart.
+In the next section, we shall prove these results by following a meth od that is
+structurally diﬀerent but fundamentally the same as Heath-Brown ’s arguments. A
+very useful idea of Heath-Brown is the following bound for the sum o ver zeros (3.6).
+Theorem 6. ForT ≥ 2,
+(8.7)
+⏐
+⏐
+⏐
+⏐
+∑
+0≤γ≤T
+xiγ
+⏐
+⏐
+⏐
+⏐ ≪
+√
+T max
+t≤T
+F (x,t ).
+Note that this becomes non-trivial as soon as our bound for F is non-trivial.
+Proof. We have
+(8.8) F (x,T ) =
+∫ ∞
+−∞
+⏐
+⏐
+⏐
+⏐
+∑
+0<γ≤T
+xiγeiγu
+⏐
+⏐
+⏐
+⏐
+2
+e−2|u|du.
+This is related to (4.2) by Plancherel’s theorem but may be veriﬁed dire ctly. By
+Gallagher’s inequality [8],
+|f (0)| ≪
+∫ 1
+−1
+|f (u)|du +
+∫ 1
+−1
+|f ′(u)|du
+for f ∈C1. Then with
+f (u) =
+⏐
+⏐
+⏐
+⏐
+∑
+0<γ≤T
+xiγeiγu
+⏐
+⏐
+⏐
+⏐
+2
+,
+we obtain⏐
+⏐
+⏐
+⏐
+∑
+0≤γ≤T
+xiγ
+⏐
+⏐
+⏐
+⏐
+2
+≪
+∫ 1
+−1
+⏐
+⏐
+⏐
+⏐
+∑
+0<γ≤T
+xiγeiγu
+⏐
+⏐
+⏐
+⏐
+2
+du
++
+∫ 1
+−1
+⏐
+⏐
+⏐
+⏐
+∑
+0<γ≤T
+xiγeiγu
+⏐
+⏐
+⏐
+⏐
+⏐
+⏐
+⏐
+⏐
+∂
+∂u
+∑
+0<γ≤T
+xiγeiγu
+⏐
+⏐
+⏐
+⏐du.
+In the ﬁrst integral on the right we insert the weight e−2|u| and extend the limits
+of integration to ( −∞, ∞) to see that, by (8.8), this is bounded by F (x,T ). To
+complete the proof, the second integral is handled similarly following a n application
+of the Cauchy-Schwarz inequality and partial summation.
+9. Equivalence between SPC and Primes
+In [18] Montgomery and I proved the following equivalence between t he SPC and
+the second moment for primes in short intervals.
+Theorem 7. Assume the Riemann Hypothesis. If 0<B 1 ≤B2 ≤ 1, then
+(9.1) I(x,δ ) :=
+∫ X
+1
+(ψ ((1 +δ)x) −ψ(x) −δx)2 dx ∼ 1
+2δX 2 log 1
+δ
+holds uniformly for X −B2 ≤δ ≤X −B1 provided
+(9.2) F (x,T ) ∼ T
+2π logT
+holds for
+X B1(logx)−3 ≤T ≤X B2(logx)3.
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 19
+Conversely, if 1 ≤A1 ≤A2 < ∞, then (9.2) holds uniformly for T A1 ≤X ≤T A2
+provided that (9.1) holds uniformly for
+X − 1
+A1 (logx)−3 ≤δ ≤X − 1
+A2 (logx)3.
+In particular, one can prove on RH that SPC is equivalent to
+(9.3)
+∫ X
+1
+(ψ(x +h) −ψ(x) −h)2dx ∼hX logX
+h
+for 1 ≤h ≤X 1−ǫ,6 where an argument of Saﬀari and Vaughan [33] is used to move
+from primes in the interval ( x,x +δx] to the ﬁxed interval ( x,x +h]. Results (8.3)
+– (8.6) are consequences of Theorem 7. Further, it is a straightfo rward exercise to
+show that the twin prime conjecture in the form (6.3) implies (9.1) and (9.3) in the
+ranges X −1 ≤ δ ≤ X − 1
+2 −ǫ and 1 ≤ h ≤ X
+1
+2 −ǫ respectively, and consequently we
+again obtain that (6.3) implies SPC in the range 1 ≤ α ≤ 2 −ǫ. Of course, the
+second moment for primes in short intervals (9.1) or (9.3) is a conside rably weaker
+hypothesis and gives the full range for SPC.
+Proof of Theorem 7. We follow initially the analysis in [15]. Let us consider
+again Montgomery’s explicit formula (3.11) but now aim towards obtain ing a sum
+over primes in a short interval. This is usually done by diﬀerencing value s of x but
+Montgomery showed me the following elegant approach. Let κ,δ, and T be related
+by
+(9.4) eκ = 1 + δ = 1 + 1
+T
+so that δ = 1
+T , and deﬁne
+(9.5) Gκ(t) =
+(sin κ
+2t
+κ
+2t
+)( ∞∑
+n=1
+Λ(n)an(x)
+nit − 2x1−it
+(1
+2 +it
+)(3
+2 −it
+)
+)
+.
+The Fourier transform of Gκ(t) is
+ˆGκ(y) = 2π
+κ
+∑
+|y+ log n
+2π |< δ
+4π
+Λ(n)an(x) − 2πx
+δ
+∫ xeκ/ 2
+xe−κ/ 2
+av
+(
+e−2πy)dv
+v
+which has the desired (but weighted) sum over primes in a short inter val. By
+Parseval’s identity, we have
+(9.6)
+∫ ∞
+−∞
+⏐
+⏐
+⏐Gκ(t)
+⏐
+⏐
+⏐
+2
+dt =
+∫ ∞
+−∞
+⏐
+⏐
+⏐ˆGκ(y)
+⏐
+⏐
+⏐
+2
+dy.
+Using (3.11) to express Gκ(t) in terms of a sum over zeros with the remaining terms
+estimated as error terms and simplifying we ﬁnd, assuming RH,
+∫ ∞
+0
+( ∑
+y<n≤y+ y
+T
+Λ(n)an(x) −x
+∫ x
+xe−κ
+av(y)dv
+v
+)2 dy
+y
+= 4xκ2
+π
+∫ ∞
+0
+(sin κ
+2t
+κ
+2t
+)2⏐
+⏐
+⏐
+⏐
+∑
+γ
+xiγ
+1 + (t −γ)2
+⏐
+⏐
+⏐
+⏐
+2
+dt +O
+((logT )2
+T
+)
+.
+(9.7)
+6If (9.3) holds for this range of h it implies RH.
+<<PAGE>>
+20 D. A. GOLDSTON
+We abbreviate this equation as
+(9.8) L(x,T ) = R(x,T ).
+To prove Heath-Brown’s results (8.3) and (8.4) from the last sectio n, it is easy
+to see that, taking T = 3x
+H ,
+L(x,T ) ≫ x
+T 2
+∑
+x
+2 <pn≤x
+pn+1−pn≥H
+(pn+1 −pn)
+and, assuming (8.2),
+R(x,T ) ≪ x
+T logT.
+Equation (8.4) follows from this, and (8.3) follows by taking only the las t term in
+(8.4).
+For the proof of Theorem 7 we would like to remove the weight an(x) in L(x,T )
+and thus obtain an expression involving I(X,δ ). In view of (4.4), since κ ∼ 1
+T ,
+R(x,T ) can be related to F (x,T ) through Abelian and Tauberian theorems. If one
+assumes an asymptotic formula for I(X,δ ) one then obtains an asymptotic formula
+for L(x,δ ) which gives an asymptotic formula for R(x,δ ) and then a Tauberian
+theorem gives an asymptotic formula for F (x,T ). The converse direction works
+similarly using an Abelian theorem. All the details may be found in [18] exc ept
+howL(x,T ) is related to I(X,δ ), since the proof there proceeds from (2.14) rather
+than Proposition 1. It took me a long time to ﬁgure out how to remove the weight
+an(y) even though it is actually obvious. If y
+T is small, then for y < n≤y + y
+T it
+is reasonable to replace n by y and thus replace an(x) with ay(x) in (9.7) with a
+small error. Thus the weight is removed, and one ﬁnds that
+(9.9) L(x,T ) = 4x3
+∫ ∞
+x
+I(y,δ )dy
+y5 +O
+(x2(logT )2
+T 3
+)
+.
+Since the integrand is non-negative, if we have an asymptotic formu la for L(x,T )
+then a simple diﬀerencing argument will give an asymptotic formula for I(x,δ ). The
+converse is immediate. Here the error term is smaller than the main te rm when
+T ≤ x ≤ T 2−ǫ. To obtain the full range, rather than replacing an(x) by ay(x),
+we use Stieltjes integration and the PNT with the RH error (3.4) to ev aluate the
+sum over primes, and together with the Cauchy Schwarz inequality w e ﬁnd that
+the error term in (9.9) can be replaced by
+O
+(x(logx)4
+T
+3
+2
+)
+.
+This suﬃces for the full range.
+10. Selberg’s theory of S(T )
+For more than 50 years, Selberg has been working on the distributio n of values of
+logζ(s) and related functions. In the early 1940’s and he made major cont ributions
+on S(T ) [35, 36]. Further results for Dirichlet L-functions were obtained in [37].
+Selberg has continued to work on these problems, and while he has lec tured on his
+results, his next published paper on this subject [38] only appeared in 1992. In
+this already famous paper Selberg introduced the properties of a g eneral class of
+Dirichlet series, now referred to as the “Selberg class”. Selberg sh owed that his
+theory, originally devised for the Riemann zeta-function, carries o ver to the Selberg
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 21
+class with remarkably few changes. To learn more about this subjec t, I recommend
+ﬁrst reading Selberg’s 1992 paper. Second, Kai-man Tsang (Selber g’s only Ph.D.
+student) wrote a thesis [40] in 1984 which contains full details of the proofs for
+some of Selberg’s more recent work on log ζ(s). Also, the two papers of A. Ghosh
+[13, 14] reﬁne some of Selberg’s work from the 1940’s.
+As examples, we state two of Selberg’s results proved in Tsang’s the sis. Selberg
+has developed methods for evaluating
+∫ T
+0
+F (logζ(σ +it))dt,
+for functionsF (z) such as sgn(Re(z)), sgn(Im(z)), |Re(z)|, and |Im(z)|. Let χα,β(u)
+be 1 if α ≤u ≤β and zero otherwise. Then for α<β
+(10.1)
+∫ T
+0
+χα,β
+(√ π
+log logTS(t)
+)
+dt =T
+∫ β
+α
+e−πu2
+du +O
+(T log log logT√log logT
+)
+.
+We have similar results for the real and imaginary parts of log ζ(σ +it).
+For the second result, letZ(T ) denote the number of sign changes of S(t) in [0,T ].
+Selberg proved Z(T ) ≫T (logT )
+1
+3 −ǫ on RH in [35], and unconditionally (and with
+an improvement on theǫ) in [36]. Ghosh [13] improved this to Z(T ) ≫T (logT )1−ǫ.7
+Tsang’s thesis contains the following remarkable improvements on these results. For
+some c> 0,
+(10.2) Z(T ) ≫T logTe −c(log log log T )2
+and
+(10.3) Z(T ) ≪T logT log log logT
+√log logT .
+If the analysis of an error term could be improved then one would obt ain
+(10.4) Z(T ) ∼T logT√π log logT.
+I will now describe some key ideas that went into Selberg’s work on S(t). The
+very remarkable result that Selberg proved in 1946 is that all the ev en moments of
+S(t) can be computed unconditionally [36]. He proved this on intervals ( T,T +H],
+where T a ≤ H ≤ T and a > 1
+2 , but for simplicity we will consider the interval
+[0,T ].
+Theorem 8. Fork ≥ 1, we have
+(10.5)
+∫ T
+0
+⏐
+⏐
+⏐
+⏐S(t) + 1
+π
+∑
+p≤T
+1
+k
+sin(t logp)√p
+⏐
+⏐
+⏐
+⏐
+2k
+dt ≪k T
+and
+(10.6)
+∫ T
+0
+|S(t)|2kdt = (2k)!
+k!(2π)2kT (log logT )k +Ok
+(
+T (log logT )k− 1
+2
+)
+.
+7Also obtained earlier but unpublished by Selberg
+<<PAGE>>
+22 D. A. GOLDSTON
+This last relation is the 2 kth moment of a Gaussian. Earlier Selberg [35] proved
+(10.5) assuming the RH, and also (10.6) on RH but with an error term Ok(T (log logT )k−1).
+These results were a great advance over previous work, which had failed to even
+obtain an asymptotic formula for the second moment. From (10.5) w e see that S(t)
+can be approximated well in L2k norm by the imaginary part of a short Dirichlet
+series. This series is short enough so that its L2k norm is determined by diagonal
+terms, and has the Gaussian property in (10.6). Thus S(t) has this property too.
+The proof of (10.5) and (10.6) is based on an approximate formula fo rS(t), which
+has its origin in Selberg’s earlier paper [34] on primes in short intervals . There, he
+proved on RH that for σ = 1
+2 + β
+log T and β ≫ 1,
+(10.7)
+∫ T
+0
+⏐
+⏐
+⏐
+⏐
+ζ′
+ζ (σ +it)
+⏐
+⏐
+⏐
+⏐
+2
+dt ≪β T (logT )2.
+Selberg’s work was ahead of its time, since we now know that replacing the bound
+in (10.7) by an asymptotic formula is equivalent to the PCC [17].
+Selberg ﬁrst found an approximate formula for ζ′
+ζ (s). This is not straightforward.
+Forσ >1, we have the Dirichlet series representation (2.2) for ζ′
+ζ (s). As we bring s
+into the critical strip the Dirichlet series fails to converge. It is a fam iliar fact that an
+appropriate partial sum of a Dirichlet series will still provide a good ap proximation
+for the analytic continuation of the series. However, on or near th e critical line we
+expect the poles from the zeros ζ(s) to dominate, as reﬂected in the partial-fraction
+formula, for s ̸=ρ, t ≥ 2,
+(10.8) ζ′
+ζ (s) =
+∑
+ρ
+( 1
+s −ρ + 1
+ρ
+)
++O(logt).
+Since
+(10.9) S(t) = 1
+π arg ζ
+(1
+2 +it
+)
+= − 1
+π
+∫ ∞
+1
+2
+Im
+(ζ′
+ζ (σ +it)
+)
+dt,
+it is (maybe) plausible that the Dirichlet series part of S(t) will usually dominate. A
+candidate for an approximate formula is (3.13) which we can rewrite a s, for x> 1,
+s ̸= 1, s ̸=ρ, s ̸= −2k,
+(10.10) ζ′
+ζ (s) = −
+∑
+n≤x
+Λ(n)
+ns + x1−s
+1 −s −
+∑
+ρ
+xρ−s
+ρ −s +
+∞∑
+n=1
+x−2n−s
+2n +s.
+In hindsight (10.10) looks even better, because
+− 1
+π
+∫ ∞
+1
+2
+Im
+
+∑
+n≤x
+Λ(n)
+nσ+it
+
+ dσ = − 1
+π
+∑
+n≤x
+Λ(n) sin(t logn)√n logn
+which gives exactly the approximation in (10.5) from the terms where n is prime.
+(The prime powers will contribute an error term.) The problem here is that the
+sum over zeros does not converge absolutely, and consequently ( 10.10) has never
+been used successfully for this problem. Earlier work had smoothed this formula
+(or rather over-smoothed it), so that the correct approximatio n was lost. Selberg
+had the innovative idea that one only needs to smooth slightly in order to obtain
+absolute convergence in the sum over zeros.
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 23
+Let
+(10.11) Λ x(n) =
+{ Λ(n), for 1 ≤n ≤x,
+Λ(n) log x2
+n
+log n , for x ≤n ≤x2.
+Then, for x> 1, s ̸= 1, s ̸=ρ, s ̸= −2k,
+ζ′
+ζ (s) = −
+∑
+n≤x2
+Λ x(n)
+ns +x2(1−s) −x1−s
+(1 −s)2 logx + 1
+logx
+∑
+ρ
+xρ−s −x2(ρ−s)
+(ρ −s)2
++ 1
+logx
+∞∑
+n=1
+x−2n−s −x−2(2n+s)
+(2n +s)2 .
+(10.12)
+This formula is much easier to prove than (10.10). Selberg next argu es as follows.
+Assume RH, and suppose 4 ≤x ≤t2. Let
+(10.13) σ1 = 1
+2 + 1
+logx,
+which is at the transition from the region where the Dirichlet series do minates to
+the region where the zeros dominate. From (10.12), we see that fo r σ ≥ σ1 and
+some complex number ω with |ω| ≤ 1
+(10.14) ζ′
+ζ (σ+it) = −
+∑
+n≤x2
+Λ x(n)
+nσ+it +O
+(
+x
+1
+2 −σ
+)
++2ωx
+1
+2 −σ∑
+γ
+σ1 − 1
+2(
+σ1 − 1
+2
+)2
++ (t −γ)2
+.
+We also have, on taking the real part of (10.8),
+Reζ′
+ζ (σ +it) =
+∑
+γ
+σ − 1
+2(
+σ − 1
+2
+)2
++ (t −γ)2
++O(logt),
+Thus, taking the real part of (10.14) with σ =σ1 gives for some −1 ≤ω′ ≤ 1,
+∑
+γ
+σ1 − 1
+2(
+σ1 − 1
+2
+)2
++ (t −γ)2
++O(logt) = −Re
+∑
+n≤x2
+Λ x(n)
+nσ1+it
++O(1) + 2ω′
+e
+∑
+γ
+σ1 − 1
+2(
+σ1 − 1
+2
+)2
++ (t −γ)2
+.
+Since 1 − 2ω′
+e > 1 − 2
+e > 1
+4 , we conclude that
+∑
+γ
+σ1 − 1
+2(
+σ1 − 1
+2
+)2
++ (t −γ)2
+=O
+
+
+⏐
+⏐
+⏐
+⏐
+∑
+n≤x2
+Λ x(n)
+nσ1+it
+⏐
+⏐
+⏐
+⏐
+
+ +O(logt).
+Substituting this back into (10.14), we obtain
+(10.15) ζ′
+ζ (σ +it) = −
+∑
+n≤x2
+Λ x(n)
+nσ+it +O
+
+x
+1
+2 −σ
+⏐
+⏐
+⏐
+⏐
+∑
+n≤x2
+Λ x(n)
+nσ1+it
+⏐
+⏐
+⏐
+⏐
+
+ +O
+(
+x
+1
+2 −σ logt
+)
+.
+Selberg next substitutes (10.15) into (10.9) for the integration ra nge σ1 ≤σ <∞.
+For 1
+2 <σ ≤σ1, he uses (10.8) and (10.15) to show this range only contributes to
+the error terms. The conclusion is the following theorem, which is the primary tool
+for obtaining Theorem 8 assuming the RH.
+<<PAGE>>
+24 D. A. GOLDSTON
+Theorem 9. Assume the Riemann Hypothesis. For t ≥ 2, 4 ≤ x ≤ t2, and σ1
+given in (10.13), we have
+(10.16) S(t) = −
+∑
+n<x2
+Λ x(n)
+nσ1
+sin(t logn)
+logn +O
+
+ 1
+logx
+⏐
+⏐
+⏐
+⏐
+∑
+n≤x2
+Λ x(n)
+nσ1+it
+⏐
+⏐
+⏐
+⏐
+
+ +O
+( logt
+logx
+)
+.
+How do you remove the RH from the above analysis? I think it takes gr eat
+insight to even suspect that this can be done. Selberg makes a much more subtle
+choice for σ1. He deﬁnes
+(10.17) σx,t = 1
+2 + 2 max
+ρ∈A
+(
+β − 1
+2, 2
+logx
+)
+,
+where
+(10.18) A =
+{
+ρ : |t −γ| ≤ x3|β− 1
+2 |
+logx
+}
+.
+Thus, we move towards or away from the critical line depending on ho w far oﬀ the
+line nearby zeros lie. There is also an issue of convergence, and the e xplicit formula
+(10.12) needs to be replaced by a similar formula where the sum over z eros has a
+factor of ( s −ρ)3 in the denominator. Ultimately the contribution from zeros oﬀ
+the 1
+2 -line is bounded by a density estimate proved in [36].
+References
+[1] E. B. Bogomolny and J. P. Keating, Random matrix theory and the Riemann zeros I: three-
+and four-point correlations , Nonlinearity 8 (1995), 1115–1131.
+[2] E. B. Bogomolny and J. P. Keating, Random matrix theory and the Riemann zeros II: n-point
+correlations, Nonlinearity 9 (1996), 911–935.
+[3] Joachim Bolanz, Uber Die Montgomery’she Paarvermutung , Diplomarbeit 1987, 131 pages.
+[4] J. B. Conrey, D. W. Farmer, J. P. Keating, M. O. Rubinstein , N. C. Snaith, Integral moments
+of L-functions , arXiv:math.NT/0206018 , 2002, 71pp.
+[5] J. B. Conrey, A. Ghosh, and S. M. Gonek, A note on gaps between zeros of the zeta-function ,
+Bull. London Math. Soc. 16 (1984), 421–424.
+[6] J. B. Conrey, A. Ghosh, and S. M. Gonek, Simple zeros of the Riemann zeta-function , Proc.
+London Math. Soc. (3) 76 (1998), 497–522.
+[7] H. Cram´ er,On the order of magnitude of the diﬀerence between consecuti ve prime numbers ,
+Acta Arithmetica, 2 (1936), 23–46.
+[8] Harold Davenport, Multiplicative number theory. Revised and with a preface by Hugh L.
+Montgomery. 3rd ed. Graduate Texts in Mathematics, 74 New York, NY: Springer, 177 pp.
+[9] A. Fujii, On the zeros of Dirichlet L-functions, I, Trans. A. M. S. , 196 (1974), 225–235.
+[10] Akio Fujii, On a theorem of Landau, Proc. Japan Acad., Ser. A 65, No.2 (1989), 51–54.
+[11] P. X. Gallagher, Pair correlation of zeros of the zeta function , J. Reine Angew. Math. 362
+(1985), 72–86.
+[12] P. X. Gallagher and J. Mueller, Primes and zeros in short intervals , J. Reine Angew. Math.
+303/304 (1978), 205–220.
+[13] A. Ghosh, On Riemann ’s zeta function—sign changes of S(T ), Recent progress in analytic
+number theory, Vol. 1 (Durham, 1979), Academic Press, Londo n-New York, 1981, 25–46.
+[14] A. Ghosh, On the Riemann zeta function—mean value theorems and the dis tribution of
+|S(T )|, J. Number Theory 17 (1983), no. 1, 93–102.
+[15] D. A. Goldston, Prime numbers and the pair correlation of zeros of the zeta-f unction, Proc.
+of the Texas Conference on Number Theory 1982, Univ. of Texas Press.
+[16] D. A. Goldston and S. M. Gonek, Mean value theorems for long Dirichlet polynomials and
+tails of Dirichlet series , Acta Arith. 84 (1998), 155–192.
+<<PAGE>>
+NOTES ON PAIR CORRELATION OF ZEROS AND PRIME NUMBERS 25
+[17] D. A. Goldston, S. M. Gonek, and H. L. Montgomery, Mean values of the logarithmic deriv-
+ative of the Riemann zeta-function with applications to pri mes in short intervals, J. Reine
+Angew. Math. 537 (2001), 105-126.
+[18] D. A. Goldston and H. L. Montgomery Pair correlation of zeros and primes in short intervals ,
+Analytic Number Theory and Diophantine Problems, Birkha¨ u ser, Boston, Mass. 1987, 183–
+203.
+[19] S. M. Gonek, An explicit formula of Landau and its applications to the the ory of the zeta-
+function, Knopp, Marvin (ed.) et al., A tribute to Emil Grosswald: numb er theory and
+related analysis. Providence, RI: American Mathematical S ociety. Contemp. Math. 143, 395-
+413 (1993).
+[20] G. H. Hardy and J. E. Littlewood, Some problems of ‘Partitio Numerorum’: III On the
+expression of a number as a sum of primes , Acta Math. 44 (1923), 1–70.
+[21] D. R. Heath-Brown Gaps between primes, and the pair correlation of zeros of the zeta-
+function Acta Arith. 41 (1982), 85–99.
+[22] D. R. Heath-Brown and D. A. Goldston, A note on the diﬀerence between consecutive primes,
+Math. Ann. 266 (1984), 317–320.
+[23] Dennis A. Hejhal, On the triple correlation of zeros of the zeta function , Internat. Math. Res.
+Notices 293ﬀ Issue 7, (1994), 10pp (electronic).
+[24] Georg Illies, Cram´ er functions and Guinand equations, Acta Arith. 105 no. 2, (2002), 103–
+118.
+[25] A. E. Ingham, The distribution of prime numbers, Cambridge Tracts in Mathematics and
+Mathematical Physics, 30; Cambridge Mathematical Library , Cambridge University Press
+(1990), 114 pp .
+[26] N. Katz and P. Sarnak, Random matrices, Frobenius eigenvalues, and monodromy, Collo-
+quium Publications. American Mathematical Society (AMS). 45Providence, RI, (1999) 419
+pp .
+[27] H. L. Montgomery The pair correlation of zeros of the zeta function Proc. Sympos. Pure
+Math. 24 AMS, Providence, R. I., 1973, 181–193.
+[28] E. Landau, Handbuch der Lehre von der Verteilung der Primzchlen, Teubner, Leipzig (1909).
+Reprinted by Chelsea Publishing Co., New York, (1953).
+[29] Hugh L. Montgomery, The analytic principle of the large sieve, Bull. Am. Math. Soc. 84
+(1978), 547-567.
+[30] H. L. Montgomery and A. Odlyzko, Gaps between zeros of the zeta-function , Topics in
+Classical Number Theory, Vol I, II, Budapest, 1981, Colloqu ia Math. Soc. J´ anos Bolyai, 34,
+North-Holland, Amsterdam-New York, 1984, 1079–1106.
+[31] A. M. Odlyzko, On the distribution of spacings between zeros of the zeta fun ction, Math.
+Comp. 48 (1987), 273–308.
+[32] Ze´ ev Rudnick and Peter Sarnak, Zeros of principal L-functions and random matrix theory.
+A celebration of John F. Nash, Jr , Duke Math. J. 81 Issue 2, (1996), 269–322.
+[33] Saﬀari, B. and Vaughan, R. C., On the fractional parts of x/n and related sequences, II.
+Ann. Inst. Fourier (Grenoble) 27 (1977), no. 2, 1–30.
+[34] A. Selberg, On the normal density of primes in small intervals,and the di ﬀerence between
+consecutive primes, Arch. Math. Naturvid. 47 No. 6, (1943), 87-105.
+[35] A. Selberg, On the remainder in the formula for N (T ), the number of zeros of ζ(s) in the
+strip 0<t<T , Avh. Norske Vid. Akad. Oslo. I. No.1, (1944) 27 pp.
+[36] A. Selberg, Contributions to the theory of the Riemann zeta-function , Archiv for Mathematik
+og Naturvidenskab B. 48 (1946), No. 5, 89–155.
+[37] A. Selberg, Contributions to the theory of Dirichlet’s L-functions , Skrifter utgitt av Det
+Norske Videnskaps-Akademi i Oslo. I. Math.-Naturv. Klasse (1946), No. 3, 1–62.
+[38] A. Selberg, Old and new conjectures and results about a class of Dirichle t series, Bombieri, E.
+(ed.) et al., Proceedings of the Amalﬁ conference on analyti c number theory, held at Maiori,
+Amalﬁ, Italy, Sept. 25–29, 1989. Salerno: Universit di Sale rno, (1992) 367-385 .
+[39] E. C. Titchmarsh, The theory of the Riemann zeta-function , Second edition. Edited and with
+a preface by D. R. Heath-Brown. The Clarendon Press, Oxford U niversity Press, New York,
+1986.
+[40] Kai-man Tsang, The distribution of the values of the Riemann zeta-function , Thesis, Prince-
+ton University, October 1984, 179pp.
+<<PAGE>>
+26 D. A. GOLDSTON
+Department of Mathematics, San Jose State University, San Jo se, CA 95192, USA
+E-mail address : goldston@math.sjsu.edu
+<<PAGE>>

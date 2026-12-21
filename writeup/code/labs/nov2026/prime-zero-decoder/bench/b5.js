@@ -1,0 +1,22 @@
+const W={taper:'tukey10',tree:1,U:8,NS:32};const X=o=>Object.assign({},W,o);
+module.exports=[
+['48 winner so far (tukey10, tree 1, 8/32)',W],
+['64 + samples include x=c',X({sampleAt:'both',right:1})],
+['65 + samples include x=c..c+2',X({sampleAt:'both',right:3})],
+['66 + 64 samples',X({NS:64})],
+['67 + sample weights decaying 0.03',X({wdecay:0.03})],
+['68 + twin swap test lag 10',X({swapLag:10})],
+['69 + twin swap lag 16 window 24',X({swapLag:16,swapW:24})],
+['70 + threshold 0.47',X({thr:0.47})],
+['71 + threshold 0.45',X({thr:0.45})],
+['72 + candidates coprime to 2310',X({depth:5})],
+['73 + candidates coprime to 30 only',X({depth:3})],
+['74 + half-step samples (spacing 0.5)',X({step:0.5,NS:64})],
+['75 + samples every 2',X({step:2,NS:24})],
+['76 + echo window P=1000',X({P:1000})],
+['77 zeros rounded to 3 decimals',X({zs:'round3'})],
+['78 zeros rounded to 2 decimals',X({zs:'round2'})],
+['79 zeros rounded to 1 decimal',X({zs:'round1'})],
+['80 1% of the zeros missing',X({zs:'drop1pct'})],
+['81 midpoints between zeros (control)',X({zs:'mid'})],
+];
