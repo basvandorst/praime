@@ -64,8 +64,8 @@ $$M(10^{24}) \equiv 1 \pmod 6, \qquad M(10^{25}) \equiv 2 \pmod 6 \qquad \text{(
 Why can the method get only the lowest bit of $\pi(x)$, and of $M(x)$ only the residues mod 2 and 3 below the square root?
 
 1. **Dimension is forced** (exact). Suppose the building blocks are counts twisted by Dirichlet characters: local factors $(1 - \chi(p)T^k)^{-1}$. A residue mod $m$ of $\mu$ needs the coefficient of $T$ to be $-1 \equiv m-1$ at every prime. At primes $p \equiv 1 \pmod q$ every character is $1$, so the number of unit-exponent factors is $\equiv m-1 \pmod m$, hence at least $m-1$. For $\pi(x) \bmod p$ via $p^{\omega}$ mod $p^2$ the coefficient of $T$ is $p$, so at least $p$ factors. Characters cannot lower the dimension; they can only redistribute it.
-2. **Hull size grows with dimension** (exact, Bárány–Larman 1998). The convex hull of the lattice points in a convex body of volume $V$ in $\mathbb{R}^d$ has about $V^{(d-1)/(d+1)}$ vertices. A hull walk cannot beat the number of vertices. For $d = 2$ that is $x^{1/3}$ (Sladkey's exponent); for $d = 3$ it is $x^{1/2}$, the barrier itself; for $d \ge 4$ it is above.
-3. **Combination** (heuristic). The lowest bit of $\pi(x)$ is the only residue of $\pi$ whose count is $2$-dimensional. $M(x) \bmod 2$ and $\bmod 3$ are $2$-dimensional; $\bmod 4$ and $\bmod 5$ are $3$- and $4$-dimensional. So the square-root barrier for the full functions reappears for every residue except these, and it reappears for a geometric reason: the hull of a $3$-dimensional convex body is as large as the body's square root.
+2. **Hull size grows with dimension** (two theorems, one heuristic transfer). Andrews (1963): a lattice polytope of volume $V$ in $\mathbb{R}^d$ has $O(V^{(d-1)/(d+1)})$ vertices. Bárány–Larman (1998): for a ball, and more generally a convex body with smooth boundary of positive curvature, dilated by $r$, the hull of its lattice points has $\asymp r^{d(d-1)/(d+1)} = V^{(d-1)/(d+1)}$ vertices, so the upper bound is attained. For $d = 2$ the exponent is $1/3$, for $d = 3$ it is $1/2$, for $d \ge 4$ above. The regions here, $\{ab \le x\}$ and $\{abc \le x\}$ cut to a box, are neither compact nor of bounded curvature, so the transfer is heuristic; for the hyperbola it agrees with Sladkey's $x^{1/3}$ step count, for $\{abc \le x\}$ nothing is proved. The statement "a walk cannot beat the number of vertices" holds for algorithms that visit every hull vertex (all the walks in this folder do); an algorithm that summed over hull edges in batches would not be bound by it. Self-review of 21 December 2026, main session: the earlier text called this ingredient exact; it is exact only for smooth bodies.
+3. **Combination** (heuristic). The lowest bit of $\pi(x)$ is the only residue of $\pi$ whose count is $2$-dimensional. $M(x) \bmod 2$ and $\bmod 3$ are $2$-dimensional; $\bmod 4$ and $\bmod 5$ are $3$- and $4$-dimensional. So the square-root barrier for the full functions reappears for every residue except these, and it reappears for a geometric reason: the hull of a $3$-dimensional convex body is as large as the body's square root. Also under review: ingredient 1 assumes count-type building blocks (nonnegative multiplicities); cheap blocks with $p$-dependent local factors such as $n \mapsto n^j$ reduce, modulo $m$, to characters of $(\mathbb{Z}/m)^{\ast}$ and are covered, but the class is an assumption, not a theorem about all sublinear algorithms.
 
 What would break it: a way to count lattice points under a $3$-dimensional convex surface ($abc \le x$) in time $x^{1/2-c}$ by something other than its hull. That is the open problem behind "$\pi(x) \bmod 3$ below the square root" and behind Polymath4's remark that the three-dimensional hyperbola method is poorly understood. Any such algorithm would be a result on the divisor summatory function $D_3(x)$ first, and on primes second.
 
@@ -75,9 +75,34 @@ What would break it: a way to count lattice points under a $3$-dimensional conve
 - $M(10^k) \bmod 6$ for $k = 24, \dots, 30$, the first residues of Mertens values beyond $10^{23}$, after a C version of `M_mod3`.
 - Equidistribution of $M(x) \bmod 6$ at random $x$ near $10^{27}$: a first statistical look at Mertens values far beyond where they can be computed. Expected: uniform. A deviation would matter; uniformity is a sanity check of the random-walk picture at a new scale.
 
-## 4. The cost law with multiplicities (open, measurable)
+## 4. The cost law: one rule (heuristic with a proved half; measured)
 
-Theorem B of the README gives exponent $1/(2k_1 + k_2)$ for a set $K$. With multiplicities the exponents should be read with repetition: $\zeta(s)^2\zeta(3s)^2$ has $k_1 = k_2 = 1$, hence $1/3$; $\zeta(s)^3$ has a third unit coordinate whose slices sum to $x^{5/9}$; seven square coordinates ($\pi \bmod 4$) push the swapped part up to about $x^{1/2}$. A clean statement with proof of the slice bound is the next piece of theory; `nk.py` can measure each case.
+[PROOF_512.md](PROOF_512.md): the number of hull vertices above a convex curve $f$ on $[c_1, c_2]$ is about $\int \min(1, |f''|^{1/3})\,dx$ (one vertex per column while the curve bends more than two units per column, proved; heuristic between one and two, the affine-perimeter density after that). Exact vertex counts (`hull_vertices.py`) confirm it over eight decades for the hyperbola ($Y^{1/3}\log Y$) and for $y = Y/x^2$ ($Y^{1/4}$, not the $Y^{1/3}$ a naive affine perimeter gives). Under this rule the whole cost bookkeeping follows: $G(Z)$ in $Z^{5/12}\log Z$, $\pi \bmod 2$ in $x^{5/12}\log x$, $Q$ in $y^{1/4}\log y$, $M \bmod 3$ in $x^{1/3}\log^{2..3}x$, and Theorem B's $1/(2k_1+k_2)$ by one integral.
+
+With multiplicities the exponents are read with repetition: $\zeta(s)^2\zeta(3s)^2$ has $k_1 = k_2 = 1$, hence $1/3$; $\zeta(s)^3$ has a third unit coordinate whose slices sum to $x^{5/9}$; seven square coordinates ($\pi \bmod 4$) push the swapped part up to about $x^{1/2}$. Measurements with [`nk_mult.py`](nk_mult.py) (validated against the representation table, 2380 checks, 0 failures):
+
+| case (multiplicities) | predicted | ops at $10^8, 10^{10}, 10^{12}, 10^{14}, 10^{16}$ | local slopes |
+|---|---|---|---|
+| $D_2$ $\{1{:}2\}$ | $1/3$ ($+\log$) | 8,063; 49,939; 299,549; 1,717,040; 9,595,075 | 0.396, 0.389, 0.379, 0.374 |
+| $D_3$ $\{1{:}3\}$ | $5/9$ ($+\log$) | 542,430; 9,399,871; 152,619,969; 2,391,597,615 | 0.619, 0.605, 0.598 |
+| $\mu \bmod 3$ $\{1{:}2, 3{:}2\}$ | $1/3$ ($+\log^2$) | 68,387; 597,058; 4,708,258; 34,741,703; 242,568,197 | 0.471, 0.448, 0.434, 0.422 |
+| $D_3$ and a cube $\{1{:}3, 3{:}1\}$ | $5/9$ | 924,058; 16,722,753; 280,400,796; 4,490,603,998 | 0.629, 0.612, 0.602 |
+| squarefree $\{1{:}1, 2{:}1, 4{:}1, 8{:}1\}$ | $1/4$ ($+\log$) | 3,429; 17,732; 83,495; 356,381; 1,478,619 | 0.357, 0.336, 0.315, 0.309 |
+| $\{1{:}1, 3{:}1, 9{:}1\}$ | $1/5$ | 303; 1,025; 3,179; 9,100; 25,547 | 0.265, 0.246, 0.228, 0.224 |
+| $\pi \bmod 2$, naive slices $\{1{:}2, 2{:}1, 4{:}1, 8{:}1\}$ | $1/2$ naive ($5/12$ with the swap of `gcount.G`) | 190,743; 2,198,871; 23,966,465 | 0.531, 0.519 |
+| $\mu \bmod 4$, naive slices $\{1{:}3, 2{:}2, 4{:}2\}$ | $\ge 5/9$ | 9,608,893; 224,509,752 | 0.684 |
+
+Every slope falls toward its predicted exponent from above, with the logarithms of the rule slowing the approach ($\mu \bmod 3$ carries $\log^2$, hence the slowest). The two naive-slice rows show the $x^{1/2}$ of enumerating square coordinates without the swap; they are not the cost of the method, only of this counter.
+
+## 4b. What the sieve knows about the signs (read 21 December 2026, Helfgott–Thompson arXiv 2101.08773)
+
+Every elementary algorithm for $M(x)$ starts from an identity of Vaughan type,
+
+$$M(x) = 2M(\sqrt x) - \sum_{m_1, m_2 \le \sqrt x} \mu(m_1)\mu(m_2)\left\lfloor \frac{x}{m_1 m_2}\right\rfloor ,$$
+
+computes the table of $\mu(n)$ for $n \le \sqrt x$ by a sieve ($x^{1/2}$ work, the cheap part of a route that costs $x^{3/5}$ in total, and the part that "knows the signs"), and then compresses the bilinear sum; Deléglise–Rivat get $x^{2/3}$, Helfgott–Thompson $x^{3/5}$ by a local linear approximation of $x/(m_1 m_2)$ and Diophantine bookkeeping of the floor. So the sieve knows nothing clever about the signs: it writes down the first $\sqrt x$ of them, and $M(x)$ is a quadratic form in them. The compression is all in the floor function, the same geometry as our hulls, one dimension up.
+
+**Three square roots, one heuristic.** The floor of every route to $M(x)$ or $\pi(x)$ is $x^{1/2}$: the sign table below $\sqrt x$ (elementary), the zeros below height $\sqrt x$ (Lagarias–Odlyzko, error $x/T$), and the hull of the three-dimensional body (section 2). Hypothesis: these are the same count. Specifying the multiplicative structure of $[1, x]$ to unit resolution takes about $\sqrt x$ independent quantities, whichever basis one uses (primes, zeros, or lattice directions), exactly as trial division needs the primes to $\sqrt x$. Below that floor only functions of the signs that forget most of them are reachable, and modulo $m$ the forgetting is total (Theorem A), which is why residues are cheap and the value is not. Status: heuristic; a proof would be a lower bound on the complexity of $M(x)$, which no one has.
 
 ## 5. Other rings of coefficients (checked by reasoning, mostly closed)
 
@@ -93,8 +118,8 @@ Theorem B of the README gives exponent $1/(2k_1 + k_2)$ for a set $K$. With mult
 
 ## Order of work
 
-1. Validate $M \bmod 3$ (running), add the table, commit.
-2. C version of $M \bmod 3$; $M(10^k) \bmod 6$ for $k = 24..27$; the equidistribution sample.
-3. Theorem B with multiplicities: statement, slice bound, measurements with `nk.py`.
-4. Proof of the $x^{5/12}$ bound for the mod-2 walk (needed to claim anything over Lelechenko's $7/15$).
-5. $\pi(10^k) \bmod 2$, $k = 23..29$, in the background over weeks, if wanted.
+1. Done: $M \bmod 3$ validated to $10^{23}$, C version, $M(10^{24}), M(10^{25}) \bmod 6$.
+2. Done: the cost rule (PROOF_512.md), Theorem B with multiplicities measured (`nk_mult.py`), the barrier text reviewed.
+3. Open: the equidistribution sample of $M(x) \bmod 6$ near $10^{22}$ (one core, a night); $M(10^k) \bmod 6$ for $k = 26..28$.
+4. Done: the vertex count of H is proved (PROOF_H.md, elementary Farey count, checked). Open: the amortised mediant bound of the walk; then $5/12$ is a theorem and beats Lelechenko's $7/15$.
+5. Open: $\pi(10^k) \bmod 2$, $k = 23..29$, in the background over weeks, if wanted.
