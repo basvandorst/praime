@@ -305,16 +305,16 @@ Sources: [nacht/BLOK7.md](writeup/code/study/prereg/nacht/BLOK7.md), [x36_distri
 
 ## 12. Open questions
 
-1. A derivation of $\varepsilon$ (the 1.0–1.4 % deficit at the origin) and of why it fades between $y = x/2$ and $2x$; random control of the shifted reference (BLOK7 proposal 1).
+1. A derivation of $\varepsilon$ (the 1.0–1.4 % deficit at the origin) and of why it fades between $y = x/2$ and $2x$; random control of the shifted reference (BLOK7 proposal 1). **Half done (21 Dec 2026, [origin-deficit-derivation.md](writeup/code/study/notes/origin-deficit-derivation.md)):** for the pinned sieve $E_0^2 = E_{\mathrm{gen}} + M + F$ exactly, with $M$ the Hardy–Littlewood four-point cross-correlation of the window with its mirror image (proved; gives the sign, the fade by $y = X$ and the order of magnitude, but overshoots 2–4× at $u = 2$ and is class-neutral); the remainder $F$ (HL's failure on the window × mirror-window count) stays open.
 2. The class weight of the origin effect (pinned sieves 0.82, primes 1.6).
 3. $c$ over $\mathbb{Z}$ as a function: constant $\varepsilon$ (zero near $x = 3 \cdot 10^{15}$) or line $3.98 - 0.068\ln x$ (zero near $\ln x = 59$); neither is trusted beyond a decade or two past $4.6 \cdot 10^8$.
-4. Odd $q$: why $c_{\mathrm{tot}}$ drops below $6q/(q - 1)$ at $q = 3$ and 7.
+4. Odd $q$: why $c_{\mathrm{tot}}$ drops below $6q/(q - 1)$ at $q = 3$ and 7. **Sharpened (21 Dec 2026, [x33_fq_cluster/DEEPEN_21DEC.md](writeup/code/study/prereg/nacht/x33_fq_cluster/DEEPEN_21DEC.md)):** the residual is a connected four-point term (pair superposition predicts $< 10^{-6}$ per class), flat in $n$, $0.022 \pm 0.002$ of Poisson on the classes $k_{lin} = 0..2$ and $0.047 \pm 0.005$ where all three linear primes divide the shift; same object as item 10's cumulants.
 5. The $1/n^2$ term of $\kappa$ over $\mathbb{F}_2$: the $S$-weighted piece oscillates ($\kappa_{\mathrm{sr}} = 2 + F(n)$); the four-point conjecture's own error $+210/n^2$ has no derivation.
 6. HLc: $z \to \infty$ limit ($z = 23, 113, 2003$ used); where HLc breaks; true sampling variance of pair counts; Lichtblau 2019 chapter.
 7. A proof of $A_{00} = (3/8)\theta_Q^2$ for $Q > 1$ and the off-class coefficients for odd $Q$ (R-A4 failed for $Q = 5$).
 8. Parity law novelty: Kim–Koepf 2010 full text; relation to Conrad–Conrad–Gross.
 9. TB counts (no formula); TB criterion for non-squarefree $A$; $\chi(b_0)$ for even $d$ with $l_{d-1} = 0$; exact conductor $j_\pi$.
-10. Linnik tail in $\mathbb{F}_2[t]$: 25–45 % of the deficit unexplained.
+10. Linnik tail in $\mathbb{F}_2[t]$: 25–45 % of the deficit unexplained. **Closed (21 Dec 2026, [w10a_third/DEEPEN_21DEC.md](writeup/code/study/prereg/nacht/w10a_third/DEEPEN_21DEC.md)):** the fourth cumulant closes it to 91 %, the fifth to 97 %, uniformly in $D = 13..16$, $j = 2..5$ (ratio 0.3 per order); each excess cumulant is an exact $r$-point character sum over $\chi_1 \cdots \chi_r = 1$, i.e. a connected zero correlation of the family (proved from the $L$-polynomials, checked to $10^{-14}$). Open: whether HL of order $r$ gives $\varepsilon_4$.
 11. Rational zero relations: the (6,9) family and order 9 on degree 6 do not fit the lift picture.
 12. Round 3, H2–H4, I and J have no written verdicts.
 
