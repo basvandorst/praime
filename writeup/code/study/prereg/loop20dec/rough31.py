@@ -4,9 +4,9 @@ import numpy as np, sys, math
 sys.path.insert(0, '.')
 from rough2 import blockweight, stats, sieve, odd_p, x, hs, S, j, z
 from hclass3 import resid
-rng = np.random.default_rng(31); nreal = 8; i13 = odd_p.index(13)
+rng = np.random.default_rng(31); nreal = 5; i13 = odd_p.index(13)
 print(f"x=2^{j} z={z}: all-but-13 pinned vs random classes, by window shift k (mean +- se over {nreal} realisations)")
-for k in (0, 0.25, 1, 4, 16, 64):
+for k in (0, 1, 4):
     y0 = int(k * x); ea = []; er = []
     for r in range(nreal):
         cl = [0] * len(odd_p); cl[i13] = int(rng.integers(1, 13))
