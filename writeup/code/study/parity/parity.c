@@ -215,8 +215,25 @@ static int pi_parity(u128 x) {
     return p;
 }
 
+/* M(x) mod 3 (Theorem A mod 3, RESEARCH.md section 1): mu mod 3 has multiplicity 2 at k = 1, 3, 9, 27, ...
+   so M(x) == #{a b (c c')^3 (d d')^9 ... <= x} (mod 3). Pairs (c <= c') are enumerated directly,
+   weight 2 for c < c', the unit pair (a, b) is D(.) by the hull walk. Cost about x^{1/3} log^2 x. */
+static u128 level3(u128 rem, int k) {
+    if (k >= 120 || ((u128)1 << k) > rem) return D(rem);
+    u64 lim = irootk(rem, k);
+    u128 tot = 0;
+    for (u64 c = 1; c <= lim; c++) {
+        for (u64 d = c; (u128)c * d <= lim; d++) {
+            u128 P = (u128)c * d, Pk = 1;
+            for (int i = 0; i < k; i++) Pk *= P;
+            tot += (d == c ? 1 : 2) * level3(rem / Pk, 3 * k);
+        }
+    }
+    return tot;
+}
+
 int main(int argc, char **argv) {
-    if (argc < 3) { fprintf(stderr, "usage: parity g|pi|q N\n"); return 1; }
+    if (argc < 3) { fprintf(stderr, "usage: parity g|pi|q|m3 N\n"); return 1; }
     u128 n = parse128(argv[2]);
     clock_t t0 = clock();
     if (!strcmp(argv[1], "g")) {
@@ -226,6 +243,8 @@ int main(int argc, char **argv) {
         build_small(); int p = pi_parity(n); printf("pi(%s) mod 2 = %d  ops=", argv[2], p); print128(OPS);
     } else if (!strcmp(argv[1], "q")) {
         int p = tower(n, 4, 1); printf("Q(%s) mod 2 = %d  ops=", argv[2], p); print128(OPS);
+    } else if (!strcmp(argv[1], "m3")) {
+        u128 N3 = level3(n, 3); printf("M(%s) mod 3 = %d  ops=", argv[2], (int)(N3 % 3)); print128(OPS);
     }
     printf("  time=%.1fs\n", (double)(clock() - t0) / CLOCKS_PER_SEC);
     return 0;
