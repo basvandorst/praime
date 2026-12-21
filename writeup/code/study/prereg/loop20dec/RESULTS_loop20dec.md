@@ -428,7 +428,7 @@ Corrected version, quartiles by the deterministic full singular series S(h) (p �
 | k = 4 | 1.079 | 1.082 | 1.061 | 0.961 |
 | k = 64 | 1.058 | 1.064 | 1.056 | 1.045 |
 
-What remains is a mild trend: the deficit grows from 17 % at the smallest singular series to 27 % at the largest (the class split of 8o, 15 % against 25 % for 3 ∤ h and 3 | h, is the same fact), and the centred excess shrinks slightly with S(h). Lesson for the method: never bin by a noisy estimate and then test a new object in those bins; bin by a deterministic quantity, and use a control that is not part of the estimate.
+At x = 2^22, z = 256 the same: ray 0.802, 0.785, 0.751, 0.738; centred 1.911, 1.876, 1.787, 1.757; fresh translates 0.96–1.05. What remains is a mild trend: the deficit grows from 17–20 % at the smallest singular series to 26–27 % at the largest (the class split of 8o, 15 % against 25 % for 3 ∤ h and 3 | h, is the same fact), and the centred excess shrinks slightly with S(h). Lesson for the method: never bin by a noisy estimate and then test a new object in those bins; bin by a deterministic quantity, and use a control that is not part of the estimate.
 
 ## 9. Summary of the night of 20 December (sections 8–8o)
 
