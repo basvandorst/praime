@@ -43,7 +43,21 @@ The rows for $\mu$ mod 3 and $2^\omega$ mod 8 are new; the $3^\omega$ row is the
 
 ops$/x^{1/3}$ grows by a factor $1.17$ per decade, consistent with $\log^2 x$ ($(16/15)^2 = 1.14$). The C twin (`parity m3 x`) agrees with Python at $10^8, 10^{12}, 10^{16}$ and runs $10^{16}$ in 0.7 s; its results for $k = 17..25$ are in [`results_m3.txt`](../../../data/study/parity/results_m3.txt):
 
-CTABLE_M3
+| $k$ | $M(10^k) \bmod 3$ | ops | ops$/x^{1/3}$ | time | agrees with A084237 |
+|---|---|---|---|---|---|
+| 17 | 2 | 585,039,975 | 1,260 | 2 s | yes |
+| 18 | 1 | 1,516,186,170 | 1,516 | 4 s | yes |
+| 19 | 0 | 3,891,675,022 | 1,806 | 11 s | yes |
+| 20 | 2 | 9,906,002,975 | 2,134 | 28 s | yes |
+| 21 | 2 | 25,026,788,058 | 2,503 | 69 s | yes |
+| 22 | 2 | 62,805,425,654 | 2,915 | 170 s | yes |
+| 23 | 0 | 156,567,788,692 | 3,373 | 415 s | yes |
+| 24 | 1 | 388,082,453,266 | 3,881 | 1,012 s | value unknown |
+| 25 | 2 | 956,680,232,675 | 4,441 | 2,448 s | value unknown |
+
+All seven known values agree. ops$/x^{1/3}$ grows by a factor $1.15$ per decade, again $\log^2 x$. With the parities $Q(10^{24}) \bmod 2 = 1$ and $Q(10^{25}) \bmod 2 = 0$ (`parity q`, 1.7 s and 3.2 s, in the same file) this gives two residues of Mertens values beyond the last computed one, $M(10^{23})$:
+
+$$M(10^{24}) \equiv 1 \pmod 6, \qquad M(10^{25}) \equiv 2 \pmod 6 \qquad \text{(computed; no independent check exists)} .$$
 
 ## 2. The barrier, explained (heuristic, two exact ingredients)
 
