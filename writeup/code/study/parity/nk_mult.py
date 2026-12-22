@@ -65,7 +65,7 @@ CASES = [  # name, multiplicities, predicted exponent (heuristic, RESEARCH.md / 
     ("sqfree {1:1,2:1,4:1,8:1}",    {1: 1, 2: 1, 4: 1, 8: 1}, "1/4 (+log)", 16),
     ("{1:1,3:1,9:1}",               {1: 1, 3: 1, 9: 1},     "1/5",         16),
     ("pi mod 2 naive {1:2,2:1,4:1,8:1}", {1: 2, 2: 1, 4: 1, 8: 1}, "1/2 naive; 5/12 with the swap (gcount.G)", 12),
-    ("mu mod 4 naive {1:3,2:2,4:2}", {1: 3, 2: 2, 4: 2},   ">= 5/9; naive 1/2 from the squares", 10),
+    ("mu mod 4 naive {1:3,2:2,4:2}", {1: 3, 2: 2, 4: 2},   ">= 5/9; the naive sum converges to 5/9 with constant zeta(10/9)^2 ~ 92 (M4.md)", 10),
 ]
 
 if __name__ == "__main__":
