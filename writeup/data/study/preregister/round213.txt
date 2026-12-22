@@ -1,0 +1,102 @@
+Round 213 (registered 22 Dec 2026, before any numerical run of this round)
+
+Goal. Round 202 (fact 2075) left one open point: the kernel of the ln-mean covariance of eps_n = Lambda(n) - 1,
+  K(n,m) = -sum_{k>=2} Lambda(k) delta(m - kn) + 1/n + 1/m - 1/(2(m-n)) - 1/(2(m+n))   (m > n),
+has a smooth background 1/n + 1/m that pair asymptotics (Hardy-Littlewood) do not give. This round identifies
+each smooth term, and tests which sieve-side or elementary inputs pin it. Derived on paper before this file
+(the derivations go into writeup/code/study/variance/BACKGROUND_22DEC.md); nothing was computed.
+
+Conventions (every constant).
+  gamma = 0.5772156649015329 (Euler), gamma_1 = -0.0728158454836767 (first Stieltjes constant,
+  zeta(s) = 1/(s-1) + gamma - gamma_1 (s-1) + ...), ln 2pi = 1.8378770664093453,
+  c_1 = 2 + gamma - ln 4pi = 0.0461914179 (ln-mean of E(x)^2, E = (psi(x) - x)/sqrt x, RH + simple zeros),
+  Lambda includes prime powers; psi(x) = sum_{n <= x} Lambda(n) (no half-weights; the test points avoid integers
+  or the difference is O(ln x / sqrt x), stated where it matters).
+  L(y) = sum_{n <= y} Lambda(n) (y/n - 1) (the lines), T(y) = -(1/2) ln(1 - y^-2) - y artanh(1/y) + 1 (y > 1),
+  T(1) = 1 - ln 2, P(y) = L(y) - y ln y + T(y), g(y) = P(y) + A + B y with the true (A, B) = (-ln 2pi, 1 + gamma).
+  g is extended to 0 < y < 1 by g(y) = y g(1/y). c(v) = g(e^v) e^(-v/2), v >= 0, even in v.
+  D(delta) = [(2 + delta) g(1) - 2 g(1 + delta)]/delta.
+
+Derived before registration (symmetries and identities used by the rules; item 4 of the checklist).
+  D1. A + B y is annihilated by d^2/dy^2: the constants gamma and ln 2pi do not occur in K off the diagonal.
+      In D they are an additive constant: D(delta) = D_0(delta) + (A - B), D_0 free of A and B.
+  D2. The sieve law D(delta) = ln(1/delta) + 1 - gamma - ln 2pi + o(1) (delta -> 0; Montgomery-Soundararajan
+      constant) is equivalent to B - A = 1 + gamma + ln 2pi, i.e. to "c(v) + (|v|/2) ln|v| e^(...)": precisely
+      g(1 + d) = g(1) + (d/2) ln d + (d/2)(g(1) - 1 + gamma + ln 2pi) + o(d). (From T(1+d) = 1 - ln 2 +
+      d (1/2 - (1/2) ln 2) + (d/2) ln d + o(d).)
+  D3. A single extra corner w (y/k0 - 1) (y >= k0) is linear in y: for y >= k0 it is absorbed by
+      (A, B) -> (A + w, B - w/k0). Decay cannot see one wrong corner; the value of B can.
+  D4. If g~ = g + q with h(v) = q(e^|v|) e^(-|v|/2) integrable and continuous, then g~ is of positive type
+      iff the Fourier transform of h is >= 0 everywhere; then g~(1) >= g(1) with equality only for q = 0.
+      For the family g~'' = corners - a/y - b/y^2 + 1/(y^2 - 1), g~ = ... + alpha + beta y relative to the truth
+      (a = b = 1, alpha = beta = 0): bounded c forces a = 1, beta = 0; then
+      h = ((b - 1)|v| + alpha) e^(-|v|/2), FT h = [(b-1)(1/2 - 2t^2) + alpha (1/4 + t^2)]/(1/4 + t^2)^2,
+      positive iff alpha >= 2|b - 1|; with D2 (no kink of h at 0: alpha = 2(b - 1)) iff b >= 1.
+      Without the 1/m term and with D2 and decay kept: q = -ln y - 2, FT h = -1/(1/4 + t^2)^2 < 0.
+  D5. Chebyshev's identity sum_{n <= x} (psi(x/n) - x/n) = ln floor(x)! - x H_floor(x) gives, in the ln-mean,
+      Z(N, y) := sum_{n <= N} g(ny)/n - g(Ny)/(2N) - I_0 - int_1^{Ny} g(u) du/u  ->  0 (N -> infinity),
+      for every y >= 1, I_0 = int_0^1 g(u) du/u = 3 + gamma + gamma^2 + 2 gamma_1 - ln 4pi - pi^2/8 = 0.0000370
+      (on the zero side this is zeta(1 - rho) = 0). For a smooth change q of g (y > 1; q(u) = u q(1/u) below 1)
+      Z changes by Phi[q](y): q = a: a (gamma - 1 - ln y); q = -ln y - 2:
+      3 - 2 gamma - gamma_1 - gamma ln y + 2 ln y + (1/2) ln^2 y  (= 1.918384 at y = 1).
+
+Data. Primes to 1e8 by a segmented numpy sieve (segments of 1e7), prime powers added. No other data.
+
+Code checks before the run (checklist item 5): from the prime-side formula, g(1) = 0.046191 and
+D(1) = ln(27/(4 pi)) - gamma = 0.187597, each to 1e-6; D(1e-6) - ln(1e6) = 1 - gamma - ln 2pi to 1e-4.
+
+Rules.
+ R1 (B is pinned by decay; Mertens). Grid G1: 2001 points y_i = 1e6 * 10^(i/2000), i = 0..2000.
+    B^ = -(1/2001) sum_i P(y_i)/y_i. Since P/y = -B - A/y + g/y and |g| <= c_1 sqrt y:
+    |B^ - (1 + gamma)| <= c_1/sqrt(1e6) + ln 2pi/1e6 = 4.8e-5. Rule: |B^ - 1.5772157| <= 5e-5.
+ R2 (Cauchy-Schwarz interval for B). Grid G2: 20001 points y_i = 10 * 10^(6 i/20000) (10 .. 1e7). With
+    A = -ln 2pi fixed, the set of B with |P(y_i) + A + B y_i| <= c_1 sqrt(y_i) for all i is an interval
+    (intersection of the 20001 intervals; computed exactly, no scan). Rule: it contains 1 + gamma and its
+    width is <= 3.0e-5 (the single point y = 1e7 gives 2 c_1/sqrt(1e7) = 2.92e-5).
+    Reported, not a rule: max_i |g(y_i)|/sqrt(y_i) (must be <= c_1 = 0.046191; a value above c_1 + 1e-6 is
+    a code error or a failure of the formula and stops the run).
+ R3 (A from one more number). (a) proved: D2. (b) measured: c_1^ = mean over x_j = 1e4 (1 + 1e-4)^j <= 1e8
+    (92,108 points) of (psi(x_j) - x_j)^2/x_j; A^ = c_1^ - (1 - ln 2) - (1 + gamma). Rule: |A^ + ln 2pi|
+    <= 2e-3. (A re-measurement of round 202's c_1 on another grid; the tolerance is the finite-window
+    deviation seen there, 5.7e-4, times 3.5. The estimator is a mean, no finite difference; the step 1e-4 in
+    ln x undersamples the jumps of psi, which only adds sampling noise of relative size << 1e-2.)
+ R4 (positivity: Bochner at low frequency). S(t) = 2 int_0^V c(v) w(v) cos(t v) dv, w = exp(-v^2/18)
+    (sigma = 3), V = ln 1e7, trapezoid with dv = 1e-3 (16,119 points), t = 0, 1, ..., 10 (11 points).
+    Step against the scales present: the kinks of c at v = ln k are not resolved; each adds at most
+    (Lambda(k)/sqrt k) dv^2/8 w(ln k), in total <= dv^2/8 * int e^(v/2) w dv ~ 2e-6; truncation at V:
+    c_1 * int_V^inf w ~ 1e-7; leak of the zero at 14.1347: e^(-(4.13*3)^2/2) ~ 1e-33. Truth: the spectral
+    measure has no mass below 14.13. Rule (a): |S(t)| <= 1e-4 at the 11 values of t.
+    Rule (b): for g_noM = g - ln y - 2 (the 1/m term removed, D2 and decay kept), S_noM(t) <= -5e-5 at all 11
+    values (negative spectral density: not a covariance). By linearity S_noM - S is a closed integral; the
+    rule tests S, the sign is the derived statement D4.
+    Reported: S_b(t) for b = 2 (q = +ln y + 2), predicted positive.
+ R5 (controls for decay; on G1, least squares of resid/sqrt(y) in (A, B), statistic M = max_i |resid_i|/sqrt(y_i)).
+    (0) truth, P: M <= 0.1.
+    (i) Lambda(k) replaced by ln k for all k >= 2: M >= 100 (estimate ~ 1e4: the curvature (ln y)/y of the
+        excess over a decade). No (A, B) gives decay.
+    (ii) the background 1/n removed (P + y ln y): M >= 100 (estimate ~ 1e3).
+    (iii) one extra corner at 6 with weight ln 6 (D3): M <= 0.1 (decay holds), and the R1 estimator gives
+        B^ = 1 + gamma - (ln 6)/6 = 1.2785894 to 5e-5: R1 rejects it by 0.2986, decay does not.
+ R6 (Chebyshev sum rule pins the part below sqrt y). Z(N, y) of D5 with every integral in closed form
+    (int_1^W L(u) du/u = sum_{k <= W} Lambda(k) [(W - k)/k - ln(W/k)]; int_1^W T(u) du/u =
+    sum_j (1 - W^(-2j))/(4 j^2 (2j+1))), y in {1, 1.5, 2, 3.7}, N in {1e3, 1e4, 1e5}.
+    Rule (a): |Z(1e5, y)| <= 0.02 sqrt y at the four y (bound: the zeros above N, with the trivial bound
+    2 sqrt N on sum_{n<=N} n^(-1/2 + i gamma); the expected size is ~ 1e-4).
+    Rule (b), controls: with A replaced by A + 0.1, Z(1e5, y) - Z_true(1e5, y) = 0.1 (gamma - 1 - ln y) to
+    1e-3 (-0.0423 at y = 1: outside (a) at y = 1 and 3.7); with g_noM, the difference equals the D5 value to 1e-3
+    (1.918 at y = 1).
+ R7 (finite sieve, exact). For z in {5, 7, 11, 13} (P = 30, 210, 2310, 30030) and k in {2,3,4,5,6,7,9,10}:
+    S_k^(z)(j) = prod_{p <= z} (1 - nu_p/p)/(1 - 1/p)^2 with nu_p counted by enumeration of n mod p with
+    p | n(kn + j); sum_{j mod P} (S_k^(z)(j) - 1) = 0 to 1e-9 (the line charge is neutralised over the
+    period P(z), not over n). Reported: the one-sided Cesaro sums for z = 13 at J = 100, 1000 against
+    -Lambda_z(k)/2 (plateau only for z << J << P; exploratory).
+
+Checklist. (1) no ratio rule: all rules are absolute differences, signs or bounds. (2) no finite-difference
+rule; the quadrature step of R4 is bounded above. (3) no slope rule. (4) D1-D5 derived before registration.
+(5) code checks above. (6) conventions above.
+
+Validation. r213_check.py: own sieve (sympy.primerange to 1e7 for R1, R2, R4-R6; to 2e7 for a reduced R3
+window x <= 2e7 with the same estimator restricted, must agree with r213.py restricted to that window to
+1e-9), L(y) by a different route (y * sum Lambda/n - psi from Python floats with math.fsum on a subsample of
+grid points), T by its series, the integrals of R6 by numerical quadrature (scipy.quad on the smooth parts),
+FT of h in D4 by quad at t = 0, 1, 2, 5.
