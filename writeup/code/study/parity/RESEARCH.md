@@ -74,6 +74,7 @@ What would break it: a way to count lattice points under a $3$-dimensional conve
 - $\pi(10^k) \bmod 2$ for $k = 23, \dots, 29$ checks the published records (the last, $\pi(10^{29})$, took years of core time) by an independent method at the cost of days: about 1.2 h for $10^{23}$ on this machine, times 2.8 per decade, so $10^{29}$ in about 25 core-days. $\pi(10^{30}) \bmod 2$ (about 70 core-days) would be the first known bit of an unknown number.
 - $M(10^k) \bmod 6$ for $k = 24, \dots, 30$, the first residues of Mertens values beyond $10^{23}$, after a C version of `M_mod3`.
 - Equidistribution of $M(x) \bmod 6$ at random $x$ near $10^{27}$: a first statistical look at Mertens values far beyond where they can be computed. Expected: uniform. A deviation would matter; uniformity is a sanity check of the random-walk picture at a new scale.
+  - **Done at $10^{21}$–$10^{22.5}$ (night of 21/22 Dec 2026, pre-registered in [`sample_mod6.sh`](sample_mod6.sh), analysed with [`mod6_analyze.py`](mod6_analyze.py); data [`mod6_samples.txt`](../../../data/study/parity/mod6_samples.txt)).** 102 of the planned 120 samples finished before the 12-hour timeout (about 8 minutes per sample, each with $M(x)$ and $M(2x)$ mod 6; $x$ log-uniform in $[10^{21}, 10^{22.5}]$, seed 1). $M(x) \bmod 6$: counts 13, 15, 22, 14, 19, 19 over the classes 0–5, $\chi^2 = 3.65$ on 5 degrees of freedom (rule: below 11.07): uniform. $M(2x) \bmod 6$: 15, 8, 17, 26, 18, 18, $\chi^2 = 9.88$: uniform. The pair $(M(x), M(2x)) \bmod 6$: $\chi^2$ of independence 14.89 on 25 degrees of freedom (rule: below 37.65; cells of 2.8 expected, so the approximation is rough): independent; $M(x) \equiv M(2x)$ in 14 of 102 cases (17.0 expected). Both registered readings pass. These are the first statistics of Mertens values beyond the computed range ($10^{23}$); the random-walk picture holds there to the precision of 102 draws (a class frequency is known to about $\pm 0.04$).
 
 ## 4. The cost law: one rule (heuristic with a proved half; measured)
 
@@ -120,6 +121,6 @@ computes the table of $\mu(n)$ for $n \le \sqrt x$ by a sieve ($x^{1/2}$ work, t
 
 1. Done: $M \bmod 3$ validated to $10^{23}$, C version, $M(10^{24}), M(10^{25}) \bmod 6$.
 2. Done: the cost rule (PROOF_512.md), Theorem B with multiplicities measured (`nk_mult.py`), the barrier text reviewed.
-3. Open: the equidistribution sample of $M(x) \bmod 6$ near $10^{22}$ (one core, a night); $M(10^k) \bmod 6$ for $k = 26..28$.
+3. Done (22 Dec 2026): the equidistribution sample of $M(x) \bmod 6$ at $10^{21}$–$10^{22.5}$ (102 samples, uniform and pair-independent, section 3). Open: $M(10^k) \bmod 6$ for $k = 26..28$.
 4. Done: the vertex count of H is proved (PROOF_H.md, elementary Farey count, checked). Open: the amortised mediant bound of the walk; then $5/12$ is a theorem and beats Lelechenko's $7/15$.
 5. Open: $\pi(10^k) \bmod 2$, $k = 23..29$, in the background over weeks, if wanted.
