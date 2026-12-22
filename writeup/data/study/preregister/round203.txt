@@ -1,0 +1,98 @@
+Round 203 (registered 22 Dec 2026, before the counterfactual and corner computations)
+
+Goal. Positivity place by place: Weil's quadratic form restricted to test functions supported in an interval
+of length L in u = ln x, split into the archimedean place, the pole and each prime power n <= e^L, on its
+minimiser; how the smallest eigenvalue behaves when L crosses ln n; how tightly positivity pins the weight
+and the position of each prime, from a first-order formula in the per-place Rayleigh quotients.
+
+Definitions. f real on [-a, a], L = 2a, X = e^L, g(w) = int f(x) f(x - w) dx.
+  Q_L(f) = pole + arch - sum_{n <= X} C_n,
+  pole = 2 int g(w) cosh(w/2) dw = 2 (int f e^{x/2})(int f e^{-x/2}),
+  arch = (psi(1/4) - ln pi) g(0) - int_0^inf k(u) [2 g(u) - 2 g(0)] du, k(u) = e^{-u/2}/(1 - e^{-2u}),
+  C_n = Lambda(n) n^{-1/2} 2 g(ln n);  C_p(all powers) = sum_k C_{p^k}.
+Basis: orthonormal Legendre polynomials of degree < N on [-a, a] (r203.py; python-flint balls for the entries,
+mpmath eigsy); even and odd sectors separately (the form commutes with x -> -x). lambda_s(L), v_s: lowest
+eigenpair of sector s in the basis; R_place = Rayleigh quotient of one place on v_s (they add up to lambda_s);
+c_s(p) = v_s^T C_p v_s; d_s(p) = v_s^T (dC_x/dx at x = p) v_s; f_s(a) = edge value of the unit eigenvector.
+Every eigenvalue below is a Rayleigh-Ritz value: an upper bound for the true lowest eigenvalue of that system.
+
+Seen before registration (baseline, true primes only; scratch files base32/64/96.json, pred_*.json, lad*.txt):
+ - lambda_even(X), N = 64: 3.356e-3 (1.9), 1.329e-3 (2), 1.028e-5 (2.5), 5.549e-8 (3), 2.483e-10 (3.5),
+   7.680e-13 (4), 2.961e-15 (4.5), 9.500e-18 (5), 8.769e-23 (6), 7.9e-27 (7), 1.2e-30 (8); N = 96: 7.604e-13 (4),
+   9.345e-18 (5), 7.501e-23 (6), 5.17e-33 (8). So the basis is converged to a few per cent up to X = 5,
+   15 % at 6, and not converged from 7 on (N = 128 at X = 11 did not finish in the time limit).
+   lambda_odd, N = 64: 0.1530, 0.07311, 1.692e-3, 1.497e-5, 9.30e-8, 4.794e-10, 2.81e-12, 1.006e-14, 1.526e-19.
+ - Per place (N = 64): even minimiser: arch < 0, pole > 0, every prime power <= 0 (X = 3: -1.28652, +1.30438,
+   2: -0.017851); odd minimiser: arch < 0 (from X = 2.5), pole < 0, every prime power >= 0 (X = 3: -0.16378,
+   -0.02235, 2: +0.18615). Seen at X = 2.5, 3, 4, 6, 8, 11, 16.
+ - Edge values f_N(a) at X = 3, even: 7.0e-4, 5.3e-4, 4.7e-4, 4.7e-4, 4.3e-4, 4.4e-4 for N = 16, 24, 32, 48, 64, 72
+   (slow decay), and f(a)^2/lambda = 3.3 (X = 3), 5.4 (4), 9.8 (6) at N = 64.
+ - The repo's pins table (bootstrap.md 3.2, Fourier basis, decade resolution) and edit table (5b) are known.
+
+Derivations (to be written out in PLACES_22DEC.md).
+ (M) Monotone: the space of functions supported in [-a, a] grows with a and Q restricted to it does not
+     depend on primes beyond e^L, so the true lambda_min(L) is non-increasing in L (proved; domain monotonicity).
+ (HF) Corner. With f(x) = phi(x/a) the truncated problem is a smooth matrix family in a except through the
+     new term: for ln n = L - eps, g(ln n) = eps f(a) f(-a) + O(eps^2) for a polynomial f. Hellmann-Feynman:
+       d lambda_s/dL jumps at L = ln n by J = -2 Lambda(n) n^{-1/2} sigma_s f_s(a)^2, sigma = +1 (even), -1 (odd).
+     (In the limit N -> infinity the arch form contains the potential (1/2) ln(1/(a - |x|)) f^2, which forces
+     f(x) ~ C / ln(1/(a - |x|)) at the edge, so f(a) = 0 and the true corner is soft: no slope jump. Heuristic.)
+ (T) Thresholds, first order. For Q - eps C_p (weight (1 + eps) ln p) and Q - delta dC_p/dx (position p + delta),
+     the trial vector v_s gives a negative value as soon as eps c_s > lambda_s, resp. delta d_s > lambda_s:
+       eps_1 = lambda_s/c_s(p), delta_1 = lambda_s/d_s(p)   (rigorous outer bounds in the basis; the exact
+     threshold is the reciprocal of the extreme generalised eigenvalue of (C, Q) and lies between 0 and these).
+ (R1) A prime n switched off just above L = ln n: the removed term is (in the sector) of rank one to leading
+     order, -gamma e e^T with e_k the edge amplitudes of the ladder states, so the exact threshold solves
+     sum_k |c_k|/lambda_k = 1 (secular equation) instead of max_k |c_k|/lambda_k = 1.
+
+Predictions.
+ H1 (corner law, N = 48, prec 400 bits, h = 0.001 in L, three-point one-sided slopes) at n = 2, 3, 4, 5:
+    measured jump / J in [0.9, 1.1] in both sectors (8 tests); sign: even negative, odd positive; and the
+    slope after the corner is <= 0 in all 8 cases.
+ H2 (signs, fresh supports X = 5.5 and 7.5, N = 64): every prime-power place <= 0 on the even minimiser and
+    >= 0 on the odd minimiser; pole > 0 even, < 0 odd (the pole signs are proved: 2 alpha^2 and -2 alpha^2).
+ H3 (pinning, N = 64, prec 400). First-order values from the baseline (eps = relative weight change of the
+    prime, all its powers; delta = shift of its position):
+      X  p   eps+ (even)   eps- (odd)    delta- (even)  delta+ (odd)
+      3  2   3.108e-6     -8.040e-5     -4.792e-7      2.164e-5
+      4  2   2.477e-11    -1.973e-9     -4.806e-12     7.339e-10
+      4  3   3.443e-8     -4.026e-7     -3.562e-9      5.067e-8
+      6  2   1.937e-21    -5.339e-19    -4.438e-22     2.560e-19
+      6  3   5.244e-19    -2.899e-17    -7.848e-20     5.328e-18
+      6  5   6.659e-11    -4.256e-10    -4.944e-12     3.450e-11
+    Rule: for each of the 24 entries the exact threshold of the predicted sector (generalised eigenproblem)
+    divided by the first-order value lies in [0.5, 1] (expected: above 0.99 for p = 2, possibly lower for
+    the outermost prime), and the predicted sector is the binding one (the other sector's threshold of the
+    same sign is absent or larger in absolute value). Nonlinear confirmation for (X, p) = (3, 2) and (4, 3):
+    with the prime moved to p + 0.5 delta the matrix is positive, with p + 1.5 delta it has a negative
+    eigenvalue (delta = exact linearised threshold, both signs; 8 tests).
+    Summary law tested: heavier or moved down -> the even ground state fails; lighter or moved up -> the odd.
+ H4 (support at which a finite change fails; smallest X with a negative eigenvalue; N = 40, prec 300 bits,
+    for drop 7: N = 48, 500 bits; bisection to 1e-3 in X):
+      empty system (no primes; identical to "prime 2 moved to 2.1" for X <= 2.1): X* in [2.05, 2.09]
+        (linear extrapolation of lambda_even(1.9), lambda_even(2): 2.068), even sector;
+      weight of 2 times 1.01: X* in [2.30, 2.37] (lambda_even = 0.01 c_even at 2.35), even sector;
+      weight of 2 times 0.99: X* in [2.48, 2.55] (lambda_odd = 0.01 |c_odd| at 2.53), odd sector;
+      prime 3 dropped: X* in [3.040, 3.067], odd sector (ground state alone: 3.067; secular sum over
+        three ladder states: 3.056);
+      prime 7 dropped: X* in [7.015, 7.043], odd sector (ground state alone: 7.040; secular sum: 7.029).
+    The upper ends are outer bounds of the first-order argument (up to interpolation error of the baseline
+    grid); a threshold above the interval falsifies the calculation, one below it falsifies the estimate
+    of the higher-order part.
+ Controls. (i) The same thresholds with the per-place quotients of the WRONG sector (even <-> odd) must miss:
+    they have the wrong sign for the binding direction. (ii) H1 with sigma = +1 in both sectors must fail in
+    the odd sector. (iii) Form check, independent of the basis (r203_check.py): for f = (a^2 - x^2)^2 and
+    x (a^2 - x^2)^2 at X = 3 and 6, each place by direct mpmath quadrature against the Legendre matrices
+    (1e-20), and the total against the zero side sum_gamma |fhat(gamma)|^2 over the 40,000 zeros of
+    writeup/data/riemann/zeros_40000_flint.txt plus a tail bound (1e-8); and lambda_even at X = 3, 4, 6 against
+    the Fourier-basis code bootstrap/weil.py (same order of magnitude, both upper bounds).
+ Fail criteria. H1 fails if any ratio is outside [0.9, 1.1] or a sign is wrong. H2 fails on one wrong sign
+    (places below 1e-60 in absolute value ignored). H3 fails if any ratio is outside [0.5, 1] or a binding
+    sector is wrong or a nonlinear sign is wrong. H4 fails per row if X* is outside its interval or the sector
+    is wrong.
+
+Not done / limits. The basis is not converged beyond X = 6 (edge layer, log-slow), so every statement is one
+about the truncated form; no interval certificate; RH is not assumed anywhere (the eigenvalues are computed,
+positive in the basis). Literature gate for this round: the helper agent was stopped by a safeguard, so no
+new search was made; the novelty of (HF), (T), (R1) and the sign rule is unverified against Connes-Consani
+(arXiv 2006.13771, 2106.01715), Connes-Consani-Moscovici (2112.05500) and Johns (Zenodo, Oct 2026).
