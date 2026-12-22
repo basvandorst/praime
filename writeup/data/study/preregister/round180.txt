@@ -1,0 +1,28 @@
+Round 180, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+The +0.002 bits over the discrete law. Rounds 56, 68, 70 left open where the slow approach of the gap information
+I(g_n; g_{n+1}) to I_inf comes from: the data lie 0.0038 (1e9) and 0.0022 (1e12) bits above the discrete
+leading-order law S({0, g1, g1 + g2}) exp(-(g1 + g2)/lambda), and rounds 178-179 found the same excess, same sign
+and size, in every loop. Candidate (own, stated before the computation): the excess is the interior conditioning
+that the leading-order law leaves out. The leading-order law takes the chance that no prime lies strictly inside
+(0, g1 + g2) as a plain exponential; the conditioned expansion of round 47 takes it per class c mod 30030 as the
+product over the rough interior points, which depends on the pattern's residues, hence on (g1, g2) beyond the
+singular series, and that extra dependence is information.
+
+Prediction: the joint law at order 1 of the conditioned expansion (independent rough interior points, the classes
+mod 30030 averaged exactly, y = 13, lambda = ln of the window middle, nothing fitted),
+   P(g1, g2) proportional to rho0^2 S_{>13}({0, g1, g1 + g2}) E_c [ 1(c, c + g1, c + g1 + g2 rough) prod_{i rough interior} (1 - rho0 s_i) ],
+   s_i = S_{>13}({0, g1, g1 + g2, i}) / S_{>13}({0, g1, g1 + g2}),
+on even g1, g2 with g1 + g2 <= G (G = 240 at 1e9, 320 at 1e12; the mass beyond is below 1e-4), gives a mutual
+information I_cond1. The data's information is computed on the pairs with g1 + g2 <= G too, and the discrete
+leading-order law on the same grid, so the three numbers share the truncation.
+
+Readings:
+ R1. |I_data - I_cond1| <= 0.0015 bits at both scales (the discrete law's distance is 0.0038 and 0.0022; the rule asks
+     the conditioning to remove at least the larger part of the excess at 1e9 and to be at least as good at 1e12).
+ R2. Sign: I_cond1 > I_discrete at both scales (the conditioning adds information, as the candidate says).
+ R3. The same for the mod-10 loop of round 178 (loop 1; interior restricted to multiples of 10, density 1/(4 lambda)):
+     |I_data - I_cond1| <= 0.0015 bits at both scales.
+Outcome: R1-R3 pass = the slow approach of round 70 is the interior conditioning, a derived finite-lambda term, and
+round 70's open point closes to this order. R1 fails with R2 passing = the conditioning is the right direction but
+order 1 is not enough (report the remainder; order 2 is the next step). R2 fails = the candidate is wrong.
