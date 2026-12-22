@@ -137,3 +137,53 @@ The check script recomputes $O_r$ for $q = 3, 5, 7$ from the brute-force partial
 For $q = 3$ the primes are *exactly* symmetric, and must be: the residues of consecutive primes $> 3$ alternate between the classes $1$ and $2$ whenever the gap is not divisible by $3$, so the transitions $1 \to 2$ and $2 \to 1$ differ in number by at most one. The discrete law's odd part $2O_1(3)/\lambda = -0.31/\lambda$ is therefore entirely an artefact of ignoring that the primes in between must be absent, and the conditioning of round 47 removes it to $7\cdot10^{-7}$. For $q = 5$ no such constraint exists (a cycle $1\to2\to3\to4\to1$ has all gaps $\equiv 1$), the bias is real and large ($3.9\%$ between the gap classes $2$ and $3$ at $10^{12}$), the discrete law overshoots it by $13\%$ and the conditioned law has it to $3\cdot10^{-5}$ (one standard error is $7\cdot10^{-5}$). Open: a closed form of the *conditioned* odd part (it should be Lemke Oliver–Soundararajan's antisymmetric $c_2$; the match of the order-2 conditioned law with the primes to $3\cdot10^{-5}$ says the two conditionings agree), and the non-coprime classes of composite $q$.
 
 **Lesson.** The multiplicative structure of $S$ gives a Lambert series; restricting to a residue class is then a statement about the orbit of $e \mapsto$ (class of $e^{-1}r$), and all constants are Frullani integrals plus Dirichlet-series values at $s = 1$. The whole of rounds 189–191 (rescaling identity, prime-power formula, conductor average) collapses to section 2.
+
+## 5. Every class of every modulus (round 195, 22 Dec 2026; proved relative to the same inputs)
+
+Registered in [round195.txt](../../../data/study/preregister/round195.txt) before computing; code [r195.py](../r195.py) (results r195.json), independent check [r195_check.py](../r195_check.py) (r195_check.json).
+
+**Set-up.** With $S(n) = 2C_2\sum_{e\mid n} g(e)$ and $n = em$, the class sum is $Z_r(q;\lambda) = 2C_2\sum_e g(e)\sum_{m:\,em\equiv r\ (q)} u^{em}$, $u = e^{-1/\lambda}$. Let $G = \gcd(e,q)$. The congruence $em \equiv r$ is solvable iff $G \mid r$; then $m \equiv m_0 \pmod{q'}$ with $q' = q/G$ and $m_0 \equiv (r/G)(e/G)^{-1} \pmod{q'}$, $m_0 \in \{1,\dots,q'\}$ (the residue $0$ written as $q'$), and
+
+$$\sum_{m\equiv m_0\ (q')} u^{em} = \frac{u^{em_0}}{1-u^{eq'}} = \frac{\lambda}{eq'} + F_\theta(t),\qquad t = \frac{eq'}{\lambda},\quad \theta = \frac{m_0}{q'}\in(0,1],\quad F_\theta(t) = \frac{e^{-\theta t}}{1-e^{-t}} - \frac1t,$$
+
+with $F_\theta(0^+) = \tfrac12-\theta$ and $F_\theta(\infty) = 0$. Write $e = Ge_1$ ($e_1$ squarefree, coprime to $q$, even iff $G$ is odd; if $G$ is odd and $q$ even the class is empty) and $e_2 = e_1$ ($G$ even) or $e_1/2$ ($G$ odd), so that $eq' = e_1 q$ and the cutoff multiplier is $M = q$ ($G$ even) or $2q$ ($G$ odd).
+
+**The weights.** For $e_2$ odd squarefree coprime to $q$: $T_q(X) = \sum_{e_2\le X} 2C_2 g(e_2) = \kappa_q\ln X + C_q + o(1)$ with $\kappa_q = \prod_{p\mid q,\,p>2}\frac{p-2}{p-1}$ and $C_q = \kappa_q\bigl(\gamma + \ln 2 + \sum_{p\mid q,\,p>2}\frac{\ln p}{p-1}\bigr)$. Proof: the Dirichlet series is $\prod_{p\nmid 2q}(1 + p^{-s}/(p-2)) = (1-2^{-s-1})\zeta(s+1)R(s)\big/\prod_{p\mid q,p>2}(1+p^{-s}/(p-2))$ with $R(s) = \prod_{p>2}(1+p^{-s}/(p-2))(1-p^{-s-1})$ absolutely convergent for $\Re s > -\tfrac12$, $R(0) = 1/C_2$, and $R'(0)/R(0) = \sum_{p>2}\ln p\,\bigl(-\tfrac1{p-1}+\tfrac1{p-1}\bigr) = 0$; so the constant for $q = 1$ is $\gamma + \ln 2$ (checked by brute force to $3\cdot10^7$: $1.270368$ against $1.270363$), and each $p\mid q$ divides the leading coefficient by $\frac{p-1}{p-2}$ and shifts the constant by $\frac{\ln p}{p-1}$. For $\chi$ nonprincipal mod $q'$, $B_\chi = \sum_{e_2} 2C_2 g(e_2)\chi(e_2)$ converges to $2C_2 L(1,\chi)\prod_{p\mid 2q,\,p\nmid q'}(1-\chi(p)/p)\prod_{p\nmid 2q}(1+\chi(p)/(p-2))(1-\chi(p)/p)$.
+
+**Summation by parts.** If $W(X) = \sum_{e\le X}w(e) = \kappa\ln X + C + o(1)$ and $F$ is smooth with $F(\infty) = 0$, then $\sum_e w(e)F(ce/\lambda) = (\kappa\ln(\lambda/c) + C)F(0^+) + \kappa I + o(1)$, $I = -\int_0^\infty \ln t\,F'(t)\,dt$. For $F_\theta$ the Mellin transform is $\Gamma(s)\zeta(s,\theta)$ (Hurwitz), so $I_\theta$ is its constant term at $s = 0$:
+
+$$I_\theta = \zeta'(0,\theta) - \gamma\,\zeta(0,\theta) = \ln\Gamma(\theta) - \tfrac12\ln 2\pi - \gamma\bigl(\tfrac12-\theta\bigr).$$
+
+(Checked against a numerical limit of $\Gamma(s)\zeta(s,\theta) - \zeta(0,\theta)/s$ in the independent script.)
+
+**Theorem (round 195).** For every $q\ge1$ and $0\le r<q$, as $\lambda\to\infty$,
+
+$$Z_r(q;\lambda) = \lambda\,c(q,r) + K(q,r) + o(1),$$
+
+$$c(q,r) = \frac1q\sum_G g(G)\,\mu_q\,\bigl[\tfrac12\bigr]_{G\ \mathrm{odd}},\qquad \mu_q = \sum_{e_2}\frac{2C_2 g(e_2)}{e_2} = \frac{2}{\prod_{p\mid q,\,p>2}\bigl(1+\frac1{p(p-2)}\bigr)},$$
+
+$$K(q,r) = \sum_G g(G)\sum_{u\in(\mathbb Z/q')^{\ast}}\Bigl[\bigl(\tfrac12-\theta_u\bigr)\Bigl(\frac{\kappa_q}{\varphi(q')}\ln\frac{\lambda}{M} + C_{G,u}\Bigr) + \frac{\kappa_q}{\varphi(q')}\,I_{\theta_u}\Bigr],$$
+
+where $G$ runs over the squarefree divisors of $\gcd(q,r)$ (of $q$ when $r = 0$) with the parity of $q$, $\theta_u = \{(r/G)u^{-1} \bmod q'\}/q'$ (residue in $1..q'$), and $C_{G,u} = \frac1{\varphi(q')}\bigl[C_q + \sum_{\chi\ne\chi_0 \bmod q'}\bar\chi(u)\,\chi(2)^{[G\ \mathrm{odd}]}B_\chi\bigr]$ is the constant of the class sum $\sum_{e_1\le X,\ e_1\equiv u\ (q')}2C_2g(e_1)$. The $\ln\lambda$ survives only when $q \mid r$ (then $\theta\equiv1$), because $\sum_u(\tfrac12-\theta_u) = 0$ otherwise.
+
+**Corollaries, all proved from the theorem.**
+- $r = 0$: $\lambda/\varphi(q) - \tfrac12\ln(2\pi\lambda) + \tfrac12\gamma(q)$ (section 2), using $\sum_G g(G) = 1/\kappa_q$ and $\sum_G g(G)\ln(q/\ldots)$; here $\gamma(q) = \ln q - \sum_{p\mid q}\frac{\ln p}{p-1}$, which is section 3's formula with the $[2\mid q]\ln2$ read as the $p = 2$ term.
+- Prime $q$, coprime $r$: $E(q) + O_r(q)$ of section 4, by Gauss's multiplication formula $\prod_{v=1}^{q-1}\Gamma(v/q) = (2\pi)^{(q-1)/2}q^{-1/2}$.
+- **The even part is a von Mangoldt function.** For $r\not\equiv0$ put $q'' = q/\gcd(q,r)$. The $\theta_u$ run over the units of $q''$ divided by $q''$, each $\varphi(q')/\varphi(q'')$ times, and $\prod_{(v,q'')=1}\Gamma(v/q'') = (2\pi)^{\varphi(q'')/2}e^{-\Lambda(q'')/2}$. Hence
+
+$$K(q,r) + K(q,-r) = -\Lambda\Bigl(\frac{q}{(q,r)}\Bigr)\frac{\varphi(q)}{\varphi(q/(q,r))}\,c(q,r),$$
+
+  checked on all 168 pairs of the run to $8\cdot10^{-16}$. The same combination $\varphi(q)\Lambda(q/(q,b-a))/\varphi(q/(q,b-a))$ is the whole non-constant part of Lemke Oliver–Soundararajan's symmetric constant $c_2(q;(a,b)) + c_2(q;(b,a)) = \ln 2\pi - \varphi(q)\Lambda(q/(q,b-a))/\varphi(q/(q,b-a))$ (their (1.2)), and their diagonal constant $c_2(q;(a,a)) = \frac{\varphi(q)}2\bigl(\gamma(q) - \ln2\pi\bigr) + \tfrac12\ln2\pi$ (their (1.1)) is built from the same $\gamma(q) = \langle\ln\mathrm{cond}\,\chi\rangle_q$. So the skeleton of their second-order constants is the Hurwitz-zeta constant $I_\theta$ summed over an orbit of units, i.e. Gauss's product of $\Gamma$ at the rationals: that is *where the von Mangoldt function in their conjecture comes from*. What differs is the odd part: theirs is conditioned on no prime in between (their (2.23), $L(0,\chi)L(1,\chi)A_{q,\chi}$), ours is the plain singular series; on the primes at $10^{12}$ the two odd parts differ by $13\%$ for $q = 5$ (end of section 4).
+
+**Results.** Sieve of $S$ on even $n\le3.2\cdot10^6$, $\lambda = 3\cdot10^4$ and $10^5$, moduli $6, 10, 12, 14, 18, 20, 30, 42, 15, 21, 35, 9, 25$: 181 classes with $c(q,r) > 0$. Worst $|Z_r - \lambda c - K|$ is $8.6\cdot10^{-4}$ at $\lambda = 10^5$ ($q = 35$, $r = 1$); the identity $\sum_r K(q,r) = -\tfrac12\ln(2\pi\lambda)$ holds to $4\cdot10^{-15}$ and $\sum_r c(q,r) = 1$ to $10^{-9}$ for every $q$. The pre-registered pass condition asked in addition that every difference shrink from $3\cdot10^4$ to $10^5$ or be below $3\cdot10^{-4}$; four classes of $q = 25$ and $35$ (differences $3$–$8\cdot10^{-4}$) did not shrink between those two values, so by the letter the first script's flag is `False`. The independent script settles it: it sums the Lambert side directly over $e\le3\cdot10^7$ (no sieve of $S$, no characters, no Euler products; class constants $C_{G,u}$ by brute force, $I_\theta$ by a numerical limit), agrees with the sieve at $\lambda = 10^5$ to $3\cdot10^{-10}$ (the Lambert identity restricted to classes), and at $\lambda = 10^6$ the formula holds for all 48 classes of $q = 10, 14, 15, 21$ to $3.8\cdot10^{-5}$, twenty times better than at $10^5$. The slow pieces are the conditionally convergent $B_\chi$ tails, of size comparable to $\sum_{p > \lambda/q}\chi(p)/p$. Control: with $\theta_u$ replaced by $\tfrac12$ in the $C$-term the prediction fails by $0.61$ ($q = 10$, gaps $\equiv 2$ and $8$) and $0.65$ ($q = 14$).
+
+Examples (constants $K$ at $\lambda = 10^5$; the $r = 0$ class carries $-\tfrac12\ln\lambda$):
+
+| $q$ | classes $r$ | $c$ | $K(q,r)$ |
+|---|---|---|---|
+| 10 | 2, 4, 6, 8 | $3/16$ each | $+0.460,\ -0.359,\ +0.057,\ -0.762$ |
+| 14 | 2, 4, 6, 8, 10, 12 | $5/36$ each | $+0.241,\ +0.142,\ +0.518,\ -0.788,\ -0.412,\ -0.511$ |
+| 12 | 2, 4, 6, 8, 10 | $\tfrac18,\tfrac18,\tfrac14,\tfrac18,\tfrac18$ | $+0.313,\ +0.019,\ -0.347,\ -0.294,\ -0.313$ |
+| 9 | 1..8 | $\tfrac1{12}$ ($3\mid r$: $\tfrac16$) | $+0.061,\ +0.573,\ -0.588,\ +0.310,\ -0.401,\ +0.038,\ -0.664,\ -0.152$ |
+
+So among gaps ending in $2, 4, 6, 8$ the singular series favours $2$ over $8$ by $1.22/\lambda$ and $6$ over $4$ by $0.42/\lambda$ (relative to a class mass of $3/16$); the pairs $(2,8)$ and $(4,6)$ each sum to $-\ln 5\cdot\tfrac{4}{4}\cdot\tfrac3{16} = -0.302$.
