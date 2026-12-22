@@ -1,0 +1,133 @@
+Round 200 (registered 22 Dec 2026, before computing on the primes)
+
+Goal (hypothesis H-E). Lemke Oliver-Soundararajan's (LOS, arXiv 1603.03720) second-order constant
+c_2(q;(a,b)) for consecutive primes p_n = a, p_{n+1} = b (mod q) follows from the Lambert/Hurwitz machinery
+of rounds 194-195 once the conditioning "no prime in between" is added in LOS's form (their (2.5)-(2.15)):
+their Proposition's constant S_0^c(q,v) equals (phi(q)/q) K^{(q)}(q,v) - B_q(v), K^{(q)} the G = 1 (q odd) /
+G = 2 (q even) piece of the round-195 theorem divided by kappa_q (section 6 of consec/LAMBERT_22DEC.md, to be
+written as consec/LOS_CONSTANTS_22DEC.md).  Checked before registration (r200_lib.py, mpmath, 30 digits):
+S_0^c agrees for every even-gap class v of q = 3, 4, 5, 7, 8, 10 to 1e-14 or better, and c_2 through LOS
+(2.20) from our S_0^c agrees with LOS's closed form (2.23) for all 4 + 4 + 16 + 36 + 16 + 16 pairs to 1.1e-14;
+LOS's quoted q = 8 values (5 ln 2 - 3 ln pi)/2 etc. are reproduced.  That part is done; this round tests
+the constants and the next order on the primes.
+
+Models (all frozen in r200_pred.py, output r200_pred.json; increments over [1e6, x]; fractions
+p_ab(x) = P_ab(x) / sum_b P_ab(x) are what is compared, so that the normalisation li(x) vs pi(x) and any
+pair-independent factor drop out):
+ (i)   LOS: P_ab = li(x)/phi(q)^2 (1 + c_1 lnln x/ln x + c_2/ln x), c_1 = 1/2 - (phi/2) [a = b], c_2 from (2.23).
+ (i0)  the same with c_2 = 0 (diagnostic: is c_2 seen).
+ (ii)  the pair-truncated heuristic of LOS evaluated exactly at finite y, no asymptotic expansion of the
+       singular-series sums: P_ab = (1/q) int_{1e6}^x sum_{h = b-a (q)} rho^2 alpha^{n_h} [1 + S_{q,0}(h)
+       + z P1(h) + z^2 P2(h)] dy, rho = q/(phi ln y), alpha = 1 - rho, z = -rho/alpha, n_h = #{0<t<h:(t+a,q)=1},
+       P1 = sum_t U_a(t)[S_{q,0}(t) + S_{q,0}(h-t)], P2 = sum_{t1<t2} U_a U_a S_{q,0}(t2-t1), S_{q,0} = S_q({0,.}) - 1
+       (LOS's (2.9) with |A|+|T| <= 2, sums to h <= 2500, Simpson in ln y with step 0.005).  Its expansion
+       reproduces (i) and adds the lnln x/ln^2 x and 1/ln^2 x terms (derived in the note; the (lnln x)^2/ln^2 x
+       coefficient is NOT fixed by two-point sums: three- and four-point singular-series sums enter at that
+       order, Kuperberg arXiv 2109.03767).
+ (ii') reported only, no rule: (ii) with the interior pair term exponentiated, [1 + S_{q,0}(h) + z P1] exp(z^2 P2)
+       (Gaussian completion of the even moments of Montgomery-Soundararajan).
+ (iii) control, must be rejected: the unconditioned law of round 195, P_ab = int_{1e6}^x Z_{b-a}(q; ln y)/ln^2 y dy,
+       Z_r(q; lam) = sum_{h = r (q)} S(h) e^{-h/lam} with the plain singular series (the "discrete law" of
+       LAMBERT_22DEC.md, which overshoots the q = 5 bias by 13 % and predicts a (1,2)/(2,1) asymmetry for q = 3
+       that cannot exist).
+
+Data and estimator. Segmented numpy sieve of the odd numbers to 1e10 (segments of 1e8, small primes to 1e5),
+consecutive prime pairs (p_n, p_{n+1}) with 1e6 < p_n <= x, residues mod q for q = 3, 4, 5, 8, 10, counts
+N_ab(x) at the grid x_k = 10^(6 + k/8), k = 0..32.  f_ab(x) = N_ab(x)/N_a(x), N_a = sum_b N_ab.  Relative
+residual of model m: d^m_ab(x) = f_ab/p^m_ab - 1.  Standard error: Pearson residuals of the octave increments
+e_j = (dN_j - dP_j)/sqrt(dP_j) for the 13 octaves [1e6 2^j, 1e6 2^(j+1)) (dP from model (i) scaled to the
+observed total of the octave), dispersion phi_hat = mean_j (e_j - e_{j-1})^2 / 2 (differences cancel a smooth
+bias), SE(N_ab(x)) = sqrt(max(phi_hat, 1) N_ab(x)), SE of f_ab by the binomial rule
+SE(f) = sqrt(max(phi_hat,1) f (1-f)/N_a); SE of d = SE(f)/p.  Rules are evaluated at x = 1e10; the whole grid is
+reported (1e8 and 1e9 in the tables).  eps(x) := (lnln x)^2/ln^2 x = 1.86e-2 at 1e10 (the size of the first
+neglected order of LOS).
+
+Frozen predictions at x = 1e10 (fractions; pair: c_1, c_2, then (i) / (ii) / (ii') / (iii)):
+q = 3: fractions at x = 1e10  (pair: i / ii / ii' / iii)
+  (1,1) c1 -0.500 c2 -0.36963   0.457921 / 0.452316 / 0.452396 / 0.630465
+  (1,2) c1 +0.500 c2 +0.36963   0.542079 / 0.547684 / 0.547604 / 0.369535
+  (2,1) c1 +0.500 c2 +0.36963   0.542079 / 0.547684 / 0.548420 / 0.385193
+  (2,2) c1 -0.500 c2 -0.36963   0.457921 / 0.452316 / 0.451580 / 0.614807
+q = 4: fractions at x = 1e10  (pair: i / ii / ii' / iii)
+  (1,1) c1 -0.500 c2 -0.22579   0.461045 / 0.455889 / 0.456248 / 0.456086
+  (1,3) c1 +0.500 c2 +0.22579   0.538955 / 0.544111 / 0.543752 / 0.543914
+  (3,1) c1 +0.500 c2 +0.22579   0.538955 / 0.544111 / 0.543752 / 0.543914
+  (3,3) c1 -0.500 c2 -0.22579   0.461045 / 0.455889 / 0.456248 / 0.456086
+q = 5: fractions at x = 1e10  (pair: i / ii / ii' / iii)
+  (1,1) c1 -1.500 c2 -0.34266   0.195200 / 0.191596 / 0.191946 / 0.233490
+  (1,2) c1 +0.500 c2 +1.76060   0.286140 / 0.291297 / 0.291326 / 0.265939
+  (1,3) c1 +0.500 c2 +2.28204   0.291801 / 0.291364 / 0.291261 / 0.284581
+  (1,4) c1 +0.500 c2 -3.69999   0.226859 / 0.225744 / 0.225467 / 0.215991
+  (2,1) c1 +0.500 c2 -1.53216   0.250393 / 0.252328 / 0.252258 / 0.235475
+  (2,2) c1 -1.500 c2 -0.34266   0.195200 / 0.189067 / 0.189091 / 0.227687
+  (2,3) c1 +0.500 c2 -0.40722   0.262606 / 0.267242 / 0.267833 / 0.259330
+  (2,4) c1 +0.500 c2 +2.28204   0.291801 / 0.291364 / 0.290818 / 0.277508
+  (3,1) c1 +0.500 c2 -2.05360   0.244732 / 0.242928 / 0.242004 / 0.225720
+  (3,2) c1 +0.500 c2 +0.63566   0.273927 / 0.276708 / 0.276488 / 0.252354
+  (3,3) c1 -1.500 c2 -0.34266   0.195200 / 0.189067 / 0.189696 / 0.244007
+  (3,4) c1 +0.500 c2 +1.76060   0.286140 / 0.291297 / 0.291812 / 0.277918
+  (4,1) c1 +0.500 c2 +3.92843   0.309674 / 0.313148 / 0.313304 / 0.291717
+  (4,2) c1 +0.500 c2 -2.05360   0.244732 / 0.242928 / 0.241779 / 0.221407
+  (4,3) c1 +0.500 c2 -1.53216   0.250393 / 0.252328 / 0.252830 / 0.247532
+  (4,4) c1 -1.500 c2 -0.34266   0.195200 / 0.191596 / 0.192088 / 0.239344
+q = 8: fractions at x = 1e10  (pair: i / ii / ii' / iii)
+  (1,1) c1 -1.500 c2 +0.01577   0.199092 / 0.191627 / 0.192259 / 0.193780
+  (1,3) c1 +0.500 c2 +0.22579   0.269478 / 0.271801 / 0.271588 / 0.272704
+  (1,5) c1 +0.500 c2 -0.46736   0.261953 / 0.264262 / 0.263989 / 0.262306
+  (1,7) c1 +0.500 c2 +0.22579   0.269478 / 0.272310 / 0.272164 / 0.271210
+  (3,1) c1 +0.500 c2 +0.22579   0.269478 / 0.272310 / 0.272164 / 0.271210
+  (3,3) c1 -1.500 c2 +0.01577   0.199092 / 0.191627 / 0.192259 / 0.193780
+  (3,5) c1 +0.500 c2 +0.22579   0.269478 / 0.271801 / 0.271588 / 0.272704
+  (3,7) c1 +0.500 c2 -0.46736   0.261953 / 0.264262 / 0.263989 / 0.262306
+  (5,1) c1 +0.500 c2 -0.46736   0.261953 / 0.264262 / 0.263989 / 0.262306
+  (5,3) c1 +0.500 c2 +0.22579   0.269478 / 0.272310 / 0.272164 / 0.271210
+  (5,5) c1 -1.500 c2 +0.01577   0.199092 / 0.191627 / 0.192259 / 0.193780
+  (5,7) c1 +0.500 c2 +0.22579   0.269478 / 0.271801 / 0.271588 / 0.272704
+  (7,1) c1 +0.500 c2 +0.22579   0.269478 / 0.271801 / 0.271588 / 0.272704
+  (7,3) c1 +0.500 c2 -0.46736   0.261953 / 0.264262 / 0.263989 / 0.262306
+  (7,5) c1 +0.500 c2 +0.22579   0.269478 / 0.272310 / 0.272164 / 0.271210
+  (7,7) c1 -1.500 c2 +0.01577   0.199092 / 0.191627 / 0.192259 / 0.193780
+q = 10: fractions at x = 1e10  (pair: i / ii / ii' / iii)
+  (1,1) c1 -1.500 c2 -0.34266   0.195200 / 0.188720 / 0.188743 / 0.233490
+  (1,3) c1 +0.500 c2 +2.28204   0.291801 / 0.293264 / 0.292899 / 0.284581
+  (1,7) c1 +0.500 c2 +1.76060   0.286140 / 0.296748 / 0.297139 / 0.265939
+  (1,9) c1 +0.500 c2 -3.69999   0.226859 / 0.221269 / 0.221220 / 0.215991
+  (3,1) c1 +0.500 c2 -2.05360   0.244732 / 0.242593 / 0.242005 / 0.225720
+  (3,3) c1 -1.500 c2 -0.34266   0.195200 / 0.183606 / 0.183938 / 0.244007
+  (3,7) c1 +0.500 c2 +0.63566   0.273927 / 0.277053 / 0.276650 / 0.252354
+  (3,9) c1 +0.500 c2 +1.76060   0.286140 / 0.296748 / 0.297407 / 0.277918
+  (7,1) c1 +0.500 c2 -1.53216   0.250393 / 0.254173 / 0.253679 / 0.235475
+  (7,3) c1 +0.500 c2 -0.40722   0.262606 / 0.268957 / 0.269239 / 0.259330
+  (7,7) c1 -1.500 c2 -0.34266   0.195200 / 0.183606 / 0.183930 / 0.227687
+  (7,9) c1 +0.500 c2 +2.28204   0.291801 / 0.293264 / 0.293152 / 0.277508
+  (9,1) c1 +0.500 c2 +3.92843   0.309674 / 0.314514 / 0.314464 / 0.291717
+  (9,3) c1 +0.500 c2 -1.53216   0.250393 / 0.254173 / 0.254033 / 0.247532
+  (9,7) c1 +0.500 c2 -2.05360   0.244732 / 0.242593 / 0.242333 / 0.221407
+  (9,9) c1 -1.500 c2 -0.34266   0.195200 / 0.188720 / 0.189170 / 0.239344
+
+Pass rules.
+ R1 (LOS's c_1, c_2 confirmed): for every q and every pair, |d^(i)| <= eps(1e10) = 1.86e-2; and for every q,
+    sum_pairs (d^(i))^2 <= (1/4) sum_pairs (d^(i0))^2 (the c_2 term is seen and has the right sign and size).
+ R2 (the odd part): for q = 5, 8, 10 and every pair a < b with predicted |p_ab - p_ba| > 5 SE under (i):
+    sign(f_ab - f_ba) = sign(p_ab - p_ba) and |(f_ab - f_ba) - (p_ab - p_ba)| <= 0.25 |p_ab - p_ba| + 3 SE.
+    For q = 3 and 4 the data have f_ab - f_ba = O(1/N) exactly (alternation); (i) and (ii) predict 0 there
+    (checked: (ii) gives 0.547684 for both (1,2) and (2,1) of q = 3); reported as a null.
+ R3 (next order): for every q and pair, |d^(ii)| <= 0.25 eps(1e10) = 4.7e-3; and for every q with
+    max_pairs |d^(i)|/SE(d) > 3: sum_pairs (d^(ii))^2 <= (1/4) sum_pairs (d^(i))^2.
+ R4 (control rejected): for every q in {3, 5, 8, 10}: sum_pairs (d^(iii))^2 >= 4 sum_pairs (d^(i))^2 and
+    max_pairs |d^(iii)|/SE(d) > 5.  (q = 4 is reported only: there the control is numerically close to (ii).)
+What counts as a fail: R1 fails -> the constant c_2 (ours = LOS's) is contradicted by the primes at the
+first neglected order, or the neglected (lnln x)^2/ln^2 x terms are larger than eps.  R2 fails -> the odd
+(antisymmetric) part, which is the only part where our unconditioned constant and LOS differ, is not the
+conditioned one.  R3 fails -> the two-point truncation does not give the whole 1/ln^2 x order (three-point
+sums or the Gaussian completion needed); reported as such with the size of the miss.  R4 fails -> no power.
+
+Independent check (r200_check.py): a plain sieve (sympy.primerange) to 1e8 with the identical pair counts
+at the grid points <= 1e8, agreement with r200.py's N_ab to the last digit; S_0^c(q,v) recomputed by direct
+summation of (S_q({0,h}) - 1) e^{-h/H} at H = 2000 and 4000 (no L-functions; agreement with the closed forms
+to 2e-3 expected, the remainder being O(H^{-1/2})-type); c_2(8;.) against LOS's quoted closed values; the
+(2.20)-to-(2.23) agreement rechecked in double precision from scratch (own character tables).
+
+Scope. x in [1e6, 1e10]; q = 3, 4, 5, 8, 10; everything heuristic beyond the identity S_0^c = (phi/q) K^{(q)}
+- B_q (proved relative to the round-195 theorem) is LOS's heuristic (Hardy-Littlewood for 2-, 3-, 4-sets
+and the discarding of |A|+|T| >= 3) and is stated as such.
