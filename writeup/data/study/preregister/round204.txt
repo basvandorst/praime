@@ -1,0 +1,58 @@
+Round 204, part (C) (registered 22 Dec 2026, before computing any candidate of the list below)
+
+Goal. "The integrality engine at its smallest": search the lemniscatic lattice (y^2 = 4x^3 - 4x, g2 = 4, g3 = 0,
+wp(z) = 1/sl(z)^2) for an integer (rational) sequence that combines Gaussian size (log|V_n| ~ (1/2) n log n) with
+full divisibility at the inert primes (v_p ~ n p/(p^2 - 1), p = 3 mod 4). Reading notes ALPOGE_ZETA_22DEC.md, Step 3
+and Step 4: the lemniscate numbers A_n = sl^(n)(0) have full divisibility but size n!; the notes say sigma and the
+theta series of Z[i] have the size but not the divisibility.
+
+Known before this registration (parts (A), (B) of the round, done first; r204.py B, n <= 2001):
+ - A_n: v_p(A_n) >= floor(n p/(p^2-1)) for all p = 3 mod 4, p <= n, n <= 2001 (0 violations); v_2(A_n) = (n-1)/2;
+   |A_n| R^(n+1)/(4 n!) -> 1 (within 7.2e-5 from n = 9).
+ - rho for A_n (definition below): 0.547 (n = 101), 0.528 (201), 0.523 (401), 0.516 (801), 0.517 (2001).
+ - No candidate of the list has been computed. (The numbers 13 against 37.9 for sigma at n = 101, p = 3, and
+   14 against 45 for r_30 are quoted from the reading notes and were not recomputed.)
+
+Statistic. For a sequence V_n of rationals and an index n with V_n != 0:
+   S(n)   = sum over primes p = 3 mod 4, p <= n, of v_p(V_n) log p        (v_p of the rational, may be negative)
+   rho(n) = S(n) / log|V_n|                                               (= [sum 2 v_p log p]/log|V_n|^2; target 1)
+   F(n)   = S(n) / T(n),  T(n) = sum_{p = 3 (4), p <= n} (n p/(p^2-1)) log p   (fraction of full inert divisibility)
+   G(n)   = log|V_n| / ((1/2) log n!)                                     (1 = Gaussian size, 2 = size n!)
+Indices: for each target n0 in {101, 201, 401} the smallest n >= n0 with V_n != 0 (the sequences live on one
+residue class mod 4, so n is in n0 .. n0 + 3). All values exact (gmpy2 rationals), valuations by exact division.
+
+The list (V_n = n! [z^n] f(z) unless stated; z = the logarithm of the formal group, t = sl(z)):
+  C0  sl(z)                                   control, known: rho -> 1/2 from above
+  C1  sl(z)^2
+  C2  sl(z)^3
+  C3  cl(z) = sqrt((1 - sl^2)/(1 + sl^2))
+  C4  wp(z) - 1/z^2 = 1/sl(z)^2 - 1/z^2       (Hurwitz numbers up to 2^(4k)/(4k): V_(4k-2) = 2^(4k) H_k/(4k))
+  C5  sigma(z)                                (Weierstrass sigma of g2 = 4, g3 = 0; for the square lattice it is the
+                                               reduced theta function of Bannai-Kobayashi, since e_2^* = 0)
+  C6  sigma_2(z) = sigma(z)/sl(z)             (sigma(z) sqrt(wp(z) - e), e = 0)
+  C7  sigma(z)^2 wp(z) = sigma_2(z)^2
+  C8  sigma_1(z) = sigma(z) sqrt(wp(z) - 1)   (e = 1; cl = sigma_1/sigma_3)
+  C9  n! [t^n] sigma(arcsl t)                 (sigma in the coordinate t)
+  C10 n! [t^n] sigma(arcsl t)^2 wp = n! [t^n] (sigma(arcsl t)/t)^2
+Dropped, with the reason: exp(-c z^2) sl(z): the growth of the coefficients of sl comes from the four poles at
+distance R, no Gaussian factor removes a pole; and the constant that would normalise sigma (pi/area) is
+transcendental over Q, so no rational sequence results. "Derivatives in the height-two logarithm coordinate":
+z is that coordinate; C0-C3 are derivatives in z of series with p-integral coefficients in t, C5-C8 of the theta
+functions, C9-C10 the theta functions in the integral coordinate t.
+
+Reading rule.
+  R1 (beats 1/2). A candidate "beats 1/2" iff rho(n(401)) >= 0.60 and rho(n(401)) >= rho(n(201)).
+     Anything else is "does not beat 1/2". C0 is the control and must fail R1 (rho(401) = 0.523 < 0.6).
+  R2 (descriptive, no win attached). Report F and G at the three indices for every candidate.
+Predictions (to be scored):
+  P1. C1, C2, C3, C4, C9, C10 have size n!: G(401) in [1.5, 2.0]; rho(n(401)) in [0.40, 0.58]; none beats 1/2.
+  P2. C5, C6, C7, C8 have Gaussian size: G(401) in [0.8, 1.2]; divisibility far from full: F(401) <= 0.5;
+      rho(n(401)) in [0.20, 0.55]; none beats 1/2.
+  P3. For C1, C2, C3 the inert divisibility is nearly full: F(401) >= 0.85.
+A candidate that passes R1 is a failure of P1/P2 and the finding of the round; it is then recomputed by the
+independent script before any statement.
+
+Scripts: writeup/code/study/r204.py C (series in z by the differential equation sl'' = -2 sl^3 and
+sigma = z exp(-int int (wp - z^-2))), writeup/code/study/r204_check.py (independent: sl by reversion of
+arcsl(t) = sum binom(2k,k) 4^(-k) t^(4k+1)/(4k+1); sigma by the recursion of its differential equation or by
+the Weierstrass recursion for the coefficients of wp). Output writeup/data/study/r204_C.json.
