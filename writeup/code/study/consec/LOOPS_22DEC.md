@@ -18,6 +18,14 @@ What this gives, concretely:
 
 So the picture Bas asked about is right in one sense and wrong in another. Right: the loops do run on their own, each with its own gap law and its own memory, both different from the primes'. Wrong, or rather simpler than hoped: no loop has a logic of its own that the others lack. The four loops of modulus 10 are interchangeable, and the loop of any modulus is the primes with the modulus' primes struck from every local sum.
 
+## Three more rounds the same day (180–182)
+
+- **Round 180** ([INFO_22DEC.md](INFO_22DEC.md)) closed round 70's open point: the +0.002 bits by which the gap information exceeds the discrete leading-order law is the class-resolved emptiness of the interior; the order-2 conditioned joint law matches the primes and the mod-10 loop to 0.0004 bits with mass 1.0000.
+- **Round 181** ([LADDER2_22DEC.md](LADDER2_22DEC.md)): the second constant, what the gap before last adds, follows the same ladder ($J_\infty - \sum_{p \mid q} J_p$; 0.026 bits for a class mod 3 against 0.151), 20 classes within 0.0014 bits after the conditional-shuffle bias control.
+- **Round 182** ([ENTROPY_22DEC.md](ENTROPY_22DEC.md)): the gap entropy of a loop is $\log_2(e\lambda) - K_q/\ln 2$ with $K_q = K + \sum_{p \mid q \text{ odd}} \frac{p-2}{p-1}\ln\frac{p-1}{p-2}$ (a class mod 3: exactly half a bit less than the primes); classes equal to 0.0004 bits, the order-2 law within 0.001 bits of every class; the registered discrete comparator was unusable for entropy (a lesson recorded there).
+
+So all three closed constants of the gap sequence (rounds 52, 56, 58) transform under restriction to a residue class by striking the local terms of the modulus, as the principle says.
+
 ## Two things the rounds taught about the primes themselves
 
 1. **The gap memory of the primes is the prime 3.** $I_3 = 0.25$ of $I_\infty = 0.27$ bits: consecutive gaps remember, almost entirely, which class mod 3 the current prime is in. Inside one class mod 3 the measured memory is 0.016 bits at $10^{12}$ against 0.305 for the primes (round 179).
