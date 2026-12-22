@@ -1,0 +1,61 @@
+Round 196 (registered 22 Dec 2026, before computing)
+
+Goal (hypothesis H-A). The variance of the primes in the macroscopic interval (x, (1+delta)x]
+is given by the zeros of zeta (fact 2050), not by the sieve law extrapolated from H << x, and
+it has corners at delta = p^k - 1. Fact 2050 was checked against 40,000 zeros only; this round
+tests it on the primes themselves.
+
+Statistic. psi(x) = sum_{p^k <= x} ln p (prime powers included). With y = ln x on the grid
+y_i = ln 10 + i h, h = 1e-5, up to ln 1e10 (about 2.07e6 points), each delta is realised as
+delta_k = exp(k h) - 1, k = round(ln(1+delta)/h) (the realised delta is the one used in every
+formula; |delta_k - delta| <= 5e-6 (1+delta)):
+  Delta_i = psi(x_i e^{kh}) - psi(x_i) - delta_k x_i,     V_i = Delta_i^2 / (delta_k x_i).
+Primary estimator (one-step mean over ln x, the same limit as the double mean of fact 2050 by
+Lemma 4 of D_delta_proof.md; same device as echo_primes.py):
+  A(delta) = sum_i w_i V_i / sum_i w_i,  Hann weights w_i = 1 - cos(2 pi (y_i - y0)/L) on
+  y in [y0, y0 + L] = [ln 1e3, ln 2e9], L = 14.5087 (points outside the window have w = 0).
+Secondary estimator (reported, not a pass rule): the double mean of the theorem,
+  R(X) = (2/(delta X^2)) int_1^X Delta(x)^2 dx by the Riemann sum sum_{x_i <= X} Delta_i^2 x_i h
+  (the piece x < 10 is omitted; it is below 1e-3 relative at X >= 1e3), then the Hann mean of
+  R(X) over ln X in the same window. Expected to agree with A within 0.01 D(delta).
+Predictions.
+  D(delta) = ln(1/delta) - gamma - ln 2pi + 2 ln(1+delta) + ((2+delta)/delta) ln(1+delta/2)
+             - (2/delta) sum_{n <= 1+delta} Lambda(n) ((1+delta)/n - 1)            (fact 2050)
+  D(0.1) = 1.102706, D(0.5) = 0.204702, D(1) = 0.187597, D(2) = 0.128705, D(3) = 0.079801.
+  Sieve law (Montgomery-Soundararajan extrapolated to H = delta x, the control):
+  S(delta) = ln(1/delta) + 1 - gamma - ln 2pi: S(0.1) = 0.8875, S(0.5) = 0.2781, S(1) = -0.4151.
+  Slope jumps of D at delta = n - 1: -2 Lambda(n)/(n(n-1)): n = 2: -0.6931, n = 3: -0.3662,
+  n = 4: -0.1155, n = 5: -0.1609; none at delta = 1.5.
+Grid of delta. Coarse: 0.05, 0.10, ..., 4.00 (80 values). Fine: delta in [n-1-0.1, n-1+0.1] in
+steps of 0.005 for n = 2, 3, 4, 5 and around the null point delta = 1.5 (41 values each).
+Errors. (a) Octave spread: flat means of V_i over the 20 octaves [1e3 2^j, 1e3 2^(j+1)),
+j = 0..19, inside the window; SE = sd/sqrt(20) (conservative: a Weyl mean has no independent
+samples; this is the honest spread). (b) Window term W(delta) from the 40,000 zeros
+(writeup/data/riemann/zeros_40000_flint.txt): the off-diagonal part of the exact finite-window
+identity, W = (1/delta) sum_{lambda != lambda'} c(lambda) conj(c(lambda')) K(lambda - lambda'),
+c(lambda) = ((1+delta)^(1/2+i lambda) - 1)/(1/2 + i lambda), K(theta) = Hann kernel of the
+window (e^{i theta y_c} (sin z/z) pi^2/(pi^2 - z^2), z = theta L/2), pairs with
+|lambda - lambda'| < 60, both signs of the ordinates; truncation estimated by repeating with the
+zeros to height 1000. (c) Quadrature: A recomputed on the subgrid h = 2e-5; the difference is
+the grid error.
+Pass rules (all must hold for H-A to pass).
+  R1 (the law): for every delta on both grids, |A(delta) - D(delta)| <= 0.012 + 0.015 D(delta)
+     (0.0285 at 0.1, 0.0151 at 0.5, 0.0148 at 1, 0.0139 at 2, 0.0132 at 3).
+  R2 (window-corrected law): for every coarse-grid delta, |A(delta) - D(delta) - W(delta)| <= 2e-3.
+  R3 (corners): second differences SD(d0) = A(d0+0.1) - 2A(d0) + A(d0-0.1) on the fine grid,
+     compared with the same second difference of D (which contains the corner) and of D with the
+     corner removed (D plus (2/delta) Lambda(n)((1+delta)/n - 1) on the right side): at d0 = 1 and 2,
+     |SD_A - SD_D| <= 0.01 and |SD_A - SD_D,nocorner| > 0.02 (the corner is seen: predicted
+     SD_D - SD_D,nocorner = -0.0693 and -0.0366); at d0 = 3 and 4, |SD_A - SD_D| <= 0.01 and
+     SD_A - SD_D,nocorner < 0 (sign only: predicted -0.0116, -0.0161 are near the tolerance);
+     at the null point d0 = 1.5, |SD_A - SD_D| <= 0.01. Reported also: the slope jump from
+     straight-line fits on [d0-0.1, d0-0.005] and [d0+0.005, d0+0.1].
+  Control (the sieve law is rejected): at delta = 0.1, 0.5, 1, |A - S| > 3 SE (octave SE of (a))
+     and |A - S| > 5 (0.012 + 0.015 D(delta)).
+Independent check (r196_check.py): sympy.primerange to 1e8 with the identical estimator in the
+window [1e3, 2e7] (L = 9.90) for delta in {0.1, 0.5, 1, 1.5, 2, 3}: agreement with the r196.py
+values recomputed in that same window to 1e-6 (same data, different code path), and
+D(delta) recomputed from scratch, including from the 40,000 zeros (diagonal sum plus smooth
+tail), to 1e-4 away from prime powers.
+Scope. x <= 2e9, delta <= 4 (psi to 1e10). Fact 2050 is a limit statement; a finite window
+leaves the term W, which R2 tests. Prime powers are in psi; psi is exact at grid points.
