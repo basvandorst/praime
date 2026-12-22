@@ -65,6 +65,44 @@ Registered before the data: at $10^{12}$ with $H = 1000$, for $q = 3, 5, 7$ the 
 
 The sixteen class-means of $\mathrm{Var}/A$ lie between $0.995$ and $1.003$ with $|z| \le 2.1$; the conductor term, $2.7$–$8.4\,\%$ of the variance, is seen at $8$ to $147$ standard errors. The mod-3 readings at $10^{12}$ sit $+0.2\,\%$ high in both classes and both block lengths ($z = 2.1, 1.5$); a $1/\lambda$-sized correction of the pair law at $\lambda = 27.6$ is of that order and is not derived here.
 
+## Round 192: the whole covariance matrix, character by character ([round192.txt](../../../data/study/preregister/round192.txt), [r192.py](../r192.py), [r192_check.py](../r192_check.py), [r192_matrix.py](../r192_matrix.py), [r192.json](../../../data/study/r192.json))
+
+**The two-point class matrix of the sieve.** For units $a, b$ mod $q$ let $N(d)$ be the number of classes $p$ mod $q$ with $p$ and $p+d$ both units ($N(d) = \prod_{p^k \| q}p^{k-1}(p - 1 - [p \nmid d])$), the share of the pairs at distance $d$ that are $(a, a+d)$ being $1/N(d)$, and
+
+$$\Phi_{ab}(\lambda) = \sum_{d > 0,\ d \equiv b - a\ (q)}\frac{S(d)}{N(d)}e^{-d/\lambda}.$$
+
+For $a = b$, $\Phi_{aa} = Z_0(q;\lambda)/\varphi(q)$ (the identity above). For $a \ne b$ the class $b - a \not\equiv 0$ has no logarithm (round 189) and a constant; computed on the exact law ([r192_matrix.py](../r192_matrix.py), $\lambda = 3\cdot10^4$): with $K(u) = \varphi(q)^{-1}\sum_{\chi \bmod q}\chi(u)\ln\mathrm{cond}(\chi)$,
+
+$$\Phi_{ab} + \Phi_{ba} = \frac{2\lambda}{\varphi(q)^2} - [a = b]\,\frac{\ln(2\pi\lambda)}{\varphi(q)} + \frac{K(b/a)}{\varphi(q)} + o(1)$$
+
+holds for every ordered pair of units for $q = 3, 5, 7, 9, 15, 21$ to $2\cdot10^{-4}$ (for prime $q$ the off-diagonal constant is $-\frac{q-2}{(q-1)^2}\ln q$: $-0.27465, -0.10059, -0.05405$ for $q = 3, 5, 7$, computed $-0.27468, -0.10052$ to $-0.10069$, $-0.05404$ to $-0.05409$; for $q = 9$ two values, $-0.0916$ when $3 \mid b - a$ and $-0.0305$ otherwise; for $q = 15$ three, $-0.0687$, $-0.0503$, $0.0000$ by whether $3$, $5$ or neither divides $b - a$; the character sum gives exactly these). In words: the constant part of the sieve's two-point class matrix is $\varphi(q)^{-2}\sum_\chi\bar\chi(a)\chi(b)\ln\mathrm{cond}(\chi)$, the Fourier transform of $\ln\mathrm{cond}$ over the character group. (For prime $q$ this follows from round 191 and the row sums: the total over $b$ of the constants is the $q = 1$ constant, so the $q - 2$ equal off-diagonal entries are $-\frac{q-2}{q-1}\ln q/(q-2)/(q-1)$ each; for composite $q$ the same bookkeeping per divisor should give the identity, not written out: status computed.)
+
+**Consequence.** Through the pair conjecture, with $B = \ln(x/H) + 1 - \gamma - \ln 2\pi$,
+
+$$\mathrm{Cov}(N_a, N_b) = \frac{H}{\varphi(q)^2\lambda^2}\sum_{\chi \bmod q}\bar\chi(a)\chi(b)\,\big[B + \ln\mathrm{cond}(\chi)\big],$$
+
+so the covariance matrix of the class counts is diagonal in the character basis: for $X_\chi = \sum_a\bar\chi(a)N_a$,
+
+$$\mathbb E|X_\chi|^2 = \frac{H}{\lambda^2}\big(B + \ln\mathrm{cond}(\chi)\big), \qquad \mathbb E\,X_\chi\overline{X_\psi} = 0\ (\chi \ne \psi).$$
+
+Each character fluctuates as the zeros of its own $L(s,\chi)$ prescribe, with its own conductor (Bui–Keating–Smith's single-$L$-function variance, count convention), and the sieve produces this conductor-by-conductor table from $S(d)$ alone.
+
+**The primes.** Registered: at $10^{12}$ (fresh window $[1.03\cdot10^{12}, 1.031\cdot10^{12})$, $H = 1000$, $10^6$ blocks) every character mod 9 and mod 15 has $\mathbb E|X_\chi|^2$ within 3 SE of the prediction (R1), and the conductor-3 characters mod 9 and mod 15 are more than 3 SE below both alternatives $B + \ln q$ and $B + \langle\ln\mathrm{cond}\rangle_q$ (R2); cross-correlations reported (R3). All pass:
+
+| $q$ | conductor | ratio to $(H/\lambda^2)(B + \ln\mathrm{cond})$ ($z$) | $z$ against $B + \ln q$ | $z$ against $B + \langle\ln\mathrm{cond}\rangle$ |
+|---|---|---|---|---|
+| 7 | 1 | 0.9997 ($-0.2$) | $-71$ | $-60$ |
+| 7 | 7 (five characters) | 0.9988–1.0002 ($-1.2$ to $+0.2$) | same | $+11$ to $+15$ |
+| 9 | 1 | 0.9997 ($-0.2$) | $-81$ | $-60$ |
+| 9 | 3 | 1.0007 ($+0.5$) | $-38$ | $-19$ |
+| 9 | 9 (four) | 0.9995–0.9999 ($-0.5$ to $-0.1$) | same | $+25$ |
+| 15 | 1 | 0.9997 ($-0.2$) | $-99$ | $-64$ |
+| 15 | 3 | 1.0007 ($+0.5$) | $-55$ | $-22$ |
+| 15 | 5 (three) | 1.0011–1.0013 ($+0.8$ to $+1.3$) | $-36$ to $-51$ | $-4$ to $-6$ |
+| 15 | 15 (three) | 0.9963–1.0001 ($-2.7$ to $+0.1$) | same | $+28$ to $+43$ |
+
+Cross-correlations over 3 SE: 0 of 58 pairs (H = 1000 and 3000 together, 0 of 116). At $H = 3000$ ($3.3\cdot10^5$ blocks) the twenty ratios lie between 0.998 and 1.004, $|z| \le 2.1$. The principal character's row is Montgomery–Soundararajan's variance of the total count (ratio 0.9997 and 0.9990), read here on the primes at $10^{12}$ as well.
+
 ## What it says
 
-The primes in a residue class fluctuate, interval by interval, exactly as much as the Hardy–Littlewood pair law says, and that law contains, on the multiples of the modulus, a constant that the sieve expresses as $\tfrac12\langle\ln\mathrm{cond}\chi\rangle$: the number the zeros of the Dirichlet $L$-functions carry as their density. For $q = 1$ this coincidence of the sieve and the zeros is Montgomery–Soundararajan against Goldston–Montgomery; here it is extended to every modulus with the conductor term, derived on the sieve side in closed form, and read on the primes at $10^9$ and $10^{12}$. Not done: the error term (the $+0.2\,\%$ at $q = 3$, $10^{12}$), the odd-$q$ restriction lifted beyond $q = 4$ (for $8 \mid q$ the gaps' parity interacts with the class), the non-zero classes' separate constants, and the covariance between two classes (which the same identity should give: the cross term of classes $a \ne b$ carries the complementary constant, so that the total over classes returns the Montgomery–Soundararajan variance).
+The primes in a residue class fluctuate, interval by interval, exactly as much as the Hardy–Littlewood pair law says, and that law contains, on the multiples of the modulus, a constant that the sieve expresses as $\tfrac12\langle\ln\mathrm{cond}\chi\rangle$: the number the zeros of the Dirichlet $L$-functions carry as their density. For $q = 1$ this coincidence of the sieve and the zeros is Montgomery–Soundararajan against Goldston–Montgomery; here it is extended to every modulus with the conductor term, derived on the sieve side in closed form, and read on the primes at $10^9$ and $10^{12}$. Round 192 completes the matrix: the covariance of any two classes is the Fourier transform of $\ln\mathrm{cond}$, and in the character basis every $X_\chi$ has the variance of its own $L$-function; the primes at $10^{12}$ agree character by character, conductor by conductor (the conductor-3 characters mod 9 and mod 15 separate from the modulus and from the modulus' mean by 19 to 55 standard errors). Not done: the error term (the $+0.2\,\%$ at $q = 3$, $10^{12}$ in round 191; in round 192 nothing beyond $2.7\sigma$ in 40 readings), the moduli with $8 \mid q$, a written proof of the off-diagonal identity for composite $q$ (computed to $2\cdot10^{-4}$), and the third moment (the odd moments of Montgomery–Soundararajan, where the sieve and the zeros are known to differ in form).
