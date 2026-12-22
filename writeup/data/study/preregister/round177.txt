@@ -1,0 +1,29 @@
+Round 177, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+The loop's own gap law. Take only the primes ending in a (a in {1, 3, 7, 9}) as a sequence of its own and let D be
+the distance between consecutive members (D = 0 mod 10; the other three loops are skipped). Question: does each loop
+have a gap law of its own, and do the four loops differ?
+
+Frozen predictions (lambda = ln of the window middle, nothing fitted):
+ H0 (crude, Gallagher type): P0(D) proportional to S({0, D}) exp(-D / (4 lambda)) on D = 10, 20, ..., DMAX, with S the
+    Hardy-Littlewood pair singular series. Density and pair correlation right, no interior structure.
+ H1 (conditioned expansion of round 47 with the interior restricted to the loop): the same construction as r47.setup
+    with the interior points i = 10, 20, ..., D - 10 only (the competitors are the primes of the same class), the
+    classes a mod 30030 averaged exactly, y = 13, order 2. P1(D | a) proportional to the law weight.
+ Consequence of H1 (proved from the construction, before any count): P1(D | a) is the same for a = 1, 3, 7, 9. The
+    interior points a + 10 j are coprime to 2 and 5 for every a, and the classes mod 3 * 7 * 11 * 13 are uniformly
+    distributed within each last digit (Chinese remainder theorem), so the averaged law does not depend on a. The
+    four loops differ pairwise in their cross gaps (round 176) but each loop alone has the same cadence.
+
+Data: primes in [1e9, 1.1e9), DMAX = 600 (60 cells per loop), and out of sample [1e12, 1.002e12), DMAX = 800
+(80 cells per loop). Each loop's counts form one multinomial conditioned on D <= DMAX.
+
+Readings:
+ R1. H1 per loop: Pearson chi2 within 3 sqrt(2 df) of df (df = cells - 1) and every cell |z| < 4. Reported per loop.
+ R2. Homogeneity: the 4 x cells contingency table of the counts, chi2 on 3 (cells - 1) df; pass if within 3 sqrt(2 df)
+     of df. This tests the consequence of H1 (same cadence in every loop) directly, with no model.
+ R3. H0 per loop, same rule as R1; reported for comparison.
+Outcome table: R1 and R2 pass = each loop has its own gap law (H1 shape, different from the primes' gap law), and it
+is the same law for all four. R2 fails = the loops are not interchangeable: a new fact, follow up. R1 fails with R2
+passing = the restricted conditioned expansion is wrong in shape (its order-2 truncation at four times longer gaps is
+the suspect; report the residual per cell).
