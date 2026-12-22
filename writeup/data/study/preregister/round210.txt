@@ -1,0 +1,162 @@
+Round 210 (registered 22 Dec 2026, before any statistic of the real primes was computed)
+
+Goal. Let an adversary look for a third layer. Round 199 tested the two-layer picture (layer 1 = the
+sieve / Hardy-Littlewood product measure for local patterns, layer 2 = the zeros for the macroscopic
+error; facts 2073, 2075, 2080) with four hand-picked statistics. Here synthetic prime sets ("fakes") carry
+the two layers as far as we know them, and a classifier (plus a plain two-sample scan over the same
+features) tries to tell windows of real primes from windows of fakes on held-out ranges.
+
+Code. writeup/code/study/r210.py (md5 at registration 0c87f4d1756545fe24dc23543d0430a8; stages predict,
+synth, run). The stages predict and synth use no real primes and were run before this registration
+(writeup/data/study/r210_predict.json, r210_synth.json); the stage run is registered here.
+
+Ranges. Main range [1e9, 1e9 + 8e7) (about 3.86e6 primes); train Tr = [0, 4e7), test T1 = [4e7, 6e7),
+test T2 = [6e7, 8e7) (offsets from 1e9). Decoy R' = the real primes of [1.1e9, 1.1e9 + 8e7), same split by
+offset. Members are generated up to 2e5 beyond each range for the count features.
+
+Generators (seed 2100; D_z = measured density of the z-rough numbers in the range, see finding G1):
+ F0  Cramer: every integer n independently with probability 1/ln n.
+ F1  sieve layer to z = 100: the 100-rough numbers, each kept independently with probability 1/(ln n D_100).
+ F2  the same with z = 1000.
+ F3  "both layers added": F2 with the probability multiplied by 1 - n^(-1/2) (1/2 + 2 sum_{k <= 40000}
+     cos(gamma_k ln n)) (density of theta from the explicit formula; zeros from zeros_40000_flint.txt,
+     gamma <= 33190; evaluated on a grid of step 5000, linear interpolation).
+     Resolution: n^(i gamma) has period 2 pi n / gamma in n, 1.9e5 at the last zero, so the 40,000 zeros
+     resolve the density down to half-periods of about 1e5 (n/gamma itself is 3e4). The band between
+     that scale and the sieve scale z is not carried by F3.
+ F4  conditional sieve surrogate, z = 1000, B = 1000 (main object): in every block [1e9 + jB, 1e9 + (j+1)B)
+     the k_j real primes are replaced by a uniformly random k_j-subset of the z-rough numbers of the block.
+     Exact by construction: all members coprime to every p <= z (layer 1 up to z, and nothing else: the
+     uniform subset is the maximum-entropy choice); the count of every union of blocks (all of layer 2 and
+     every other count statistic at scales >= B). Destroyed: everything else, i.e. the action of the
+     primes in (1000, 31623) on configurations and any unknown structure inside a block beyond its count.
+     F4b: a second independent draw.
+ F4x positive control, z = 100, B = 20000: the band (100, 20000) is left to chance.
+ F4y z = 1000, B = 20000 (the brief's first suggestion): exploratory, reported.
+ Departure from the brief, decided before the run: the gap-preserving Metropolis shuffle is replaced by
+ the exact conditional draw above (adjacent swaps mix a block of 1000 members only after about 1e6-1e7
+ steps per block, and the stationary law of an unmixed chain is not a defined object; the uniform subset
+ is exact and also puts the gap law itself to the test, since the gap multiset is not kept).
+ Choice of the scales: the number variance at scale H needs the sieve primes up to about H (the pair
+ function S_z(d) differs from S(d) at the multiples of the primes in (z, H]): numerically (r210_predict.json)
+ Var N_H of the z-sieve model over the Hardy-Littlewood value is 1.010 (z = 1000, H = 1000), 1.049 (5300),
+ 1.076 (1e4), 1.24 (1e5), and 1.087, 1.204, 1.266, 1.589 for z = 100. So z >= B is needed for a surrogate
+ without a gap between the layers; with z = B = 1000 the block-aligned half-block variance is 0.99997 of
+ the Hardy-Littlewood value. The zeros are not needed for F4: the exact block counts carry them.
+
+Features, per window of W = 256 consecutive gaps g_i (257 members, non-overlapping windows; lambda = ln of
+the first member; u_i = g_i/lambda):
+ (a) local, 155 features: frequencies of g = 1..60 and of g > 60; of the pairs and triples of consecutive
+     classes g mod 3; of the 36 pairs of consecutive gaps both in {2,..,12}; of g divisible by 10, 14, 30,
+     210; of g mod 30 = 2,..,28; with u' = u/mean(u): mean u'^2, mean u'^3, mean u'_i u'_{i+k} (k = 1,2,3),
+     max u'.
+ (b) Fourier, 19: |FFT(u - 1)|^2/W at frequencies 1..16 and the band means 17-32, 33-64, 65-128.
+ (c) raw: the 256 values u_i.
+ (d) counts, 4: span = ((m_256 - m_0)/lambda - W)/sqrt(W); N_H = (#members in (m_0, m_0 + H] - H/lambda)/
+     sqrt(H/lambda) for H = 1e3, 1e4, 1e5 (Palm counts from the first member).
+ (e) leak set, 4 (separate): number of members of the window with a prime factor <= 13, in (13, 100],
+     in (100, 1000]; fraction of odd gaps. By design it separates F0 and F1 and is constant on F2-F4.
+ No position enters any feature. A window belongs to a split if (m_0, m_0 + max(span, 1e5)] lies inside it.
+
+Classifiers. HistGradientBoosting (150 iterations, depth through 8 leaves, early stopping) and logistic
+regression on the standardised features and their squares; trained on Tr, AUC on T1 and on T2; SE by a
+block bootstrap over position blocks of 2e5 shared by the two classes (200 resamples). Sets a, b, c, d,
+a+b+d. Attribution: single-feature AUCs (plain and of |x - train median|) on T1 and T2.
+Plain scan ("pooled"): for each of the 178 features of a, b, d the difference of the means and of the
+variances between the classes over T1 and T2, z from the differences of position-block means (blocks of
+5e5, 80 blocks, the same blocks in both classes; this is honest for overlapping counts and for paired
+surrogates). Null calibration (synthetic, 256 readings each): max |z| = 2.8 and 2.9 (F2 against F2'),
+2.4 and 2.9 (pseudo-real against its F4).
+
+Findings of the generator validation (no real primes; r210_synth.json):
+ G1 A thinning by 1/(ln n W(z)) with the Mertens product W(z) is wrong: the density of the 1000-rough
+    numbers near 1e9 is 1.00503 W(1000) (0.62 % for z = 3000, 2e-5 for z = 100): u = ln n/ln z = 3, Buchstab
+    omega(3) e^gamma = (1 + ln 2)/3 e^gamma = 1.0052. The first F2 was 0.5 % too dense and a classifier on
+    the counts separated F1 from it with AUC 0.60-0.62, an artefact. All generators now use the measured
+    density D_z.
+ G2 Count variances of the generators against the exact pair-function formula
+    Var N_H = H rho - (H rho)^2 + 2 rho^2 sum_{d<H} (H - d) S_z(d), in units of H/lambda:
+    z = 1000: 0.606, 0.537, 0.507 measured at H = 1e3, 1e4, 1e5 against 0.606, 0.526, 0.474;
+    z = 3000: 0.594, 0.509, 0.434 against 0.601, 0.505, 0.435; z = 100: 0.643, 0.622, 0.617 against
+    0.652, 0.619, 0.606. The full S reproduces Montgomery-Soundararajan (H/lambda^2)(ln(x/H) + 1 - gamma
+    - ln 2 pi) to 0.05 % (H <= 1e4), 1 % (1e5).
+ G3 F2 against F2': chance (16 readings, largest 1.8 SE). F2 against F1: (d) 0.537-0.555 (single-feature
+    prediction 0.539 at H = 1e5), (b) 0.512-0.524, (a) chance; scan: variances at 5.5-5.8 SE.
+ G4 Pseudo-real PR = z-sieve model with z = 3000; PR against F4(PR; z = 1000, B = 1000): chance (16
+    readings, largest 2.1 SE; scan clean). PR against F4x(PR): classifier 0.505-0.530 (b, d: 2-4.5 SE),
+    scan: variance ratio 0.89 (span), 0.88 (N_1e4), 0.92 (N_1e3) at 5.6, 5.6, 3.4 SE, P1 mean at 7.0 SE.
+ G5 Planted third layer (power ladder): in F4(PR) two candidate subsets are drawn per block and the one
+    with fewer selected pairs of adjacent rough numbers is taken with probability (1 + delta)/2: this lowers
+    the frequency of such pairs (0.584 per member) by 4.33 %, 2.14 %, 1.09 % for delta = 1, 0.5, 0.25.
+    Planted against plain F4: classifier AUC 0.66, 0.57, 0.518-0.533 (set a; SE 0.006); scan: largest
+    |z| = 43.7, 22.9, 9.5 (feature mean u'^2), 79, 39, 18 of 128 features above 3.
+
+Predictions for the real primes (R = class 1). V(.) = count variance at x = 1.04e9, lambda = 20.76:
+ real (Hardy-Littlewood = Montgomery-Soundararajan): 28.87, 235.4, 1836 at H = 1e3, 1e4, 1e5; 132.5 at 5300;
+ Poisson 45.8, 458, 4584; z = 100: 31.39, 298.1, 2918; z = 1000: 29.16, 253.3, 2281;
+ zeros' modulation alone (first 40,000 zeros, variance of the modulated expected count over the range):
+ 17.9 at H = 1e4, 1345 at H = 1e5 (73 % of the real variance at 1e5).
+ Single-feature AUC of |N_H| between centred normals with variances V_f > V_r: (2/pi) arctan sqrt(V_f/V_r).
+                       N_1e3    N_1e4    N_1e5    span (H = 5300)
+   R against F0        0.573    0.604    0.641    0.595
+   R against F1        0.513    0.537    0.573    0.530
+   R against F2        0.502    0.512    0.534    0.508
+   R against F3        0.502    0.523    0.606    0.508
+ (registered value = 1 - the "absdev" AUC of the script, since the real class has the smaller deviations.)
+ F3 is predicted to be easier to tell from the primes than F2, not harder: the Poisson thinning noise of
+ the sieve model (2281 at H = 1e5) and the zeros' modulation (1345) add in F3 (3626), while in the primes
+ the modulation is 73 % of the whole variance (1836): the thinning noise at the resolved scales is not
+ there. A generator that adds the two layers as independent sources is wrong by construction; this is
+ the reason for F4.
+
+Rules.
+ R0 (decoy, R against R'): all 20 classifier readings |AUC - 0.5| < 3.5 SE and at most one above 3 SE;
+    scan: no feature with |z| >= 4. If it fails, the features leak position or ln n and are repaired
+    before anything else is read (reported as a slip).
+ R1 (F0): AUC >= 0.99 on set a (odd gaps) and on (e); >= 0.90 on b; single-feature values of the table
+    within +-0.03 (N_1e3, N_1e4, span) and +-0.045 (N_1e5) on each test range.
+ R2 (F1): (e) AUC >= 0.999; single-feature values of the table within the same tolerances; scan: the
+    variance of N_1e4 or N_1e5 smaller in R at |z| >= 3; set a: AUC <= 0.53.
+ R3 (F2): (e) exactly 0.5 (all constant); single-feature values within tolerance; variance ratio R/F2 in
+    [0.84, 1.02] at N_1e4 (predicted 0.929) and in [0.65, 0.97] at N_1e5 (0.805); sets a, b: |AUC - 0.5| <
+    4 SE (the local layer of F2 is right to sum_{p > 1000} 1/(p-1)^2 = 1.3e-4).
+ R4 (F3): the single-feature value at N_1e5 is 0.606 +- 0.045 and exceeds the F2 value on both test ranges;
+    the (d) classifier AUC of F3 exceeds that of F2 on both ranges.
+ R5 (F4, the decision): "third-layer candidate" only if
+      (i) some (feature set, classifier) has AUC - 0.5 > 4 SE on T1 and on T2, against F4 and against F4b,
+          and the same features lead the single-feature attribution in both ranges; or
+      (ii) some feature of the scan has |z| >= 4 on T1 + T2 (mean or variance), the same sign with
+          |z| >= 2.5 on T1 and on T2 separately, against F4 and against F4b.
+    Otherwise: "no third layer at the stated power". Any candidate is first read against layer 1 (the
+    primes in (1000, 31623): pair function at the multiples of p > 1000, relative size 1/(p - 2), and the
+    uniform factor 1 - 1.3e-4) and layer 2 before it is called unexplained.
+    Prediction: no candidate. All 20 readings per fake within 3.5 SE of 0.5.
+ R6 (F4x, positive control of the variance channel): in the scan the variance of at least two of span,
+    N_1e3, N_1e4, P1 is smaller in R at |z| >= 3 (block-aligned prediction of the ratio fake/real: 1.073
+    at H = 1e3, 1.105 at H = 1e4). Classifier: expected 0.51-0.54 on b, d (not a rule). If R6 fails, a null
+    for F4 carries no weight for variance-type structure.
+ R7 (F4 against F4b): chance, same criterion as R0 (16 readings).
+ F4y: exploratory (predicted ratio 1.023 at H = 1e4, 1.005 at H = 1e3: not visible).
+
+Power (from G3-G5; held-out windows 3740 per class and range, SE of an AUC 0.006-0.007 for local sets,
+0.005 paired and up to 0.019 unpaired for the count set):
+ classifier: 4 SE = 0.026 corresponds to a planted change of about 1.1-1.5 % in a pair frequency of
+   order 0.6 (the 1.09 % plant gives 0.518-0.533);
+ scan: |z| = 4 corresponds to a planted change of 0.46 % (z is linear: 9.5, 22.9, 43.7);
+ variance channel: a variance ratio of 0.88-0.89 at scales 5e3-1e4 is seen at 5.6 SE, so 4 SE is a ratio
+   of about 0.92; at H = 1e5 a ratio of 0.75 gives 3.4 SE.
+ The known layer-1 difference between the primes and F4 inside a window is 1.3e-4: a factor 35 below the
+ scan and 90 below the classifier. A pass therefore reads: no structure beyond {coprimality to the
+ primes <= 1000, the counts of blocks of 1000} at 0.5 % in local pattern frequencies and 8 % in the
+ variance at scales 5e3-1e4; it does not test the 1e-4 level.
+
+Validation. r210_check.py (written after registration, independent): the real members against an
+independent sieve; every F1-F4 member coprime to the primes <= z; block counts of F4, F4x, F4y equal to
+the real ones; the main AUC rows recomputed with a different classifier on its own features; the count
+variances from its own stationary (non-Palm) non-overlapping intervals against the table above; a pooled
+chi-square of the gap histogram, real against F4, on the held-out ranges.
+
+What is classical: the Cramer and Cramer-Granville models, Buchstab's function, the Hardy-Littlewood pair
+function, Montgomery-Soundararajan's variance, classifier two-sample tests (Friedman 2003; Lopez-Paz and
+Oquab 2017). Ours: the conditional sieve surrogate F4 as the object "both layers and nothing else", the
+registered prediction that adding the layers (F3) is worse than the sieve alone, the power ladder.
