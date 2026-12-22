@@ -22,7 +22,7 @@ $\Delta\mathrm{HL}_4/\mathrm{HL}_4 = (\sum_r K^{X2} - \sum_r \bar K^2)/\sum_r \b
 | (5,6) | $-0.0205 \pm 0.0061$ | 0.055 | $+0.0333$ ($+0.0332$ exact) | $+0.013 \pm 0.006$ | $+0.151$ (cells of 5) |
 | (5,7) | $+0.0091 \pm 0.0019$ | 0.000 | $0.0000$ | $+0.009 \pm 0.002$ | $-0.0009$ |
 | (5,8) | $-0.0043 \pm 0.0021$ | 0.011 | $+0.0191$ | $+0.015 \pm 0.002$ | $+0.0174$ |
-| (7,7) | $+0.0145 \pm 0.0005$ | 0.000 | $0.0000$ | $+0.0145 \pm 0.0005$ | singletons |
+| (7,7), $n = q$ | $+0.0145 \pm 0.0005$ | 0.000 | $0.0000$ | $+0.0145 \pm 0.0005$ (provisional, see caveat) | singletons |
 
 **Pair level (computed).** The alternating profile over $k_{lin}$ is a linear-prime cell effect, but not a quadratic one. At $(5,7)$ the all-cell prediction $\sum_{g \in k}\varepsilon S$ gives $+2.81, -8.69, +11.34, -6.02$ for $k_{lin} = 0..3$ against the measured $+2.84, -8.83, +11.45, -5.97$, while the quadratic prediction is $< 0.01$ in every class; at $(5,5)$ the quadratic prediction is ten times too small and of the wrong shape. At $q = 3$, even $n$, the (quadratic = all) prediction matches the classes $k_{lin} = 0, 1, 3$ to 5 % and misses $k_{lin} = 2$ by $+1.47, +1.49, +1.43$ ($n = 6, 8, 10$): the pinned excess $q/(q-1)$, as at odd $n$. PHIQ's $\sum_S p_n(\chi_S)^2$ is large only relative to its own minimum; the quadratic characters carry 0–5 % of the cell variance, the other $(q-1)^q$ characters the rest.
 

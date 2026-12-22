@@ -25,7 +25,7 @@ reproducing `fqr.c`'s $\sum\rho$ at every point ($-2193.584$ vs $-2193.582$ at $
 | (5,6) | $+0.265$ | $+0.000$ | $-0.170$ | $-0.075$ | $-0.0205$ | 1: 0.040, 3: 0.166, 4: 0.020 |
 | (5,7) | $+0.232$ | $+0.000$ | $-0.111$ | $-0.130$ | $0.0091$ | 3: 0.072, 4: 0.138 |
 
-($D = -\text{tail} + 2\Delta T_3$ in the script's print-out; $T_3/T_{3,\mathrm{HL}}$: $1.074, 1.014, 1.007$ at $q = 3$, $0.870, 0.871, 0.871$ at $q = 5$.)
+($D = -\text{tail} + 2\Delta T_3$ in the script's print-out; $T_3/T_{3,\mathrm{HL}}$: $1.074, 1.014, 1.007$ at $q = 3$, $0.870, 0.871, 0.871$ at $q = 5$; **the $q = 5$ ratios are wrong**: the 3-AP tail in `fourier4.py` overflows by rounding (REFEREE_22DEC.md finding 1), the true $T_3/T_{3,\mathrm{HL}}$ at $q = 5$ is $1.0002, 0.9996, 1.0002$ by brute force; the $q = 3$ ratios are right to $10^{-3}$.)
 
 Readings:
 
