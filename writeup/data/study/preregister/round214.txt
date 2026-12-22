@@ -1,0 +1,140 @@
+Round 214 (registered 22 Dec 2026, before any comparison with data)
+
+Goal. (A) Derive the sign asymmetry of the fragility law of round 206 (fact 2079): off-line pairs of
+F_theta = cos(theta) omega^-1 L(s, chi) + sin(theta) omega L(s, chi-bar), chi mod 5, number c eps^1.5 N(T),
+eps = tan(theta), with c_- about 2.3 and c_+ about 0.42. (B) The boundary time Lambda(theta; T) of the
+de Bruijn-Newman flow as a function of the defect (the open point of round 208, fact 2083).
+
+What was already known when this was written (NOT blind; from FRAGILITY_22DEC.md and r206_sign.json):
+E[Z1^2] = 7.7775, E[Z1 Z2] = 0.7318 +- 0.0042, corr(Z1'', Z2) = -0.2117 on [0, 8000]; fraction of extrema
+with sign Z2 = sign v: 72.1 % (0.64-0.67 for |v| < 1); c_+ = 0.40-0.45, c_- = 1.8-2.35, shifted control
+0.33-0.40 per sign; ratio of actual counts minus/plus at eps = 0.087 in the windows to 1000, 2000, 4000,
+8000: 7.5, 5.3, 3.9, 3.8; round 208's pair curve t_k(theta) (9 points). The theory run (r214.py theory, no
+data) was done before this file; nothing else was computed. The formulas below reproduce two of the known
+numbers (7.7828 against 7.7775; -0.2117 against -0.2117); the model ratios below are LOWER than the known
+ones (3.0-4.4 against 3.8-7.5) and the model c_- is 2.6 times below the known 2.3. The tolerances are not
+widened for that: the test measures how much of the asymmetry second-order (Gaussian) theory explains.
+
+Conventions. Z1(t) = omega^-1 e^{i vartheta(t)} L(1/2 + it, chi), chi(2) = i, omega = e^{i alpha},
+alpha = arctan kappa = 0.276787; Z2(t) = Z1(-t) = omega e^{i vartheta(t)} L(1/2 + it, chi-bar);
+vartheta(t) = (t/2) ln(5/pi) + Im lnGamma(3/4 + it/2); l = vartheta'(t) ~ (1/2) ln(5t/2pi); zero density
+l/pi. Extrema are those of the completed function (zeros of D = Z' + g Z, g = -(1/2) Im psi(3/4 + it/2)),
+value v = Z1 there, curvature c = Z1'' - g^2 v (the completed curvature over the gamma factor, g' dropped).
+Heat time t: the de Bruijn-Newman time of Polymath 15 (Lambda <= 0.2 for zeta); in gamma = Im s:
+d/dt Xi = -(1/4) d^2/dgamma^2 Xi; a conjugate pair at y = sigma - 1/2 alone returns at t = 2 y^2 (in the
+variable z = 2 gamma the same time is y_z^2/2: factor 4). "Plus" = eps > 0 (towards Davenport-Heilbronn),
+"minus" = eps < 0. Replicas: base Z1 on t > 0 (A, B of round 206) and base Z2 on t > 0 (C, D).
+Symmetries: t -> -t maps replica A to C and B to D (proved in round 206: Z_theta(-t) is the same
+combination with Z1, Z2 swapped), so pooling A with C and B with D is legitimate; theta -> -theta is NOT
+a symmetry and none is assumed.
+
+Derivation (heuristic step: diagonal terms of the approximate functional equation).
+Z1 = sum_{n <= N} n^-1/2 [chi(n) e^{-i alpha} e^{i phi_n} + c.c.], Z2 the same with chi-bar, e^{+i alpha};
+phi_n = vartheta(t) - t ln n, phi_n' = l - ln n =: lam_n in [0, l], N = e^l. Hence
+  E[Z1^(a) Z1^(b)] = Re[i^a (-i)^b] M_{a+b},      M_k = 2 sum_{n <= N, 5 !| n} lam_n^k / n,
+  E[Z1^(a) Z2^(b)] = 2 Re[i^a (-i)^b e^{-2 i alpha}] m_{a+b},   m_k = sum_n (n/5) lam_n^k / n   (chi^2 = (./5)),
+  M_k = 2 k! sum_{j=-1}^{k} c_j l^(k-j)/(k-j)!,  c_j the Laurent coefficients of zeta(1+s)(1 - 5^(-1-s)):
+        c_-1 = 0.8, c_0 = 0.783660, c_1 = -0.014978, c_2 = 0.009010, c_3 = 0.003604, c_4 = -0.002935
+        (M_0 = (4/5)(ln(5t/2pi) + 2 gamma + (ln 5)/2));
+  m_k = k! sum_{j=0}^{k} d_j l^(k-j)/(k-j)!,  d_j the Taylor coefficients of L(1+s, (./5)):
+        d_0 = 0.430409, d_1 = 0.356241, d_2 = -0.084533, d_3 = -0.000717, d_4 = 0.006786.
+  So E[Z1 Z2] = 2 cos(2 alpha) d_0 = 0.732255; E[Z1' Z2] = 2 sin(2 alpha) m_1 = -E[Z1 Z2'];
+  E[Z1'' Z2] = -2 cos(2 alpha) m_2 = -E[Z1' Z2']; 2 cos 2alpha = 1.701302, 2 sin 2alpha = 1.051462.
+Model at a close pair (heuristic): a pair with gap g and curvature c has extremum |v| = |c| g^2/8 and leaves
+iff eps Z2 c > 0 and eps |Z2| > |v| (first order). Gap law: GUE, P(g l/pi < x) = pi^2 x^3/9. Law of (c, Z2)
+at a close pair: Gaussian given Z1 = Z1' = 0, weighted by |c|^k ("Palm-k"); k = 2 beta for repulsion
+exponent beta (Vandermonde: g^beta G^{2 beta}), so k = 4 is the primary model and k = 2 (what a Gaussian
+process itself gives, with linear repulsion) the alternative. With (x, y) standard normal of correlation
+r = corr(Z1'', Z2 | Z1 = Z1' = 0) and s_c, s_2 the conditional standard deviations:
+  pairs per zero = c_+- eps^1.5,   c_+- = (pi^2/9)(l/pi)^3 8^1.5 (s_2/s_c)^1.5 E[|x|^(k-1.5)|y|^1.5 1{+-xy>0}]/E|x|^k.
+  Leading order r = -1.02/l: the ratio tends to 1 like 1/ln T in this model.
+Moments are averaged over each band (M_k, m_k as polynomials in l(t)), then conditioned.
+  band            l      r        k=4: c_+   c_-    ratio  P(sign Z2 = sign v)   k=2: c_+   c_-    ratio  P
+  [14, 1000]     2.870  -0.2869       0.208  0.909  4.376  0.734                    0.582  1.412  2.425  0.680
+  [1000, 2000]   3.533  -0.2575       0.279  1.041  3.733  0.711                    0.751  1.655  2.205  0.662
+  [2000, 4000]   3.879  -0.2347       0.306  1.013  3.306  0.694                    0.800  1.641  2.050  0.648
+  [4000, 8000]   4.226  -0.2157       0.331  0.991  2.992  0.679                    0.844  1.630  1.930  0.636
+  [14, 8000]     3.885  -0.2186       0.291  0.883  3.038  0.681                    0.743  1.448  1.948  0.638
+  independent perturbation (per sign), [14, 8000]: k = 4: 0.538; k = 2: 1.077.
+  r in the 10 bands with edges 50 * 160^(j/10): -0.4620 -0.4094 -0.3674 -0.3331 -0.3046 -0.2807 -0.2604
+  -0.2429 -0.2276 -0.2142.  At l = 6, 10, 20, 50: r = -0.154, -0.094, -0.049, -0.020; ratio (k=4) 2.17, 1.60,
+  1.27, 1.11.
+Boundary time (first order + two-body; derived): at an extremum of the base function with (v, c) and the
+perturbation's completed value, slope, curvature (z, z', c_2) there, the local quadratic
+v + eps z + eps z' x + (c + eps c_2) x^2/2 has roots x0 +- i y,
+  y^2 = [2 (v + eps z)(c + eps c_2) - eps^2 z'^2]/(c + eps c_2)^2      (y^2 < 0: a real pair, gap^2 = -4 y^2),
+and under d/dt Xi = -(1/4) Xi'' the quadratic becomes double at exactly
+  t_k(eps) = 2 y^2      ("L2");   to first order t_k = 4 (v + eps z)/c = -tau_k + kappa_k eps   ("L1"),
+  tau_k = 4|v|/|c| = g_k^2/2 > 0, kappa_k = 4 z/c (signed).  Lambda(theta; T) = max_k t_k(eps).
+So in first-order theory Lambda is the upper envelope of straight lines: Lambda = -t_L(T) + kappa_L eps near
+eps = 0 with t_L = min tau_k and kappa_L the SIGNED slope of that one pair (Lambda falls for one sign of
+eps until another line takes over); it is convex piecewise linear, not one line. L2 envelope: over extrema
+with |eps c_2| <= |c|/2.
+Many-pairs regime (heuristic, Palm-k tail P(|Z2/c| > U) ~ U^-(k+1) from small curvature, sign-symmetric):
+  number of pairs with return time > x = N (pi^2/9)(l/pi)^3 2^1.5 (k+1) A_k B(5/2, k-1/2) (4 eps u0)^(k+1) x^(1.5-(k+1)),
+  u0 = s_2/s_c, A_k = 2 E|y|^(k+1)/((k+1) sqrt(2 pi) E|x|^k); so Lambda ~ eps^((k+1)/(k-1/2)) N^(1/(k-1/2)):
+  k = 4: eps^(10/7) N^(2/7); k = 2: eps^2 N^(2/3). Values (k = 4), eps = 0.002 * 500^(j/11), j = 0..11:
+  T = 1000 (N = 904, u0 = 0.2756): 0.0006 0.0015 0.0033 0.0073 0.0164 0.0367 0.0823 0.1844 0.4133 0.9265 2.0765 4.6543
+  T = 8000 (N = 9879, u0 = 0.1615): 0.0008 0.0017 0.0039 0.0087 0.0196 0.0439 0.0984 0.2207 0.4946 1.1085 2.4846 5.5690
+  The local quadratic is not valid when y exceeds the distance to the third zero; the tail law is expected
+  to overshoot at large eps. It is a hypothesis to be tested, not a derived law.
+
+Data. The grid of round 206 (Z1, Z2 on t = 0.025 j <= 8000). Derivatives: 6th-order central differences,
+step h = 0.025; the highest frequency in Z is l <= 4.4, h l <= 0.11, relative error (h l)^6/140 < 2e-8;
+the mean zero spacing pi/l >= 0.71 is 28 steps; extremum values by the cubic interpolation of r206.py.
+The smallest gap between zeros of Z1 is printed; a gap below 2 h would be flagged. Errors: second moments by
+16 blocks; counts and ratios by bootstrap over extrema (400 resamples).
+
+Pre-run checks against external constants (the run stops if one fails):
+ K1 2 cos(2 alpha) L(1, (./5)) = 0.732255 (closed form 2 ln((1+sqrt 5)/2)/sqrt 5 for L).
+ K2 Newton on F_{pi/4} from 0.8 + 85.7 i gives 0.8085171825 + 85.6993484854 i to 1e-9.
+ K3 r208.collision_time(pi/4, 85.7, 0.05, 0.25) = 0.176505 to 1e-5.
+
+Rules, goal A.
+ RA1 (covariance) On [14, 8000]: each of E Z1^2, E Z1'^2, E Z1''^2, E Z1 Z2, E Z1' Z2, E Z1'' Z2, E Z1' Z2'
+     within max(3 SE, 0.03 sqrt(var_a var_b)) of the formula. Per band: reported.
+ RA2 (decay of the correlation; slope rule, 10 points) partial correlation r-hat of (Z1'', Z2) given
+     (Z1, Z1') from the measured second moments in the 10 bands; weighted least squares r-hat = a + b r_pred:
+     pass if 0.85 <= b <= 1.15 and |a| <= 0.04.
+ RA3 (ratio per band) first-order counts N_+- = #{extrema: |v| < eps |z|, sign(z c) = +-}, replicas pooled,
+     eps = 0.2 (primary) and 0.1; every cell needs >= 30 pairs, else the band is merged with the next higher
+     one. R = N_-/N_+. Palm-4 passes in a band if |ln(R/R_4)| <= max(2.5 SE of ln R, ln 1.25); same test
+     reported for Palm-2. (Both are ratios of positive counts.)
+ RA4 (decay of the ratio) R in the lowest band > R in the highest band at eps = 0.2. No slope rule (4 points).
+ RA5 (constants) c-hat_+- = N_+-/(N eps^1.5) at eps = 0.0132, 0.0181, 0.0247, 0.0339, 0.0464 (first-order
+     counts, replicas pooled, N = zeros in both replicas): the median over the five within a factor 1.5 of
+     Palm-4 on [14, 8000] (0.291, 0.883); shifted control (shift 137.5, signs pooled) within a factor 1.5
+     of 0.538. Expected from round 206: c_- fails.
+ RA6 (sign at close pairs) the 5 % smallest normalised gaps (g l/pi; replicas pooled): the fraction with
+     sign z = sign v is within max(2.5 SE, 0.03) of 0.681 (Palm-4); Palm-2 says 0.638; shifted control 0.5.
+ Diagnostics (reported, no rule): D1 E[c^2]/s_c^2 at those pairs (Palm-4: 5, Palm-2: 3, unweighted: 1);
+     D2 E|z|^1.5 at those pairs over E|Z2|^1.5 on the grid (Palm-4: 1.14, Palm-2: 1.07; control 1), and the
+     share of sum |z|^1.5 with sign z = sign v (Palm-4: 0.795, Palm-2: 0.734).
+
+Rules, goal B. Measured Lambda_2b(eps; T) = max over off-line zeros below T of 2 (sigma - 1/2)^2; if no
+zero is off the line, minus the smallest (gap^2)/2 of the real zeros of Z_theta in [14, T]. Off-line zeros:
+Newton on F_theta (numpy Euler-Maclaurin code of r206.py) from the bad extrema of Z_theta with several
+starting distances; completeness: pairs found = (reference count - line count)/2 below T, local Newton
+boxes where the cumulative deficit is not accounted for; rows that stay incomplete are flagged and do not
+count as passes. T = 1000, eps = +-0.002 * 500^(j/11), j = 0..11 (24 rows).
+ RB1 (local law) pairs with y <= 0.15 in rows with eps <= 0.11: median |y^2_L2/y^2 - 1| <= 0.15 (L1 reported).
+ RB2 (envelope) rows with eps <= 0.11 (16 rows): |Lambda_2b - Lambda_L2| <= 0.25 |Lambda_2b| + 0.005;
+     pass if at least 13 of 16. Larger eps: reported, failure expected.
+ RB3 (heat flow) three return times by the exact flow of r208.py: the Davenport-Heilbronn pair, and the
+     pair that gives Lambda_2b(eps; 120) for eps = +0.3231 and for eps = -0.3231 (if its y > 0.45, the
+     largest pair with y <= 0.45): true time / 2 y^2 in [0.85, 1.12].
+ RB4 (linear law; slope rule, 8 points) the closest pair of Z1 below T (T = 1000 and T = 8000): its
+     -(gap^2)/2 in Z_theta at eps = j delta, j = +-1..+-4, delta = 0.2 |v/z| of that pair; least-squares slope
+     within 10 % of kappa_L = 4 z/c.
+ RB5 (many pairs; slope rule) rows of T = 1000 with at least 10 off-line pairs, both signs in one fit with
+     separate intercepts (at least 8 points, else no verdict): slope of ln Lambda_2b on ln eps in [1.2, 1.7]
+     (Palm-4: 1.43; Palm-2: 2; one dominant pair: at most 1). Levels against the tail-law values: reported.
+ Growth with T (reported, no rule): Lambda_2b(+-0.1044; T') for T' = 125 ... 8000 (above 1000 from bad-extremum
+     seeds only), against N^(2/7); t_L(T) and kappa_L(T) at T = 125 ... 8000 from the grid.
+What is theory, measured, extrapolation: L1/L2 are first-order theory; Lambda_2b is measured positions plus
+the two-body law (round 208: 2-9 % above the true time); true flow times only for three pairs below 120;
+anything above T = 1000 for Lambda, and every statement on growth with T, rests on the local model.
+
+Validation. r214_check.py, independent: L by mpmath (mp.dirichlet), second moments directly on a window,
+the constants c_j, d_j by direct summation, the Gaussian integrals by Monte Carlo, a sample of the off-line
+zeros re-solved by mp.findroot, K2.
