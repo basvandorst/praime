@@ -1,0 +1,117 @@
+Round 215 (registered 22 Dec 2026, before the counterfactual and pinning computations)
+
+Goal. (I) RH as positivity of the prime covariance. For y >= 1:
+  g(y) = sum_{n<=y} Lambda(n)(y/n - 1) - y ln y + B y + A + T(y),  B = 1 + gamma, A = -ln 2pi,
+  T(y) = sum_{j>=1} y^(-2j)/(2j(2j+1)) = 1 - (1/2) ln(1 - y^-2) - y artanh(1/y), T(1) = 1 - ln 2,
+  c(v) = g(e^|v|) e^(-|v|/2) (even in v), c(0) = c_1 = 2 + gamma - ln 4pi = 0.0461914 = sum_rho 1/(rho(1-rho)).
+Explicit formula (no hypothesis, y >= 1, zeros with multiplicity): g(y) = sum_rho y^rho/(rho(1-rho)).
+Claim (proof in the note, not a registered test): RH <=> c is of positive type <=> |g(y)| <= c_1 sqrt y for all
+y >= 1 <=> g(y) <= c_1 sqrt y for all y >= 1 (Landau) ; simplicity of the zeros is not needed.
+(II) The finite matrices M(h, N) = [c((i-j)h)], i, j = 0..N-1 (Toeplitz; entries need the primes up to e^((N-1)h))
+as a pinning device for the primes and for the constants A, B and the term T.
+(III) A zero-free sum rule (Chebyshev's identity sum_{d|m} Lambda(d) = ln m and Euler-Maclaurin only).
+
+Already computed before this registration (allowed by the brief; r215.py base, r215_base.json): the code checks,
+the sup table of c/c_1 on [2, 1e8], the unperturbed spectra. Seen: lambda_min(M) between 1.6e-3 and 6.0e-3 at
+N_max, positive for the 16 values of N looked at; lambda_min(primes) - lambda_min(40,000 zeros) = 9.2e-5.
+NOT computed before this registration: any perturbed matrix, any generalised eigenvalue, any Rayleigh quotient
+on the vectors a, b below, the sum D(y) of part III.
+
+Constants and conventions (checklist 6). gamma = 0.5772156649015329; gamma_1 = -0.0728158454836767 (Stieltjes);
+ln = natural logarithm; Lambda = von Mangoldt (prime powers included, exact); zeros: writeup/data/riemann/
+zeros_40000_flint.txt (positive ordinates, each stands for the pair +-gamma, weight 2/(1/4 + gamma^2));
+tail mass of the zeros beyond the file: c_1 - 2 sum 1/(1/4 + gamma^2) = 9.18e-5; S_4 = sum_rho |rho|^-4 = 7.42e-5.
+Grids: h in {0.05, 0.1, 0.2, (ln 2)/4}, v_i = i h, N <= N_max(h) = floor(ln(1e8)/h) + 1 = 369, 185, 93, 107.
+V = (N-1) h, Y = e^V. Working precision: c from long-double (80-bit) running sums of Lambda(n) and Lambda(n)/n
+(sieve to 1e8, psi(1e8) = 99998242.7966 reproduced); matrices and eigenvalues in float64 (numpy eigvalsh, scipy
+eigh for the generalised problems). mpmath is not used: no eigenvalue is below 1e-12 (smallest seen 1.6e-3);
+if a generalised problem turns out to have a condition number above 1e10 the entry is flagged, not reported.
+Code checks done before this registration (checklist 5): c(1) = 0.0461914179 (exact to 1e-15);
+D(1) = 3 c_1 - 2 g(2) = 0.1875970; c(y) from the primes against the 40,000 zeros at y = 1.5, 2, 7.3, 100, 12345.6:
+differences 5.0e-9, 4.7e-6, 3.8e-9, 9.0e-10, 9.2e-9 (largest at the corner y = 2); off-diagonal grid values
+against the zeros: <= 4.7e-6 on all four grids up to y = 1e8.
+
+Derivations behind the rules.
+D1 (thresholds are generalised eigenvalues; proved). For a symmetric P and M > 0, M + eps P >= 0 exactly for
+  eps in [eps_-, eps_+], eps_+ = -1/mu_min, eps_- = -1/mu_max, mu the eigenvalues of P u = mu M u
+  (eps_+ = +infinity if mu_min >= 0, eps_- = -infinity if mu_max <= 0).
+D2 (Rayleigh-Ritz; proved). On any subspace the same problem gives thresholds eps^W with |eps_+-| <= |eps^W_+-|.
+D3 (symmetry, derived: checklist 4). M is Toeplitz, so J M J = M for the reversal J. With a_i = e^(v_i/2),
+  b_i = e^(-v_i/2): J a = e^(V/2) b. Hence a^T M a/|a|^2 = b^T M b/|b|^2 =: m_a, exactly.
+D4 (two-vector law, the registered "first-order pinning law"). A relative change eps of the weight ln p of the
+  prime p (all its powers) adds eps P_p, P_p = [q_p(|v_i - v_j|)], q_p(v) = e^(-v/2) ln p sum_{k>=1, p^k<=e^v}
+  (e^v/p^k - 1). For v large q_p(v) -> (ln p/(p-1)) e^(v/2): P_p is close to sigma_p (tril(a b^T) + triu(b a^T)),
+  sigma_p = ln p/(p-1). A change beta of B adds beta F, F = [e^(|v_i - v_j|/2)] (exactly a_i b_j for i >= j).
+  On W = span{a, b}: eps^W_+- = +-(m_a -+ m_ab)/(sigma |a||b|) approximately, m_ab = a^T M b/(|a||b|),
+  |a||b| = e^(V/2)(1 - e^(-Nh))/(1 - e^(-h)). The registered eps^W is the exact 2x2 generalised problem on W with
+  the true P (not the approximate formula). Expected size: m_a = sum_gamma w_gamma Poisson_r(gamma h),
+  r = e^(-h/2); so eps scales as e^(-V/2) = Y^(-1/2), both signs occur (P is indefinite: growth of c either way
+  violates |c| <= c_1), and the continuum value (h -> 0) is S_4 (p-1)/(ln p sqrt Y) (1.07e-8 for p = 2, Y = 1e8).
+D5 (A; proved). A -> A + alpha adds alpha E, E = [e^(-|v_i - v_j|/2)], positive definite (Lorentzian density).
+  So every alpha > 0 keeps positivity: no upper pin. alpha_- = -min eigenvalue of M u = mu E u.
+  Heuristic size: the density of M near theta = 0 from the zeros near the multiples of 2pi/h, over the density
+  4/h of E: |alpha_-| ~ a_pred(h) = (h^2/(8 pi^2)) (zeta(2) ln(1/h) - zeta'(2)), zeta(2) = 1.644934,
+  -zeta'(2) = 0.937548: a_pred = 1.86e-4, 5.98e-4, 1.82e-3, 1.45e-3 for the four h.
+D6 (T; proved). T -> (1 + tau) T adds tau [t(|v_i - v_j|)], t(v) = T(e^v) e^(-v/2) = sum_j e^(-(2j+1/2)v)/(2j(2j+1)):
+  positive definite. Every tau > 0 keeps positivity; tau_- = -min eigenvalue of (M, t-matrix). Density ratio
+  E : t at theta = 0 is 4 : sum_j 2/(2j(2j+1)(2j+1/2)) = 4 : 0.170, i.e. 23.5.
+D7 (nesting; proved). M(h, N) is a principal submatrix of M(h, N+1), the same for every perturbed family:
+  non-PSD at N implies non-PSD at all larger N; |alpha_-|, |tau_-|, |eps_+-|, |beta_+-| are non-increasing in N.
+D8 (Cramer control). Lambda(n) -> 1 for n >= 2: L_C(y) = y (H_floor(y) - 1) - (floor(y) - 1)
+  = y ln y - (2 - gamma) y + 3/2 + (f - f^2 - 1/6)/(2y) + O(y^-2), f = {y}.
+  C1 (literal: A, B, T kept): g_C - g = (2 gamma - 1) y + 3/2 - ln 2pi + o(1): linear growth, not positive type;
+     at y = 3: c_C = c(3) + 0.0886 = 0.0676 > c_1: the 2x2 matrix fails at the first grid point >= 3.
+  C3 (constants refitted to remove the growth: B_C = 2 - gamma, no T, A_C = c_1 - (2 - gamma) so that
+     c_C(0) = c_1): g_C(y) = -y ln y + (2 - gamma) y + A_C on [1, 2), so c_C'(0+) = 1 - gamma - c_1/2 > 0: c_C
+     rises above c_C(0): the 2x2 matrix fails for every h. (For every choice of A_C the function is not of
+     positive type: a positive-type function cannot increase from 0.)
+D9 (division sum rule, zero-free; proof in the note). D(y) := sum_{n<=y} g(y/n). By sum_{d|m} Lambda(d) = ln m:
+  sum_{n<=y} L(y/n) = sum_{m<=y} (y/m - 1) ln m, and by Euler-Maclaurin (Stirling, sum ln m/m, H_n):
+  D(y) = I_0 y - c_1 ({y} - 1/2) + O(ln y / y), I_0 = 3 + gamma + gamma^2 + 2 gamma_1 - ln 4pi - pi^2/8 = 3.71e-5
+  (= int_1^infty g(u) du/u^2). For g~ = g + alpha: Res := D~ - kappa~ y + g~(1)({y} - 1/2) with kappa~ = I_0 + alpha
+  shifts by -alpha/2 exactly. For T -> (1 + tau) T (kappa~ = I_0 + tau tau_1, tau_1 = 2 - ln 2 - pi^2/8): no shift.
+
+Rules.
+R1 (PSD, unperturbed). For the four h and every N = 2..N_max: lambda_min(M) > 0 (float64; "to rounding" would
+   be lambda_min >= -1e-12 lambda_max, not needed if positive).
+R2 (zero side, a code check: seen at 16 values of N). At N_max: lambda_min(M) - lambda_min(M from 40,000 zeros)
+   in [0.5, 1.5] x 9.18e-5 for each h.
+R3 (weight of the prime 2, all powers). For each h and each N in the set S(h) = {N: V = (N-1)h nearest to
+   ln 1e4, ln 1e6} + {N_max}: (a) eps_+ > 0 > eps_- both finite; (b) |eps_+-| <= |eps^W_+-| (1 + 1e-9);
+   (c) eps_+-/eps^W_+- in [0.1, 1] (both nonzero, same sign by D1, D2: checklist 1); (d) nonlinear check:
+   lambda_min(M + 0.9 eps_+- P) > 0 > lambda_min(M + 1.1 eps_+- P).
+   (e) slope: for h = 0.05, N - 1 = 80, 100, ..., 360 (15 points, V = 4..18): least-squares slope of ln eps_+
+   and of ln|eps_-| against V in [-0.6, -0.4] (prediction -1/2; checklist 3: 15 points).
+   (f) at N_max, h = 0.05: |eps_+-| in [1.07e-8, 3e-7] (between the continuum value and 30 times it).
+   Reported with the table: the same for the prime 3 at N_max (exploratory).
+R4 (prime 7 removed, all its powers; a finite change, eps = -1). First N with lambda_min < 0:
+   N* = 41 (h = 0.05), 21 (h = 0.1), 11 (h = 0.2), 13 (h = ln2/4): the first grid point with e^V >= 7.38, 7.38,
+   7.38, 8 (at h = 0.05 the point V = 1.95, y = 7.029 changes the matrix by 0.003 only, below lambda_min 0.011:
+   predicted PSD at N = 40). Non-PSD for every N from N* to N_max (D7).
+   Scan in V: Toeplitz matrix with N = 40 points on [0, V], V from ln 7 in steps of 0.002 (the perturbation's
+   own scale is ln(7.3/7) = 0.042: checklist 2): Y* = e^(V*) of the first failure in (7, 7.30]; the 2x2 matrix
+   (N = 2) first fails at Y*_2 in [7.15, 7.40]; Y* <= Y*_2. Round 203 found 7.024 (Weil form, support X).
+R5 (the prime 2 moved to 2.1: its powers 2^k replaced by 2.1^k, weights ln 2.1). Same scan from V = ln 2:
+   Y*_2 in [4.41, 5.0]; Y*(N = 40) in (2.0, 5.0] and <= Y*_2 (expected before 4.41; round 203: 2.1036).
+R6 (A). (a) lambda_min(M + alpha E) > 0 for alpha = +0.01, +0.1, +1, all h, N_max. (b) alpha_- < 0 finite,
+   |alpha_-| non-increasing over N in {8, 16, 32, 64, N_max}. (c) |alpha_-|/a_pred(h) in [0.1, 3] at N_max.
+R7 (B). At N in S(h): (a) beta_+ > 0 > beta_-; (b), (c), (d) as R3 with F in place of P; (e) at N_max:
+   beta_+-/(eps_+-(2) ln 2) in [0.5, 2] (weight change of 2 = change of B by eps ln 2 asymptotically);
+   (f) h = 0.05, N_max: |beta_+-| <= 9.2e-7, a tenth of the 2x2 (decay) bound 2 c_1/sqrt(1e8) = 9.2e-6.
+R8 (T). (a) lambda_min > 0 for tau = +0.1, +1, all h, N_max; (b) tau_- < 0 finite, |tau_-| non-increasing over
+   the same N; (c) tau_-/alpha_- in [3, 40] at N_max (both negative and nonzero by D5, D6).
+R9 (Cramer control). C1: not PSD at N_max for every h, first failure N* <= 23, 12, 7, 8. C3: not PSD at N = 2
+   for every h.
+R10 (division sum rule). |D(y) - I_0 y + c_1({y} - 1/2)| <= (ln y + 5)/y at y = 10.5, 100.3, 1000.7, 5000,
+   10000.25, 99999.5. Controls: A + 0.1: Res shifts by -0.05 to within the same bound; T times 1.5: |Res| within
+   1.5 times the bound.
+Validation. r215_check.py: c on the grids from the 40,000 zeros (plus the tail mass on the diagonal), own
+construction of every perturbation from g recomputed by a direct sum (gmpy2, 128 bits) for y <= 1e4, thresholds
+by bisection on lambda_min (not by generalised eigenvalues), D(y) with exact rational harmonic sums at y <= 1000.
+
+Checklist. (1) Ratios only of quantities with a proved sign (R3c, R7c, R7e, R8c); R6c is a ratio of positive
+numbers. (2) No finite differences; the V scans state their step against the scale. (3) R3e: 15 points.
+(4) D3. (5) above. (6) above.
+Prior art to record: the bound |G(x) - ln 2pi| <= 0.0462 sqrt x under RH is in the Alpoge-Claude exposition
+(reading note ALPOGE_ZETA_22DEC.md, (I.4)); Landau's oscillation lemma; Connes-Consani and round 203 for the
+sensitivity of Weil positivity to single primes; Bochner. At most three web searches, reported in the note.
