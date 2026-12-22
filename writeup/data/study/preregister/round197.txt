@@ -1,0 +1,94 @@
+Round 197 (registered 22 Dec 2026, before computing)
+
+Goal. Test hypothesis H-B of the open anomaly of rounds 39-44 (twin counts per residue class more even than the
+Hardy-Littlewood four-point sums predict in LONG windows, the whole mod-210 deficit of [1e9, 1e10) sitting in the
+CROSS part, i.e. class deviations that cancel between the nine windows of 1e9): that this cross-window
+cancellation is an ECHO in the sense of fact 2051 (the error at x and at a x are anticorrelated, -0.375 at a = 2).
+
+Theory (derived before the run; it is Theorem 4 of writeup/code/study/echo/echo_law.md, equation (1.2), re-derived
+in ECHOCLASS_22DEC.md). For chi primitive mod q, E_chi(x) = psi(x, chi), under GRH with simple zeros the mean over
+ln x of Re[E_chi(a x) conj(E_chi(x))]/x is Re J_chi(a), J_chi(a) = sum_rho a^rho/(rho(1-rho)), and for a >= 1
+  J_chi(a) = a [L'/L(1, chi) + sum_{n <= a} chi(n) Lambda(n) (1/n - 1/a)] - L'/L(0, chi) + T_o(a)        (chi odd)
+           = a [L'/L(1, chi) + sum_{n <= a} chi(n) Lambda(n) (1/n - 1/a)] - ln a - 1 - B0(chi) + T(a)    (chi even)
+  T(a) = 1 - (1/2) ln(1 - a^-2) - a artanh(1/a), T_o(a) = artanh(1/a) + (a/2) ln(1 - a^-2),
+  B0 = lim_{s->0} (L'/L(s, chi) - 1/s). For zeta: J(a) = a [1 + gamma + sum_{n<=a} Lambda(n)(1/n - 1/a) - ln a]
+  - ln 2 pi + T(a). The slope of J_chi jumps by chi(n) Lambda(n)/n at every prime power n.
+Window increments. For W = [x, (1+d) x) and a W = [a x, a (1+d) x), by scaling (<E(ux) conj E(vx)>/x = v J(u/v)):
+  <Re[dE(aW) conj dE(W)]>/x = c_chi(a, d) := Re[(2+d) J(a) - J(a(1+d)) - (1+d) J(a/(1+d))],
+  <|dE(W)|^2>/x = v_chi(d) := (2+d) C_chi - 2 Re J(1+d), C_chi = J_chi(1); for aW: a v_chi(d).
+  At a prime power a: c_chi(a, d) = -chi(a) Lambda(a) d + O(d^2) ("kink echo"): the covariance of the psi-increments
+  of W_k and a W_k is about -chi(a) Lambda(a) X, independent of k, with sign -chi(a).
+
+Data. X = 1e9, windows W_k = [k X, (k+1) X), k = 0..51 (primes and twins to 5.2e10), grid x_k = k X, k = 0..52.
+  One pass of the segmented sieve (writeup/code/study/common.primes_mask, segments 1e8). Saved per window: prime
+  counts and sums of ln p per class mod 420, twin counts (p, p+2 both prime) per class of p mod 2310. Prime powers
+  p^j (j >= 2, p <= 228,000) are added in the analysis from their own list. psi(x_k; 420, a) = cumulative sums;
+  psi(x_k, chi) = sum_a chi(a) psi(x_k; 420, a) for chi mod 3, 4, 5, 7; psi(x_k) likewise; E(x_k) = psi(x_k) - x_k.
+  Zeros: PARI lfunzeros to height H = 1000 for the 11 non-principal characters mod 3, 4, 5, 7 (q3_j1 = chi_-3,
+  q4_j1 = chi_-4, q5_j2 = (./5), q7_j3 = chi_-7, the others complex), zeta from writeup/data/riemann/zeros_40000_flint.txt.
+
+Statistics (w_k = 1/k throughout, a log-measure; Re of complex products).
+  S1 point echo:     A_chi(a) = sum_{k=1}^{K_a} w_k Re[E_chi(a x_k) conj E_chi(x_k)]/x_k / sum w_k, K_a = floor(52/a).
+  S2 increment echo: C_chi(a) = sum_{k=1}^{K_a - 1} w_k Re[dE_chi(a W_k) conj dE_chi(W_k)]/x_k / sum w_k,
+                     dE(W_k) = E(x_{k+1}) - E(x_k); dE(a W_k) = E(a x_{k+1}) - E(a x_k); V_chi, V'_chi the same with
+                     |dE|^2; r_chi(a) = C/sqrt(V V'). a = 2 (25 pairs) and a = 3 (16 pairs); a = 4, 5 as extras.
+  Predictions for S1, S2, two kinds:
+     P1 (asymptotic, closed form): J_chi(a); for S2 sum_k w_k k c_chi(a, 1/k)/sum w_k (units of X).
+     P2 (same windows, explicit formula): the same estimator applied to E^H_chi(x) = -sum_{|gamma|<=H} x^rho/rho +
+        A_chi(x) (A_chi the trivial-zero and constant part, echo_law.md section 5) at the same x_k, H = 1000, with
+        the truncation error taken as 3 x |P2(H=1000) - P2(H=300)| + the tail bound 2 sqrt(a) ln(qH/2pi)/(pi H).
+  S3 class-aligned cross covariance (counts, Poisson units). Primes: 48 unit classes c mod 210, N_k(c) counts in W_k,
+     u_k(c) = (N_k(c) - mean_c N_k)/sqrt(mean_c N_k). Twins: the 15 classes c mod 210 (c, c+2 units) and the 135 mod
+     2310, d_k(c) likewise. For a pair of windows (A, B): G(A, B) = (1/n) sum_c u_A(c) u_B(c) (n classes).
+     Ratio pairs (W_k, a W_k), a = 2, 3 (a W_k the union of a windows), weights w_k: G_ratio(a).
+     Lag pairs (W_k, W_{k+l}), l = 1..8, k = 1..51-l, uniform weights: G_lag(l).
+     Within-window spread (round 44's statistic): S_k = var_c(counts, ddof 1)/mean_c, per window, and the pooled
+     ratio to the HL prediction over k = 1..51 (r42.predict per window; for primes the two-point analogue).
+  S4 inheritance: least-squares slope beta of d_k(c) on s_k(c) = u_k(c) + u_k(c+2) (prime deviations of the two
+     classes a twin occupies), pooled over k = 1..51 and the 15 classes; heuristic value beta0 = sqrt(mean T/mean N)
+     (twins per class over primes per class; about 0.25-0.3) if twin density per class were the product of the two
+     prime densities. Then the lag covariances of the twin residuals vs beta^2 times the prime ones.
+  HL predictions for S3: the four-point sums of round 42 (rho_twin, closed product over p >= 11 or 13) summed over
+     the lag band of the window pair with the triangular pair weights, divided by the class mean; for primes the
+     two-point sums S({0, d}) with p | 210 removed, same bookkeeping. (The code is a chunked variant of r42.rho_twin;
+     its numbers are computed after the counts but are deterministic functions of the windows, not of the data.)
+  Kink-echo size in S3 (derived): E sum_c e_k(c) e'_k(c) = (1/48) sum_{chi != chi0 mod 210} Cov_chi, and
+     sum_{chi != chi0 mod 210} chi*(2) = sum chi*(3) = -1, so the kink contributes +Lambda(a) X/(48 ln x_k ln a x_k)
+     per pair to the class sum, i.e. about +ln 2/(48 sqrt 2 ln x) = 4e-4 (a = 2) and 6e-4 (a = 3) per class in
+     Poisson units, against a per-pair noise of about 0.3 per class (prime Var/mean about 0.3 in windows of 1e9),
+     about 0.02 after averaging over classes and pairs. So S3 has NO POWER for the kink echo; it tests the HL
+     cross sums, and the twin comparison is an upper bound.
+
+Predicted values (writeup/code/study/r197.py predict, closed forms; C = J(1); r_a = J(a)/(sqrt(a) C); "inc" =
+mean_k w_k k c(a, 1/k), units of X, over the 25 (a = 2) / 16 (a = 3) pairs; r_inc the predicted correlation
+coefficient of the increments):
+  zeta   C=0.046191 J(2)=-0.024511 r2=-0.3752 J(3)=-0.036323 r3=-0.4540 | inc2=-0.3288 r=-0.3452 | inc3=-0.4170 r=-0.4462
+  q3_j1  C=0.113230 J(2)=+0.049988 r2=+0.3122 J(3)=-0.020029 r3=-0.1021 | inc2=+0.4058 r=+0.2223 | inc3=-0.0772 r=-0.0404
+  q4_j1  C=0.155568 J(2)=-0.030346 r2=-0.1379 J(3)=+0.123539 r3=+0.4585 | inc2=-0.1914 r=-0.0857 | inc3=+0.8566 r=+0.3553
+  q5_j1  C=0.203221 Re J(2)=-0.070437 r2=-0.2451 Re J(3)=-0.004298 r3=-0.0122 | inc2=-0.2874 r=-0.1128 | inc3=-0.0187 r=-0.0067  (q5_j3 = conjugate, same Re)
+  q5_j2  C=0.156557 J(2)=+0.029465 r2=+0.1331 J(3)=+0.079048 r3=+0.2915 | inc2=+0.2912 r=+0.1252 | inc3=+0.6630 r=+0.2658
+  q7_j1  C=0.338767 Re J(2)=-0.035356 r2=-0.0738 Re J(3)=-0.242966 r3=-0.4141 | inc2=+0.0112 r=+0.0037 | inc3=-0.6284 r=-0.1859  (q7_j5 conjugate)
+  q7_j2  C=0.217611 Re J(2)=-0.047190 r2=-0.1533 Re J(3)=+0.037971 r3=+0.1007 | inc2=-0.1034 r=-0.0369 | inc3=+0.3023 r=+0.0982  (q7_j4 conjugate)
+  q7_j3  C=0.255236 J(2)=-0.160651 r2=-0.4451 J(3)=+0.109833 r3=+0.2484 | inc2=-0.8846 r=-0.2925 | inc3=+0.8164 r=+0.2415
+  (zeta and chi_-4 agree with fact 2051 and echo_law.md section 5: -0.3752, -0.4540, -0.1379, +0.4585.)
+  Sign rule of the kink: inc2 has the sign of -chi(2) when |inc2| is dominated by the kink (q3: chi(2) = -1 -> +;
+  q7_j3: chi(2) = +1 -> -; zeta -), and inc3 the sign of -chi(3) (q4, q5_j2, q7_j3: chi(3) = -1 -> +).
+
+Pass rules.
+  R1 (formula, part i): for every character and a in {1, 1.5, 2, 2.5, 3, 4, 6, 10}, |sum over zeros to H - closed
+     form| <= the stated tail bound (at prime powers a the resonance Lambda(a)/(pi H) is allowed in addition).
+  R2 (primes, point echo): |A_chi(a) - P2| <= truncation error for all 11 characters and zeta, a = 2, 3.
+  R3 (primes, increment echo): |C_chi(a) - P2| <= truncation error likewise; and the sign rule above holds for
+     the measured C_chi(2) of zeta, q3_j1, q7_j3 and C_chi(3) of q4_j1, q5_j2, q7_j3 (6 signs).
+     Reading of P1: the difference A - J_chi(a) is the finite-range term (log-range ln 26 = 3.3); reported, no rule.
+  R4 (S3, HL): for primes and twins, each G_lag(l) and G_ratio(a) within 2 sigma of its HL prediction, sigma the
+     standard error from the scatter over k; the pooled within-window spread ratio within 2 se of 1.
+  R5 (twins inherit the echo?): twins "inherit" if the lag/ratio covariances of the twin residuals (measured minus
+     HL) regress on the prime residuals with a slope within 2 se of beta^2 and the prime residuals themselves are
+     non-zero at 2 sigma; otherwise the result is an upper bound on an inherited echo, quoted as such.
+  If the twin cross covariances deviate from HL where the prime ones do not, the deficit is not an echo of the
+  primes (negative answer to H-B); if neither deviates, the round-44 cross deficit does not reproduce at 51 windows.
+
+Independent check (r197_check.py): the two smallest windows recounted with sympy.primerange (classes mod 420,
+twins mod 2310, psi sums); J_chi at a = 2, 3 recomputed from the zeros by direct summation plus the tail integral
+(different route from the closed form); the covariances recomputed from the saved counts with plain Python.
