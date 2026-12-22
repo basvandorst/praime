@@ -1,5 +1,7 @@
 # The 2.7 % residual at q = 3, class by class (21 December 2026)
 
+**Canonical values for the chain (set after the referee, 22 Dec):** $\varphi_0(3) = 0.026 \pm 0.002$ of Poisson (pooled odd $n = 7, 9, 11$; the single-$n$ values $0.0268$ (X33), $0.0254$ ($n = 11$) and the HL-intercept $0.022$–$0.027$ are the same number within error); $\varphi_0(5) = 0.012 \pm 0.001$ ($n = 6..8$, CHARTERM); the $n = q$ points are excluded. The measured pair-count variance $\sum E^2/Z = (0.0195 \pm 0.001)\ln N$ with intercept $0.001$ is **empirical**, prior art not yet checked (Keating–Rudnick 2014, Carmon–Rudnick, Hall–Keating–Roditty-Gershon, Rudnick–Sarnak); see REFEREE_22DEC.md for the remaining minor items.
+
 Question: X33 left a steady residual $r_K = -\varphi\, N I^2/\mathrm{HL4}$ with $\varphi = 0.0268 \pm 0.0010$ at
 $q = 3$, odd $n$. How does it sit on the shifts $g$ with $k_{\rm lin} = 0, 1, 2, 3$ linear factors, and what does
 pair superposition predict there?
