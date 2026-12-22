@@ -1,0 +1,33 @@
+Round 176, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+Question (Bas, 22 Dec 2026): do the four "parallel loops" of the primes, the last-digit classes 1, 3, 7, 9, each have
+a cadence of their own? Concretely: the conditional gap distribution per class pair,
+  P(p_{n+1} - p_n = D | p_n ends in a, p_{n+1} ends in b),  a, b in {1, 3, 7, 9},  D <= DMAX,
+which round 85 only summed over D (the last-digit table). Here the full shape per pair is tested.
+
+Two predictions, both frozen before the counts are made:
+ H0 (pair-blind): the shape of the gap distribution does not depend on the pair beyond the digit constraint
+    D = b - a (mod 10): P0(D | a -> b) = N(D) / sum_{D' = b - a mod 10, D' <= DMAX} N(D'), with N(D) the total
+    count of the gap D in the same window (all classes together). Pairs with the same b - a mod 10 (1->3 and 7->9,
+    3->7 and 9->3, 7->1 and 3->9, 1->7 and 9->1 and 3->1 and 7->3 share D = 2, 4, 6 and 8 mod 10 respectively;
+    the four repeats share D = 0 mod 10) then have identical shapes.
+ H1 (Hardy-Littlewood, round 47's conditioned expansion, y = 13, order 2, lambda = ln of the window middle, no
+    parameter fitted): P1(D | a -> b) = L(D | a) / sum_{D' = b - a mod 10} L(D' | a), with L(D | a) the law's gap
+    weight summed over the classes mod 30030 whose last digit is a (the same object as r85.py's k = 1 entries,
+    before the sum over D).
+
+Data: the primes in [1e9, 1.1e9) with DMAX = 240 (24 gap cells per pair, 384 cells), and out of sample the primes
+in [1e12, 1e12 + 2e9) with DMAX = 320 (32 cells per pair, 512 cells). Each pair's counts form one multinomial over
+its D cells, conditioned on D <= DMAX.
+
+Readings (pass rules):
+ R1. H1: Pearson chi2 per pair against the multinomial expectation, 23 (31) degrees of freedom; pass if every pair
+     has chi2 within 3 sqrt(2 df) of df and every cell has |z| < 4 (binomial standard error of the cell share).
+     Reported: the 16 chi2 values, the largest |z|, and the total chi2 over the 16 pairs.
+ R2. H0: the same statistics. H0 is rejected if its total chi2 exceeds H1's by more than 10 sqrt(2 * total df) and at
+     least four pairs fail R1's rule under H0.
+ R3. If both pass, the loops have no cadence of their own beyond Hardy-Littlewood at this precision. If H1 fails and
+     H0 passes, the per-class law is wrong in shape. If H1 passes and H0 fails, the classes DO have their own cadence
+     and it is the Hardy-Littlewood one (the mod-5 structure of the interior points): the answer to the question is
+     "yes, and it is explained". If both fail, the residual data/P1 - 1 per cell is reported for a follow-up.
+Not read: anything beyond k = 1 (the k-th neighbour law of round 81 is not re-tested here).
