@@ -12,6 +12,7 @@ for s in range(L0, L1, 10 ** 8):
 P = np.concatenate(P); lam = math.log((L0 + L1) / 2)
 r186.P = P; r186.lam = lam; r186.rng = np.random.default_rng(187)
 CURVES = {'11a1': ([0, -1, 1, -10, -20], -11), '37a1': ([0, 0, 1, -1, 0], 37)}
+if os.environ.get('R187_ONLY'): CURVES = {k: v for k, v in CURVES.items() if k == os.environ['R187_ONLY']}
 res = {'L0': L0, 'L1': L1, 'lambda': lam, 'primes': len(P)}
 g = np.diff(P).astype(float)
 def pearson(x, y):
