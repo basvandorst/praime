@@ -23,6 +23,10 @@ Registered ([round184.txt](../../../data/study/preregister/round184.txt)): if th
 
 Post hoc, not registered: the cell $D = 76$ of this pair at $k = 2$ is low in all three $10^{12}$ windows, count/law 0.9949, 0.9941, 0.9939 ($z = -2.45, -2.81, -2.94$; about $-4.7\sigma$ combined), 0.988 at $10^9$ ($z = -1.1$), and unremarkable at $k = 1$ and $k = 3$. Found after looking at roughly 1,500 cells, so it is a candidate only; round 185 tests it in a fourth window.
 
+## Round 185: the cell $D = 76$ in a fourth window
+
+Registered ([round185.txt](../../../data/study/preregister/round185.txt)): real if count/law of the cell ($7 \to 3$, $k = 2$, $D = 76$) is below 0.9975 in $[1.006, 1.008] \cdot 10^{12}$, noise if above 0.9990. Result ([r185.json](../../../data/study/r185.json)): 1.0013 ($z = +0.63$; 218,944 counts against 218,654 expected). Noise. The same cell for the pairs $1 \to 7$ and $3 \to 9$: 0.9991 and 1.0005. The pair $7 \to 3$ as a whole in this window: $\chi^2$ 33.0 on 31. So the post hoc candidate of round 184 did not survive its first registered test, which is what a $-4.7\sigma$ picked from 1,500 cells across three windows should do about as often as not; the law stands in every cell tested today.
+
 ## Validation
 
 [r183_check.py](../r183_check.py): (1) the $(a, D)$ cells of the 2nd and 3rd neighbour in a $5\cdot10^6$ sub-window recounted with `sympy.primerange`, equal to the sieve count cell for cell (335 and 366 cells at $10^9$); (2) all 64 $\chi^2$ values per scale recomputed in plain Python with the same merging, difference below $10^{-11}$; (3) the $k = 1$ coefficient of the generating function at $D = 30$ equals round 176's law table to $10^{-16}$ (same construction).
