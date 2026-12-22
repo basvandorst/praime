@@ -1,0 +1,16 @@
+Round 183, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+The k-th neighbour per last-digit pair, cell by cell. Round 85 tested the table P(last digit of p_{n+k} = b | of p_n = a)
+for k = 1, 2, 3 (sums over the distance D). Round 176 tested the full distance distribution for k = 1. Here the full
+conditional distance distribution for k = 2 and k = 3:
+  P(p_{n+k} - p_n = D | p_n ends in a, p_{n+k} ends in b, D <= DMAX),  a, b in {1, 3, 7, 9}, D even, D = b - a mod 10.
+Prediction H1: round 81's k-th neighbour law per class mod 30030 (generating function G_a(z) at order 2, 48-point Fourier
+sum, exactly r85.py's T[k] before the sum over D), summed over the classes with last digit a and restricted to
+D = b - a mod 10; lambda = ln of the window middle; nothing fitted. Null H0 (pair-blind): the overall count of
+(p_n, p_{n+k}) at distance D restricted to D = b - a mod 10, as in round 176.
+Data: [1e9, 1.1e9) with DMAX = 240 and [1e12, 1.002e12) with DMAX = 320, as in round 176; each pair's counts form one
+multinomial over its D cells (D <= DMAX); cells with predicted count below 5 are merged into the next cell before the chi2.
+Readings: R1 (H1) every pair's chi2 within 3 sqrt(2 df) of df and every cell |z| < 4, for k = 2 and k = 3 at both scales
+(64 pair tests); R2 (H0) reported; H0 is rejected if at least four pairs fail R1's rule under H0 at each scale.
+Outcome: R1 passes and H0 fails = the k-th neighbour law gives the cross-loop cadence at every lag tested, cell by cell,
+beyond round 85's sums; R1 fails = report the cells (the order-2 truncation of the generating function is the suspect).
