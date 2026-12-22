@@ -34,6 +34,19 @@ Shifts against the primes, data (predicted asymptotic shift): modulus 7 $-0.237$
 
 Readings as registered: R1 fails everywhere (the comparator), R2 passes everywhere, R3 passes for modulus 7 and fails for 3, 10, 30. The named follow-up passes everywhere to 0.001 bits.
 
+## The asymptote checked beyond the data (round 57's method)
+
+[r182c.py](../r182c.py) → [r182c.json](../../../data/study/r182c.json): the order-2 law on each loop's grid at $\lambda = 30, 50, 70, 100$ ($G = 16\varphi(q)\lambda$), its entropy minus $\log_2(e\lambda) - K_q/\ln 2$:
+
+| $\lambda$ | modulus 7 | modulus 10 | modulus 3 | modulus 30 | primes (round 57) |
+|---|---|---|---|---|---|
+| 30 | $-0.0453$ | $-0.0532$ | $-0.0706$ | $-0.0932$ | $-0.033$ (34.5: $-0.0264$) |
+| 50 | $-0.0234$ | $-0.0282$ | $-0.0396$ | $-0.0542$ | $-0.0149$ |
+| 70 | $-0.0148$ | $-0.0184$ | $-0.0269$ | $-0.0379$ | $-0.0084$ |
+| 100 | $-0.0089$ | $-0.0115$ | $-0.0178$ | $-0.0258$ | $-0.0041$ |
+
+Every column falls like $1/\lambda$ (with $\lambda \times$ difference drifting slowly, $-1.36 \to -0.89$ for modulus 7, $-2.80 \to -2.58$ for modulus 30, as $-1.19 \to -0.41$ for the primes in round 57), so the law tends to the derived asymptote with no sign of an offset; the coarser the grid, the larger the finite-$\lambda$ term, in the order 7 $<$ 10 $<$ 3 $<$ 30 of the density per step. The constants $K_q$ are the limits of the order-2 law; the data agree with that law to 0.001 bits where they exist.
+
 ## Lessons
 
 - The discrete leading-order law $\mathfrak S(D) e^{-D/\lambda}$ is not a usable comparator for an entropy: at $\lambda = 21$ its mean gap is $1.10\lambda$ and $\mathbb E[\ln \mathfrak S]$ is 0.67 against the asymptotic 0.76, two $O(1/\lambda)$-size errors that add to 0.10 bits, larger than the whole finite-size effect in the data. It served for the information constants (rounds 178–181) because the log-ratio cancels the exponential; it does not serve where the exponential's shape enters. Round 57 knew this; the registration should have used the order-2 law from the start.
