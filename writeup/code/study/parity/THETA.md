@@ -61,7 +61,7 @@ Exact recovery needs $\prod m_i > 2 \max |M(y)|$, $y \le x$. Unconditionally the
 
 - The CRT route is never below $x^{3/5}$, which is Helfgott–Thompson's exponent. The coincidence $\theta_4^{\mathrm{hull}} = 3/5$ is noted, not explained.
 - The sieve's advantage is not "knowing signs": its $\sqrt x$ table of $\mu$ is a $2$-dimensional object ($\mu(n)$ for $n \le \sqrt x$ is $\sum_{d^2 \mid n} \mu(d) \cdot$ the parity of $\omega$, computed by a sieve, i.e. by the same hyperbola-type counts) and the $x^{3/5}$ is spent on the bilinear floor sum, one dimension up. Counting mod $m$ forgets the signs by design; the sieve keeps $\sqrt x$ of them and pays $x^{3/5}$ to combine them. Both floors are statements about $3$-dimensional lattice geometry.
-- The one residue that could still fall: $M(x) \bmod 4$ (and hence $\bmod 12$) is a $3$-unit count; slicing gives $x^{5/9}$ **if** the square coordinates of multiplicity $2$ can be swapped as in `gcount.G` (not done; the naive counter measures $0.684$). That would put $M(x) \bmod 12$ at $x^{5/9} < x^{3/5}$, below every exact method. Heuristic, and the only concrete target this note produces.
+- $M(x) \bmod 4$ (and hence $\bmod 12$) is a $3$-unit count and is now computed in $x^{5/9}$: see [M4.md](M4.md) (no swap needed; the naive counter's $0.684$ was the constant $\zeta(10/9)^2 \approx 92$ still growing, and a mod-4 reduction of $d(g)$ gives slope $0.601$ at $10^{13}$, checked against A084237 for $k = 7..13$).
 
 ## Verdict
 
