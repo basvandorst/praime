@@ -2,7 +2,7 @@
 import json, math, os, time
 import numpy as np, cypari2, common as C
 pari = cypari2.Pari(); E = pari.ellinit([0, -1, 1, -10, -20])
-L0, L1 = 10 ** 9, 11 * 10 ** 8
+L0, L1 = int(float(os.environ.get('R188_L0', 1e9))), int(float(os.environ.get('R188_L1', 1.1e9)))
 P = np.concatenate([np.nonzero(C.primes_mask(s, 10 ** 8))[0].astype(np.int64) + s for s in range(L0, L1, 10 ** 8)])
 t = time.time(); ap = np.array([int(pari.ellap(E, int(p))) for p in P], dtype=np.int64); print('a_p %d s' % (time.time() - t), flush=True)
 c = ap / (2 * np.sqrt(P.astype(float))); g = np.diff(P)
@@ -21,4 +21,4 @@ x, df, _ = chi2_indep(cls[:-1], gcls, 10, 6); res['control_mod11_gap'] = {'chi2'
 print('control (p mod 11) x gap class: chi2 %.1f on %d' % (x, df))
 x, df, _ = chi2_indep(cls[:-1], cls[1:], 10, 10); res['control_mod11_consecutive'] = {'chi2': x, 'df': df}
 print('control (p mod 11) consecutive: chi2 %.1f on %d' % (x, df))
-json.dump(res, open(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'study', 'r188.json'), 'w'), indent=1)
+json.dump(res, open(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'study', os.environ.get('R188_OUT', 'r188.json')), 'w'), indent=1)

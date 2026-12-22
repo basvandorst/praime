@@ -16,7 +16,7 @@ The Sato–Tate second moment $\langle c^2 \rangle$ is 0.2500 and 0.2501 (Sato�
 
 ## Round 188: the joint law, not only the mean
 
-Registered ([round188.txt](../../../data/study/preregister/round188.txt)), 11a1 at $10^9$ ([r188.py](../r188.py) → [r188.json](../../../data/study/r188.json)): the $8 \times 8$ table of consecutive Sato–Tate values in equiprobable bins against the product of its margins, $\chi^2 = 36.1$ on 49 degrees of freedom (rule 78.7); the $8 \times 6$ table of (value, gap class $\{2, 4, 6, 8$–$12, 14$–$30, > 30\}$), $\chi^2 = 44.6$ on 35 (rule 60.1). Both pass: the Sato–Tate value of a prime is independent of its neighbours in law, not only in mean. The same tables with $p \bmod 11$ in place of the value: $\chi^2 = 179{,}542$ on 45 and $545{,}734$ on 81.
+Registered ([round188.txt](../../../data/study/preregister/round188.txt)), 11a1 at $10^9$ ([r188.py](../r188.py) → [r188.json](../../../data/study/r188.json)): the $8 \times 8$ table of consecutive Sato–Tate values in equiprobable bins against the product of its margins, $\chi^2 = 36.1$ on 49 degrees of freedom (rule 78.7); the $8 \times 6$ table of (value, gap class $\{2, 4, 6, 8$–$12, 14$–$30, > 30\}$), $\chi^2 = 44.6$ on 35 (rule 60.1). Both pass: the Sato–Tate value of a prime is independent of its neighbours in law, not only in mean. The same tables with $p \bmod 11$ in place of the value: $\chi^2 = 179{,}542$ on 45 and $545{,}734$ on 81. Out of sample in $[10^{12}, 10^{12} + 10^8)$ (reported, not registered; [r188_1e12.json](../../../data/study/r188_1e12.json)): $\chi^2 = 39.9$ on 49 and 32.1 on 35, both inside the rules; the $p \bmod 11$ tables 103,893 and 241,227.
 
 ## What it says
 
