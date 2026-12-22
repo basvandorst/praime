@@ -1,0 +1,64 @@
+ok    pi(1e8) = 5761455 (sympy)   5761455
+ok    psi(1e8) - 1e8 = -1757.2034 (echo note)
+ok    window [1e3, 2e7], delta 0.1: sympy primes A = 1.097423 vs r196.py 1.097423
+ok    window [1e3, 2e7], delta 0.5: sympy primes A = 0.204743 vs r196.py 0.204743
+ok    window [1e3, 2e7], delta 1.0: sympy primes A = 0.186953 vs r196.py 0.186953
+ok    window [1e3, 2e7], delta 1.5: sympy primes A = 0.086548 vs r196.py 0.086548
+ok    window [1e3, 2e7], delta 2.0: sympy primes A = 0.128383 vs r196.py 0.128383
+ok    window [1e3, 2e7], delta 3.0: sympy primes A = 0.079863 vs r196.py 0.079863
+[44 s]
+ok    D(delta) closed form, all rows, max |mpmath - r196| = 6.2e-16
+ok    D without corner, max diff = 6.9e-16
+ok    D(0.1) = 1.102706 (fact 2050)   1.1027062
+ok    D(1) = 0.187597 (fact 2050)   0.1875970
+ok    D(2) = 0.128705 (fact 2050)   0.1287054
+ok    D(1) = ln(27/4pi) - gamma
+ok    slope jump of D at delta = 1: -0.69315 vs -2 Lambda(n)/(n(n-1)) = -0.69315
+ok    slope jump of D at delta = 2: -0.36620 vs -2 Lambda(n)/(n(n-1)) = -0.36620
+ok    slope jump of D at delta = 3: -0.11552 vs -2 Lambda(n)/(n(n-1)) = -0.11552
+ok    slope jump of D at delta = 4: -0.16094 vs -2 Lambda(n)/(n(n-1)) = -0.16094
+ok    S(delta) sieve law, max diff = 0.0e+00
+ok    40,000 zeros, T = 33190.012
+ok    D(0.1) from zeros 1.102706 vs closed 1.102706 (diff -9.4e-08)
+ok    D(0.5) from zeros 0.204702 vs closed 0.204702 (diff +2.9e-08)
+ok    D(1.0) from zeros 0.187584 vs closed 0.187597 (diff -1.3e-05)
+ok    D(1.5) from zeros 0.086745 vs closed 0.086745 (diff -4.7e-09)
+ok    D(2.0) from zeros 0.128695 vs closed 0.128705 (diff -1.1e-05)
+ok    D(2.5) from zeros 0.071447 vs closed 0.071447 (diff +7.0e-09)
+ok    D(3.0) from zeros 0.079796 vs closed 0.079801 (diff -4.4e-06)
+ok    D(3.5) from zeros 0.071453 vs closed 0.071453 (diff -1.3e-09)
+ok    R1: |A - D| <= 0.012 + 0.015 D on all 285 rows; worst delta 0.050: |A-D| = 0.00111 (tol 0.0374)
+ok    R2: max |A - D - W| over coarse grid = 3.6e-05 <= 2e-3
+ok    R3 corner delta0 = 1.0: SD_A -0.05820  SD_D -0.05841  SD_D,nocorner +0.00459  (dev +2.1e-04, seen -0.0628; fit jumps A -0.5765 D -0.5784, pred -0.6931)
+ok    R3 corner delta0 = 2.0: SD_A -0.03302  SD_D -0.03314  SD_D,nocorner -0.00000  (dev +1.2e-04, seen -0.0330; fit jumps A -0.3288 D -0.3296, pred -0.3662)
+ok    R3 corner delta0 = 3.0: SD_A -0.01000  SD_D -0.00991  SD_D,nocorner -0.00032  (dev -8.6e-05, seen -0.0097; fit jumps A -0.0989 D -0.0983, pred -0.1155)
+ok    R3 corner delta0 = 4.0: SD_A -0.01502  SD_D -0.01502  SD_D,nocorner -0.00032  (dev +1.3e-06, seen -0.0147; fit jumps A -0.1495 D -0.1497, pred -0.1609)
+ok    R3 corner delta0 = 1.5: SD_A +0.00487  SD_D +0.00503  SD_D,nocorner +0.00090  (dev -1.5e-04, seen +0.0040; fit jumps A +0.0518 D +0.0527, pred +0.0000)
+ok    control delta 0.1: |A - S| = 0.2149 > 3 SE = 0.1818 and > 5 tol = 0.1427
+ok    control delta 0.5: |A - S| = 0.9266 > 3 SE = 0.0295 and > 5 tol = 0.0754
+ok    control delta 1.0: |A - S| = 1.6027 > 3 SE = 0.0216 and > 5 tol = 0.0741
+max |A_h2 - A| (grid error) = 1.1e-04
+max |A_double - A| = 6.1e-04;  max |A_double - D| = 5.0e-04
+max |A - D| coarse = 1.1e-03, fine = 1.4e-04; mean (A - D) coarse = -1.7e-06
+max |W - W_band30| = 1.5e-07, max |W - W_T1000| = 7.0e-04
+
+| delta | A (primes) | SE (octaves) | D | A - D | W (zeros) | A - D - W | S (sieve) | A - S |
+|---|---|---|---|---|---|---|---|---|
+| 0.05 | 1.68951 | 0.0694 | 1.69062 | -0.00111 | -0.00108 | -0.00003 | +1.5806 | +0.1089 |
+| 0.10 | 1.10238 | 0.0606 | 1.10271 | -0.00033 | -0.00031 | -0.00003 | +0.8875 | +0.2149 |
+| 0.20 | 0.60692 | 0.0178 | 0.60741 | -0.00049 | -0.00046 | -0.00003 | +0.1944 | +0.4126 |
+| 0.30 | 0.38521 | 0.0104 | 0.38513 | +0.00008 | +0.00010 | -0.00001 | -0.2111 | +0.5963 |
+| 0.50 | 0.20467 | 0.0098 | 0.20470 | -0.00003 | -0.00003 | -0.00000 | -0.7220 | +0.9266 |
+| 0.75 | 0.15941 | 0.0060 | 0.15948 | -0.00007 | -0.00006 | -0.00001 | -1.1274 | +1.2868 |
+| 1.00 | 0.18755 | 0.0072 | 0.18759 | -0.00004 | -0.00003 | -0.00001 | -1.4151 | +1.6027 |
+| 1.50 | 0.08685 | 0.0036 | 0.08674 | +0.00011 | +0.00010 | +0.00000 | -1.8206 | +1.9074 |
+| 2.00 | 0.12873 | 0.0054 | 0.12870 | +0.00003 | +0.00003 | -0.00000 | -2.1082 | +2.2370 |
+| 2.50 | 0.07149 | 0.0029 | 0.07145 | +0.00005 | +0.00005 | -0.00000 | -2.3314 | +2.4029 |
+| 3.00 | 0.07988 | 0.0036 | 0.07980 | +0.00008 | +0.00008 | +0.00000 | -2.5137 | +2.5936 |
+| 3.50 | 0.07152 | 0.0020 | 0.07145 | +0.00006 | +0.00007 | -0.00000 | -2.6679 | +2.7394 |
+| 4.00 | 0.09272 | 0.0027 | 0.09270 | +0.00002 | +0.00003 | -0.00000 | -2.8014 | +2.8941 |
+
+R range in the window at delta 0.1, 0.5, 1: 0.693-1.745, 0.130-0.289, 0.118-0.270
+octaves at delta 0.1: 1.263 1.520 0.584 1.358 1.098 1.386 0.660 0.828 1.482 0.944 1.156 1.375 1.068 0.942 0.845 1.470 1.134 1.027 1.001 1.254
+
+0 failed: []  [44 s]
