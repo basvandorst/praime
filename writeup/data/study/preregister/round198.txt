@@ -1,0 +1,93 @@
+Round 198 (registered 22 Dec 2026, before computing)
+
+Goal. The first confrontation of the sieve-scale class covariance (facts 2066-2067, rounds 191-192:
+E|X_chi|^2 = (H/lam^2)(B + ln cond chi), B = ln(x/H) + 1 - gamma - ln 2pi, measured at H = 1000, 3000,
+x = 1e12) with the zeros' macroscopic law (fact 2050, D_delta_proof.md section 5) at H = delta x,
+character by character, for q = 3, 4, 5, 7.
+
+Definitions. psi(x, chi) = sum_{n <= x} Lambda(n) chi(n) (prime powers included). For a non-principal
+chi: Delta_chi(x; delta) = psi((1+delta)x, chi) - psi(x, chi). For zeta (the principal character,
+imprimitive parts O(ln x) ignored): Delta_0(x; delta) = psi((1+delta)x) - psi(x) - delta x.
+Normalised statistic (the ln-x mean of |Delta|^2/(delta x); by the proof file, Theorem A/A_chi,
+the mean over ln X of R = (2/(delta X^2)) int_1^X |Delta|^2 equals this mean, because int_1^X m x dx = m X^2/2):
+  V_chi(delta) = (1/N) sum_j |Delta_chi(u_j; delta)|^2 / (delta u_j),
+  C_{chi,psi}(delta) = (1/N) sum_j Delta_chi(u_j) conj(Delta_psi(u_j)) / (delta u_j)   (cross term),
+  and for complex chi also Q_chi(delta) = (1/N) sum_j Delta_chi(u_j)^2 / (delta u_j)   (no conjugate).
+Grid. u_j = 1e6 r^(j+1), r = 1 + 2e-5 (exactly: ln r = ln(1 + 2e-5)), j = 0 .. J-1 with u_j <= 2e9
+(N = 380,050 points, uniform in ln x over ln 2000 = 7.60). The right endpoints are grid points too:
+(1 + delta_k) u_j = u_{j+k}, delta_k = r^k - 1 with k = round(ln(1 + delta)/ln r) for the nominal
+delta in {0.05, 0.10, ..., 4.00} (80 values) and {0.91, ..., 0.99, 1.01, ..., 1.09}, same around 2, 3
+and below 4 (36 values): 116 deltas, |delta_k - delta| <= 5e-5; every prediction is evaluated at delta_k.
+Needs psi(., a mod 420) up to 1e10 (one segmented sieve pass, segments <= 1e8, Lambda by class mod 420,
+prime powers of primes <= 1e5 added), stored as per-cell increments in float32 (cell sums <= 3e4, relative
+rounding 6e-8, cumulative error < 0.2 against |Delta| ~ 1e4-1e5: negligible).
+Characters (8 objects, complex ones up to conjugation): zeta; chi3 (odd), chi4 (odd), chi5 = (./5) (even),
+chi5c (odd, chi(2) = i), chi7 = (./7) (odd, chi(3) = -1), chi7c3 (even, order 3, chi(3) = e^{2 pi i/3}),
+chi7c6 (odd, order 6, chi(3) = e^{pi i/3}). Non-principal characters mod 3, 4, 5, 7 are primitive: cond = q.
+Error. Octave estimate: the grid is cut into 11 consecutive blocks of ln 2 in ln x; SE = std of the 11
+block means / sqrt(11) (the finite-window deviation of a ln-mean is deterministic given the zeros; the
+octave SE is a proxy, and the exact finite-window expectation from the zeros is computed in the check
+for q = 3, 4). Also reported: the drift between the first and the last half of the window.
+
+Predictions (H-C; GRH; fact 2050 section 5, D_chi(delta) = ln(q/(2 pi delta)) - gamma + Omega_a(delta)
+- (2/delta) sum_{n <= 1+delta} Lambda(n) Re chi(n) ((1+delta)/n - 1); for zeta the D(delta) of fact 2050):
+  delta:        0.1     0.5     1       2       3
+  zeta          1.1027  0.2047  0.1876  0.1287  0.0798
+  chi3          2.0583  0.6937  0.2397  0.2465  0.2166
+  chi4          2.3460  0.9814  0.5274  0.1876  0.2864
+  chi5          2.5215  1.0032  0.4107  0.2341  0.3291
+  chi5c         2.5692  1.2046  0.7505  0.4107  0.2654
+  chi7          2.9056  1.5410  1.0870  0.4006  0.3839
+  chi7c3        2.8580  1.3397  0.7472  0.3973  0.3125
+  chi7c6        2.9056  1.5410  1.0870  0.9205  0.7108
+Control (the sieve law continued to H = delta x: S_chi(delta) = ln(cond chi/(2 pi delta)) + 1 - gamma,
+cond = 1 for zeta; it is the delta -> 0 limit of D_chi since Omega_a(0+) = 1, and has no prime terms):
+  zeta          0.8875 -0.7219 -1.4151 -2.1082 -2.5137
+  chi3          1.9861  0.3767 -0.3165 -1.0096 -1.4151
+  chi4          2.2738  0.6643 -0.0288 -0.7219 -1.1274
+  chi5/chi5c    2.4969  0.8875  0.1943 -0.4988 -0.9043
+  chi7 (all)    2.8334  1.2240  0.5308 -0.1623 -0.5678
+Corners. D_chi has a kink at delta0 = n - 1 for each prime power n with slope jump
+  J = D'(delta0+) - D'(delta0-) = -2 Lambda(n) Re chi(n) / (n (n-1)):
+  n = 2: -0.6931 Re chi(2); n = 3: -0.3662 Re chi(3); n = 4: -0.1155 Re chi(4); n = 5: -0.1609 Re chi(5).
+  Predicted jumps: zeta: -0.693 (1), -0.366 (2), -0.116 (3), -0.161 (4);
+  chi3: +0.693 (1), 0 (2), -0.116 (3), +0.161 (4); chi4: 0, +0.366, 0, -0.161;
+  chi5: +0.693, +0.366, -0.116, 0; chi5c: 0, 0, +0.116, 0; chi7: -0.693, +0.366, -0.116, +0.161;
+  chi7c3: +0.347, -0.183, +0.058, +0.080; chi7c6: +0.347, -0.183, +0.058, -0.080.
+  The sign flips against zeta (chi4 at delta = 2, chi3 and chi5 at delta = 1) are the point of H-C.
+  Estimator: one-sided slopes by least squares on V at the 9 points delta0 - 0.09 .. delta0 - 0.01 and
+  delta0 + 0.01 .. delta0 + 0.09 (for delta0 = 4 only the left side exists: no corner test there);
+  jump_hat = slope_right - slope_left. The control predicts jump 0 everywhere.
+
+Pass rules.
+ R1 (levels): for every object and every delta_k <= 3: |V - D_chi| <= max(3 SE, 0.1 D_chi); and the mean
+    over the 80 regular deltas <= 3 of (V/D_chi - 1) within +-0.03 for each object.
+ R2 (control rejected): for every object, at delta = 0.5, 1, 2, 3: |V - S_chi| > 3 SE and
+    |V - S_chi| > 0.2 D_chi; at delta = 0.1 for zeta: V - S > 3 SE (for the chi's the control is only
+    0.07 away at delta = 0.1 and is not expected to be separable there: reported, not a rule).
+ R3 (corner signs): for the six corners with |J| >= 0.366 that are NOT at delta0 = 1 for zeta
+    (zeta 2; chi3 1; chi4 2; chi5 1; chi7 1 and 2) and for zeta at 1: sign(jump_hat) = sign(J) and
+    0.5 |J| <= |jump_hat| <= 1.5 |J|. The 20 smaller or zero corners are reported (exploratory).
+ R4 (off-diagonal): over the 28 pairs of distinct objects and the 80 regular deltas, the normalised
+    cross term c = C_{chi,psi}/sqrt(V_chi V_psi) (complex; |c| used) satisfies |c| <= 0.05 at delta = 0.1,
+    0.5, 1, 2, 3 for every pair, and |z| = |Re c|/SE(Re c) or |Im c|/SE(Im c) exceeds 3 in at most 3 % of
+    the 2 x 28 x 80 entries (t with 10 dof gives 1.3 %); and for the three complex characters
+    |Q_chi|/V_chi <= 0.05 at the same five deltas (real-pair structure: equal variances of Re and Im,
+    zero covariance).
+ Consistency check (code, not hypothesis): for chi3 and chi4 the finite-window expectation
+    (1/delta) (1/N) sum_j |sum_rho c_rho u_j^{i gamma}|^2 from the zeros of L(s, chi) (PARI lfunzeros
+    to height 1000, each zero confirmed with mpmath |L(1/2 + i gamma)| < 1e-6 and the count against
+    Riemann-von Mangoldt) agrees with V to 0.01 D_chi + the truncation bound (2/(pi T delta)) ln(qT/2pi)
+    at delta = 0.1, 0.5, 1, 2, 3.
+If R1 fails but the finite-window zero sum agrees with V, the hypothesis stands and the window is too
+short (the deviation is the off-diagonal residue of the ln-mean, as in round 102: -0.018 at delta = 0.1
+for chi4 over [1e6, 1e9]); this is reported as such, with the octave drift.
+
+Validation. r198_check.py: psi(x, chi) from a fresh sieve (sympy primerange, exact Lambda) on the reduced
+window x in [1e6, 2e7] (right endpoints <= 1e8), the identical estimator; must reproduce r198.py's V on that
+sub-window to 1e-9 relative. D_chi recomputed from scratch and against the proof file's table (fact 2050).
+Zeros of L(s, chi3), L(s, chi4) by PARI, confirmed by mpmath, used for the consistency check above.
+
+Prior art to record: Goldston-Montgomery 1987, Montgomery-Soundararajan 2004, Ozluk 1996 (q-analogue of
+pair correlation), Languasco-Perelli-Zaccagnini (pair correlation and primes in short intervals,
+and the version for Dirichlet L-functions), Bui-Keating-Smith 2016 (single L-function variance).
