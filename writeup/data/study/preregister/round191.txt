@@ -1,0 +1,40 @@
+Round 191, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+Theory (derived today, after round 190). For every odd modulus q the zero class of the gap law is
+    sum_{d = 0 mod q} S(d) e^(-d/lam) = lam/phi(q) - (1/2) ln(2 pi lam) + (1/2) <ln cond(chi)>_chi + o(1),
+where <ln cond(chi)>_chi is the mean of the logarithm of the conductor over the phi(q) Dirichlet characters mod q
+(= (q-2)/(q-1) ln q for prime q). Proved relative to Montgomery-Soundararajan's asymptotic of sum_{d <= H} S(d) by the
+exact rescaling identity Z_0(q; lam) = (q-1)/(q-2) Z(lam/q) - Z_0(q; lam/q)/(q-2) per prime factor, and checked on the
+exact law to 7e-4 for q = 3, 5, 7, 9, 11, 13, 15, 21, 25, 27, 33, 35, 45. Through the Hardy-Littlewood pair conjecture it
+predicts the variance of the number N of primes p = a (mod q) in an interval (x, x + H], over x in a window where
+lam = ln x is nearly constant:
+    (A)  Var N = (H / (phi(q) lam^2)) * [ ln(x/H) + 1 - gamma - ln(2 pi) + <ln cond(chi)>_chi ].
+The same formula follows from the zeros: Bui-Keating-Smith (J. London Math. Soc. 2016, Theorem C1, under GRH and a
+pair-correlation hypothesis) give for a single L-function of degree 1 and conductor f the variance of the Lambda-weighted
+count h X (ln(X/h) + ln f - gamma - ln 2 pi); writing the class count as (1/phi(q)) sum_chi conj(chi(a)) psi(x, chi) and
+taking the zeros of different L-functions uncorrelated gives (A) (with the Lambda-weight replaced by the count, which
+changes the diagonal term to EN and the -1 to +1). So (A) is where the sieve side and the zero side meet; the conductor
+term is, on the sieve side, the shadow of the excluded origin in the gaps divisible by q.
+The comparator without the conductor term:
+    (A0) Var N = (H / (phi(q) lam^2)) * [ ln(x/H) + 1 - gamma - ln(2 pi) ],
+which is what one gets by treating the class as the primes with the modulus forgotten (the loop principle with only the
+total Montgomery-Soundararajan logarithm). The relative size of the conductor term: 2.8 % (q = 3), 6.2 % (q = 5),
+8.4 % (q = 7) at x = 1e9, H = 1000; smaller by 20.7/27.6 at 1e12.
+
+Data. Disjoint consecutive blocks of length H = 1000 and H = 3000 in [1e9, 1.1e9) (1e5 and 33,333 blocks) and in the fresh
+window [1.02e12, 1.021e12) (1e6 and 333,333 blocks; no round has used it). For q = 3, 5, 7 and every class a coprime to q:
+the sample variance of the block counts. Standard error of a sample variance: sqrt((m4 - s^4)/M) with m4 the fourth
+central moment of the counts and M the number of blocks (computed from the data). Readings per (q, a, H, window): the
+ratio data variance / (A), with its SE, and the ratio to (A0).
+
+Predictions (read before the data).
+ R1 (primary): at 1e12, H = 1000, for every q in {3, 5, 7}, the mean over the classes a of the ratio Var/(A) lies within
+    3 SE of 1 (SE of the class mean), AND the mean ratio Var/(A0) lies more than 3 SE above 1. Three readings.
+ R2 (secondary, same at 1e9 and at H = 3000): reported; the conductor term is expected visible for q = 5 and 7 at 1e9
+    (signal 6 to 8 % against SE about 0.5 %), marginal for q = 3 (2.8 % against 0.5 %).
+ R3 (the even modulus 4): the classes mod 4 (a = 1, 3; phi = 2). Here the identity is simpler: Z_0(4; lam) = Z(lam/2)
+    exactly (S(4m) = S(2m)), so Z_0 = lam/2 - (1/2) ln(2 pi lam) + (1/2) ln 2, and the mean log-conductor of the two
+    characters mod 4 is (0 + ln 4)/2 = ln 2: the same statement, (1/2) <ln cond>, holds for q = 4 (proved). Reading as in
+    R1 at 1e12, H = 1000 (one reading; the conductor term is 0.69/(ln(x/H) + 1 - gamma - ln 2 pi) = 2.7 %).
+Code r191.py, output r191.json, check r191_check.py (the variances recounted on one block set with sympy primes, the
+formula (A) recomputed with the conductor mean from the explicit list of characters' conductors).
