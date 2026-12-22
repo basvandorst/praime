@@ -1,0 +1,79 @@
+Round 208 (registered 22 Dec 2026, before any flowed function was computed)
+
+Goal. "Arithmetic sits at a critical point": the de Bruijn-Newman heat flow on a function with a functional
+equation and no Euler product (Davenport-Heilbronn, DH) against the same flow on an L-function (L(s, chi) mod 5).
+How long must the heat flow run to bring the first off-line pairs of DH back to the critical line, and does
+the two-body law of the zero dynamics predict that time; control: the flow on L(s, chi) alone.
+
+Already computed before this registration (t = 0 only; r208.py prep; no function with t != 0 was evaluated):
+the zeros of L(s, chi), L(s, chi-bar) and of DH on the line up to height 130 (137 zeros of Xi_1 in |gamma| < 120,
+128 real zeros of DH there), the two off-line pairs of DH below 120 (0.8085171825 + 85.6993484854 i and
+0.6508300806 + 114.1633427308 i, each with its mirror 1 - conj rho), the ten closest pairs of zeros of
+L(s, chi) and L(s, chi-bar), and the numbers called "frozen" below. The Fourier form of Xi_1 agrees with
+mpmath's L-function to 9e-33 (three points).
+
+Definitions. chi mod 5, chi(2) = i; omega = exp(i arctan kappa), kappa = (sqrt(10 - 2 sqrt 5) - 2)/(sqrt 5 - 1)
+(the family and the notation of round 206; no scan in theta here: only theta = 0 and theta = pi/4).
+  Xi_1(gamma) = omega^-1 (5/pi)^((s+1)/2) Gamma((s+1)/2) L(s, chi), s = 1/2 + i gamma: real for real gamma;
+  Xi_1(gamma) = int_R phi(v) e^{i gamma v} dv, phi(v) = 2 omega^-1 theta_1(e^{2v}) e^{3v/2},
+  theta_1(x) = sum_n n chi(n) exp(-pi n^2 x/5).
+  G_theta(gamma) = cos(theta) Xi_1(gamma) + sin(theta) Xi_1(-gamma): theta = 0 is L(s, chi) (gamma > 0) and
+  L(s, chi-bar) (gamma < 0); theta = pi/4 is DH (even in gamma).
+  Flow, in de Bruijn-Newman time t (the convention of Polymath 15 and Dobner: H_t(z) = int e^{t u^2} Phi(u) e^{izu} du,
+  s = 1/2 + iz/2, so z = 2 gamma, u = v/2):
+     G_theta,t(gamma) = int [cos(theta) phi(v) + sin(theta) phi(-v)] e^{t v^2/4} e^{i gamma v} dv
+                      = exp(-(t/4) d^2/dgamma^2) G_theta  =  E G_theta(gamma + i sqrt(t/2) N),  N standard normal (t >= 0).
+  Zero dynamics (Csordas-Smith-Varga; Polymath 15, Prop. 3.1): dz_k/dt = 2 sum_{j != k} 1/(z_k - z_j); in gamma:
+     d gamma_k/dt = (1/2) sum_{j != k} 1/(gamma_k - gamma_j).
+  Two-body law (derived from it). A conjugate pair gamma = x +- i y (zero of F at sigma = 1/2 +- y), alone:
+     d(y^2)/dt = -1/2, so it reaches the line at  t2 = 2 y^2 = 2 (sigma - 1/2)^2   (= y_z^2/2 in the variable z).
+  With real zeros at horizontal distances d_j:  d(y^2)/dt = -1/2 - y^2 S(y),  S = sum_j 1/(d_j^2 + y^2)
+  (the real zeros pull the pair in: t2 is an upper bound in this approximation). "Frozen": the d_j kept at
+  their t = 0 values (real zeros of DH up to 130), the ODE integrated to y = 0.
+  A real pair with gap g (in gamma), alone: d(g^2/4)/dt = 1/2: backwards it collides at t = -g^2/2 (= -g_z^2/8).
+  With neighbours frozen, c = (1/2) sum_j 1/(d_j^2 - g^2/4): t = (1/(2c)) ln(1 - c g^2) (the neighbours squeeze
+  the pair forwards, so backwards the collision comes later than -g^2/2: the two-body time is an upper bound).
+  Lehmer-pair bound (Csordas-Smith-Varga 1994, formula from memory; structure checked against the 1993 ETNA
+  abstract): Delta = g_z, g_k = sum_j [1/(z_k - z_j)^2 + 1/(z_{k+1} - z_j)^2], if Delta^2 g_k < 4/5 then
+  lambda_k = ((1 - (5/4) Delta^2 g_k)^(4/5) - 1)/(8 g_k) <= Lambda. Applied here formally to L(s, chi).
+Measured quantities. Window |gamma| < 120.4. For theta = pi/4 and theta = 0, at each t:
+  n(t) = number of sign changes of G_theta,t on the grid step 0.02; bad extrema (positive minima, negative maxima).
+  t*(pair) = the time at which the pair is a double real zero: the local extremum value of G_theta,t at the
+  pair's height changes sign (secant/bisection in t to 1e-9).
+  y^2(t) of the off-line zero of DH (complex root of G_{pi/4,t}) at t = 0, 0.001 and on a grid to t*.
+  Lambda(theta; 120) = the least t from which all zeros in the window are real = the largest t* (theta = pi/4).
+
+Predictions.
+  P1 (two-body, pair at 85.70): t2 = 2 (0.3085171825)^2 = 0.190366.
+  P2 (frozen neighbours, pair at 85.70): 0.176886.     [S = 0.8170 at t = 0, zeros to 130]
+  P3 (pair at 114.16): t2 = 2 (0.1508300806)^2 = 0.045499; frozen 0.044574.
+  P4 (the constant of the dynamics): d(y^2)/dt at t = 0 for the pair at 85.70 = -1/2 - y^2 S_all, with
+      S_all = 0.8170 + 0.020 (tail of the zeros beyond 130, from the density (1/2 pi) ln(5 u/2 pi)) = 0.837:  -0.5797.
+  P5 (control, L(s, chi-bar) zeros 84.8316, 85.4024, gap 0.570738, the closest pair below 120): leaves the
+      line at t_c with  lambda_CSV = -0.183844 <= t_c <= -0.162871 = -g^2/2; frozen -0.176866.
+      The next candidates (gaps 0.6510 at 108.76 of chi, 0.6518 at 55.86 of chi-bar, 0.6554 at 119.67 of chi-bar):
+      two-body -0.2119, -0.2124, -0.2148: later.
+
+Rules (fixed now).
+  R1  0.7 t2 <= t*(85.70) <= t2, i.e. t* in [0.13326, 0.19037].                      (two-body, tolerance 30 %, one-sided)
+  R2  |t*(85.70)/0.176886 - 1| <= 0.10.                                              (frozen neighbours)
+  R3  t*(114.16) in [0.7 * 0.045499, 0.045499] and |t*(114.16)/0.044574 - 1| <= 0.10.
+  R4  (y^2(0.001) - y^2(0))/0.001 within 1 % of -0.5797.
+  R5  n(t) for DH is 128 for 0 <= t < t*(114.16), 132 between the two return times, 136 after t*(85.70),
+      up to zeros crossing the window edge (each such crossing listed); bad extrema 2, 1, 0 (per sign of gamma).
+      Then Lambda(pi/4; 120) = t*(85.70) and Lambda_DH >= t*(85.70).
+  C1  (control) theta = 0: n(t) = 137 and no bad extremum at t = 0.03, 0.06, 0.1, 0.15, 0.2, 0.3 (edge crossings listed).
+  C2  (control, backwards) the first pair of theta = 0 to leave the line in the window as t decreases from 0 is
+      the pair (-85.4024, -84.8316), and its t_c lies in [-0.183844, -0.162871]; |t_c/(-0.176866) - 1| <= 0.10.
+      "First" is checked on the four candidates above (their t_c computed) and by n(t) on the sweeps at
+      t = -0.05, -0.1, -0.15 and just above the largest t_c (137, no bad extremum).
+  K1  (validity) results void unless: |Im| of the Fourier sum below 1e-20 of the scale; r208_check.py
+      (independent: mpmath's Dirichlet L-function with the Gaussian expectation over sigma for t > 0, Gaussian
+      convolution along the line for t < 0) agrees in G_t to 1e-8 relative at six points and in t*(85.70) and t_c to 1e-5.
+  Not rules, noted before the run: the off-line pair of DH at 85.70 sits beside the closest pair of L(s, chi-bar)
+  (84.83, 85.40) and inside the gap (85.66, 86.68) of L(s, chi); the frozen times of P2 and P5 are 0.17689 and
+  -0.17687 (equal to 2e-5; no reason known: treated as a coincidence unless the measured times repeat it).
+
+What each outcome means. R1 fails above t2: the neighbours do not pull in, the derivation is wrong. R1 fails
+below 0.7 t2 or R2 fails: many-body effects are larger than the frozen estimate; the two-body bound on Lambda_F
+from a single off-line zero, Lambda_F ~ 2 (sigma - 1/2)^2, is then only an order of magnitude.
