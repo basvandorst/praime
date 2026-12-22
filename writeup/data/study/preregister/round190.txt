@@ -1,0 +1,31 @@
+Round 190, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+Question. Round 189 derived, inside the Hardy-Littlewood model, that the Montgomery-Soundararajan logarithm
+sum_{d <= H} S(d) = H - (1/2) ln H + O(1) sits entirely on the multiples of every modulus q, so that the share
+of consecutive-prime gaps divisible by an odd prime p is
+    P(g = 0 mod p) = 1/(p-1) - (1/2)(p-2)/(p-1) * ln(lambda)/lambda + c_p/lambda + ...
+(for p = 3: 1/2 - (1/4) ln(lambda)/lambda + c_3/lambda), and that the pair event {g1 != 0, g1 + g2 = 0 mod 3}
+of two consecutive gaps has P = 1/4 + (1/4) ln(lambda)/lambda + c/lambda. Nothing of this was checked on the primes.
+At lambda = 20.7 (x = 1e9) and 27.6 (x = 1e12) the c/lambda terms are of the same size as the logarithm, so the
+test is not against the two-term rule but against the two exact laws of the model that contain it:
+  (D) the discrete leading-order law P(d) proportional to S(d) e^(-d/lambda) (1D; its 2D version S_3 e^(-(g1+g2)/lambda));
+  (C) round 47's conditioned expansion at order 2 (1D, r47.share) and round 180's order-1 version (2D, r180.joint_cond1's weights).
+Both are computed with lambda = the mean of ln over the window, the 1D laws summed over h <= 14 lambda (mass 1 - e^-14),
+the 2D law over g1 + g2 <= G = 12 lambda (the data truncated to the same event); the laws are normalised to mass 1.
+
+Data. Consecutive primes in [1e9, 1.1e9) (about 4.8e6 gaps) and in the fresh window [1.01e12, 1.011e12) (about 3.6e7 gaps;
+no round has used it). Readings: the share of gaps in each class mod 3, mod 5 and mod 7; the share of pairs with
+g1 != 0 and g1 + g2 = 0 mod 3 among pairs with g1 + g2 <= G.
+
+Predictions (read before the data).
+ R1 (primary): the data share of g = 0 mod p agrees with law (C) within 3 binomial standard errors, for p = 3, 5, 7,
+    in both windows (six readings). SE = sqrt(P(1-P)/N).
+ R2 (primary): the data share differs from law (D) by more than 3 SE in at least one of the six readings; that is,
+    the interior conditioning is visible in the class shares at these lambda (round 180 saw it in the information).
+    If R2 fails, the discrete law already carries the class shares to 1e-4 and round 189's c_p is the discrete c_p.
+ R3 (secondary): the 2D event agrees with the conditioned order-1 law (C) within 3 SE or within 0.002 absolute
+    (the order-1 2D law has mass 1.02 at lambda = 20 and a known O(1/lambda) error), and the conditioned law is
+    closer to the data than the discrete law in both windows.
+ Reported, not read: the two-term rule 1/(p-1) - (1/2)(p-2)/(p-1) ln(lambda)/lambda, to show the size of c_p/lambda.
+Code r190.py, output r190_1e9.json and r190_1e12.json, check r190_check.py (recount of the 1e9 classes with sympy
+primes on a sub-window, and the law (D) recomputed from theory2.S_many).
