@@ -1,0 +1,126 @@
+Round 201 (registered 22 Dec 2026, before computing)
+
+Goal. Round 199 derived, from layer 1 alone (the Hardy-Littlewood k-point functions with
+additive far fields), a boundary term that links the local configuration at a prime p to the
+macroscopic error of a far window, and could not resolve it (prediction r = +7.6e-5, measured
+-1.5e-5 +- 4.8e-5 with the window (1.1 p, 1.3 p]). This round tests the far-field calculus
+directly, with narrower windows of the same shape, where the signal is the same and the
+layer-2 noise is smaller, and asks where the sieve's far field ends and the zeros take over.
+
+Derivation recap (notes/TWOLAYERS_22DEC.md, section 4.2; labels: MS = theorem of Montgomery-
+Soundararajan, HL = Hardy-Littlewood conjecture, ADD = additivity of far fields, heuristic,
+checked on the exact triple singular series in round 199 to 1-2.5 %).
+  Window W = (p + a, p + b], a -> infinity, b/a fixed. Charges on E[psi(W) - |W|]:
+    a prime at p:                        -(1/2) ln(b/a)                       (HL + MS)
+    a composite m near p:                +(1/2) ln(b/a) pi_m/(1 - pi_m), pi_m = local prime
+                                         probability, average odds 1/(ln p - 1)  (HL + MS)
+    a configuration: the sum of its charges                                   (ADD)
+  Gap g after p (primes at p and p + g, g - 1 composites between), lambda = ln p:
+    E[M | g] = (ln(b/a)/2) [ -2 + (g - 1)/(lambda - 1) ] + o(1),
+    slope  beta(p) = ln(b/a) / (2 (lambda - 1))  in psi units per unit gap,
+    sum rule: the mean over g is -(1/2) ln(b/a), the charge of the one prime p
+    (E g = lambda; the second prime's charge is paid for by the composites before it).
+  The slope and the mean depend on the window only through the ratio b/a. The layer-2 noise
+  is sd M = sqrt(V(a,b) p) with V(a,b) = 2 sum_{gamma > 0} |((1+b)^rho - (1+a)^rho)/rho|^2
+  (fact 2050, RH); from the 40,000 zeros (tail above 33,190 about 2e-4):
+    offsets (a, b)       ratio  ln(b/a)   V        sd M at 5.4e7  at 5.4e8
+    W1  (0.1, 0.3)        3     1.0986   0.13336     2684           8486
+    W2  (0.01, 0.03)      3     1.0986   0.05083     1657           5239
+    W3  (0.001, 0.003)    3     1.0986   0.00943      713           2256
+    W3b (0.003, 0.009)    3     1.0986   0.02212     1093           3456
+    W5  (0.001, 0.009)    9     2.1972   0.02727     1214           3838   (= W3 + W3b)
+    N   (0, 0.001]        -     -        0.00531      535           1693   (near window)
+  So the same charge -(1/2) ln 3 is read against a noise 3.8 times smaller in W3 than in W1.
+  The derivation needs a >> the local scale (a = 1e4 at p = 1e7 for W3; the local statistics
+  live within a few hundred) and a window length >> ln p. For the near window N the far-field
+  form does not apply (a = 0; the next prime p + g lies inside N). Its prediction, from the
+  same charges with the exact pair sums F0(L) = sum_{d <= L} (S(d) - 1) (S the pair singular
+  series, F0(L) = -(1/2) ln L + C + periodic(L) + o(1), MS), h = floor(p/1000) the length of N:
+    E[M_N | g] = lambda - g + [F0(h) - F0(g)] + F0(h - g)
+                 - (1/(lambda - 1)) sum_{j=1}^{g-1} [F0(h - j) - F0(g - j)] + o(1)
+    (lambda - g: the prime at p + g gives ln p - 1, the g - 1 composites -1 each; then the far
+    fields of the two primes and of the composites on (p + g, p + h], with F0(h - j) replaced by
+    its smooth part -(1/2) ln(h - j) + C, and F0 exact at small arguments). Leading form:
+    slope_N = -1 + (ln h - ln g)/(2 (lambda - 1)) = -0.75 at 1e8, -0.73 at 1e9. The registered
+    prediction b_N,pred is the regression slope of this curve over the empirical g histogram
+    of each bin (computed in the pipeline before any M is read). Sum rule for N: the mean over g
+    is F0(h) (the pair-correlation sum, MS), i.e. about -(1/2) ln h + C.
+
+Data. All primes p in [1e7, 1e9) (N = 50,182,955), one segmented sieve to 1.3e9 + 1e3, prime
+powers added to psi exactly. For every p: g = next prime - p; for every window
+M_W(p) = psi(floor((1+b) p)) - psi(floor((1+a) p)) - (floor((1+b) p) - floor((1+a) p))
+(exact integer length; for N: psi(floor(1.001 p)) - psi(p) - (floor(1.001 p) - p)).
+Also M_comb = sum over W in {W1, W2, W3, W3b} of M_W / s_W^2 with s_W^2 the per-bin variance of
+M_W (the inverse-variance combination of the four disjoint ratio-3 windows; its slope prediction
+is sum_W beta(p)/s_W^2, since the charges are the same in each window).
+Uniform reference (for the sum rule): E_u[M_W] = sum_{n in range} M_W(n)/ln n / sum 1/ln n over
+ALL integers n of the range (bin, decade, pooled), computed exactly through the prime powers:
+sum_n psi(floor(c n))/ln n = sum_q Lambda(q) G(ceil(q/c)) with G(m) = sum_{n >= m} 1/ln n over
+the range (Euler-Maclaurin with li, the lower-limit constant cancels), and the length term by
+a direct block sum. The prime-sampled mean minus E_u removes the layer-2 drift of M; the sum rule
+is a statement about this difference, D_W = mean_p M_W(p) - E_u[M_W].
+
+Estimators.
+  Primary (slope): per bin of log10 p of width 0.1 (20 bins), L~ = standardised g/ln p and
+  M~_W = standardised M_W (as row A2 of round 199, the detrended reading); r_W = (1/n) sum L~ M~_W
+  per decade ([1e7,1e8), [1e8,1e9)) and pooled; prediction r_W,pred = sum_bins (n_bin/n) beta(x_bin)
+  sd_bin(g)/sd_bin(M_W) with the measured sd's; the natural slope b_W = Cov(g, M_W)/Var(g) per bin,
+  reported per decade with the n-weighted mean. Null SE: the cyclic shift test of round 199
+  (200 shifts of L~ by multiples of 20,000 primes against M~_W; SE = sd of the shifted r).
+  Sum rule: D_W per bin, decade, pooled; SE from the scatter of the 20 bin values (weighted by
+  n_bin; for W1 the correlation length of M is about one bin, so this SE is a lower bound there).
+  Prediction for D_W: -(1/2) ln(b/a) + e_W, where e_W is the edge term: the mean over primes p of
+  [F0(b(p)) - F0(a(p))] + (1/2) ln(b/a) with a(p), b(p) the exact integer offsets (the primes'
+  residues fix the parity and the class of the edges; e_W is computed before the statistics from
+  the exact S(d) to 1e7 on primes p of a smaller range with the same residue structure; expected
+  |e_W| < 0.1). For N: D_N,pred = mean over primes of F0(floor(p/1000)) with F0 exact to 1.1e6.
+
+Expected precision and power (computed before the run).
+  SE of r (pooled): between the independent-gap value 1/sqrt(n) = 1.4e-4 and the round-199
+  rigidity value 0.35/sqrt(n) = 4.8e-5 (the rigidity gain shrinks with the correlation length
+  of M, so the narrow windows sit nearer the upper value); central guess 0.8e-4.
+  r_pred pooled (0.1 : 0.9 decade weights, beta = 0.0327 and 0.0287, sd g = 15.0 and 17.3, sd M
+  from the table): W1 7.6e-5, W2 1.15e-4, W3 2.7e-4, W3b 1.75e-4, W5 3.2e-4.
+  Expected SNR r_pred/SE: W1 0.5-1.6, W2 0.8-2.4, W3 1.9-5.6, W3b 1.3-3.6, comb about
+  sqrt(sum of squares) = 2.5-7 (central 4.3).
+  Sum rule: SE of D_W about sd M sqrt(F)/sqrt(n) with F the count variance ratio of layer 1 over
+  the correlation length of M (0.05-0.3): 0.1-0.25 per window, pooled over the four ratio-3
+  windows about 0.1: the charge -0.549 at 2-5 SE.
+  Near window: SE of b_N about 0.01-0.02; the prediction -0.74 is 40-70 SE from zero, so R5
+  tests the formula's value, not its existence.
+
+Rules (all on the pooled values unless stated; z = (measured - prediction)/SE).
+  R1 (agreement with the far-field slope): |z| < 3 for r_W, W in {W1, W2, W3, W3b, W5} and for
+     r_comb (6 readings). Per decade |z| < 3.5 (12 readings).
+  R1' (existence): r_comb / SE_comb >= 3. If the measured SE_comb exceeds r_comb,pred / 3, the
+     round is underpowered for this clause: it is then reported as such, not as a failure, and
+     the clause is read on W3 alone with the same rule.
+  R2 (sum rule): |D_W - D_W,pred| < 3 SE for W1, W2, W3, W3b, W5 and N (6 readings), and the
+     inverse-variance combination D_3 of the four ratio-3 windows within 3 SE of -0.549 + e
+     (e the n-weighted edge term) AND at least 3 SE below zero if its SE is below 0.18.
+  R3 (one charge for all windows): the natural slopes b_W of the four disjoint ratio-3 windows
+     are homogeneous: chi^2 = sum_W (b_W - b_bar)^2/SE_W^2 < 11.3 (3 dof, p = 0.01), with b_bar
+     the inverse-variance mean and SE_W = SE(r_W) sd M_W/sd g converted per decade and pooled.
+     Reading (not a rule): b_W5 = b_W3 + b_W3b by linearity, so the ln(b/a) scaling is read off
+     the ratio-9 window against the ratio-3 prediction in R1.
+  R4 (control): r_W for g randomly permuted within each bin (20 permutations per window):
+     every |r| < 3/sqrt(n); the mean over permutations within 3/sqrt(20 n) of zero.
+  R5 (near window, overlap of the layers): |b_N - b_N,pred| < max(3 SE, 0.05 |b_N,pred|) pooled.
+     A miss by more than 5 % is a failure of the additive first-order calculus at the overlap
+     scale (the exact odds pi_m of the composites and the triple correlations of the two primes
+     with the window are the second-order terms left out).
+Reading of the window sequence. If R1 holds at W1-W3b with r_comb at 3 SE or more, the sieve's
+far field is seen at distances a/p = 0.001-0.1 and the boundary term of round 199 is confirmed.
+If the slope is present at W3/W3b but absent at W1/W2 beyond the noise, the far field is cut
+off between a/p = 0.01 and 0.1 (the zeros take over); if absent everywhere at 3 SE on r_comb,
+the additive far-field calculus is wrong at the first order and round 199's boundary term with it.
+Independent check (r201_check.py): own one-shot sieve to 1.33e8 + 3e3; for the first 1e6 primes
+>= 1e8, g and every M_W recomputed with a plain psi (loop over prime powers) and compared with
+the dump (exact g, |dM| < 1e-3 after the float32 storage); E_u[M_W] on [1e8, 1.02e8) computed
+directly (block sum over every integer) against the prime-power formula of the pipeline
+restricted to the same range (agreement to 1e-3); the pooled r_W and b_W recomputed from the
+dump with its own binning (1e-6); the predictions recomputed from the registered formulas.
+Changes after registration are listed in notes/FARFIELD_22DEC.md.
+Budget. Sieve 1 minute, main pass about 12 minutes (8 psi lookups per prime), uniform reference
+3 minutes, shifts 5 minutes; memory under 1 GB (raw arrays p.u32, g.u16, five M.f32 = 1.3 GB on
+disk in /home/bas/.claude/jobs/984f6317/tmp/r201/, deleted at the end).
