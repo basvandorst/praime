@@ -1,0 +1,32 @@
+Round 178, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+The memory of a loop. Within one last-digit loop (the primes ending in a, the others skipped; round 177), how much
+does one loop gap tell about the next? I_loop = I(D_n; D_{n+1}) in bits, D the distance between consecutive loop
+members. Compared with the primes' own constant of round 56, I_inf = 0.26965 bits.
+
+Own derivation (before any count). At leading order the joint law of two consecutive loop gaps is proportional to
+S({0, D1, D1 + D2}) exp(-(D1 + D2) / (4 lambda)) on multiples of 10, and each marginal to S({0, D}) exp(-D / (4 lambda)).
+The exponentials cancel in the log-ratio and the average factorises over the primes q (Chinese remainder theorem).
+For q = 2 and q = 5 all three points of the pattern are in the same class, so these primes contribute nothing; for
+q >= 3, q != 5, the residues D/10 mod q are uniform exactly as the primes' gaps are, so the local term is round 56's I_q
+unchanged. Hence
+   I_loop,inf = I_inf - I_5 = 0.26965 - 0.01410 = 0.25555 bits,
+   I_5 = (4/25) f_A ln(4/3) + (12/25) f_B ln(8/9), f_A = 0.6/0.512, f_B = 0.4/0.512 (round 56's formula at p = 5),
+       = 0.009772 nats = 0.014098 bits.
+So a loop remembers LESS than the primes, by exactly the prime 5's share, and all four loops remember the same.
+Finite lambda: the discrete leading-order law (round 68's comparator) at the loop's density, weights
+S({0, D1, D1 + D2}) exp(-(D1 + D2)/(4 lambda)) on the grid of multiples of 10 with D1 + D2 <= 120 lambda, plug-in
+information; the loop's effective lambda is 4 lambda (83 at 1e9, 111 at 1e12), so the approach to the limit should be
+about four times closer than the primes' at the same x.
+
+Data: loop gap pairs in [1e9, 1.1e9) (about 1.2 million per loop) and out of sample [1e12, 1.002e12) (about 18 million
+per loop); plug-in mutual information with the Miller-Madow correction (as round 68); no truncation of D. For
+comparison in the same windows: the primes' I(g_n; g_{n+1}) by the same estimator.
+
+Readings:
+ R1. Per loop: |I_data - I_discrete law| <= 0.006 bits at both scales (round 68's rule).
+ R2. The four loops agree: max - min of the four I_data <= 0.004 bits at 1e9 and <= 0.002 bits at 1e12.
+ R3. Order: I_loop < I_primes in the same window, at both scales, and 4 lambda (I_loop,data - I_loop,inf) is reported
+     next to lambda (I_primes,data - I_inf) (the primes' coefficient was 0.94-0.97; no pass rule on it).
+Outcome: R1-R3 pass = the loop's memory is the primes' memory without the prime 5, as derived. R1 fails = the
+leading-order comparator is too crude at the loop's longer gaps (report the gap). R2 fails = the loops differ, new.
