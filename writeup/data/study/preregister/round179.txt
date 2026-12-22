@@ -1,0 +1,29 @@
+Round 179, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+The memory ladder of the loops. Round 178 derived, for the loops by last digit (modulus 10), that the information
+between consecutive loop gaps tends to I_inf - I_5. The same derivation gives, for the loops of any modulus q (the
+primes in one class a mod q as a sequence of their own, gaps multiples of lcm(2, q)):
+   I_loop,inf(q) = I_inf - sum_{p | q, p odd} I_p,     I_p round 56's local term,
+the same for every class a. The ladder, computed before any count (bits):
+   primes        0.26965
+   modulus 10    0.25555   (round 178)
+   modulus 7     0.26584   (I_7 = 0.00381)
+   modulus 3     0.01965   (I_3 = 0.25000: the primes' gap memory is almost entirely the prime 3; read in one class
+                            mod 3 nearly all of it is gone)
+   modulus 30    0.00555   (I_3 and I_5 gone; eight loops)
+Finite lambda comparator as in round 178: the discrete leading-order law with weights S({0, D1, D1 + D2})
+exp(-(D1 + D2) / (phi(q) lambda)) on the grid of multiples of step = lcm(2, q), D1 + D2 <= 30 phi(q) lambda.
+
+Data: the same windows as round 178, [1e9, 1.1e9) and [1e12, 1.002e12); every class a coprime to q; plug-in
+information with the Miller-Madow correction, no truncation.
+
+Readings, per modulus q in {3, 7, 30}:
+ R1. Every class within 0.006 bits of the discrete law at both scales.
+ R2. The classes agree: max - min <= 0.004 bits at 1e9 and <= 0.002 bits at 1e12 (for q = 30, eight classes with
+     1/8 of the gaps each, the 1e9 bound is 0.006).
+ R3. The order of the ladder in the data at each scale: I(mod 7) > I(mod 10) > I(mod 3) > I(mod 30), with I(mod 10)
+     taken from round 178's json for the same window.
+Outcome: all pass = the memory of a loop is the primes' memory minus the local terms of the modulus, at every
+modulus tested; the sharpest point is modulus 3, where the prediction is a drop from 0.27 to about 0.02 bits plus the
+finite-lambda excess that the discrete law gives. R1 failing at one q only = the discrete comparator is too crude for
+that grid (report). R2 or R3 failing = new, follow up.
