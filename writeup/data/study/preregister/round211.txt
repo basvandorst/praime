@@ -1,0 +1,111 @@
+Round 211 (registered 22 Dec 2026, before computing)
+
+Goal. "The tangent space of the Riemann hypothesis": the zeros of general Dirichlet series
+D(s) = sum a_n lambda_n^(-s) with lambda_n near n, under (P) deformation of the primes with the Euler
+product kept (Beurling), and (I) deformation of the integers themselves, lambda_n = n + eps_n.
+Nothing below has been computed yet; the derivations were done by hand before the registration.
+
+Prior art read before registering (primary text unless said otherwise).
+- Grosswald-Schnitzer, Pacific J. Math. 74 (1978) 357-362, Theorem 1 (PDF read): p_n <= q_n <= p_(n+1),
+  zeta*(s) = prod (1 - q_n^(-s))^(-1): no zero in sigma > 1, meromorphic in sigma > 0, single pole at 1
+  with residue in [1/2, 1], same zeros with multiplicities as zeta in sigma > 0; section 5: sigma = 0 can be a
+  natural boundary. So the main-session observation (moved_primes.py) is theirs.
+- Frisk-de Gosson, arXiv math-ph/0102007 (PDF read), eq. (3): dz/d alpha = z zeta(z+1, alpha)/zeta'(z, alpha)
+  for the zeros of the Hurwitz zeta function. So the first-order formula in the Hurwitz case is in print.
+- Diamond-Montgomery-Vorhauer, Math. Ann. 334 (2006) (abstract only): a Beurling system with
+  N(x) = cx + O(x^theta), 1/2 < theta < 1, whose zeta function has infinitely many zeros on
+  sigma = 1 - a/ln t. Garunkstis-Steuding, Math. Comp. 76 (2007) (abstract only): trajectories of
+  Hurwitz zeros in alpha, "stable" zeros. Bochner-Chandrasekharan 1956, Zhang, Hilberdink-Lapidus,
+  Mueller 2001: not read; anything said about them in the note will be tagged "not verified".
+
+Derivations (by hand, to be checked by the computation).
+(D1) First order, integers. D_eps(s) = sum (n + eps_n)^(-s), E(w) = sum eps_n n^(-w):
+  D_eps - zeta = -s E(s+1) + O(eps^2), so a simple zero moves by d rho = rho E(rho+1)/zeta'(rho).
+(D2) Null space. d rho = 0 for every rho iff E(rho + 1) = 0 for every rho. This holds for every
+  E(w) = zeta(w-1) H(w), H(w) = sum h_k k^(-w), i.e. eps_n = n sum_{k | n} g_k (g_k = h_k/k): "dilate the
+  multiples of k by 1 + g_k". Exact, not only first order: D = zeta(s) sum_k-type factor, e.g. for k = 2:
+  D(s) = zeta(s) (1 - 2^(-s) + (2 + c)^(-s)). So the space of first-order deformations that move no zero
+  is infinite-dimensional and contains scaling (k = 1) as one direction. THIS CONTRADICTS the expectation
+  in the task brief ("exactly one null direction eps_n = n"); it is registered here as our prediction H-D
+  against the brief's H-B.
+(D3) Truncation. For eps supported on n <= N, eps_n = n is not a null vector: sum_{n<=N} n^(-rho) =
+  N^(1-rho)/(1-rho) + N^(-rho)/2 + ... (Euler-Maclaurin, |rho| < 2 pi N), not 0. Null vectors exist only
+  after the tails are completed: tail_k(s) = sum_{n > N, k | n} n^(-s) = k^(-s) zeta(s, floor(N/k) + 1)
+  (Hurwitz, by continuation).
+(D4) Hurwitz. eps_n = c: d rho/dc = rho zeta(rho+1)/zeta'(rho). With zeta(1/2+it) = e^(-i theta(t)) Z(t),
+  zeta'(rho) = -i e^(-i theta) Z'(gamma): Re d rho/dc = Re[i rho zeta(rho+1) e^(i theta(gamma))]/Z'(gamma),
+  generically not 0, of size gamma/|Z'|. Leading term (zeta(rho+1) -> 1, rho -> i gamma):
+  -gamma cos theta(gamma)/Z'(gamma) = gamma sin(pi S(gamma))/|Z'(gamma)| with S the mid-value of S(t) at
+  the zero (exploratory, E1 below).
+(D5) Primes, coherent. p' = p + delta_p, delta_p = p^theta Re(a p^(i gamma0)), F = prod (1-p^(-s))/(1-p'^(-s)).
+  ln F = -(s/2)[a P(s+1-theta-i gamma0) + conj(a) P(s+1-theta+i gamma0)] + second order + ..., P the prime
+  zeta function, P(w) = ln(1/(w-1)) + analytic near w = 1. Hence near s0 = theta + i gamma0:
+  F(s) = (s - s0)^(a s/2) G(s), G analytic and nonzero; with a = 2m/s0: F = (s-s0)^m (s-s0)^(m (s-s0)/s0) G:
+  a zero of order m (m < 0: pole), with a logarithmic branch correction that tends to 1. The second-order
+  term is singular at 2 theta - 1 and 2 theta - 1 +- 2 i gamma0, the images of the zeta zeros at real part
+  theta - 1/2: for theta <= 3/4 nothing else is created in sigma > 1/2.
+(D6) Primes, random. delta_p = +-A p^theta, independent signs: the odd orders converge almost surely for
+  sigma > theta - 1/2 (variance sum p^(2 theta - 2 sigma - 2)); the even orders are deterministic,
+  s(s+1)/2 A^2 P(s + 2 - 2 theta) + ..., singular only at the real point 2 theta - 1 and for
+  sigma <= 2 theta - 3/2. So for theta < 1 no non-real zero in sigma >= 1/2 moves and none is created.
+  Resolution law: coherent displacement is harmless below p^(1/2), incoherent displacement below p.
+
+Data and parameters (fixed now).
+- Zeros rho_j, j = 1..200, and zeta'(rho_j): mpmath, 30 digits (r211.py); the check (r211_check.py) finds
+  the zeros by its own root-finding on Z(t) at 25 digits and takes zeta' by numerical differentiation.
+- Primes below 2e7 (1,270,607 primes). theta = 0.75, gamma0 = 17, s0 = 0.75 + 17i, a = 2/s0
+  (|a| = 0.1175), delta_p = p^0.75 Re(a p^(17 i)). Random control: delta_p = +-|a| p^0.75,
+  numpy default_rng(211). Tail beyond P: sum_{p>P} p^(-w) = E1((w-1) ln P) in the first-order terms
+  (both), second-order tail likewise. The check uses P = 5e6 instead of 2e7.
+- Rigidity matrices, N = 30, M in {60, 100, 150, 200}, w_j = rho_j/zeta'(rho_j):
+  A[j, n] = Re(w_j n^(-rho_j - 1)) (eps coordinates), B[j, n] = Re(w_j n^(-rho_j)) = A diag(n)
+  (relative coordinates eta_n = eps_n/n; primary for the singular values).
+  Completed matrix Bc (M x (N + 3)): B plus the columns Re(w_j k^(-rho_j) zeta(rho_j, floor(N/k) + 1)),
+  k = 1, 2, 3, computed with mpmath's Hurwitz zeta (not as minus a partial sum).
+  Generic control G: 20 matrices Re(u_j n^(-1/2 - i t_j)), t_j uniform on [gamma_1, gamma_M] sorted,
+  u_j = |w_j| e^(i phi_j), phi_j uniform, default_rng(2110 + r).
+  Shifted control: the same Bc at s_j = rho_j + 0.1 (w_j unchanged).
+
+Rules.
+R1 (three exact cases of D1, at the first 20 zeros, by evaluating rho E(rho+1)/zeta'(rho) with E continued):
+   scaling eps_n = n: |d rho| < 1e-12; power eps_n = n ln n: |d rho + rho| < 1e-10 |rho|;
+   dilation of the even integers eps_n = n/2 [2 | n]: |d rho| < 1e-12.
+   And nonlinear: the zeros of zeta(s)(1 - 2^(-s) + 2.1^(-s)) near rho_1..rho_20 are the rho_j to 1e-12.
+R2 (Hurwitz, 20 zeros): zeros of zeta(s, 1 +- c) by root-finding. (a) c = 1e-4:
+   |(rho(c) - rho(-c))/(2c) - d rho/dc| <= 1e-3 |d rho/dc| for all 20. (b) c = 1e-3, one-sided:
+   |(rho(c) - rho_j)/c - d rho/dc| <= 0.25 |d rho/dc| for all 20 (second order is about c |rho|/2).
+   (c) |Re d rho/dc| > 0.01 |d rho/dc| for at least 18 of 20 (the zeros leave the line at first order).
+R3 (rigidity; singular values s_1 <= s_2 <= ... of B and Bc, relative coordinates):
+   (a) H-B (the brief): for every M, s_1(B)/s_2(B) < 1e-3 and the bottom right singular vector within
+       0.1 rad of the constant vector. Our prediction: H-B FAILS for every M (D3).
+   (b) H-D: Bc has exactly three null directions: s_3(Bc)/s_max < 1e-9 for every M, and the three
+       completed vectors (1 on the multiples of k up to N, 1 in tail column k) lie in the bottom
+       three-dimensional singular subspace within 1e-6 (largest principal angle).
+   (c) No further near-null direction: s_4(Bc)/s_max >= (1/5) median_r [s_1(G_r)/s_max(G_r)] at M = 200.
+       Reported without rule for M = 60, 100, 150 (expected to weaken at M = 60, where
+       gamma_M = 163 < 2 pi N = 188 and the truncated scaling vector is still nearly null).
+   (d) Shifted control: s_1(Bc shifted)/s_max > 1e-4 for every M (the null directions exist only
+       because zeta(rho) = 0).
+R4 (sensitivity, eps coordinates, M = 200): (a) least-squares slope of ln sum_j A[j,n]^2 on ln n,
+   n = 1..30, in [-3.3, -2.7] (prediction -3); (b) the top right singular vector of A has at least 0.9
+   of its squared weight on n <= 3.
+R5 (planted zero, D5): Fhat(s) = partial product over p < 2e7 times the E1 tail.
+   (a) [ln|Fhat(s0 + 0.04)| - ln|Fhat(s0 + 0.005)|]/ln 8 in [0.9, 1.1];
+   (b) the complex ratios Fhat(s0 + eta)/eta at eta = 0.01 and eta = 0.01 i agree within 5 % in modulus
+       and 0.1 rad in argument (a zero, not a modulus dip);
+   (c) no partial product can show this: without the tail, the same slope from the raw partial product
+       is reported (expected well below 1).
+R6 (coherent against random, D5/D6): L_P(s) = ln of the partial product over p < P, no tail.
+   At s = 0.6 + 17i: coherent |L_2e7 - L_2e6| > 0.5 (first-order estimate 0.9);
+   random |L_2e7 - L_2e6| < 0.05 at s = 0.6 + 10i, 0.6 + 17i, 0.6 + 30i (estimate 0.004 + 0.002).
+C1 (control for R5): the same Fhat test for the random shifts at s0: |ln|Fhat(s0+0.04)| - ln|Fhat(s0+0.005)||
+   < 0.05 (no singularity; the tail is omitted, since its mean is zero).
+C2 (independence of the cut): r211_check.py with P = 5e6 gives Fhat(s0 + 0.01) within 1 % of the 2e7 value.
+E1 (exploratory, no rule): sign of Re d rho_j/dc against the sign of sin(pi S(gamma_j)) and the size
+   against gamma_j sin(pi S)/|Z'(gamma_j)| for the 20 zeros; the shape of the top three singular vectors
+   of A and B; the bottom singular vectors of B against the truncated divisor vectors.
+
+Reading. R1, R2 pass: the first-order formula is validated on four exact cases. R3(a) fails and R3(b)-(d)
+pass: the tangent space of "no zero moves" is the convolution space of D2, not scaling alone, and nothing
+else within n <= 30. R3(a) passes: D3 is wrong and the brief is right. R5, R6, C1 pass: the resolution law
+(coherent sqrt p, incoherent p) with a planted zero at 0.75 + 17i.
