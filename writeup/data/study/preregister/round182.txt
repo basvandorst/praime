@@ -1,0 +1,35 @@
+Round 182, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+The entropy of the loop's next gap: the third constant. Round 52: the entropy of the next prime gap is
+H = log2(e lambda) - K / ln 2 bits, K = ln(2 C_2) + sum_{p > 2} ln((p-1)/(p-2)) / (p-1) = 0.762747 nats, at leading order.
+Own derivation for the loop of a class mod q (gaps D on the grid of multiples of s = lcm(2, q), density 1/(phi(q) lambda)),
+written before any count. The leading-order law of the loop gap is P(D) = (S_q(D)/lambda) exp(-D / (phi(q) lambda)) with
+S_q the pair singular series whose factors at p | 2q are the constants p/(p-1):
+   S_q(D) = A_q prod_{p not | 2q, p | D} (p-1)/(p-2),   A_q = prod_{p | 2q} p/(p-1) * prod_{p not | 2q} (1 - 1/(p-1)^2),
+and mean_m S_q(s m) = s / phi(q), which makes P sum to 1. Its entropy is ln(e lambda) - E_P[ln S_q] and E_P[ln S_q] is a
+closed sum exactly as in round 52, giving
+   H_loop = log2(e lambda) - K_q / ln 2,   K_q = K + sum_{p | q, p odd} ((p-2)/(p-1)) ln((p-1)/(p-2)).
+Note the lambda, not phi(q) lambda: the sparser density and the coarser grid cancel, and the loop's gap entropy differs
+from the primes' at the same x by a constant, (K - K_q)/ln 2 bits. Values (nats, and the shift in bits):
+   primes      K      = 0.762747
+   modulus 7   K_7    = K + (5/6) ln(6/5) = 0.914669,   shift -0.21918 bits
+   modulus 10  K_10   = K + (3/4) ln(4/3) = 0.978505,   shift -0.31128 bits
+   modulus 3   K_3    = K + (1/2) ln 2    = 1.109321,   shift -0.50000 bits
+   modulus 30  K_30   = K + (1/2) ln 2 + (3/4) ln(4/3) = 1.325079,   shift -0.81128 bits
+(each a check of the same structure: a class mod 3 has exactly half a bit less gap entropy than the primes at leading order).
+The same in every class of a modulus (loop principle).
+
+Finite lambda: the data approach the asymptote slowly (round 52: about 0.02 bits off at 1e9); the comparator is the
+discrete leading-order law on the loop's grid, H of the weights S({0, D}) exp(-D/(phi(q) lambda)) over D = s, 2s, ...,
+30 phi(q) lambda (the full singular series S({0, D}), whose factors at p | 2q are automatically the constants on this grid).
+
+Data: [1e9, 1.1e9) and [1e12, 1.002e12); every class of q = 3, 7, 10, 30 and the primes; plug-in entropy with the
+Miller-Madow correction, no truncation.
+
+Readings:
+ R1. Every class within 0.010 bits of its discrete law at both scales (the discrete law itself is a leading-order
+     object; round 57 needed the order-2 law to get within 0.004 for the primes).
+ R2. Classes of one modulus agree: max - min <= 0.004 bits at 1e9, <= 0.002 at 1e12.
+ R3. The shifts: H(class of q) - H(primes) in the same window within 0.02 bits of (K - K_q)/ln 2 for each q at both
+     scales (the finite-lambda corrections are expected to differ a little between grids, hence the looser rule).
+Outcome: all pass = the three memory and entropy constants of the gap sequence all follow the loop principle.
