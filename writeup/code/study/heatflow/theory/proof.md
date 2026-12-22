@@ -194,7 +194,14 @@ I did not read Diaconis-Shahshahani, J. Appl. Probab. 31A (1994) 49, myself. Her
 
     E |p_k(t)|^2 = e^{-2tNk} sum_{nu |- k, l(nu) <= N} ( sum_lambda c_lambda chi^nu(lambda) )^2.
 
-For k > N the truncation l(nu) <= N enters, and the full Hall norm H_k is strictly larger than the expectation.
+For k > N the truncation l(nu) <= N enters. The difference H_k - e^{2tNk} E|p_k(t)|^2 = sum over nu |- k with
+l(nu) > N of (sum_lambda c_lambda chi^nu(lambda))^2 is >= 0 for every real t. For t >= 0 it is strictly positive:
+the column nu = (1^k) has length k > N and chi^{(1^k)}(lambda) = sgn(lambda) = (-1)^{k-r}, so its sum is
+(-1)^{k-1} sum_lambda (k/z_lambda) prod_s e^{t i_s^2} Phi_lambda(t), a sum of positive terms for t > 0 (every
+Phi_lambda > 0) and equal to (-1)^{k-1} k at t = 0. For t < 0 the difference can vanish (referee, ref.py: N = 1,
+k = 2, t = -0.346574; N = 2, k = 3, t = -0.464522 and -0.149050), so the earlier wording "strictly larger" without
+the sign condition was wrong. At t = 0 the truncated formula is Diaconis-Evans eq. (2.1) / Theorem 2.1(b):
+E|Tr M^k|^2 = min(k, N). (Corrected 21 December 2026, see formula4.md section 5.)
 
 check.py [computed]:
 - A route independent of c_lambda: q_k from Newton's identities in N variables, then exact Weyl integration

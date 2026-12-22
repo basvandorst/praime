@@ -134,7 +134,8 @@ Stated plainly: it gives no proof and no new route to one.
 - The form factor beyond u = 1 and the full pair correlation of the family.
 - The correction to (5), and a count on H_t itself for t < 0.
 - Correct the side remark on k > N in [theory/proof.md](theory/proof.md) (the referee's counterexamples for t < 0) and cite Diaconis–Evans eq. (2.1) for the truncated formula.
-- A validation script that reruns every loop and checks each quoted number (not written yet).
+- ~~A validation script~~ Done 21 Dec 2026: [validate.py](validate.py), 186 checks, 186 pass ([VALIDATION_21DEC.md](VALIDATION_21DEC.md); loops 3 and 7 at reduced matrix counts, stated there).
+- Formula (4) as a theorem: [theory/formula4.md](theory/formula4.md), proved given Polymath 15's remainder bound (lemma (L), text not in the repo; stated for y <= 1 while the expansion needs Y_0 up to 3 at loop 4's heights).
 
 ## Validation
 
