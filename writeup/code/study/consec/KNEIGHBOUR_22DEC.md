@@ -17,6 +17,12 @@ Readings: R1 passes in 63 of 64 pair tests (the exception above); R2 (H0 rejecte
 
 With round 176 ($k = 1$) this completes the picture of the cross-loop cadence: the distance from a prime in one loop to its first, second and third successor, split by the successor's loop, is given cell by cell by the Hardy–Littlewood generating function, at two scales, 1,792 cells in all today, one pair test at $3.5\sigma$.
 
+## Round 184: the pair $7 \to 3$ in two fresh windows
+
+Registered ([round184.txt](../../../data/study/preregister/round184.txt)): if the excess is noise, the $7 \to 3$ $\chi^2$ at $k = 2$ is below 54.6 in both fresh windows $[1.002, 1.004] \cdot 10^{12}$ and $[1.004, 1.006] \cdot 10^{12}$ and their sum below 95.4. Result ([r184_a.json](../../../data/study/r184_a.json), [r184_b.json](../../../data/study/r184_b.json)): 33.3 and 36.0 on 31 degrees of freedom, sum 69.3. Noise, as registered. The replication of round 183 in the fresh windows: 16 of 16 pairs pass at $k = 2$ and $k = 3$ in both windows (total $\chi^2$ $+1.1\sigma$, $-0.5\sigma$, $-0.5\sigma$, $+0.2\sigma$), so over the day 127 of 128 pair tests pass and the one failure did not replicate.
+
+Post hoc, not registered: the cell $D = 76$ of this pair at $k = 2$ is low in all three $10^{12}$ windows, count/law 0.9949, 0.9941, 0.9939 ($z = -2.45, -2.81, -2.94$; about $-4.7\sigma$ combined), 0.988 at $10^9$ ($z = -1.1$), and unremarkable at $k = 1$ and $k = 3$. Found after looking at roughly 1,500 cells, so it is a candidate only; round 185 tests it in a fourth window.
+
 ## Validation
 
 [r183_check.py](../r183_check.py): (1) the $(a, D)$ cells of the 2nd and 3rd neighbour in a $5\cdot10^6$ sub-window recounted with `sympy.primerange`, equal to the sieve count cell for cell (335 and 366 cells at $10^9$); (2) all 64 $\chi^2$ values per scale recomputed in plain Python with the same merging, difference below $10^{-11}$; (3) the $k = 1$ coefficient of the generating function at $D = 30$ equals round 176's law table to $10^{-16}$ (same construction).
