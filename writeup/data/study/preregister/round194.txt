@@ -1,0 +1,46 @@
+Round 194 (registered 22 Dec 2026, before computing)
+
+Idea. The Hardy-Littlewood singular series S(n) (mean 1 over all n, S(odd) = 0,
+S(n) = 2 C2 prod_{p | n, p > 2} (p-1)/(p-2) for even n) has the Lambert series
+
+   sum_{n >= 1} S(n) z^n = 2 C2 sum_{e even squarefree} w(e) e z^e / (1 - z^e),
+   w(e) = prod_{p | e, p > 2} 1/(p (p-2)),
+
+because S = 2 C2 (g * 1) with g(e) = e w(e) on even squarefree e (multiplicativity).
+Restricting n to a class mod q with additive characters turns each class sum
+sum_{n = r (q)} S(n) exp(-n/lam) into sums of e^{e d'}-type terms whose cutoff scale
+is lam / d' with d' = d / gcd(d, e); a Frullani shift of the cutoff by ln d', averaged
+over the e-distribution (P(p | e) = 1/(p-1) for odd p, 2 | e always), gives the
+constant terms in closed form.
+
+Predictions (theory; exact sieve sums, no prime data).
+
+H1 (elementary identity). For every q >= 1,
+   <ln cond chi>_{chi mod q} = g(q) := ln q - [2 | q] ln 2 - sum_{p | q, p odd} ln p / (p-1).
+   Test: q = 1..300, exact (float tolerance 1e-9), mean over all phi(q) characters
+   computed from the count of primitive characters of each conductor f | q.
+
+H2 (zero class, all q, including 8 | q and composite q, open since round 191).
+   Z_0(q; lam) = sum_{n = 0 (q)} S(n) e^{-n/lam} = lam/phi(q) - 1/2 ln(2 pi lam) + 1/2 g(q) + o(1).
+   Test: q in {8, 16, 24, 32, 40, 48, 12, 18, 20, 36, 60, 72, 15, 45, 9, 27} at lam = 3e4 and 1e5,
+   sieve range D = 3.2e6. Pass: |c_0(q) - (-1/2 ln 2pi + 1/2 g(q))| < 0.01 at lam = 1e5 for every q,
+   and the difference shrinks from 3e4 to 1e5 or stays below 0.003.
+
+H3 (prime q, coprime classes r). With P_r = (q-2)/(q-1)^2 (the HL mass of the class),
+   sum_{n = r (q)} S(n) e^{-n/lam} = lam P_r + E(q) + O_r(q) + o(1),
+   E(q) = -1/2 ln q (q-2)/(q-1)^2 (even part, Frullani with H(s) = 1/(e^s - 1) - 1/s),
+   O_r(q) = 2 C2 sum_{chi odd} a_chi chi(r) 2 conj(chi)(2) prod_{p not | 2q} (1 + conj(chi)(p)/(p-2)),
+   a_chi = (1/phi(q)) sum_{n=1}^{q-1} conj(chi)(n) (1/2 - n/q)
+   (the odd part: the bias of e^{-1} r mod q over the weighted squarefree e; only odd
+   characters occur because 1/2 - n/q is odd under n -> q - n).
+   The Euler product is computed as L(1, conj chi) times an absolutely convergent product.
+   Test: q in {3, 5, 7, 11, 13}, all coprime r, lam = 3e4 and 1e5.
+   Pass: |measured constant - E - O_r| < 0.005 for every (q, r) at lam = 1e5.
+   Control: the same test with O_r omitted must fail for q = 3 (predicted |O_r| > 0.1).
+
+Consequence if H1-H3 pass: FACTS 2066 (zero class = half the mean log-conductor) becomes a
+theorem for all q relative to the Mertens-type asymptotic of sum_{e <= X} w(e) e, with
+the explicit mean log-conductor g(q); the coprime classes of a prime modulus get an exact
+constant with an L(1, chi)-type odd part, which the character-basis matrix of round 192
+(only even functions of r) cannot contain: the odd part is a new term to look for in
+the two-point class matrix of the primes.
