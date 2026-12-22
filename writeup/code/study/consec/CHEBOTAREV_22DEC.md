@@ -4,7 +4,7 @@
 
 ## Why this is a different question
 
-Rounds 56–185 ask how the positions of the primes depend on each other; the answer is always the singular series, a product over primes $p$ of local factors, that is, of residue-class information. Here the question is turned around: take the finest arithmetic information about a single prime that is *not* residue-class information, and ask whether the positions know it. In the Hardy–Littlewood model they cannot: the model has no term that is not a congruence. In the Chebotarev density theorem for the compositum of $\mathbb{Q}(\zeta_3, 10^{1/3})$ with any cyclotomic field the Galois group is a direct product (the cubic field is linearly disjoint from every abelian field), so the single-prime label is independent of every residue class; what the model does not say is whether the *pair* (label of $p$, position of $p$ relative to the next prime) is independent. The readings test that at the level of $10^{-3}$ in the pair probability. The quadratic control shows what a congruence label does under the same readings.
+Rounds 56–185 ask how the positions of the primes depend on each other; the answer is always the singular series, a product over primes $p$ of local factors, that is, of residue-class information. Here the question is turned around: take the finest arithmetic information about a single prime that is *not* residue-class information, and ask whether the positions know it. In the Hardy–Littlewood model they cannot: the model has no term that is not a congruence. In the Chebotarev density theorem for the compositum of $\mathbb{Q}(\zeta_3, 10^{1/3})$ with any cyclotomic field the Galois group is a direct product (the cubic field is linearly disjoint from every abelian field), so the single-prime label is independent of every residue class; what the model does not say is whether the *pair* (label of $p$, position of $p$ relative to the next prime) is independent. The readings test that at the level of $10^{-3}$ in the pair probability. The quadratic control shows what a congruence label does under the same readings. (Checked on the $10^9$ window: the density of $\chi$ is $0.333 \pm 0.001$ in every class of $p$ modulo 4, 5, 7, 8, 9 and 40, as linear disjointness requires.)
 
 ## Results
 
@@ -20,6 +20,10 @@ Code [r186.py](../r186.py) → [r186_1e9.json](../../../data/study/r186_1e9.json
 | $10^{12}$ | 10 square (control) | 0.49991 | $-56.73$ (18,097,324) | 27.616 / 27.641, $-2.17$ | 518,510 / 107 (65–115) | P1, P3 fail as predicted |
 
 Remarks. P2 for the cube of 10 has the same sign at both scales ($+1.43$, $+2.18$; about $2.6\sigma$ combined), the cube of 2 the opposite sign; nothing is read into it, and a third window would be the registered next step if anyone wants to. The control's P1 is the diagonal deficit of Lemke Oliver–Soundararajan for the classes mod 40 that make 10 a square; its P2 passes, because the mean gap after a prime does not depend on its class mod 40 at this precision while the *joint* class of consecutive primes does.
+
+## Relation to the loops of rounds 176–185
+
+A residue class is a loop with a cadence of its own (round 177: a 30-periodic law, champions 30 and 60), because the congruence enters the singular series. The set $A$ of this round is a loop of density $1/3$ inside the class $1 \bmod 3$ that is *not* a residue class, and it has no cadence of its own beyond the thinning (P3): its gap law is the class's gap law thinned at random. So, within the precision of today's data, the loops of the primes with their own rhythm are exactly the congruence loops.
 
 ## What it says
 
