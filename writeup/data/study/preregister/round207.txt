@@ -1,0 +1,91 @@
+Round 207 (registered 22 Dec 2026, before computing)
+
+Goal. "Iterate the duality." The explicit formula exchanges the log-prime-powers {k ln p} (weights
+ln p / p^(k/2)) and the zero ordinates {gamma}. Question: can the zeros be fed back in as "log-primes",
+what are the fixed points, where do the primes sit. The derivations (note DUALITY_ITERATED_22DEC.md) say:
+ (a) the linear (additive) duality is an involution: the dual of the zeros is the primes again (Landau,
+     Cramer); (b) the naive Euler product over the zeros Z_A(s) = prod_n (1 - e^(-gamma_n s))^(-1) lives
+     in Re s > 0 only (heuristic: a pole of ln Z_A at every i (m/k) ln p, dense on the axis);
+ (c) a density-matching repair (unfold the zeros, re-space them like primes) gives a Beurling system
+     with pi'(x) - R(x) = S(T(x)) = O(ln x): its zeta has no zero in Re s > 0;
+ (d) on the level of counting functions the pair ({ln n / 4 pi}, {gamma}) of Bondarenko-Radchenko-Seip
+     is critical for Kulikov's bound n_Lambda(T) + n_M(W) >= 4WT - C ln^(2+eps)(4WT): the two counting
+     functions are Legendre duals; the sub-pair of the explicit formula is far below the bound.
+This file fixes the numerical tests of (a)-(d). Data: the 40,000 zeros of
+writeup/data/riemann/zeros_40000_flint.txt (gamma_40000 = 33190.01). No fresh data are generated except
+seeded random controls.
+
+Definitions.
+ N_s(T) = theta(T)/pi + 1 (theta = Riemann-Siegel theta); S(T) = N(T) - N_s(T), N(T) = #{gamma_n <= T}.
+ Unfolded zeros x_n = N_s(gamma_n) (mean spacing 1, x_n ~ n - 1/2).
+ R(x) = Riemann's function sum_k mu(k)/k li(x^(1/k)) = 1 + sum_m (ln x)^m / (m m! zeta(m+1)); R(1) = 1.
+ Repaired map, variant R: p'_n = R^(-1)(x_n + 1); variant L: p'_n = li^(-1)(x_n). pi'(x) = #{p'_n <= x}.
+   Exact identities: pi'(x) - (R(x) - 1) = S(T) with N_s(T) = R(x) - 1 (variant R); pi'(x) - li(x) = S(T)
+   with N_s(T) = li(x) (variant L). So the fluctuation of the image is S itself.
+ sup|S| = max_n max(|n - x_n|, |n - 1 - x_n|) over n <= 40000; rms S = root mean square of
+   #{x_n <= y} - y over the grid y = 0.005 + 0.01 j, 0 < y < 39990.
+ Fluctuation sum (variant R; the same formula with any unit-density point set x_n in place of the zeros):
+   T_Y(s) = sum_{x_n <= Y} (p'_n)^(-s) - int_0^Y (R^(-1)(y + 1))^(-s) dy,
+   Y in {5000, 10000, 20000, 39990}; s = sigma + it, sigma in {0.3, 0.5}, t in {0, 1, 5, 14.134725}.
+   Delta(s) = T_39990(s) - T_20000(s); X = R^(-1)(20001) (about 2.2e5).
+   Exact bound (partial summation, |S| <= S_max): |Delta| <= S_max (2 + |s|/sigma) X^(-sigma).
+ F(s) = sum_{n <= 40000} e^(-gamma_n s);  L(s) = - sum_{n <= 40000} ln(1 - e^(-gamma_n s)) = ln Z_A(s)
+   (truncation below 1e-20 for s >= 0.002).
+ Balance of a pair: for B a set of positive integers, c > 0: Lambda = {+- c ln b : b in B},
+   n_Lambda(T) = #(Lambda in [-T, T]), n_M(W) = 2 N(W),
+   D_{B,c}(W) = inf_{T > 0} [n_Lambda(T) + n_M(W) - 4WT]   (computed over all T > 0; Kulikov's theorem
+   is stated for T, W >= 1 and for interpolation formulas: D is the balance of his inequality, evaluated
+   at every scale).
+
+Predictions and rules.
+ R1 (rigidity of the image). sup|S| <= 2.5 and sup|S| / ln p'_40000 <= 0.2; rms S in [0.25, 0.60]
+    (Selberg: variance (1/(2 pi^2)) ln ln T + O(1); |S(T)| < 2.5 is known far beyond this height).
+ R2 (convergence at Re s = 0.3 and 0.5). For all 8 values of s: |Delta(s)| <= 4 X^(-sigma)
+    (0.10 at sigma = 0.3, 0.0085 at sigma = 0.5: the boundary terms S(Y) X^(-sigma) dominate; the integral
+    term is non-resonant because S has no power at frequencies below 2 pi ln 2 / ln(T/2 pi) per unit y).
+    Code consistency (not hypothesis): the exact bound above with S_max = measured sup|S|.
+ C1 (Poisson control: 20 seeds, 40,000 independent uniform points on [0, 40000], the same map).
+    Median over seeds of |Delta(0.3)| >= 1.0 (predicted sd 3.1) and of |Delta(0.5)| >= 0.08 (predicted
+    sd 0.24); both medians >= 10 times the zeros' |Delta|; median of sup|#{x_n <= y} - y| >= 60.
+ C2 (lattice control x_n = n - 1/2): sup = 1/2 and |Delta(s)| <= X^(-sigma) for all 8 s.
+ C3 (CUE control: 3 seeds, eigenangles of a Haar unitary matrix of size 1500, x = 1500 angle / 2 pi;
+    compared with the first 1500 zeros; Y in {750, 1490}, X = R^(-1)(751)):
+    sup|#{x_n <= y} - y| <= 4 for each seed; |T_1490 - T_750| <= 8 X^(-sigma) at s = 0.3, 0.5 for each
+    seed and for the zeros; Poisson with 1500 points (20 seeds): median sup >= 15.
+ C4 (integers as log-primes, a = ln n, n >= 2): no computation: the unfolded set is the lattice, so the
+    repaired image is C2. Un-repaired: ln Z = sum_k (zeta(ks) - 1)/k, essential singularity at s = 1.
+ R3 (the additive dual of the zeros is the primes). At sigma = 0.002, tau = ln q:
+    sigma Re F(sigma + i tau) = -Lambda(q)/(2 pi sqrt q) within 0.01 for q = 2, 3, 4, 5, 7, 8, 9, 11
+    (-0.0780, -0.1009, -0.0552, -0.1146, -0.1171, -0.0390, -0.0583, -0.1151), and |.| <= 0.01 for
+    q = 6, 10, 12.
+ R4 (the naive Euler product over the zeros, s -> 0+). With
+    Q(s) = L(s) - (zeta(2)/(2 pi s)) [ln(1/s) - gamma_E - ln 2 pi + zeta'(2)/zeta(2)] - (7/8) ln(1/s)
+    (double pole of sum gamma^(-w) at w = 1; value 7/8 at w = 0):
+    |Q(0.002) - Q(0.004)| <= 0.05 and |Q(0.004) - Q(0.008)| <= 0.10 (the main term is about 423 at
+    s = 0.002). Q(0.002) is reported as the estimate of the constant.
+ K1 (BRS pair critical). B = all integers >= 1, c = 1/(4 pi): D(W) = -5/4 + 2 S(W) within 0.2 for
+    W in {100, 300, 1000, 3000, 10000, 30000}.
+ K2 (integers at the explicit-formula scale c = 1/(2 pi)): D(W) = -(W/pi)(ln(2W/pi) - 1) - 5/4 + 2 S(W)
+    within 0.2 at the same W (about -1737 at W = 1000: half of the required 4WT is missing).
+ K3 (prime powers, with b = 1, at the critical scale c = 1/(4 pi)): D(W) <= -W/pi for
+    W in {1000, 3000, 10000, 30000} (heuristic size -(W/pi) ln ln W). Reported also at c = 1/(2 pi).
+ E1 (exploratory, no rule). Beurling integers of the image systems (zeros, lattice, one Poisson seed)
+    below 2e5: E(x) = N'(x) - a x with a fitted on [2e4, 2e5]; sup|E|/sqrt(x). Hilberdink: an
+    [alpha, beta] system has max(alpha, beta) >= 1/2; the image has alpha = 0.
+
+Outcome reading. R1, R2 with C1 failing-to-converge is the claim "the repaired image of the primes is a
+rigid Beurling system, no zero in Re s > 0, nothing to iterate". If R2 fails while R1 holds, the
+derivation of the non-resonance is wrong. If R3 fails, the residues or the sign in Landau's formula as
+used are wrong. K1 failing means the conventions (4 pi, the factor 4WT) are misread.
+
+Validation. r207_check.py: independent code paths: N_s from the Stirling expansion of theta (not mpmath
+siegeltheta); R^(-1) by Newton on the li-sum form (not the Gram series); the integral in T_Y by quadrature
+in x (not in y); F and L in mpmath on a subset of s; the balance D by brute force over a grid of T.
+
+Prior art recorded. Dyson 2009 (Birds and Frogs); Guinand 1959; Meyer 2016; Lev-Olevskii 2015;
+Kurasov-Sarnak 2020; Olevskii-Ulanovskii 2020; Goncalves 2023 and Goncalves-Vedana 2025 (classification
+of Fourier summation formulas); Radchenko-Viazovska 2019; Bondarenko-Radchenko-Seip 2020; Kulikov 2021;
+Kulikov-Nazarov-Sodin 2023; Cramer 1919 and Landau 1911 (sum of x^rho); Voros 2010 and Chakravarty 1970
+(sum gamma^(-s)); Hilberdink 2005, Broucke-Debruyne-Revesz 2024 (Beurling [alpha, beta] systems).
+No iteration of the zero-prime duality was found in a search of these and of "zeta of the zeros",
+"zeros as primes", "Euler product over zeros".
