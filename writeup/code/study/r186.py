@@ -8,20 +8,6 @@ L0 = int(float(os.environ.get('R186_L0', 1e9))); L1 = int(float(os.environ.get('
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'study', os.environ.get('R186_OUT', 'r186_1e9.json'))
 rng = np.random.default_rng(186)
 
-t = time.time(); P = []
-for s in range(L0, L1, 10 ** 8):
-    P.append(np.nonzero(C.primes_mask(s, min(10 ** 8, L1 - s)))[0].astype(np.int64) + s)
-P = np.concatenate(P); lam = math.log((L0 + L1) / 2)
-one = P % 3 == 1
-def cubic(base):
-    out = np.zeros(len(P), bool); idx = np.nonzero(one)[0]
-    for i in idx: p = int(P[i]); out[i] = gmpy2.powmod(base, (p - 1) // 3, p) == 1
-    return out
-def quadratic(base):
-    return np.array([gmpy2.jacobi(base, int(p)) == 1 for p in P])
-labels = {'cubic10': cubic(10), 'cubic2': cubic(2), 'quad10': quadratic(10)}
-print('primes %d, of which 1 mod 3: %d, %d s' % (len(P), one.sum(), time.time() - t), flush=True)
-
 def readings(name, lab, sel):
     """sel: which primes carry the label (1 mod 3 for the cubic ones, all for the quadratic); lab boolean on all primes"""
     r = {}; p1 = lab[sel].mean(); r['density'] = p1; r['n_labelled'] = int(sel.sum())
@@ -44,7 +30,23 @@ def readings(name, lab, sel):
     print('%s: density %.5f; P1 z %+.2f (%d pairs); P2 gaps %.4f vs %.4f z %+.2f; P3 chi2 %.1f on %d, thinnings %.1f..%.1f'
           % (name, p1, z, n, m1, m0, z2, cA, keep.sum(), ct[0], ct[-1]), flush=True)
     return r
-res = {'L0': L0, 'L1': L1, 'lambda': lam,
-       'cubic10': readings('cubic 10', labels['cubic10'], one), 'cubic2': readings('cubic 2', labels['cubic2'], one),
-       'quad10': readings('quadratic 10 (positive control)', labels['quad10'], np.ones(len(P), bool))}
-json.dump(res, open(OUT, 'w'), indent=1, default=lambda o: o.item() if hasattr(o, 'item') else bool(o)); print('written', OUT)
+
+if __name__ == '__main__':
+    t = time.time(); P = []
+    for s in range(L0, L1, 10 ** 8):
+        P.append(np.nonzero(C.primes_mask(s, min(10 ** 8, L1 - s)))[0].astype(np.int64) + s)
+    P = np.concatenate(P); lam = math.log((L0 + L1) / 2)
+    one = P % 3 == 1
+    def cubic(base):
+        out = np.zeros(len(P), bool); idx = np.nonzero(one)[0]
+        for i in idx: p = int(P[i]); out[i] = gmpy2.powmod(base, (p - 1) // 3, p) == 1
+        return out
+    def quadratic(base):
+        return np.array([gmpy2.jacobi(base, int(p)) == 1 for p in P])
+    labels = {'cubic10': cubic(10), 'cubic2': cubic(2), 'quad10': quadratic(10)}
+    print('primes %d, of which 1 mod 3: %d, %d s' % (len(P), one.sum(), time.time() - t), flush=True)
+
+    res = {'L0': L0, 'L1': L1, 'lambda': lam,
+           'cubic10': readings('cubic 10', labels['cubic10'], one), 'cubic2': readings('cubic 2', labels['cubic2'], one),
+           'quad10': readings('quadratic 10 (positive control)', labels['quad10'], np.ones(len(P), bool))}
+    json.dump(res, open(OUT, 'w'), indent=1, default=lambda o: o.item() if hasattr(o, 'item') else bool(o)); print('written', OUT)
