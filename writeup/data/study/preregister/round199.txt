@@ -1,0 +1,74 @@
+Round 199 (registered 22 Dec 2026, before computing)
+
+Goal (hypothesis H-D, the two-layer principle). Every local statistic of the primes is given by
+layer 1 (the Hardy-Littlewood correlation functions = the k-point functions of the product
+measure over the residues mod p, normalised; rounds 1-195) and the macroscopic error
+Delta(x) = psi((1+delta)x) - psi(x) - delta x by layer 2 (the zeros, round 196). H-D (iii)
+says there is no third layer: a local statistic at x and the macroscopic error near x share
+no information beyond what the two layers already force. The two layers force only a
+boundary term of relative size 1/sqrt(x) (derived below). A correlation that does not vanish
+like 1/sqrt(x) would be a third layer.
+
+Data. All primes p in [1e7, 1e9) (N = pi(1e9) - pi(1e7) = 50,182,955), one segmented sieve
+to 1.3e9 + 1e3 (needed for the far window), prime powers added to psi exactly.
+
+Macroscopic variable (layer 2), a buffered window that does not touch the local one:
+  M(p) = psi(1.3 p) - psi(1.1 p) - 0.2 p      (eps = 0.1, delta = 0.3; buffer 0.1 p >> ln p).
+Local variables (layer 1), all read at the prime p itself (Palm sampling, one value per prime):
+  A: g = (next prime) - p, the gap after p;
+  B: 1[6 | g], the residue class of the gap;
+  C: N_H = #primes in (p, p + H], H = 2000 (about 100 gaps);
+  D: (-1)^{N_H}, the parity of the number of primes in (p, p + H].
+Standardisation. Bins of log10 p of width 0.1 (20 bins). In each bin L~ = (L - mean)/sd and
+M~ = (M - mean)/sd for each of A-D and M. Statistic: r = (1/n) sum L~ M~ (Pearson correlation
+pooled over bins), for the decades [1e7, 1e8) and [1e8, 1e9) and pooled.
+Null standard error (keeps all autocorrelations of L and of M): the shift test,
+  r_k = (1/n) sum_i L~_i M~_{i+k} (cyclic in the index of the prime), k = 20,000 j, j = 1..200;
+  SE = sd(r_k), z = r/SE. Also reported: 1/sqrt(n) (the independent-sample value, valid for A, B).
+
+Two-layer prediction (derivation in notes/TWOLAYERS_22DEC.md, section 4; the far-field
+step is a heuristic of Hardy-Littlewood type, checked numerically on the exact singular
+series in the same note).
+  Under layer 1 a prime at distance d from a far window of length W contributes
+  sum_{n in W} (S({0, n-p}) - 1) = -(1/2) ln(b/a) + o(1) to E[psi(W) - |W|] for a window
+  (p + a, p + b], a -> infinity with b/a fixed (Montgomery-Soundararajan: sum_{d<=L} S(d) =
+  L - (1/2) ln L + O(1)); a number m conditioned composite contributes +(1/2) ln(b/a)
+  P(m prime)/(1 - P(m prime)); far fields add (the cross terms average out). With b/a = 3:
+  E[M | g]   = (ln 3/2) [ -2 + (g - 1)/(ln p - 1) ] + o(1)     (sum rule: mean over g gives -ln 3/2,
+                                                               the one-prime charge; E g = ln p),
+  E[M | N_H] = -(ln 3/2) (1 + 1/(ln p - 1)) (N_H - H/ln p) + o(1),
+  E[M | 6 | g] and E[M | parity]: no first-order term (parity carries no density; the class
+  carries density only through the mean gap of the class, below 1e-5 in r).
+  Layer 2 fixes sd(M) = sqrt(0.2 D_buf p), D_buf = (1/0.2) sum_rho |(1.3^rho - 1.1^rho)/rho|^2
+  = 0.667 from the 40,000 zeros (tail of the zeros above 33,190 about +0.003), so
+  sd(M) = 3,660 at 1e8, 6,340 at 3e8, 11,600 at 1e9.
+  Predicted correlations (sd(g) = ln p to the needed accuracy; Var N_H = (H/ln^2 p)(ln(p/H)
+  + 1 - gamma - ln 2 pi) = 55, Montgomery-Soundararajan):
+    r_A = (ln 3 / 2) (ln p/(ln p - 1)) / sd(M):  +1.6e-4 at 1e8, +5.0e-5 at 1e9, pooled about +7e-5;
+    r_C = -(ln 3/2)(1 + 1/ln p) sd(N_H)/sd(M):  -1.2e-3 at 1e8, -3.7e-4 at 1e9, pooled about -5e-4;
+    r_B = r_D = 0 (below 1e-5).
+  Expected SE: A, B: 1/sqrt(n) = 1.4e-4 pooled (1.5e-4 and 4.7e-4 per decade);
+  C, D: about sqrt(H/ln p)/sqrt(n) = 1.4e-3 pooled (the windows overlap over about 100 primes).
+  So every two-layer value is within 1 SE of zero: the principle predicts r = 0 at this precision.
+Pass rule. |z| < 3 for each pooled r_A, r_B, r_C, r_D (4 readings) and |z| < 3.5 for each of
+the 8 per-decade values. A miss is a candidate third layer, to be checked for a layer-1
+explanation (a larger boundary term) before it is called one.
+Power. A third-layer correlation of |r| >= 4.3e-4 (A, B) or >= 4e-3 (C, D) at both decades is
+seen at 3 SE. In natural units: for A, a difference of 1.6 r sd(g) = 0.014 in the mean gap
+(0.07 % of ln p at 1e8) between the primes where the far window runs ahead (M > 0) and
+behind (M < 0); for C, a shift of 0.05 primes in N_H (0.05 % of its mean) between the two halves.
+Scaling reading (reported): r per decade must shrink with x if it is a boundary term; a constant
+r across the decades at the 3 SE level is the signature of a third layer.
+Controls (code checks, not hypotheses): (1) injection: M' = M~ + a L~_A with a = 1e-3 must
+return r_A = 1e-3 +- SE through the same pipeline; (2) the variance reading Var(M)/(0.2 p)
+per decade against D_buf = 0.667 (expected within 5 %: the prime-weighted mean over x
+keeps part of the finite-window cross terms); (3) the regression slopes b_A = Cov(g, M)/Var(g)
+and b_C = Cov(N_H, M)/Var(N_H) against the far-field values ln 3/(2(ln p - 1)) = +0.029 at 1e8
+and -(ln 3/2)(1 + 1/ln p) = -0.58 (psi units per unit gap / per prime; SE about 0.5 and 3,
+so this reading can only bound them).
+Independent check (r199_check.py): its own one-shot numpy sieve to 1.33e8, the raw values
+g, N_H, M recomputed for the first 10^6 primes >= 1e8 and compared with the dump of r199.py
+(exact match required), and the pooled correlations recomputed from the raw dump with its own
+standardisation (agreement to 1e-6).
+Budget. Sieve about 1 minute, main pass about 3 minutes, shifts about 1 minute; memory under
+800 MB (raw arrays as memmaps in /home/bas/.claude/jobs/984f6317/tmp/r199/).
