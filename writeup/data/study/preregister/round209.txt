@@ -1,0 +1,76 @@
+Round 209 (registered 22 Dec 2026, before computing any truncated Legendre sum)
+
+Goal. Where, in the divisor d, does the Legendre identity
+  Phi(x, z) = sum_{d | P(z)} mu(d) floor(x/d),  z = sqrt x:  Phi = pi(x) - pi(sqrt x) + 1,
+acquire the oscillation x^rho of the zeros of zeta? ("The sieve step as an operator": the cascade over
+p <= z carries no zero; the question is where the truncation to d <= x puts them.)
+Already done before this registration (does not touch the statistics below): part (2a), Holt's population
+recursion and its spectrum on the gap cycles G_3..G_9 (r209.py a); the prior-art search; the algebra below.
+
+Definitions. For real D >= 1: F(D; x) = sum_{d | P(z), d <= D} mu(d) floor(x/d), z = floor(sqrt x) (so F(x; x)
+= Phi(x, z)). M(y, z) = sum_{d <= y, d | P(z)} mu(d) (the Mertens function of the z-smooth numbers).
+Cutoffs D = x^theta, theta in {0.30, 0.40, 0.50, 0.55, 0.60, ..., 0.95, 1.00}, and D = x/2.
+Grid: N = 400 points, L_j uniform in [L0 - H, L0 + H], L0 = ln(4e6), H = 1.15, x_j = floor(exp(L_j))
+(1.27e6 .. 1.26e7); ln x_j is used afterwards. Line estimator for a series f_j: detrend f by the
+Hann-weighted least-squares cubic in L; A(omega)[f] = 2 |sum_j h_j f_j e^{-i omega ln x_j}| / sum_j h_j,
+h = Hann window over [L0 - H, L0 + H] (first null at |delta omega| = 2 pi/H = 5.46; gamma_2 - gamma_1 = 6.89).
+gamma_1 = 14.134725, rho_1 = 1/2 + i gamma_1, |zeta'(rho_1)| = 0.793160, |zeta''(rho_1)| = 0.655972.
+
+Algebra (proved before the run; checked exactly in R1).
+  (I)  F(D; x) = Phi(x, z) + sum_{m <= x/D} [M(D, z) - M(x/m, z)]      (any x, D, z)
+       [sum_{d<=D} mu(d) floor(x/d) = sum_{m<=x} M(min(D, x/m), z) and sum_{m<=x} M(x/m, z) = Phi(x, z)].
+       In particular the last octave of d contributes Phi - F(x/2) = M(x, z) - M(x/2, z).
+  (II) for D <= z: F(D; x) = x sum_{d<=D} mu(d)/d - sum_{d<=D} mu(d){x/d}; explicit formula (classical):
+       sum_{d<=D} mu(d)/d = sum_rho D^(rho-1)/((rho-1) zeta'(rho)) + O(D^-2).
+  (III) heuristic (ours, for the registration): for sqrt x <= y <= x and z = sqrt x,
+       M(y, z) = M(y) + sum_{z<p<=y} M(y/p) has the x-frequency gamma component
+       y^rho [ (1 - ln(ln y/ln(y/z)))/(rho zeta'(rho)) + zeta''(rho)/(2 rho zeta'(rho)^2 ln y) ]
+       (from M(y) = sum y^rho/(rho zeta'(rho)), pi(t) - li(t) = -sum t^rho/(rho ln t), and
+       sum_{k<=K} mu(k) k^-rho = ln K/zeta'(rho) - zeta''(rho)/(2 zeta'(rho)^2) + oscillating terms).
+
+Prediction in words (hypothesis H-L, "the zeros are not located in d"): at a cutoff d <= x^theta < x the zero
+gamma_n shows in the partial sum at the frequency theta gamma_n in ln x (a chirp: the phase is gamma ln D, not
+gamma ln x) with amplitude x^(1 - theta/2), far above the final x^(1/2)/ln x; the line at gamma_1 of pi(x) is
+the residue of a cancellation that runs to the last octave d in (x/2, x], whose own gamma_1 line is about
+8 times the final one. No range of d "contains" the signal.
+
+Rules.
+ R0 (sanity, exact): F(x; x) = pi(x) - pi(floor(sqrt x)) + 1 at all 400 x.
+ R1 (identity I, exact integers): at 5 grid points (j = 0, 100, 200, 300, 399) and all 13 cutoffs.
+ R2 (chirp, theta <= 1/2): y_theta(x) = F(x^theta; x)/x^(1 - theta/2) against the model
+    m_theta(x) = 2 Re sum_{n<=80} e^{i gamma_n theta ln x}/((rho_n - 1) zeta'(rho_n)) (zeros and zeta' by mpmath):
+    Pearson r >= 0.90 and least-squares slope of y on m in [0.80, 1.20], at theta = 0.30, 0.40, 0.50.
+ R3 (the gamma_1 line): f_theta = F(x^theta; x) ln x / sqrt x.
+    (a) theta = 1: A(gamma_1)[f_1] in [0.120, 0.163] (2/|rho_1| = 0.1414, +-15 %).
+    (b) theta in {0.50, 0.60, 0.70, 0.80, 0.90}: A(gamma_1)[f_theta] >= 3 A(gamma_1)[f_1], every one.
+ R4 (last octave): g = (F(x; x) - F(x/2; x))/sqrt x: A(gamma_1)[g] in [0.050, 0.105] (prediction 0.0777 from
+    III at x = 4e6: 2|c(x) - 2^(-rho_1) c(x/2)|, +-35 %: the 1/ln x corrections of III are not controlled), and
+    A(gamma_1)[g ln x] >= 4 A(gamma_1)[f_1].
+ Controls.
+ C1 (off-zero frequency): A(17.6)[f_1] <= 0.25 A(gamma_1)[f_1]  (17.6 is midway between gamma_1 and gamma_2).
+ C2 (shifted zeros): the R2 model at theta = 0.50 with every gamma_n replaced by gamma_n + 3 (coefficients
+    kept) has Pearson r < 0.5 with y_0.5.
+ Exploratory (no rule).
+ E1: the control proposed in the task, z = x^(1/3): Phi(x, x^(1/3)) "shows no gamma_1 signal". Registered
+    expectation: this is false as stated; Phi(x, x^(1/3)) = 1 + pi(x) - pi(z) + #{pq <= x, z < p <= q} contains
+    pi(x), and in addition lines at the chirped frequencies gamma_n/3, gamma_n/2, 2 gamma_n/3 with amplitudes
+    up to x^(5/6); A(gamma_1) of Phi(x, x^(1/3)) ln x/sqrt x is reported and expected to be larger than
+    A(gamma_1)[f_1], not smaller. C1 is the clean control instead.
+ E2: the profile theta -> F(x^theta; x) on theta = 0.30 (0.01) 1.00 at the two x nearest 4e6 with
+    cos(gamma_1 ln x) = +1 and -1.
+ E3: the spectrum A(omega)[f_theta x^(theta/2 - 1/2)/ln x] for omega in [0, 40]: location of the largest
+    peaks against theta gamma_n.
+A failed rule is reported as failed; thresholds are not changed after the run.
+
+Validation. r209_check.py: an independent implementation (no shared code): mu and the smoothness by trial
+division / sympy on a sub-grid (every 40th x, x <= 3e6 only if needed for time), F by a plain loop over d;
+identity (I) with M(y, z) by direct enumeration; pi(x) by sympy.primepi; the line estimator recoded.
+
+Prior art read (22 Dec 2026): Holt and Rudd, arXiv 1408.6002; Holt, arXiv 1503.00231, 1510.00743 (recursion,
+population system, eigenvalues a_j = (p-j-1)/(p-2), p-independent eigenvectors, limits prod (q-1)/(q-2));
+Torquato, Zhang, de Courcy-Ireland 2018 (arXiv 1801.01541, 1804.06279: structure factor of the primes, peaks
+at rationals with squarefree denominators, weights 1/phi(n)^2, "effectively limit-periodic");
+Humeniuk, Ramsey, Strungaru (arXiv 2406.13687: the diffraction of the primes proper is absolutely continuous);
+Baake-Moody-Pleasants 2000 (squarefree, visible points); Weingartner arXiv 2604.22058 (smooth-number Mobius
+sums). Identity (I) is elementary and surely known in the Meissel-Lehmer / smooth-Mertens literature
+(Alladi 1982, Hildebrand, Tenenbaum on M(x, y)); it is not claimed as new.
