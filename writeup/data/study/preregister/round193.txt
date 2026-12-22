@@ -1,0 +1,39 @@
+Round 193, pre-registered before the computation (commit order shows the order; STUDY.md section 1).
+
+Context. Rounds 191-192 established the second-order structure (covariance matrix of the residue-class counts in short
+intervals = diagonal in the characters, each with its own conductor). The third order: Kuperberg (Algebra & Number Theory
+2025) conjectured R_3(h) = sum over distinct d_1, d_2, d_3 <= h of S_0(D) to be of order h (ln h)^2, and de la Breteche
+(arXiv:2410.02480, v2 Nov 2026) proves R_3(h) ~ (9/4) h (ln h)^2 and, under a quantitative Hardy-Littlewood hypothesis,
+the third moment of psi(x + h) - psi(x) - h. Our exact computation (this afternoon, S_3 table to 3000) gives
+R_3(h)/(h ln^2 h) = 2.30, 2.295, 2.291, 2.289 at h = 500, 1000, 2000, 3000, consistent with 9/4 plus a term b h ln h,
+b about 0.3 (not in the literature; to be pinned down with the table to 6000). New today: the same connected triple
+sums in the character basis (classes a, b, c mod q, weights conj chi1(a) chi2(b) chi3(c)) vanish unless chi1 chi2 chi3
+is principal, and for the surviving triples grow like h ln^2 h with their own coefficients (q = 3, (1, chi, chi): 2.71 at
+h = 800, decreasing; q = 5, (1, chi, conj chi): 2.46; (chi, chi, chi^2): 2.09; the principal triple 3.30 -> 9/4).
+
+Test on the primes (the model's exact third cumulant, no asymptotics). For blocks (x, x + H], H = 1000, in the fresh window
+[1.04e12, 1.041e12) (1e6 blocks; no round has used it), q in {3, 5, 7} and the total count: the third cumulant
+kappa_3(X_chi1, X_chi2, X_chi3) of the character sums X_chi = sum_a conj(chi(a)) N_a (block means subtracted), for
+every triple with chi1 chi2 chi3 principal, against the Hardy-Littlewood prediction computed exactly:
+    kappa_3(N_a, N_b, N_c) = E3 - E2^{ab} E1 - E2^{ac} E1 - E2^{bc} E1 + 2 E1^3,
+    E1 = H/(phi lam), E2^{ab} = Pair^{ab}/lam^2 + [a=b] E1,
+    E3 = Triple^{abc}/lam^3 + [a=b] Pair^{ac}/lam^2 + [a=c] Pair^{ab}/lam^2 + [b=c] Pair^{ab}/lam^2 + [a=b=c] E1,
+    Pair^{ab}(H) = sum_{0<|u|<H, u = b-a (q)} (H - |u|) S(u)/N_2(u),
+    Triple^{abc}(H) = sum over ordered offsets (u, v), u = b-a, v = c-a, of (H - span) S({0,u,v})/N_3(u,v),
+with S the singular series (mean 1 per unit), N_2, N_3 the numbers of admissible classes, lam = mean of ln x over the
+window. Multilinearity carries it to the characters. The alternative (A0): the same with the connected triple part
+removed (Triple replaced by what makes the lam^-3 part of kappa_3 vanish: the pair-correlation-only model), i.e. the
+prediction minus R^{chi1 chi2 chi3}_c(H)/lam^3 where R_c is the character-basis connected triple sum computed today.
+Standard errors: jackknife over 200 consecutive chunks of 5000 blocks.
+
+Predictions (read before the data).
+ R1 (primary): the total count's third cumulant is within 3 SE of the prediction and more than 3 SE from (A0).
+ R2 (primary): for q = 3 the triple (1, chi, chi) and for q = 5 the triples (1, chi, conj chi) and (chi, chi, chi^2)
+    (real parts; imaginary parts reported) are within 3 SE of the prediction; at least two of the three are more than 3 SE
+    from (A0).
+ R3 (secondary): every triple with chi1 chi2 chi3 non-principal has |kappa_3| below 3 SE (the dilation symmetry of
+    the sieve; reported as the count of exceedances among all such triples for q = 3, 5, 7).
+ Reported: q = 7 (triples with the cubic characters, chi^3 = 1, included), H = 3000.
+Code r193.py, output r193.json, check r193_check.py (the exact sums recomputed from theory2.S1 for one class triple at
+H = 300 by brute force over all ordered position triples; block counts recounted with sympy on the first 2e6; cumulants
+recomputed from the stored block sums).
