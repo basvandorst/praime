@@ -1,0 +1,85 @@
+Round 206 (registered 22 Dec 2026, before the theta scan)
+
+Goal. A fragility law for the critical line: slide from a true L-function (Euler product and functional
+equation) to the Davenport-Heilbronn function (functional equation only) and measure how soon and how
+often zeros leave the line as a function of the defect. Contrast: Euler product kept, functional
+equation broken (a finite change of Euler factors moves no zero in Re s > 0; not a test, a statement
+in the note).
+
+Already computed before this registration (no scan in theta): W(chi) = tau(chi)/(i sqrt 5) = omega^2 with
+omega = exp(i arctan kappa) (25 digits); the DH function is the member theta = pi/4 below; its zero
+0.8085171825 + 85.6993484854 i (mpmath findroot, |f| = 0); the numpy evaluator of L(s, chi) agrees with
+mpmath.dirichlet to 3e-13 at t <= 400. Nothing was evaluated at any other theta.
+
+Definitions. chi = the character mod 5 with chi(2) = i (odd, primitive), chi-bar its conjugate.
+Lambda(s, chi) = (5/pi)^((s+1)/2) Gamma((s+1)/2) L(s, chi) = W(chi) Lambda(1-s, chi-bar), |W| = 1.
+Xi_1(s) = omega^-1 Lambda(s, chi), Xi_2(s) = omega Lambda(s, chi-bar): both satisfy
+Xi(s) = conj Xi(1 - conj s), so both are real on Re s = 1/2, and Xi_2(1/2 + it) = Xi_1(1/2 - it).
+Family: F_theta(s) = cos(theta) omega^-1 L(s, chi) + sin(theta) omega L(s, chi-bar), theta real.
+  Lambda_theta = cos(theta) Xi_1 + sin(theta) Xi_2 satisfies Lambda_theta(s) = conj Lambda_theta(1 - conj s)
+  for every theta (zeros symmetric about the line; off-line zeros come in pairs rho, 1 - conj rho).
+  theta = 0: L(s, chi) up to a unit. theta = pi/4: sqrt 2 omega^-1 times the DH function. Defect eps = tan theta.
+  Z_1(t) = omega^-1 e^{i vartheta(t)} L(1/2 + it, chi), vartheta(t) = (t/2) ln(5/pi) + Im lnGamma(3/4 + it/2);
+  Z_2(t) = Z_1(-t); Z_theta(t) = cos(theta) Z_1(t) + sin(theta) Z_2(t)   (real).
+  Replicas of one eps: (theta, t > 0), (-theta, t > 0), and t < 0, which is theta -> pi/2 - theta, i.e.
+  cos(theta) Z_2 + sin(theta) Z_1 and cos(theta) Z_2 - sin(theta) Z_1 on t > 0: four replicas A, B, C, D.
+Grid. t in (0, T_max], T_max = 8000, step 0.025; theta_k = 0.002 (pi/(4*0.002))^(k/19), k = 0..19
+(eps from 0.002 to 1). N(T) = number of sign changes of Z_1 (resp. Z_2 for C, D) in (0, T] (the
+reference count; main term (T/2pi) ln(5T/(2 pi e)), about 9900 at T_max).
+Measured quantities.
+  N_off(T, theta) = (reference count - number of sign changes of the replica's Z in (0, T]) / 2
+    (off-line pairs; error O(1) from the fluctuation of S(T) and zeros moving along the line).
+  B(T, theta) = number of bad extrema: zeros of D = Z' + g Z, g = d/dt ln|gamma factor| = -(1/2) Im psi(3/4 + it/2)
+    + ... (the derivative of ln|(5/pi)^(s/2+1/2) Gamma((s+1)/2)| in t), where Z D' > 0 (a positive minimum or
+    negative maximum of the completed function; none can occur when all zeros are on the line).
+  T_1(theta) = the lowest t > 0 with a zero of F_theta at Re s > 1/2: first bad extremum, then mpmath
+    findroot from the quadratic estimate; "nothing lower" checked by N_off just below T_1 (|N_off| <= 1/2,
+    else flagged and searched).
+
+Heuristic (ours; before measuring). Near a close pair of zeros a < b of Z_1, gap g: Z_1 = (t-a)(t-b) G(t),
+extremum G g^2/4 in size. Z_theta/cos(theta) = Z_1 + eps Z_2 loses the pair when eps Z_2 has the lifting sign
+(probability 1/2, Z_2 independent of Z_1) and eps |Z_2| > |G| g^2/4. With rho = (1/2pi) ln(5t/2pi) the zero
+density, s = g rho the normalised gap and the sine normalisation |G| = 4 rho^2 A (A the local amplitude:
+A sin(pi rho t) = t (t - 1/rho) G with G = 4 rho^2 A at the midpoint): exit iff s^2 < eps u, u = |Z_2|/A.
+GUE small gaps: P(s < x) = (pi^2/9) x^3 (density pi^2 s^2/3). Hence, for eps u << 1,
+  (H)  N_off(T, eps) = c eps^(3/2) N(T),  c = (pi^2/18) M,  M = E[u^(3/2)],
+  and the first exit of one replica sits at the zero number N(T_1) with median ln 2 / (c eps^(3/2)), i.e.
+  T_1(eps) ~ 2 pi N_1 / ln(5 T_1/(2 pi e)),  N_1 = ln 2/(c eps^(3/2)):  T_1 grows like eps^(-3/2)/ln(1/eps).
+  M is not derived: u is roughly log-normal (Selberg), M = exp(9 sigma^2/8) with sigma^2 = Var ln u between
+  0 and 2 at these heights, so M in [1, 9]; central guess M = 3, c = 1.6; registered band c in [0.5, 5].
+  Because sigma^2 grows like ln ln T, the off-line fraction N_off/N should rise slowly with T at fixed eps.
+  Competing exponents: Poisson gaps (P(s < x) = x) give eps^(1/2); a gap-independent slope (exit iff
+  eps |Z_2| > |Z_1'| g/4 with Z_1' free) gives eps^3 ... eps^1 depending on the reading; (H) says 3/2.
+  Range of validity: eps u << 1; at eps ~ 1 the roles of Z_1 and Z_2 mix and (H) must overshoot
+  (Bombieri-Hejhal: for fixed theta the off-line count is conjectured to be of order T ln T/sqrt(ln ln T);
+  Hejhal's conjectured asymptotic constant for zeros to the right of 1/2 + 1/G does not depend on theta).
+
+Rules (T = T_max; counts summed over the four replicas unless said otherwise).
+  R1 exponent of the count: least-squares slope of ln N_off(T_max) against ln eps over the grid values with
+     eps <= 0.1 and summed N_off >= 10. Predicted 1.5. PASS if in [1.3, 1.7]; FAIL otherwise
+     (1/2 = Poisson, 1 = linear response would both fail it).
+  R2 constant: c_hat = N_off/(4 N(T_max) eps^(3/2)) at every grid eps <= 0.03 with summed N_off >= 10
+     lies in [0.5, 5]. PASS if all do.
+  R3 first exit: slope of ln N(T_1,min) against ln eps, T_1,min = min over the four replicas, over grid eps
+     <= 0.1 with T_1,min < T_max. Predicted -1.5; PASS if in [-1.9, -1.1] (a single first exit has a
+     log-scatter of 1.28 and neighbours share the same pair). And median of 4 N(T_1,min) eps^(3/2) c with
+     c = 1.6 against ln 2: within a factor 4.
+  R4 symmetry theta -> -theta and t -> -t: at each grid eps with all four N_off >= 10, the four counts
+     agree with their mean within 3 sqrt(mean); at most one grid value may fail.
+  R5 (weak) growth: for grid eps <= 0.03 with summed N_off >= 40, the off-line fraction in (T_max/2, T_max]
+     is larger than in (0, T_max/2] in more than half of the cases.
+  R6 the two counters agree: |B - N_off| <= 0.1 N_off + 3 per replica for eps <= 0.1.
+  K1 known values: at theta = pi/4 the off-line zeros below 180 are those of the literature
+     (0.808517 + 85.699348 i, 0.650830 + 114.163343 i, 0.574356 + 166.479306 i, 0.724258 + 176.702461 i,
+     Balanzario and Sanchez-Ortiz as quoted in arXiv:1503.05129).
+Controls.
+  C1 positive, generic perturbation: Z_2 replaced by X(t) = Z_1(t + 137.5) on (0, T_max - 137.5]
+     (same spectrum, decorrelated, real). (H) predicts the same law: slope as R1 in [1.3, 1.7] and
+     c_hat within a factor 2 of the family's at eps <= 0.03.
+  C2 negative, in-class perturbation: Z_2 replaced by Y = Z_1' + g Z_1 (the derivative of the completed
+     function over the gamma factor). Theorem (Laguerre-Polya; needs all zeros of L(s, chi) on the line):
+     Xi_1 + eps Xi_1' has only real zeros for every real eps. Predicted B = 0 and N_off = 0 +- 1 for every
+     grid eps, both signs. Any confirmed off-line zero FAILS the pipeline (or GRH for chi below T_max).
+Fail of the idea: R1 outside [1.3, 1.7] with C1 inside means the conjugate character is not generic
+(arithmetic correlation of chi and chi-bar); R1 and C1 both outside means the close-pair picture is wrong.
+Slips allowed and to be reported: T_max lowered if the CPU cap (25 minutes in total) bites; the step.
