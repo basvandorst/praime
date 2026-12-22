@@ -16,7 +16,10 @@ I_INF = 0.26965                                                      # round 56,
 
 def I_q(q):
     fA = (1 - 2 / q) / (1 - 1 / q) ** 3; fB = (1 - 3 / q) / (1 - 1 / q) ** 3
-    return (q - 1) / q ** 2 * fA * math.log((1 - 1 / q) / (1 - 2 / q)) + (q - 1) * (q - 2) / q ** 2 * fB * math.log((1 - 3 / q) * (1 - 1 / q) / (1 - 2 / q) ** 2)
+    t = (q - 1) / q ** 2 * fA * math.log((1 - 1 / q) / (1 - 2 / q))
+    if fB > 0:                                                       # q = 3: f_B = 0 and 0 ln 0 = 0
+        t += (q - 1) * (q - 2) / q ** 2 * fB * math.log((1 - 3 / q) * (1 - 1 / q) / (1 - 2 / q) ** 2)
+    return t
 
 
 I_5 = I_q(5) / math.log(2); I_LOOP_INF = I_INF - I_5
