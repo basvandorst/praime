@@ -1,0 +1,46 @@
+Round 195 (registered 22 Dec 2026, before computing)
+
+Goal. Complete round 194: the second-order law of the singular series in EVERY residue
+class r of EVERY modulus q (round 194 had r = 0 for all q, and the coprime r of prime q).
+
+Derivation (sketch; full proof in consec/LAMBERT_22DEC.md after the run).
+With S(n) = 2 C2 sum_{e | n} g(e) (e even squarefree, g(e) = prod_{p | e, p > 2} 1/(p-2)),
+n = e m, u = exp(-1/lam):
+  Z_r(q; lam) = sum_{n = r (q)} S(n) u^n = 2 C2 sum_e g(e) sum_{m : e m = r (q)} u^{e m}.
+For G = gcd(e, q): solvable iff G | r; then m = m0 mod q' (q' = q/G, m0 in 1..q',
+m0 = (r/G) (e/G)^{-1} mod q', residue 0 written as q'), and
+  sum_{m = m0 (q')} u^{e m} = u^{e m0} / (1 - u^{e q'}) = lam/(e q') + F_theta(t),
+  t = e q'/lam, theta = m0/q' in (0, 1], F_theta(t) = e^{-theta t}/(1 - e^{-t}) - 1/t,
+  F_theta(0+) = 1/2 - theta, F_theta(oo) = 0.
+Write e = G e1 (e1 squarefree, coprime to q, even iff G odd; if G odd and q even the
+class is empty), e2 = e1 (G even) or e1/2 (G odd), cutoff multiplier M = G q' [2 if G odd].
+Partial sums of the weights: T_q(X) = sum_{e2 <= X odd sqfree, (e2, q) = 1} 2 C2 g(e2)
+  = kappa_q ln X + C_q + o(1), kappa_q = prod_{p | q odd} (p-2)/(p-1),
+  C_q = kappa_q (gamma + ln 2 + sum_{p | q odd} ln p/(p-1))   [Dirichlet series at s = 0;
+  for q = 1 this is C_A' = gamma + ln 2 because sum_p ln p (1/(p-1) - 1/(p-1)) = 0],
+  and for chi mod q' non-principal B_chi = sum 2 C2 g(e2) chi(e2) (same e2) converges to
+  2 C2 L(1, chi) prod_{p | 2q, p not | q'} (1 - chi(p)/p) prod_{p not | 2q} (1 + chi(p)/(p-2))(1 - chi(p)/p).
+Summation by parts against kappa ln X + C: sum_e w(e) F(c e/lam) -> (kappa ln(lam/c) + C) F(0+) + kappa I,
+  I_theta = -int_0^oo ln t F_theta'(t) dt = constant term of Gamma(s) zeta(s, theta) at s = 0
+          = ln Gamma(theta) - 1/2 ln 2 pi - gamma (1/2 - theta).
+
+Prediction (H1). For all q >= 1 and 0 <= r < q:
+  Z_r(q; lam) = lam c(q, r) + K(q, r) + o(1),
+  c(q, r) = (1/q) sum_{G} 2 C2 g(G) G sum_{e2} g(e2)/e2 [times 1/2 if G odd]   (HL mass of the class),
+  K(q, r) = sum_{G} g(G) sum_{u in (Z/q')^*} [ (1/2 - theta_u) ( (kappa_q/phi(q')) ln(lam/M) + C_{G,u} ) + (kappa_q/phi(q')) I_{theta_u} ],
+  G over squarefree divisors of gcd(q, r) (even G if q even; odd G, with e1 even, if q odd),
+  theta_u = res((r/G) u^{-1} mod q')/q' (residue in 1..q'),
+  C_{G,u} = (1/phi(q')) [ C_q + sum_{chi != chi0 mod q'} conj(chi)(u) chi(2)^{[G odd]} B_chi ].
+  Checks already done by hand (not tests): r = 0 gives lam/phi(q) - 1/2 ln(2 pi lam) + 1/2 gamma(q) (round 194 H2),
+  prime q coprime r gives E(q) + O_r(q) (round 194 H3), via Gauss's multiplication formula.
+  Consistency identity: sum_r K(q, r) = -1/2 ln(2 pi lam) for every q.
+
+Test. Sieve of S on even n <= 3.2e6 (as round 194), lam = 3e4 and 1e5.
+  Moduli q in {6, 10, 12, 14, 18, 20, 30, 42, 15, 21, 35, 9, 25}, every class r with c(q, r) > 0
+  (new content: the non-coprime nonzero classes, e.g. gaps ending in 2, 4, 6, 8 for q = 10).
+  Pass: |Z_r - lam c(q, r) - K(q, r)| < 1e-3 at lam = 1e5 for every (q, r), shrinking from 3e4 to 1e5
+  (or below 3e-4), and sum_r K(q, r) + 1/2 ln(2 pi lam) = 0 to 1e-9 for the predicted constants.
+  Control: the same with theta_u replaced by 1/2 in the C-term (no odd part) must fail by > 0.02
+  for at least one class of q = 10 and of q = 14.
+  Independent check: a second script that sums the Lambert side directly (brute force over e <= 3e6,
+  m-sums as geometric series) for q = 10, 14, 15 and compares to the sieve.
