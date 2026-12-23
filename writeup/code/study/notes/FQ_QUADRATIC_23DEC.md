@@ -197,6 +197,15 @@ Consequently (`general_2n3.py`, symbolic): $1 - V'(q; n, 2n-3) = 1 - V'(q; n, 2n
 
 **Prior-art gate (two web searches, 24 Dec 2026):** no source found stating the variance of character sums over irreducibles in terms of Hecke traces; nearest: Birch 1968 and Ihara for the family sums (input), Kaplan–Petrow for Hecke traces in moments of curves with prescribed torsion, Andrade et al. (arXiv 1807.06347) for moments of quadratic $L$-functions over irreducibles in $\mathbb F_q[T]$ (different statistic), Bergström (math/0611813) and van der Geer (1409.6090) for genus-2 point counts and Siegel forms. Status stays "gate: not found", not "new".
 
+## 13. Genus 2: the quintic moduli ($d = 2n-4$) and the first results on their family sums (computed)
+
+For squarefree monic quintic $h$ the character is odd and $L(u,\chi_h) = P_C(u) = 1 + c_1u + c_2u^2 + qc_1u^3 + q^2u^4$ is the $L$-polynomial of the genus-2 curve $y^2 = \varepsilon h$; with $s_k$ the power sums of its four Frobenius eigenvalues, $nT_h = -(s_n - s_1)$ for prime $n \ge 7$. Non-squarefree quintics $h = s^2 r$ have $T_h = T_r$, so $W_5 = W_5^{\mathrm{sf}} + qW_3^{\mathrm{sf}} + q^2W_1^{\mathrm{sf}}$; at $(q, n) = (3, 7)$: $-27216 + 3(-3600) + 9(-936) = -46440$, the logged value, and $\sum_{h\ \mathrm{sqfree}} T_h^2 = 23328$ both from the Jacobi symbols directly and as $\frac1{49}\sum_h (s_7 - s_1)^2$ (`genus2_check.log`, `genus2_family.log`). The $s_k$ come from point counts over $\mathbb F_q$ and $\mathbb F_{q^2}$ and Newton's identities; `genus2_fast.py` reduces the $q^5$ quintics to $3q^3$ by the affine action (translation slice $c_4 = 0$, scaling classes of $c_3$), reproducing the full enumeration at $q = 3, 7, 11$.
+
+Family sums $G_m = \sum_h s_m(h)$ over the $\# = q^4(q-1)$ squarefree quintics, exact on held-out primes among $3..19$ (`genus2_fit2.log`):
+$$\frac{G_2}{\#} = -q + 1 - \frac1q + \frac1{q^2},\quad \frac{G_4}{\#} = -q^2 - q + 1 - \frac2q - \frac1{q^3},\quad \frac{G_6}{\#} = \Big(1 - \frac1q\Big)^2,\quad \frac{G_8}{\#} = 2 - \frac1q - \frac1{q^3},$$
+$$\frac{G_{10}}{\#} = \Big(1 - \frac1q\Big)^2 + \tau(q)\,\frac{q+1}{q^3}.$$
+The leading terms $-q, -q^2, 0, 0, 0$ are the $\mathrm{USp}(4)$ averages $q^{m/2}\,\mathbb E[\operatorname{Tr}U^m]$ ($-1$ for $m = 2, 4$, $0$ beyond $2g$); the first cusp form enters at $m = 10$ (weight 12, as the elliptic part of the genus-2 local system of weight 10), with coefficient $q(q^2-1)$ in $G_{10}$. For $m \ge 12$ more primes are needed (running to $q = 43$); the Siegel cusp form $\chi_{10}$, a Saito–Kurokawa lift of $\Delta E_6$ with spinor eigenvalue $a_{18}(q) + q^8 + q^9$, is expected from weight 14 on, which is exactly where $H_7 = \sum_h (s_7 - s_1)^2$ (the $n = 7$ variance at $d = 10$) lives.
+
 ## Rerun
 ```
 cd writeup/code/study/fq_quadratic
