@@ -336,3 +336,7 @@ the measured $E_{a,0}/(q(q-1))$ agrees **exactly on all 19 primes** for every $a
 
 **$a + b = 12, 14$:** running (`genus2_fit7_1214.log`); the level-2 Siegel traces with characters $s[6], s[5,1]$ (database, `writeup/data/study/siegel/level2/`) are in the basis for the genuine forms at $(4,7)$, $(2,9)$, $(8,6)$, $(6,7)$, $(10,5)$, $(4,8)$.
 
+**Result C (registered loop 10, first case).** At $(8,4)$ the theory remainder is
+$$T_{8,4} = 17 - 7q - 6q^2 - 4q^3 - 3q^4 + 3q^5 + t_8(q)\,(2 - q - q^2) \;-\; \lambda^{s[5,1]}_{(4,7)}(q),$$
+exact on all 19 primes (8 held out), with $\lambda^{s[5,1]}_{(4,7)}$ the Hecke trace of the one genuine level-2 vector-valued Siegel cusp form of weight $(4,7)$ with $S_6$-character $s[5,1]$ (database `writeup/data/study/siegel/level2/L2_j4_k7.json`, e.g. $\lambda(3) = -504$, $\lambda(7) = -1554224$). Coefficient $-1$ and no $\mathbb L$-shift, as registered before the fit (PLAN log, loop 10): **the quintic family sees the genuine level-2 Siegel forms, one copy each, in odd degree.** $(7,5)$ and $(6,6)$: no Siegel term (none exists with these characters), remainder polynomial $+ t_8(1 - q)$ resp. pure polynomial. The remaining registered cases and the $b \ge 1$ bookkeeping at $a + b \ge 12$ (where $\tau$ enters with an extra $-(q-1)$) are being fitted.
+
