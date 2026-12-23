@@ -78,6 +78,18 @@ Frozen before the runs and passed: deficit$\cdot\ln P \in [0.93, 1.07]$ at $N = 
 
 Next: (1) derive $c(u)$ from the ratios conjecture for the quadratic family and test it on fresh moduli at $u = 1.2, 1.5, 2.0, 2.5$; (2) the same measurement for the family of all fundamental discriminants (not only $pp'$) and for primes $3 \bmod 4$ with the Kronecker symbol; (3) the triple linking (Rédei symbols) of prime triples, not started.
 
+## 8. Mechanism runs (computed; `mechanism.log`, `mechanism2.log`, `cubic.log`, `bigP.log`)
+
+All at $N = 2400$, $P = 46829$ unless stated; frozen rules in the script headers.
+
+- **Prime conductors show the same deficit.** $m = p$ prime near $P^u$, 1500 moduli per $u$: $g = 0.832 \pm 0.032$, $0.840 \pm 0.029$, $0.921 \pm 0.036$, $0.956 \pm 0.035$ at $u = 1.3, 1.6, 2.0, 2.5$. The frozen window $g(1.3) \in [0.70, 0.82]$ was missed by $0.01$ (0.4 se); $g(2.5) \in [0.9, 1.0]$ passed. So the effect belongs to the real character of conductor $m$, not to the two-prime structure.
+- **Flat in the split of $m = pp'$** at $u = 1.3$: $f = \ln p/\ln m = 0.15, 0.30, 0.50$ give $g = 0.831 \pm 0.028$, $0.836 \pm 0.030$, $0.863 \pm 0.032$ (pass). A factor below $P$ does not matter.
+- **Unitary control: no deficit.** Cubic characters mod primes $p \equiv 1 \pmod 3$ near $P^u$ (600 moduli per $u$), same primes $q$: $g = 0.999 \pm 0.039$, $1.027 \pm 0.042$, $0.983 \pm 0.039$ at $u = 1.3, 1.6, 2.0$ (pass). The deficit is a property of the symplectic (real-character) family.
+- **Where the negative correlation sits** ($u = 1.3$, $m = pp'$, $f = 0.5$, 1500 moduli; $C_{qq'} = \langle\chi_m(q)\chi_m(q')\rangle$, $\sum_{q\ne q'}C/N = -0.230$): it is spread over all pairs with $\ln(qq')/\ln m \ge 0.8$ (per-pair means $-10^{-5}$ to $-10^{-3}$, each bin 5–10 se below 0; bins below $0.8$ are at or above 0), with the largest pairs ($\ln qq' \ge 1.5\ln m$) carrying $-0.086$ alone. The small primes $q \le P^{0.6}$ each have row sum $\sum_{q'}C_{qq'} \approx -1$ to $-1.6$ (about 10 % of the total). So this is a collective (rigidity-like) reduction of the variance, not a few special pairs: the distribution of $S_m$ is narrower than a random walk.
+- **Scaling with $P$** (frozen H1 "deficit $= c(u)/\ln P$" against H2 "deficit constant"): at $P = 1.2\cdot10^6$, $N = 46429$, 2000 moduli per $u$: $g(1.3) = 0.801 \pm 0.025$, $g(1.6) = 0.844 \pm 0.027$; H1 predicted $0.809, 0.874$ ($\chi^2 = 1.3$), H2 $0.751, 0.836$ ($\chi^2 = 4.0$). Leaning H1; the registered decision rule (other hypothesis beyond $\chi^2 = 6.25$) is not met: undecided.
+
+Reading (heuristic): a symplectic-family effect of relative size $c(u)/\ln P$ for $P < m < P^{2.5}$ with $c$ continuous across $u = 1$ with the Hooley–Montgomery–Soundararajan constant. The natural source is the off-diagonal main term of the second moment of the quadratic family (Poisson summation over the moduli, as in Soundararajan's and Young's second moments), whose dual conductor runs to $P^{2-u}$. In $\mathbb F_q[t]$ the same quantity is a finite computation (next section of the plan: `fq_quadratic/`).
+
 ## Rerun
 ```
 cd writeup/code/study/knots
