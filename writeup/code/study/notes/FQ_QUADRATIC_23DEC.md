@@ -270,3 +270,19 @@ Reading: genus $0$ conductors ($d = 1, 2$): the irreducibles are far more equidi
 
 `fq_quadratic/genus2_fit3.py` on primes $3, 7, 11, \dots, 73$ (`genus2_fast_big.log` holds $q = 47$–$73$): the closed forms for $G_2, G_4, G_6, G_8$ and $G_{10}/\# = (1 - 1/q)^2 + \tau(q)(q+1)/q^3$ are exact with $13$–$16$ held-out primes each. $G_{12}, G_{14}, G_{16}, G_{18}$: no exact fit in the basis of Laurent monomials, $\tau$, $a_{16}$, $a_{18}$ and their products with powers of $q$. Expected (Bergström–Faber–van der Geer): genuine genus-2 Siegel cusp-form traces enter here. Open; the data are in the logs for a later attempt with the Siegel traces as inputs. The $d = 2n-4$ theorem of section 14 therefore stays in terms of $H_n$, exact only at $(3,7)$.
 
+## 18. Reconstruction by quadratic characters: unique, but equal to the sieve (24 Dec 2026, night)
+
+Setting: the matrix $A = (\chi_g(f))$ with rows the squarefree monic conductors $g$, $1 \le \deg g \le D$, and columns the monic $f$ of degree $n$. Note $\#\{g : \deg g \le n\} = q^n$, so $D = n$ gives a square system. `fq_quadratic/square_system.py`, `kernel.py` (logs alongside), $q = 3$, $n = 4, 5, 6$ and $q = 5$, $n = 4$:
+
+| | $q=3,n=4$ | $q=3,n=5$ | $q=3,n=6$ | $q=5,n=4$ |
+|---|---|---|---|---|
+| rank at $D = n$ / $D = n+1$ (of $q^n$) | 77 / 78 (81) | 232 / 235 (243) | 702 / 705 (729) | 603 / 615 (625) |
+| kernel dimension (saturated) | 3 | 8 | 24 | 10 |
+| kernel support | 6 non-squarefree $f$ only | 15, non-squarefree only | 42, non-squarefree only | 20, non-squarefree only |
+| rank on squarefree columns at $D = n$ | $54 = q^n - q^{n-1}$ | $162$ | $486$ | $500$ |
+| least squares on squarefree columns | recovers the irreducibles to $10^{-14}$ | same | same | same |
+
+**Computed (4 cases):** the quadratic characters of squarefree conductors of degree $\le n$ have full rank on the squarefree monics of degree $n$, exactly at $D = n$, and their common kernel on all monics lives on polynomials with a square factor. Hence the indicator of the irreducibles of degree $n$ is the unique function on the squarefree monics of degree $n$ with the prescribed character sums $t_g = \sum_{f \text{ irr}} \chi_g(f)$, $\deg g \le n$.
+
+**What the right-hand sides need.** $-a_k(g) = \sum_{\deg f \mid k} \deg f \cdot \chi_g(f)^{k/\deg f}$ (Frobenius trace of $y^2 = g$ over $\mathbb F_{q^k}$), so $t_g$ is $a_n(g)$ plus terms over irreducibles of degree $d \mid n$, $d < n$; and $a_n(g)$ follows from $a_1(g), \dots, a_{\gamma}(g)$ with $\gamma = \lfloor(\deg g - 1)/2\rfloor \le \lfloor (n-1)/2 \rfloor$ by the Weil polynomial. So the information used is: irreducibles of degree $\le \lfloor (n-1)/2 \rfloor$ and of degree dividing $n$, plus the Weil structure. For prime $n$ that is $\lfloor n/2 \rfloor$, the depth of the sieve of Eratosthenes; for composite $n$ the divisor terms bring the same. **Conclusion:** the reconstruction is exact and unique, but its information content equals the sieve; Weil's polynomial structure together with the quadratic characters is a reformulation of Eratosthenes, not a step beyond it. The one new-looking statement is the linear-algebra fact itself (full rank on squarefree $f$ at $D = n$, kernel on the squares); gate owed before calling it new.
+
