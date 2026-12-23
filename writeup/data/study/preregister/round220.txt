@@ -1,0 +1,145 @@
+Round 220 (registered 23 Dec 2026, before any statistic of psi_f on the primes is computed)
+
+Goal. The interval-variance law of fact 2050 (closed form in the prime powers up to 1 + delta, corners at
+delta = p^k - 1) for a degree-2 L-function, where the corner sizes carry the coefficients a_p: the
+elliptic curves 11a (y^2 + y = x^3 - x^2 - 10x - 20, N = 11, rank 0, root number +1) and 37a
+(y^2 + y = x^3 - x, N = 37, rank 1, root number -1).
+
+Conventions (checklist 6). ANALYTIC normalisation: L(s, f) = sum a_n n^-s with a_p = (arithmetic a_p)/sqrt p,
+critical line Re s = 1/2, completed function (sqrt N/(2 pi))^s Gamma(s + 1/2) L(s, f) = eps * (same at 1 - s).
+-L'/L(s) = sum Lam_f(n) n^-s: Lam_f(p^k) = (alpha^k + beta^k) ln p, alpha + beta = a_p/sqrt p, alpha beta = 1
+(good p); Lam_f(p^k) = (a_p/sqrt p)^k ln p at the bad prime (a_11 = +1 for 11a, a_37 = -1 for 37a).
+psi_f(x) = sum_{n <= x} Lam_f(n) (prime powers included). Zero sums: all nontrivial zeros rho, both signs
+of gamma, with multiplicity; the central zero of 37a (rho = 1/2, order 1) is INCLUDED in every zero sum.
+gamma = Euler's constant. y = 1 + delta throughout.
+
+Derivation (done before registration; note CURVES_23DEC.md will carry it in full).
+ (a) Explicit formula (Perron with x^s/s, residues at s = 0, at the zeros, at the trivial zeros
+     s = -1/2 - k, k >= 0): psi_f(x) = -sum_rho x^rho/rho - L'/L(0) + sum_{k>=0} x^(-k-1/2)/(k + 1/2).
+     A central zero of order r gives -2 r sqrt x: E_f(x) = psi_f(x)/sqrt x has ln-mean -2r (GRH).
+ (b) M(x) = psi_f(y x) - psi_f(x) = -sum_rho w_rho x^rho + O(x^(-1/2)), w_rho = (y^rho - 1)/rho.
+     Under GRH the ln-mean of M^2/x is sum over DISTINCT ordinates of m^2 |w|^2 (proof of fact 2050,
+     Theorem A, unchanged); m = 1 for all zeros of both curves below height 1000 (PARI), so it equals
+     sum_rho |w_rho|^2 = sum_rho H(rho), H(s) = (y^s - 1)(y^(1-s) - 1)/(s(1 - s)).
+ (c) Closed form, no hypothesis (Perron with y^s/(s(1 - s)) applied to -L'/L; residues at 1, 0, rho,
+     -1/2 - k; L'/L(0) eliminated by the functional equation; L'/L(1) cancels):
+       sum_rho H(rho) = K_f(delta) = delta D_f(delta),
+       D_f(delta) = A_N + 4 (1 - sqrt y)/delta + 2 ln((sqrt y + 1)/(sqrt y - 1))
+                    - (2/delta) sum_{n <= y} Lam_f(n) (y/n - 1),
+       A_N = ln(N/(4 pi^2)) + 4 - 2 gamma - 4 ln 2  (-1.2048789121 for N = 11, +0.0081437278 for N = 37).
+     Equivalent frame: K_f = (2 + delta) c_1 - 2 g_f(y), c_1(f) = sum_rho 1/(rho(1 - rho)) = 2 L'/L(1) + A_N,
+     g_f(y) = sum_rho y^rho/(rho(1-rho)) = sum_{n<=y} Lam_f(n)(y/n - 1) + (y - 1) L'/L(1) + c_1 - 2 + T_f(y),
+     T_f(y) = sum_{k>=0} y^(-k-1/2)/((k + 1/2)(k + 3/2)) = 2 sqrt y - (y - 1) ln((sqrt y + 1)/(sqrt y - 1)).
+     There is no y ln y term (no pole); the conductor and the gamma factor enter only through A_N.
+     Small delta: D_f = 2 ln(1/delta) + ln(N/(4 pi^2)) + 2 - 2 gamma + (3/2) delta + O(delta^2):
+     twice the zeta constant 1 - gamma - ln 2 pi, plus ln N.
+ (d) Corners: K_f is piecewise smooth, its slope jumps at delta = n - 1 by -2 Lam_f(n)/n (D_f: by
+     -2 Lam_f(n)/(n(n-1))), n a prime power. Signed. Lam_f(4) = (a_2^2 - 4)/2 * ln 2 = 0 for BOTH curves
+     (a_2 = -2): no corner at delta = 3, where zeta has one.
+ (e) Cross terms: the ln-mean of M_a M_b/x for two different L-functions (11a, 37a, zeta with its main term
+     delta x removed) is 0 if they share no ordinate (GRH; heuristic for the absence of common ordinates:
+     the smallest distance between ordinates of two of the three below 1000 is 8.7e-5).
+
+Zero-side numbers (before registration; r220.py theory, PARI lfunzeros to height 1000: 1678 zeros
+gamma > 0 for 11a, 1870 + the central one for 37a; first zeros 6.36261389 and 5.00317001):
+  c_1(11a) = 0.25465112 (L'/L(1) = 0.7297650145), zeros + density tail 0.25465238;
+  c_1(37a) = 4.37789915 (L'/L(1) = 2.1848777090; 4 of it is the central zero), zeros + tail 4.37789929.
+  K_f against zeros + tail at delta = 0.1, 0.5, 1, 1.5, 2, 2.5, 4.1: differences <= 1.2e-5 (11a), <= 1.3e-6 (37a).
+  Lam_f(n), n = 2, 3, 4, 5:  11a: -0.98026, -0.63428, 0, +0.71976;  37a: -0.98026, -1.90285, 0, -1.43953.
+
+Data. a_p by PARI ellap for all 5,761,455 primes p <= 1e8; prime powers p^k <= 1e8 by the recurrence.
+Grid x_j = 1e4 e^(j h), h = ln 2/13860, j = 0..J, J = 184,146 (x_J <= 1e8); psi_f(x_j) exact (bin sums).
+For a nominal delta: k = round(ln(1 + delta)/h), delta_k = e^(k h) - 1 (|delta_k - delta| <= 8e-5);
+every prediction is evaluated at delta_k. Base points for delta: j = 0..J - k (flat weight, uniform in
+ln x), i.e. x in [1e4, 1e8/(1 + delta)]. psi of zeta on the same grid from the same pass.
+Statistics: K^(delta) = mean_j M(x_j)^2/x_j, D^ = K^/delta_k;
+  cross term C_ab = mean_j M_a M_b/(delta_k x_j) (zeta: M - delta_k x);
+  mean of E_f: mean over j = 0..J of psi_f(x_j)/sqrt(x_j);
+  second difference S2(delta0; s) = K^(delta0 - s) - 2 K^(delta0) + K^(delta0 + s), all three on the base
+  points of delta0 + s. Steps (checklist 2): s = 0.5 (raw) and s = 0.1 (zero-corrected); the corners of K_f
+  are at integer delta only (n = 2, 3, 4, 5, 6 is not a prime power), spacing 1 > s, so each S2 holds
+  exactly one corner.
+Levels: delta in {0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1, 1.1, 1.5, 1.9, 2, 2.1, 2.5, 2.9, 3, 3.1, 3.5, 3.9, 4, 4.1}.
+
+Tolerances. SE = standard deviation of the statistic in the random-phase model with the true zeros below
+1000 (independent uniform phases, the central zero as a constant), on the same flat window, in closed
+form (pair sums with sinc^2 weights; checked against 300 Monte Carlo draws to 15 %: r220_check.py pre, D).
+Zero-corrected statistics: K_corr = K^ - OD, OD = (window mean of F_T^2) - (diagonal sum_{|gamma|<1000} |w|^2),
+F_T = the explicit formula truncated at height 1000 with the true phases on the same grid points
+(computed from the zeros only, before registration, stored in r220_theory.json). Tolerance on K_corr and
+on its second differences: absolute, 0.002 (2 + delta) (about a fifth of the tail of the zero sum beyond
+1000, which is 0.010-0.031; round 216 found that the simple truncation model can understate this error).
+
+Predictions (D_f at delta_k; SE; D of zeta at the same delta_k):
+  delta_k    11a: D_f    SE      37a: D_f    SE      zeta D
+  0.050021   5.63184  0.17719    6.84486  0.26630    1.69024
+  0.100011   4.31677  0.17567    5.52979  0.24592    1.10262
+  0.200021   3.06398  0.10029    4.27700  0.20665    0.60734
+  0.500031   1.58193  0.03460    2.79496  0.14709    0.20469
+  0.899967   0.78981  0.01965    2.00283  0.07819    0.17123
+  1.000000   0.66376  0.01450    1.87678  0.06738    0.18760
+  1.100042   0.64332  0.01998    1.85634  0.06599    0.14553
+  1.500010   0.55416  0.01941    1.76718  0.05714    0.08674
+  2.000063   0.45507  0.01422    1.66812  0.04778    0.12869
+  2.500011   0.46034  0.01645    1.84251  0.05129    0.07145
+  3.000000   0.45347  0.01683    1.94840  0.05414    0.07980
+  4.000019   0.43052  0.01801    2.06641  0.03403    0.09270
+  4.100028   0.42110  0.01848    2.08836  0.03311    0.08360
+  (all 21 values with their SE: r220_theory.json, written before registration.)
+  D_f - D_zeta is 18 to 61 SE at every level (power of R4).
+Corners, slope jump of K_f = -2 Lam_f(n)/n at delta = 1, 2, 3, 4:
+  11a: +0.98026, +0.42286, 0, -0.28791;   37a: +0.98026, +1.26857, 0, +0.57581;
+  zeta for comparison: -0.69315, -0.73241, -0.34657, -0.64378 (all negative).
+  S2 with s = 0.1 (prediction; "cornerless" = same closed form without the term of n):
+  11a: +0.090960 (-0.007107), +0.040280 (-0.001937), -0.000794 (same), -0.029235 (-0.000447);
+  37a: +0.090971 (-0.007096), +0.124570 (-0.002080), -0.000588 (same), +0.057128 (-0.000447).
+  S2 with s = 0.5, raw, with SE: 11a: +0.29474 (-0.19540) SE 0.04288; +0.16179 (-0.04959) SE 0.06247;
+  -0.02115 SE 0.06695; -0.15525 (-0.01128) SE 0.06657.  37a: +0.29479 (-0.19535) SE 0.11646;
+  +0.58442 (-0.04972) SE 0.13468; -0.02121 SE 0.14093; +0.27665 (-0.01128) SE 0.15317.
+  Raw power (prediction minus cornerless, in SE): 11a 11.4, 3.4, 0, 2.2; 37a 4.2, 4.7, 0, 1.9. Only the
+  11a corner at delta = 1 can be separated on the raw window to 1e8; the others are tested zero-corrected.
+Mean of E_f on the grid: 11a: 0 + mean of -L'/L(0)/sqrt x = -0.00532 (L'/L(0) = 2.475114), SE 0.00827;
+  37a: -2 + 0.00042 = -1.99958 (L'/L(0) = -0.193021), SE 0.01201.
+Cross-term SE at delta = 0.1, 0.5, 1, 2: 11a.37a 0.3385, 0.1775, 0.0640, 0.0454; 11a.zeta 0.1188, 0.0238,
+  0.0177, 0.0133; 37a.zeta 0.0970, 0.0241, 0.0170, 0.0104.
+
+Pass rules (all tolerances absolute or in SE units; no ratio rule: corner sizes and cross terms are signed
+and can be zero; checklist 1, 8).
+ R0 (pipeline, not blind): zeta's D^ within 3.5 SE of the D of fact 2050 at all 21 levels.
+ R1 (levels, raw): |D^ - D_f| <= 3.5 SE at all 21 levels for both curves.
+ R1b (levels, zero-corrected): |K_corr - K_f| <= 0.002 (2 + delta_k) at all 21 levels for both curves.
+ R2 (corner, raw, s = 0.5): |S2 - S2_pred| <= 3.5 SE at delta0 = 1, 2, 3, 4 for both curves; and where
+    |S2_pred - S2_cornerless| > 10 SE (11a at delta0 = 1 only): |S2 - S2_cornerless| > 5 SE.
+ R2b (corners, zero-corrected, s = 0.1): |S2_corr - S2_pred| <= 0.002 (2 + delta0) at delta0 = 1, 2, 3, 4
+    for both curves; and where |S2_pred - S2_cornerless| > 2 tolerances (11a: 1, 2, 4; 37a: 1, 2, 4):
+    |S2_corr - S2_cornerless| > 1 tolerance. At delta0 = 3 the prediction is "no corner" for both curves
+    (a corner of zeta's size, -0.3466 s = -0.0347, would fail the first inequality by 3.4 tolerances).
+ R3 (bias): the mean of E_f within 3.5 SE of -0.00532 (11a) and -1.99958 (37a); and 37a's mean more than
+    5 SE from 0, 11a's more than 5 SE from -2.
+ R4 (control, zeta's law does not fit): at every level where |D_f - D_zeta| > 10 SE (all 42):
+    |D^ - D_zeta| > 5 SE.
+ R5 (independence): |C_ab| <= 3.5 SE at delta = 0.1, 0.5, 1, 2 for the pairs 11a.37a, 11a.zeta, 37a.zeta
+    (12 cells; prediction 0).
+No slope rule is registered (checklist 3). No symmetry is used (checklist 4).
+
+What is not blind. R1 and R2 are forecast by the zero side: the off-diagonal terms OD of the zeros on this
+window are known (11a: between -0.105 and +0.046 in K; 37a: between -0.213 and +0.071), all below 2 SE, so
+if the primes follow the explicit formula R1 and R2 pass. The blind content is: the primes against the
+zeros and the closed form at the level of 0.002 (2 + delta) (R1b, R2b: signs and sizes of four corners per
+curve, the absent corner at delta = 3), the bias (R3), the cross terms (R5).
+Under GRH for L(E, s) every prediction except (e) is a theorem; the run tests the derivation, the
+constants, the normalisation and the size of the finite-window term.
+
+Checklist. 5: code checked before the run against the first zeros 6.36261389 and 5.00317001, a_2..a_13 =
+(-2, -1, 1, -2, 1, 4) and (-2, -3, -2, -1, -5, -2), root numbers +1 and -1, the central zero of 37a
+(r220.py theory: PASS; r220_check.py pre: a_p by point counting for all p < 20000 equal to PARI, the
+completed L-function by its own incomplete-gamma series, c_1 by that series to 1e-9 and by the numerical
+Hadamard sum to 2e-5; PASS after the check's own tail integral was repaired: its first version used a
+quadrature that does not converge on an oscillating tail). 7, 9, 10: r220.py and r220_check.py print a
+usage line, fail on a missing argument, end in PASS/FAIL lines, exit non-zero on failure; logs to files.
+
+Validation. r220_check.py post: a_p by point counting (p < 2e4), psi_f at grid points by a direct sum,
+own estimator from the grid file, closed form coded a second time, rules recomputed.
+Budget: sieve about 7 minutes of CPU (ellap 32 microseconds per prime at 1e8, two curves), memory < 900 MB.
+Status of the formula: the explicit formula is classical; the closed form D_f at fixed delta with its
+corners is ours, prior art not checked.
