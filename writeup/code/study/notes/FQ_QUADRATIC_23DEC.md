@@ -174,6 +174,21 @@ Reading. The leading term is $1/5 = 1/n$, the flat law of section 7. The first c
 
 Status: computed (exact in three primes, derivation from Birch's moments which are literature; a gate is owed on whether the $\tau$-dependence of this variance is in print; the Birch-moment polynomials above are fits verified on two held-out primes, their proof is Birch's).
 
+## 11. The theorem for every prime $n \ge 5$ at $d = 2n-2$: Hecke traces of weight $2n+2$ (derived; exact at $(q,n) = (3,5), (5,5), (7,5), (3,7)$)
+
+**Family sums (checked exactly on the primes $3..31$, two held out; `am_sums.log`, `am_sums2.log`).** With $A_m(q) = \sum_h a_m(h)$ over the $q^2(q-1)$ squarefree monic cubics and $S_k(q) = \operatorname{Tr}(T_q \mid S_k(\mathrm{SL}_2(\mathbb Z)))$:
+$$A_m(q) = q(q-1)\big[q - 1 - S_{m+2}(q) + q\,S_m(q)\big] \quad (m \ge 4\ \text{even}),\qquad A_2(q) = -q(q-1)(1 + q^2).$$
+This is the Ihara–Birch form of the Eichler–Selberg trace formula for this family (literature); here it is used as input, verified for $m \le 20$. (The even moments of section 10 follow from it; e.g. the $-11q\tau$ in $M_{12}$ and the $-77q^2\tau - a_{16}$ in $M_{14}$, `moments_more.log`.) The quartic family has the same normalised moments ($N_{2k}/\#_4 = M_{2k}/\#$, $k \le 5$, `moments_more.log` and `w4_structure.log`).
+
+**Derivation (`general_theorem.py`).** At $d = 2n-2$ only $W_0, \dots, W_3$ enter identity (1): $\mathrm{off} = q^{n-1}W_0 - q^{n-2}(W_0 + W_1) - q^{n-2}(W_0 + W_1 + W_2) + q^{n-3}(W_0 + \dots + W_3)$, $D = I_n(q^{2n-2} - q^{2n-3} - q^{n-2} + q^{n-3})$. With $W_1 = -qI_n$, $W_2 = qW_0 + (q-1)W_1$ (section 9), $W_3 = -q^3 I_n + n^{-2}\sum_h (a_n - a_1)^2$ (section 10) and $(a_n - a_1)^2 = a_{2n} - 2a_{n+1} - 2q\,a_{n-1} + a_2 + 2q^n + 2q$, the family sums give, for every prime $n \ge 5$,
+$$1 - V'(q; n, 2n-2) = \frac{q^{2n-1} - 2q^{n+1} - 2q^n - n\,q^{n-1} + q^2 + n + c_n(q)}{n\,(q^{n-1} - 1)(q^n - 1)},$$
+$$c_n(q) = S_{2n+2}(q) - q\,S_{2n}(q) - 2\,S_{n+3}(q) + 2q^2\,S_{n-1}(q).$$
+For $n = 5$: $c_5 = \tau(q)$ (section 10); $n = 7$: $c_7 = a_{16}(q)$, the eigenvalue of $\Delta E_4$; $n = 11$: $c_{11} = S_{24}(q) - q\,a_{22}(q)$; $n = 13$: $c_{13} = S_{28}(q) - q\,S_{26}(q) - 2a_{16}(q) + 2q^2\tau(q)$. The polynomial part is the same for all $n$; its leading term gives the flat $1/n$ law of section 7, the next term $-2q^{-(n-2)}$, and the modular part is of relative size $q^{-(n-2)/2}$ (Deligne).
+
+**Checks.** $n = 5$: $q = 3, 5, 7$ exact (section 10). $n = 7$ (`n7_theorem.log`): the formula gives $1 - V'(3; 7, 12) = 4001/28418$, i.e. $V' = 24417/28418$, the enumerated exact value of section 8; $q = 5, 7$ and $n = 11, 13$ at $q = 3$: `dual_w3only*.log` (independent exact computation from $W_0..W_3$ only).
+
+Status: theorem for prime $n \ge 5$, conditional on the Ihara–Birch family-sum formula in the normalisation above (literature; verified here for $m \le 20$ on ten primes); every other step is proved in this note. Prior-art gate owed for the statement itself.
+
 ## Rerun
 ```
 cd writeup/code/study/fq_quadratic
