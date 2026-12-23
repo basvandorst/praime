@@ -248,3 +248,21 @@ Question: is $S^{\ast}$ the minimiser of the small-conductor energy $E_D(S) = \s
 
 Reading. $S^{\ast}$ is nowhere a local minimiser: in every energy, swaps lower it and a greedy descent reaches a set with a quarter of the energy. What *is* true is a crossover: for conductors of degree below $n$ the irreducibles are markedly more equidistributed than a random set of the same size ($z \approx -3$: the prime number theorem in progressions beats chance), and as soon as conductors of degree $\ge n$ enter they are rougher than random ($z = +6$ to $+13$), because there $S_g = -(a_n(g) - a_1(g))/n$ is a Frobenius trace of size up to $(d-1)q^{n/2}/n$ rather than a sum of $|S^{\ast}|$ random signs. Neither the moment tower (section 15) nor an energy characterises the set; the crossover profile per conductor degree (`crossover.py`) is the one structural signal and is recorded next. Status: computed at $q = 3$, $n = 5$ only.
 
+## 17. The top step is sampling without replacement; the crossover profile (24 Dec 2026)
+
+**Proposition (proved, algebra on the theorem of section 9).** Let $N_0 = q^n$ be the number of monic polynomials of degree $n$ and $m = I_n$ the number of irreducibles among them. For a uniformly random $m$-subset $S$ of the monics, sampled without replacement, and any conductor $g$ of degree $d \ge n+1$ (so that $\sum_f \chi_g(f) = 0$ over all monics $f$ of degree $n$),
+$$\mathbb E\, S_g(S)^2 = \frac{m(N_0 - m)}{N_0 - 1}.$$
+The theorem $V'(q;n,2n-1) = 1 - (I_n - 1)/(q^n - 1)$ says $\sum_g S_g(S^{\ast})^2 / \#\{g\} = m\,(1 - (m-1)/(N_0-1)) = m(N_0-m)/(N_0-1)$: **at conductor degree $2n-1$ the irreducibles have exactly the variance of a random subset of their size.** The deficit $(I_n-1)/(q^n-1)$ is the finite-population correction, nothing more. Checked numerically for $n = 4, 5, 6$ at $q = 3$ (`fq_quadratic/crossover.log`, header lines: $14.1750$, $38.6777$, $97.6758$ on both sides).
+
+Consequently the prime-specific content of the staircase sits entirely in the lower steps $d \le 2n-2$, where the Hecke traces (sections 10–14) enter: that is the fingerprint of the irreducibles against a random set. Over $\mathbb Z$ the same split appears in section 9 of KNOTS_23DEC.md: the term $-1/\sqrt{pp'}$ per pair is a Poisson boundary term valid for any set of squarefree integers $\equiv 1 \pmod 4$, and the primes enter through $W^2/N$ and the $u$-profile.
+
+**Crossover profile** (`crossover.py`, exact; ratio $R(d) = E_d(S^{\ast})/\mathbb E\,E_d(\text{random})$, random baseline exact for sampling without replacement, including the mean term for $d \le n$):
+
+| $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| $n = 4$ | 0.42 | 0.42 | 1.40 | 1.50 | 1.08 | 1.17 | 0.95 | 0.98 | |
+| $n = 5$ | 0.00 | 0.00 | 0.56 | 0.57 | 1.77 | 1.61 | 1.10 | 1.18 | 1.00 |
+| $n = 6$ | 0.25 | 0.25 | 0.93 | 0.96 | 1.24 | 1.49 | 1.18 | 1.19 | 1.07 |
+
+Reading: genus $0$ conductors ($d = 1, 2$): the irreducibles are far more equidistributed than random (for odd $n$ exactly, $S_g = 0$); genus $1$–$2$ ($d = 3$–$6$): rougher than random, up to $1.8\times$, because $S_g$ is a Frobenius trace; the ratio relaxes to $1$ at $d = 2n-1$ by the proposition. This profile is a function of the genus of $y^2 = g$ relative to $n$, and it is the quantity to translate to $\mathbb Z$ next (conductors below $P$: $S_k$ is governed by the zeros of $L(s, \chi_k)$, the "rougher than random" regime; conductors above $P^2$: random).
+
