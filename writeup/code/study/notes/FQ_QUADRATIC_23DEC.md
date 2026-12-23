@@ -266,3 +266,7 @@ Consequently the prime-specific content of the staircase sits entirely in the lo
 
 Reading: genus $0$ conductors ($d = 1, 2$): the irreducibles are far more equidistributed than random (for odd $n$ exactly, $S_g = 0$); genus $1$–$2$ ($d = 3$–$6$): rougher than random, up to $1.8\times$, because $S_g$ is a Frobenius trace; the ratio relaxes to $1$ at $d = 2n-1$ by the proposition. This profile is a function of the genus of $y^2 = g$ relative to $n$, and it is the quantity to translate to $\mathbb Z$ next (conductors below $P$: $S_k$ is governed by the zeros of $L(s, \chi_k)$, the "rougher than random" regime; conductors above $P^2$: random).
 
+### 13b. Genus-2 family sums on 19 primes (24 Dec 2026)
+
+`fq_quadratic/genus2_fit3.py` on primes $3, 7, 11, \dots, 73$ (`genus2_fast_big.log` holds $q = 47$–$73$): the closed forms for $G_2, G_4, G_6, G_8$ and $G_{10}/\# = (1 - 1/q)^2 + \tau(q)(q+1)/q^3$ are exact with $13$–$16$ held-out primes each. $G_{12}, G_{14}, G_{16}, G_{18}$: no exact fit in the basis of Laurent monomials, $\tau$, $a_{16}$, $a_{18}$ and their products with powers of $q$. Expected (Bergström–Faber–van der Geer): genuine genus-2 Siegel cusp-form traces enter here. Open; the data are in the logs for a later attempt with the Siegel traces as inputs. The $d = 2n-4$ theorem of section 14 therefore stays in terms of $H_n$, exact only at $(3,7)$.
+
