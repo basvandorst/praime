@@ -146,3 +146,12 @@ Measurement to follow with 8000 conductors per point, seed 13 (`knots/zsq_measur
 
 **Third test result** (`knots/zsq_measure_P1e5.log`, seed 13, 8000 conductors per point): $u = 1.4$: $0.8093 \pm 0.0128$ ($z = +0.6$); $u = 1.5$: $0.8299 \pm 0.0131$ ($z = -0.5$); $u = 1.6$: $0.8633 \pm 0.0138$ ($z = -0.5$). $\chi^2 = 0.4$ for $3$ points: **PASS**. With the error halved and a second $P$, the $u = 1.5$ tension of the second test is gone. Summary of the Z-twin law: three registered tests (two clean), two values of $P$, two windows, eleven points, no fitted constant; the deficit is $W^2/N$ times a kernel in $u$ computed from the primes alone. Status: confirmed law; referee and formal prior-art gate owed; a proof of the error term is open.
 
+**The profile below $u = 1.4$ (24 Dec 2026, loops 7, 7b; `knots/zsq_measure_lowu.log`, `zsq_measure_lowu2.log`, $P = 49993$, $1 - W^2/N = 0.7385$).**
+
+| $u$ | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.85 | 0.9 | 0.95 | 1.0 | 1.2 | 1.4 | 1.6 | 1.8 | 2.0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $g$ | 0.42 | 0.44 | 0.52 | 0.63 | 0.71 | 0.74 | 0.76 | 0.72 | 0.72 | 0.81 | 0.79 | 0.80 | 0.87 | 0.97 | 1.01 |
+| $\Phi_{\rm eff} = (1-g)N/W^2$ | 2.2 | 2.1 | 1.8 | 1.4 | 1.1 | 1.0 | 0.9 | 1.1 | 1.1 | 0.7 | 0.8 | 0.8 | 0.5 | 0.1 | 0.0 |
+
+Three regimes. (i) **Plateau, $0.8 \le u \le 1.4$:** $g = 1 - W^2/N$ with $\Phi = 1$, the full Euler–Maclaurin boundary term, exactly as the derivation says for $u$ well below $2$; the seven points lie within $1.5$ se of $0.7385$ (mean $0.762$). (ii) **Poisson decay, $1.4 < u \le 2$:** $\Phi(u) \to 0$, derived and registered (three tests). (iii) **Zeros regime, $u < 0.75$:** an extra deficit beyond $W^2/N$ growing as $u$ decreases. A registered guess $g = u - c/\ln P$ (slope from the mean zero density) failed at $u \le 0.5$: there the conductors are a few dozen specific small $k$ and $S_k$ is governed by the actual low zeros of $L(s, \chi_k)$ and $L(s, \chi_k\chi_{-4})$ through the explicit formula, not by the mean density. Status: (i) and (ii) derived; (iii) classical in principle (explicit formula), to be checked per conductor.
+
