@@ -235,3 +235,16 @@ Test at $q = 3$, $n = 5$ ($243$ monics, $48$ irreducibles; conductors of degree 
 
 Conclusion (computed): the variance and moment laws of sections 8–14 are consequences of what the irreducibles are, not a characterisation. A reconstruction principle must be a functional of the whole character-sum vector $(S_g)_g$, for instance an extremal property (next: is $S^{\ast}$ the minimiser of the small-conductor energy $\sum_{\deg g \le D} S_g^2$ among sets of its size?).
 
+## 16. Extremality (24 Dec 2026, negative, with a crossover)
+
+Question: is $S^{\ast}$ the minimiser of the small-conductor energy $E_D(S) = \sum_{1 \le \deg g \le D} S_g(S)^2$ among sets of its size? `fq_quadratic/extremal.py`, logs `extremal_D4.log`, `extremal_D6.log` ($q = 3$, $n = 5$):
+
+| energy | $E(S^{\ast})$ | random sets: mean, sd | $z$ of $S^{\ast}$ | swaps lowering $E$ | greedy descent from $S^{\ast}$ |
+|---|---|---|---|---|---|
+| squarefree $g$, $\deg \le 4$ | 1152 | 2247, 357 | $-3.1$ | 1254 of 9360 | 246 after 17 swaps, overlap 34/48 |
+| same, weight $1/\#\{g\}$ | 32.0 | 107.6, 26.9 | $-2.8$ | 450 | 6.6, overlap 32/48 |
+| squarefree $g$, $\deg \le 6$ | 33984 | 22126, 1873 | $+6.3$ | 6672 | 8620, overlap 9/48 |
+| all monic $g$, $\deg \le 6$ | 127296 | 72241, 4287 | $+12.8$ | 8496 | 34398, overlap 0/48 |
+
+Reading. $S^{\ast}$ is nowhere a local minimiser: in every energy, swaps lower it and a greedy descent reaches a set with a quarter of the energy. What *is* true is a crossover: for conductors of degree below $n$ the irreducibles are markedly more equidistributed than a random set of the same size ($z \approx -3$: the prime number theorem in progressions beats chance), and as soon as conductors of degree $\ge n$ enter they are rougher than random ($z = +6$ to $+13$), because there $S_g = -(a_n(g) - a_1(g))/n$ is a Frobenius trace of size up to $(d-1)q^{n/2}/n$ rather than a sum of $|S^{\ast}|$ random signs. Neither the moment tower (section 15) nor an energy characterises the set; the crossover profile per conductor degree (`crossover.py`) is the one structural signal and is recorded next. Status: computed at $q = 3$, $n = 5$ only.
+
