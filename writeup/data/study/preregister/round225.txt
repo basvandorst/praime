@@ -1,0 +1,146 @@
+Round 225 (registered 23 Dec 2026, before computing any statistic on new windows, new truncation heights or new grids)
+
+Goal. Round 220 (fact 2095) left one open point: for the curves 11a and 37a the measured K(delta) on the
+primes to 1e8, minus the off-diagonal window term of the zeros below T = 1000, minus the closed form K_f,
+is negative in all 42 cells (-0.001 to -0.003). Decide between (A) no systematic term (white tail; what
+remains is grid aliasing as in round 218), (B) the pair form factor of the omitted zeros, (B') the
+diagonal of the prime side alone; and state the surviving law in exact form.
+
+Conventions (all from round 220). Analytic normalisation; rho = 1/2 + i gamma, zero sums over both signs;
+u = ln x; E_f(u) = psi_f(e^u) e^(-u/2); y = 1 + delta; grid u_j = ln 1e4 + j h, h = ln 2/13860, j = 0..184167;
+delta is always the realised value e^(k h) - 1, k = round(ln(1+delta)/h). gamma_E = 0.5772156649.
+  Z_T(u) = -2r - sum_{0<|gamma|<=T} e^(i gamma u)/rho - L'/L(0) e^(-u/2) + 2 e^(-u) + (2/3) e^(-2u)   (kept part)
+  R_T = E_f - Z_T                                    (tail; equals -sum_{|gamma|>T} e^(i gamma u)/rho, explicit formula)
+  F(u) = sqrt(y) Z_T(u + ln y) - Z_T(u),  X(u) = sqrt(y) R_T(u + ln y) - R_T(u)    (so M(x)/sqrt x = F + X)
+  V_delta(T) = K_f(delta) - sum_{|gamma|<=T} |w_rho|^2,  w_rho = (y^rho - 1)/rho   (exact mass of the tail)
+  ell(g) = ln(sqrt N g/(2 pi)) (curve), (1/2) ln(g/(2 pi)) (zeta): density of zeros ell/pi per unit g > 0,
+  Heisenberg time 2 ell(g); g*(u) = the height with 2 ell(g*) = u.
+For zeta: E = (psi - x)/sqrt x, Z_T with -ln(2 pi) e^(-u/2) - (1/2) ln(1 - e^(-2u)) e^(-u/2), K = delta D(delta) of fact 2050.
+Exact decomposition on any set W of base points (algebra):
+  mean_W (F + X)^2 - [mean_W F^2 - sum_kept |w|^2] - K_f  =  q + c,
+  q = mean_W X^2 - V_delta(T)      (tail against its diagonal mass),      c = 2 mean_W F X    (kept x omitted).
+Round 220's residual is q + c at T = 1000 on W = all grid points with (1+delta) x <= x_J.
+
+Known before this registration (not blind). The 42 residuals of round 220 (r220_primes.json, levelsZ), reproduced
+here to 3e-15, and their split into q and c (r225_theory_output.txt, sha256 51f37be040b3043f0c9504d4175946b46a5d103bcda50912602cd0cc7a496c67):
+  11a, delta = 0.1, 0.5, 1.5, 2.5, 4.1: q = -0.00099, -0.00114, -0.00145, -0.00156, -0.00172; c = -1.2e-5, -8.1e-5,
+  -1.9e-5, -5.3e-5, -8.9e-5; 37a: q = -0.00139, -0.00167, -0.00227, -0.00246, -0.00332; c = -7.5e-5, -5.1e-5,
+  -4.8e-5, -1.2e-4, +1.3e-5. So the offset sits in q; c is 20 times smaller and of mixed sign.
+  Hypothesis B below, evaluated on these known cells, gives 11a: -0.00120, -0.00132, -0.00171, -0.00205, -0.00250;
+  37a: -0.00172, -0.00193, -0.00254, -0.00310, -0.00391: right sign and order, 10 to 30 % too negative. B' gives
+  11a about -0.0005, 37a -0.0014 to -0.0028. The aliasing model for c (below) gives sd 5.0e-5 to 1.9e-4 (11a) and
+  5.6e-5 to 2.6e-4 (37a); the 42 known c in units of it: rms 0.74 and 0.65.
+Everything on the decade windows, on the bands, above T = 1500, on the windows in s, on sub-grids, and for
+zeta's tail is blind: no such statistic has been computed. The zeros' signals on the grid are cached but only
+the 42 known cells were evaluated from them.
+
+Data. Zeros by PARI lfunzeros: 11a to height 1500 (2709), 37a to 1000 (1870 and the central zero; to 1500
+costs 10 CPU minutes per curve, which the shared machine does not allow: stated deviation from the plan
+"T = 500, 1000, 2000"), zeta below 1000 (649, file zeros_40000_flint.txt). Prime side: the psi grids of round 220
+(r220_grid.npz, sha256 830ab094c2b68a4bbb7978d08c45bf55cff9c1198aac10285bb3775cdd26e19a, sieve log: pi(1e8) =
+5761455); no new sieve. Grid changes are sub-grids of this grid: step 2h with offsets 0 and h (a half step of the
+new grid), step 3h with offsets 0, h, 2h. a_p again for p <= 4e6 (pi(4e6) = 283146) for sum Lam_f(n)^2/n.
+
+Cells. Bands: b1 = zeros in (500, 1000], b2 = (1000, 1500] (11a only), tail = above the last cut (1500 for 11a,
+1000 for 37a and zeta). For a band the signal is its own zero sum with the true ordinates (no primes) and the
+mass is sum_band |w|^2; for the tail the signal is R_T and the mass is V_delta(T).
+Windows (base points): W1 = [1e4, 1e5), W2 = [1e5, 1e6), W3 = [1e6, 1e7), W4 = [1e7, 2.857e7] for the main
+deltas and [1e7, 1.961e7] for the corner deltas (46042, 46042, 46042, 20992 or 13464 points).
+Main deltas: 0.1, 0.5, 1.5, 2.5. Corner deltas: n - 1 - 0.1, n - 1, n - 1 + 0.1 for n = 2, 3, 4, 5
+(finite-difference step 0.1). Corner excess e_n = q(n-1) - [q(n-1-0.1) + q(n-1+0.1)]/2.
+
+Hypotheses for E q (derivation: TAIL_DEGREE2_23DEC.md will carry it; summary).
+ A. The omitted zeros have independent phases: E q = 0 in every cell.
+ B. Pair form factor F(tau) = min(tau, 1), tau = u/(2 ell(gamma)): an omitted zero contributes its full weight to
+    a statistic at time u only when u >= 2 ell(gamma); before that, the fraction tau of the diagonal weight and
+    nothing of the lag-(ln y) term. For a single L-function the pair statistics of high zeros are unitary
+    whatever the symmetry type of its family. On the prime side F = tau is the diagonal sum of Lam_f(n)^2/n
+    (proved range for degree 2: x < T, Rudnick-Sarnak, quoted from memory; our window has x > T, so it is a
+    hypothesis here). With Def(u) = sum_gamma (2/|rho|^2) (1 - u/(2 ell(gamma)))_+ over the band,
+      E q = - mean_W [ y Def(u + ln y) + Def(u) ] + 2 sqrt(y) mean_W sum_{gamma: 2 ell(gamma) > u + (ln y)/2} 2 cos(gamma ln y)/|rho|^2.
+    Tail: Def(u) = (2/pi) (ell(G) - u/2 + d/2)/G, G = max(T, g*(u)), d = degree; the lag term is
+    C_T(ln y) min(1, T/g*(u + (ln y)/2)) with C_T(ln y) = [(y+1) V_E(T) - V_delta(T)]/(2 sqrt y) exact.
+    Scaling form: Def(u) = (2/(pi T)) D(s), s = ell(T) - u/2 = (1/2) ln(N T^2/(4 pi^2 x)); sharp corner:
+    D(s) = s + 1 (s >= 0), e^s (s < 0).
+    Variant C0 (corner rule only): as B but the lag term fully present (last term dropped).
+ B'. Prime diagonal only, at every x: E mean_W X^2 = c_band (1/Lw) [ y S2(W + ln y) + S2(W) ],
+    S2(I) = sum_{ln n in I} Lam_f(n)^2/n, c_band = (2/pi)(atan 2Tb - atan 2Ta) (tail: Tb = infinity);
+    E q = that minus the mass. S2 exact for n <= 4e6, continued by (u1^2 - u0^2)/2 (on (1e6, 4e6]: exact
+    20.1164, 20.0973, 20.1122 for 11a, 37a, zeta against 20.1125).
+ B and B' coincide on the ramp (x < N T^2/(4 pi^2)) and differ after it: B saturates, B' keeps growing.
+ Size (tail, delta = 0.1 / 2.5): 11a, T = 1500: W1 B -0.00216 / -0.00383, B' -0.00220 / -0.00384; W2 -0.00114 /
+ -0.00174 and -0.00114 / -0.00165; W3 -0.00039 / -0.00057 and -0.00011 / +0.00056; W4 -0.00016 / -0.00024 and
+ +0.00064 / +0.00217. 37a, T = 1000: W1 -0.00365 / -0.00633 (B' -0.00368 / -0.00636); W2 -0.00211 / -0.00311;
+ W3 -0.00080 / -0.00105 (B' -0.00058 / +0.00026); W4 -0.00033 / -0.00044 (B' +0.00055 / +0.00267).
+ zeta, T = 1000 (control; saturated on the whole window: 2 ell(T) = 5.07 < ln 1e4): A and B both 0 (|B| < 1e-6);
+ B' +0.0029 to +0.0165.
+ Dependence: on delta through (y+1) and the shift u -> u + ln y; on the curve through ell (N) only; on T through
+ 1/T and s; on x0 through s; on the grid: none (A, B, B' alike; the grid enters c, not q).
+ All per-cell predictions and covariances: writeup/data/study/r225_predictions.json,
+ sha256 8f516196215ef6a0b20432e5387c639e0200245ce625bd2ef5bf105f5b2e9250
+ (scripts at registration: r225.py sha256 6ce9e88ef13df86afcf1dcbfe0f2031397ec702ccfbaa66066185e05e4d1952f,
+ r225_check.py 0e428999db023828bd3b7f65bb438e438ee77acd0f0dfcdde7695c0c989cf522).
+
+Covariance of q within a cell block (object, band, window), heuristic model, the same form for every hypothesis:
+ bands: random phases at the true ordinates, Cov_ab = 4 Re sum_{j != k} p_j conj(p_k) sinc^2((g_j - g_k) Lw/2) f_j f_k,
+ p_j = w_j(delta_a) conj(w_j(delta_b)) (checked by Monte Carlo); tail: its continuum form with the triangle
+ (1 - |c|/Lw)_+ and minus one neighbour (checked against the pair formula on the bands to 8 %).
+ f = 1 (A), min(1, u_mid/(2 ell)) (B: on the ramp the variance is that of the prime diagonal's off-diagonal
+ noise), u_mid/(2 ell) (B'). Different blocks are taken as independent.
+
+Rules. chi2_H = sum over blocks (q - mu_H)^T Sigma_H^-1 (q - mu_H); "H passes" = chi2_H <= the 0.99 quantile.
+Pass probabilities by simulation (2000 draws from mean and covariance of the stated truth):
+ R1 (decision; main deltas, 11a 3 bands + 37a 2 bands, 4 windows: 80 cells), threshold 112.33:
+    truth A: A 0.990, B 0.000, B' 0.000; truth B: A 0.000, B 0.995, B' 0.000; truth B': A 0.000, B 0.000, B' 0.996.
+    Also the amplitude a_B = (mu_B^T Sigma_B^-1 q)/(mu_B^T Sigma_B^-1 mu_B) over the 80 cells (denominator fixed by
+    the prediction): truth A 0.000 +- 0.042, truth B 1.000 +- 0.031, truth B' 0.986 +- 0.030.
+    Verdict from R1: a hypothesis survives iff it passes. If B fails by its chi-square while A fails too and
+    0.7 <= a_B <= 1.1 (the known cells sit at 0.7 to 0.94 of B), the verdict is "B at leading order, the corner of
+    the form factor is not sharp"; that case is reported as such, not as a pass of B.
+ R2 (corner term; 4 corners x the same 20 blocks: 80 cells), threshold 112.33, hypotheses C0, B, B':
+    truth C0: C0 0.990, B 0.003, B' 0.000; truth B: C0 0.002, B 0.989, B' 0.963; truth B': C0 0.000, B 0.321, B' 0.989.
+    (B and B' are hardly separable here; the rule separates "lag term suppressed on the ramp" from "fully present".)
+ R3 (zeta control, tail above 1000; 16 main cells and 16 corner cells), threshold 32.00 each:
+    truth A or B (the same prediction, 0): pass 0.990 (main), 0.988 (corner); B' passes with probability 0.000.
+ R4 (the cross term c is aliasing; deltas 0.5 and 2.5, 4 windows, 3 objects: 24 values): mean 0, covariance
+    16 S B_ab, S = sum_{k>=1} (ell(k Omega)/pi)(2 pi/Lw)/(k Omega)^2, Omega = 2 pi/h = 125637,
+    B_ab = sum_{kept gamma > 0} |w_a|^2 |w_b|^2 |rho|^2 + 2 r^2 (sqrt ya - 1)^2 (sqrt yb - 1)^2. chi2 <= 42.98.
+    Pass probability 0.99 if the model variance is exact; the known cells suggest it is 1.4 to 2.4 times too
+    large (rms 0.74, 0.65), which makes the rule easier to pass; no power claim against a term of the size of c.
+ R5 (sub-grids; T = 1000, full window, 11a and 37a): (a) |q_sub - q_full| <= 1e-4 (2 + delta) for the 5 sub-grids
+    and the 4 main deltas (40 values; expected shifts about 1e-5 (2 + delta): a pipeline bound with wide margin,
+    pass probability above 0.99 under A, B and B'; an offset made by the grid would move q by its own size, 1e-3);
+    (b) the cross term moves as aliasing: e2 = (c(2h,0) - c(2h,h))/2, f1 = c(3h,0) - c_full,
+    f2 = (c(3h,h) - c(3h,2h))/sqrt 3 have mean 0 and covariance 16 (S_m - S_1) B_ab, S_m with Omega/m
+    (m = 2 for e2, 3 for f1, f2); deltas 0.5, 2.5: 12 values, chi2 <= 26.22 (0.99 under the model).
+ R6 (scaling, the exact form of B): for s-windows [0, 0.9], [-1, 0], [-2, -1] (u = 2 (ell(T) - s)) and deltas
+    0.1, 0.5, the tail above T gives T q_T equal for T = 500, 1000, 1500 (11a) and T = 500, 1000 (37a):
+    chi2 of the differences from the weighted mean, covariances T^2 Sigma_B, cells taken as independent
+    (they overlap in part: the test is conservative), 18 dof, threshold 34.81. Pass probability 0.984 under sharp
+    B, 0.417 if the deficit depended on x alone (same u-window for every T). A passes trivially (0 = 0); the
+    rule has content only together with R1.
+ Reported without rule: residual q + c for T = 500, 1000, 1500 and window starts 1e4, 1e5, 1e6 at the 21 levels
+ of round 220; the measured D(s) on unit windows in u at delta = 0.05; chi-squares by band.
+
+Checklist.
+ 1. No ratio rule on a statistic that can cross zero (a_B has a prediction-only denominator).
+ 2. Finite-difference step of the corner excess: 0.1 (nominal; realised deltas within 6e-5).
+ 3. No slope rule on fewer than 8 points (a_B: 80 cells).
+ 4. Symmetries: the grid shift is exact on the lattice (Omega ln y = 2 pi k), so aliased zeros carry the kept
+    zero's transfer function |t_delta|^2: used in R4, R5; e2, f1, f2 derived before registration.
+ 5. Code checks passed before registration: first zeros 6.36261389, 5.00317001; c_1 = 0.25465112, 4.37789915;
+    zeros to 1000: 1678, 1870; the 42 residuals of round 220 to 3e-15; pi(4e6) = 283146 (sympy); pi(1e8) = 5761455
+    is round 220's sieve line for the grid file used. r225_check.py pre: 52 of 52 (after one repair, see 13).
+ 6. Conventions for every constant: above.
+ 7. r225_check.py ends in PASS/FAIL with exit code 1 on failure.
+ 8. No relative tolerance on a quantity that can be zero (chi-squares and absolute bounds only).
+ 9. Logs to files (scratch dir; copies r225_*_output.txt).
+ 10. Usage lines; missing arguments or a missing grid file stop with exit code 2.
+ 11. Pass probabilities: above.
+ 12. Blind data file r225_blind.json is created after this commit; it records the sha256 of the prediction file.
+ 13. Before registration the check script found the first tail covariance wrong (the product |t_a|^2 |t_b|^2
+    instead of the phase-carrying p_a conj(p_b): variances at delta = 2.5 20 to 40 % too large, covariances up to
+    7 times). Repaired (triangle form) before the predictions were frozen. The first version of the tail mass for
+    37a forgot the central zero (caught by the 42 known cells).
+Not done: no literature search (by instruction); Rudnick-Sarnak and the ratios-conjecture form of the pair
+correlation are quoted from memory.
