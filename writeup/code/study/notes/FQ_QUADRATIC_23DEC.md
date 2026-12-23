@@ -189,6 +189,14 @@ For $n = 5$: $c_5 = \tau(q)$ (section 10); $n = 7$: $c_7 = a_{16}(q)$, the eigen
 
 Status: theorem for prime $n \ge 5$, conditional on the Ihara–Birch family-sum formula in the normalisation above (literature; verified here for $m \le 20$ on ten primes); every other step is proved in this note. Prior-art gate owed for the statement itself.
 
+## 12. $d = 2n-3$ equals $d = 2n-2$: the relation $W_4 = q\,(W_3 + W_2 - qW_1)$ (proved given the quartic-family identity)
+
+The exact tables show $V'(n, 2n-3) = V'(n, 2n-2)$ for every computed $n$ (sections 4, 8). Solving this equality for $W_4$ in identity (1) gives the relation $W_4 = q(W_3 + W_2 - qW_1)$, which holds exactly for all six computed $W_4$ values, even $n$ included (`w4_relation.log`). Proof: write a monic $h$ of degree $i$ uniquely as $h = s^2 r$ with $r$ squarefree; the Jacobi symbol modulo $s^2$ is trivial on $f$ coprime to $s$, so $T_h = T_r$ for $n > i$. Hence $W_i = \sum_j q^j W^{\mathrm{sf}}_{i-2j}$ with $W^{\mathrm{sf}}_m = \sum_{r\ \mathrm{sqfree},\ \deg r = m}(T_r^2 - I_n)$. The squarefree quartic family has exactly $q$ times the sums of the cubic family, $B_m = qA_m$ for all even $m \le 20$ and primes $q \le 19$ (`quartic_family.log`; the two families parametrise the same genus-1 curves with a marked point, in the ratio $q$), so $W^{\mathrm{sf}}_4 = qW^{\mathrm{sf}}_3$. With $W^{\mathrm{sf}}_2 = (q-1)W_1$ (section 9) and $W^{\mathrm{sf}}_3 = W_3 - qW_1$ this is $W_4 = q(W_3 - qW_1) + q(q-1)W_1 + q^2 W_0 = qW_3 + qW_2 - q^2 W_1$ by the $W_2$ relation. $\square$ (modulo $B_m = qA_m$, checked, not proved here.)
+
+Consequently (`general_2n3.py`, symbolic): $1 - V'(q; n, 2n-3) = 1 - V'(q; n, 2n-2)$, the formula of section 11, for every prime $n \ge 5$. The staircase in the exact tables (pairs of equal values) is explained: conductor degrees $2n-2$ and $2n-3$ see the same arithmetic (genus 1), and the next step down, $d = 2n-4$, brings the quintic moduli, genus 2, where the Siegel modular forms of degree 2 should enter (Faber–van der Geer, Bergström); family sums for the quintics in `genus2_family.py`.
+
+**Prior-art gate (two web searches, 24 Dec 2026):** no source found stating the variance of character sums over irreducibles in terms of Hecke traces; nearest: Birch 1968 and Ihara for the family sums (input), Kaplan–Petrow for Hecke traces in moments of curves with prescribed torsion, Andrade et al. (arXiv 1807.06347) for moments of quadratic $L$-functions over irreducibles in $\mathbb F_q[T]$ (different statistic), Bergström (math/0611813) and van der Geer (1409.6090) for genus-2 point counts and Siegel forms. Status stays "gate: not found", not "new".
+
 ## Rerun
 ```
 cd writeup/code/study/fq_quadratic
