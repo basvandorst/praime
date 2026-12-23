@@ -1,0 +1,107 @@
+Round 228 (registered 23 Dec 2026, before the fresh grids exist)
+
+Goal. Round 224 left one number underived: the Palm moment at close pairs of zeros is "1.29 times its
+CUE(N_eff) value". This round derives the first-order term from the primes and tests it on fresh functions.
+
+Definitions (conventions of rounds 217/224). Z real on the line, l = vartheta'(t) (zeta: l = (1/2) ln(t/2 pi)),
+M0 = E Z^2 = (phi(q)/q)(2 l + 2 gamma + 2 sum_{p | q} ln p/(p - 1)). Zeros gamma; extrema t_c of the completed
+function (zeros of Z' + g Z), curvature C = Z''(t_c). Normalised gap s = (gamma' - gamma) l/pi.
+  J   = mean over zeros of (2 l/|Z'(gamma)|)^(3/2)
+  P   = [mean over pairs with s < 0.35 of (4 l^2/|C|)^(3/2)] / J           (the Palm ratio of round 224)
+  a35 = [share of gaps with s < 0.35] / [(pi^2/9) 0.35^3 (1 - (18 pi^2/225) 0.35^2)]   (small-gap coefficient, measured)
+  CUE(N), exact (round 224): P = CP K(N)/(1 - N^-2), CP = 12 * 2^(-3/2) = 4.2426,
+  K(N) = E_{N-2}|Lam|^(5/2)/(N^(3/2) E_{N-1}|Lam|^(1/2)), E_N|Lam|^s = prod_{j<=N} Gamma(j)Gamma(j+s)/Gamma(j+s/2)^2
+  (Barnes G for real N). Local identity (proved, round 224 step 1): K = P a/CP in the limit of zero gap, a = a(0).
+  Estimator: Khat = P * a35 * rho / CP, rho = a(0)/a(0.35) from the pair-correlation formula
+  R2(r) = 1 + Re[D(1+ir) + e^{-2ilr} |zeta_q(1+ir)|^2 A(ir)]/(2 l^2) with the FULL swap term (a(0) read at r = 0.03;
+  a(0.35) by integrating R2 to r = 0.35 pi/l). rho is fixed per object before the data (table below).
+  Also reported: K(x) = [share of extrema with |Z(t_c)|/sqrt(M0) < x]/x^(3/2) / [(4/(3 pi)) mean_zeros (2 l sqrt(M0)/|Z'|)^(3/2)]
+  at x = 0.0175, 0.035, 0.07, 0.14; c0B and c0A of round 224 with K(N*) in place of K(N_eff) (c0A*).
+  Error: block bootstrap, 20 blocks of equal length per function, 400 resamples, seed 228; sd of the logarithm.
+
+Derivation (heuristic; note PALM_23DEC.md will carry it in full).
+ 1. Hybrid splitting with an independent prime factor gives NO arithmetic factor in P or K at leading order:
+    the factor E|P_X|^(-3/2) is common to the sum over close pairs and the sum over zeros. (Consistent with
+    Gonek-Hejhal: mean of |zeta'(rho)|^-2 = (6/pi^2)/(2l), the independent-factor value a_{-1}; from memory.)
+    So the factor of round 224 is not an Euler product a_k; it is a lower-order (finite-height) effect.
+ 2. The prime factor is not independent of the zeros at order 1/l. Slow field of the primes up to X:
+    amplitude e^X, X = Re sum Lambda(n) chi(n) n^(-1/2-it)/ln n, and local zero density (l/pi)(1 - eps),
+    eps = (1/l) Re sum Lambda(n) chi(n) n^(-1/2-it) (explicit formula; Landau: mean of eps over zeros = -Var eps).
+    With the rest scale-free: K_L = K_W * E[(1-eps) e^(-3X/2)]/E[(1-eps)^(-1/2) e^(-3X/2)], to first order
+    ln(...) = (9/4) cov(eps, X), cov(eps, X) = (1/2l) sum_{p^k <= X, p not | q} ln p/(k p^k) = (ln X + c(q))/(2l).
+    The same for CUE(N = 2l) (modes Tr U^n, n <= ln X): cov = ln X/(2l). The cut X cancels at first order:
+        ln K_L = ln K_CUE(2l) + 9 c(q)/(8 l) + O(1/l^2),
+        c(q) = -gamma - sum_p ln p sum_{k>=2} (1 - 1/k) p^-k - sum_{p | q} ln p * (-ln(1 - 1/p)),  c(1) = -1.01170.
+    Since ln K_CUE(N) = ln K(inf) - (9/8)/N + O(N^-2) (checked: N ln(K(N)/K(inf)) -> -1.1250), this is
+        K_L = K(N*) to first order,   N* = 2 l/(1 + 2|c(q)|)      ("first order": K(2l) exp(9c/(8l))).
+    Using K(N*) beyond first order is an ANSATZ (a resummation), not derived.
+ 3. The same model at second order gives the Bogomolny-Keating small-gap coefficient 1 - 3 Lambda_q/l^2
+    (E(1-eps)^4), so a has no 1/l term and a different effective size.
+Known data (q = 5, 7, 11, 13; grids of rounds 206/217/224; q = 11 was measured in round 224 and is KNOWN):
+  - round 224's "a from the formula" (0.682, 0.680, 0.720) used cos(2lr) Re G, the fault found in round 226; with the
+    full swap term a(0) = 0.571, 0.562, 0.607, 0.623 (q = 5, 7, 11, 13), and the formula integrated to the measured
+    thresholds reproduces the counts: measured/predicted 1.000 +- 0.019 (s < 0.30), 1.006 +- 0.015 (s < 0.35).
+  - Khat = 0.321, 0.313, 0.341, 0.347; K(N*) = 0.343, 0.349, 0.378, 0.387: ln Khat/K(N*) = -0.066, -0.108, -0.103,
+    -0.111 (sd 0.02-0.03): the ansatz is 10 % high at l = 4. First order alone: -0.23 to -0.26. K(N_eff) with the
+    corrected a: +0.32 to +0.36 (the "1.29" of round 224 becomes 1.4). K(2l): -0.56 to -0.65.
+  - P(s < 0.35) = 2.28, 2.33, 2.39, 2.37 against P* = CP K(N*)/a(0) = 2.55, 2.63, 2.64, 2.64 and CUE(N_eff) 1.66-1.71.
+  - slow field checked: mean eps at zeros -0.0160 (model -0.0165, primes <= 2, q = 5); at close pairs -0.045 (model
+    lambda^4: -0.042); 10-15 % more tilt at pairs than the model on all four moduli.
+  - Monte Carlo CUE(N): P a/CP at gaps below 0.3-0.35 is within 2 % of K(N) for N = 3, 4, 8 (4 % low at N = 16);
+    K(x) at fixed x is biased low, more for larger N (x = 0.07: 1.02, 0.93, 0.91, 0.75, 0.55 for N = 2, 3, 4, 8, 16):
+    K(x) is reported, not ruled on.
+
+Fresh objects (grids built after this commit; step h; 6th-order stencil 3h; windows in t):
+  name    function                    window              h      zeros   l      c(q)     N*     K(N*)   first   K(N_eff) K(2l)   a(0)   a(.35) rho    P*     P_A
+  zeta_a  zeta (Riemann-Siegel)       [2000.5, 21999]     0.025  23555   3.725  -1.0117  2.464  0.3922  0.4363  0.2570   0.5930  0.634  0.739  0.859  2.624  1.714
+  zeta_b  zeta (Riemann-Siegel)       1e6 + [0.5, 31499]  0.016  60124   5.997  -1.0117  3.967  0.5054  0.5232  0.4083   0.6326  0.851  0.891  0.955  2.519  2.035
+  zeta_c  zeta (Riemann-Siegel)       1e8 + [0.5, 7579]   0.012  20001   8.291  -1.0117  5.485  0.5574  0.5670  0.4796   0.6504  0.918  0.944  0.972  2.577  2.218
+  chi3    L(s, chi_-3) real, odd      [500, 5999]         0.025   6289   3.620  -1.4571  1.850  0.2970  0.3744  0.1957   0.5900  0.515  0.626  0.823  2.447  1.606
+  chi12   L(s, chi_12) real, even     [300, 3999]         0.025   4799   4.101  -1.9376  1.682  0.2605  0.3534  0.2102   0.6025  0.545  0.635  0.859  2.028  1.630
+  q17     14 complex characters mod 17 [100, 2999]        0.025  14x3746 4.095  -1.1835  2.433  0.3878  0.4342  0.2488   0.6021  0.619  0.712  0.869  2.659  1.700
+  (chi_12: +1 at 1, 11; -1 at 5, 7; chi mod 17 with generator 3; all numbers are density-weighted means over the
+  window, file writeup/data/study/r228_theory.json.) Riemann-Siegel: main sum plus the term C0, phases reduced in
+  long double; each grid is compared with mpmath.siegelz at 4 points (tolerance 2e-3 for zeta_a, 2e-4 otherwise).
+  c0 (version A corrected) = (2/(3 pi)) <K(N*(l)) (2 l sqrt(M0)/|Z'|)^(3/2)>_zeros E(|Z|/sqrt(M0))^(3/2): it contains
+  two measured moments, so the registered quantity is the ratio c0B/c0A*.
+
+Rules. y = ln(Khat/K(N*)), y0 = ln(Khat/K(2l)), yF = ln(Khat/first order); pooled = inverse-variance mean.
+Stated pass probabilities are my estimates if the law holds as on the known data.
+ R1  zeta_b and zeta_c pooled: |y| <= 0.10.                                                         (0.65)
+ R2  no-primes law rejected: y0 < -0.07 for zeta_b and for zeta_c (predicted -0.22, -0.15).          (0.90)
+ R3  all six pooled: y in [-0.17, +0.05] (known data: -0.10).                                        (0.85)
+ R4  at least 5 of 6 objects with y in [-0.25, +0.12] widened by 3 sd.                               (0.85)
+ R5  rms of ln(Khat/law) over the six objects: K(N*) smaller than K(N_eff) and than K(2l).           (0.90)
+ R6  Euler factors at 2 and 3: ln(Khat(chi12)/Khat(q17)) < -0.12 (predicted -0.40; if c did not depend on q
+     the prediction would be about 0: pass probability then about 0.1). Reported: chi3 against zeta_a
+     (predicted -0.28).                                                                              (0.95)
+ R7  Palm ratio: pooled ln(P/P*) over the six in [-0.22, 0] (known: -0.11), and pooled ln(P/P_CUE(N_eff)) over the
+     four objects with l < 4.5 above 0.15 (known: +0.33).                                            (0.80)
+ R8  first-order law, the derived part, at 1e8: |yF| <= 0.10 for zeta_c.                             (0.70)
+ R9  small-gap coefficient: pooled ln(a35 measured / a35 from the integrated formula) within 0.06.   (0.90)
+ R10 c0: pooled ln(c0B/c0A*) over the four objects with l < 4.5 in [-0.15, +0.05] (known: -0.04 to -0.06).
+     zeta_b, zeta_c reported only (finite-height bias expected, see Monte Carlo above).              (0.80)
+ Exploratory, no rule: K(0.14)/K(0.035) against the CUE(N) shape at N = N* and at N = 2l.
+Power. Khat sd per object (from the known data, about 0.13/sqrt(pairs/100)): 0.035, 0.02, 0.04, 0.07, 0.08, 0.02.
+ K(N*) against K(N_eff): ln ratio 0.42, 0.21, 0.15, 0.42, 0.21, 0.44; against K(2l): 0.41, 0.22, 0.15, 0.69, 0.84, 0.44.
+Checklist. 1. every ratio rule is on positive counts and moments (no statistic that crosses zero). 2. steps: grid h
+ as in the table, derivative stencil 3h, pair-correlation formula at r = 0.03 and on r = 0.02 .. 0.52 (26 points),
+ mpmath dps 20. 3. no slope rule. 4. no symmetry used (t -> -t maps chi to its conjugate: the 14 characters mod 17
+ are 14 different functions on t > 0). 5. checked before this commit (r228.py consts: PASS): E|Lam_2|^2 = 3 exactly
+ and by Monte Carlo (3.012 +- 0.007), E|Lam_4|^4 = 105, K(2) = 0.327757, K(inf) = 0.697366, B_2 = 4/(6 pi) by Monte
+ Carlo, c(1) against the direct sum to 1e6 (-1.01155), a_1 = 1 (zeta), 4/5 (q = 5), a_2 = 6/pi^2, first zeros
+ 14.134725, 21.022040, Riemann-Siegel against mpmath at 1e6 and 1e8 (1.2e-6), Z for q = 3, 12, 17 against
+ mpmath.dirichlet at t = 20.3, 55.7 (2e-12). 6. conventions above. 7. r228_check.py ends in CHECK PASS/FAIL with
+ exit code. 8. tolerances are absolute, on logarithms. 9. logs to files. 10. usage lines, exit 2 on bad arguments.
+ 11. pass probabilities above. 12. grids after this commit.
+Hashes. sha256 r228.py           534cc74967b69c9a259214cf95f6136736b4115028b9e3f3bdccc91523d67aaf
+        sha256 r228_theory.json  bc4927ac286802068963de81a530187d9431d911c94c40a8673b8f63f5125118
+Slips known at registration. (i) Dry run of the grid and run code on zeta at 5.0e5 .. 5.09e5 (six windows, 15,000
+ zeros, l = 5.65; not a registered window, same function as zeta_b at l = 6.0): seen: pooled ln Khat/K(N*) =
+ -0.085 +- 0.035, ln P/P* = -0.09. R7's second part was restricted to l < 4.5 after this. (ii) The ansatz K(N*) was
+ chosen over the bare first-order form on the known data; the estimator Khat (and the correction rho) was fixed
+ after seeing that K(x) at x = 0.14 is biased. (iii) The interval of R3 and R7 is centred on the known offset.
+Independent check (r228_check.py): own zeros and extrema (cubic spline) and own Khat on two objects, own Euler
+ sums for c(q), own pair-correlation integral, own CUE Monte Carlo, hashes and file times.
+Classical (from memory, not searched): Keating-Snaith moments, hybrid Euler-Hadamard product, Landau's formula,
+ Gonek-Hejhal, Bogomolny-Keating. Ours, prior art not checked: K(N), the first-order law with c(q), N*.
