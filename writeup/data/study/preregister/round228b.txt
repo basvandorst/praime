@@ -1,0 +1,42 @@
+Round 228b (registered 23 Dec 2026, after the run of round 228, before the three grids below exist)
+
+Why. Round 228 (round228.txt, commit 18b67f7c) ran: 9 of 10 rules passed, R8 failed. R8 was the derived statement
+(first-order law ln K_L = ln K_CUE(2l) + 9c/(8l), c(1) = -1.0117) at 1e8: ln Khat/law = -0.147 +- 0.039, and
+-0.123 +- 0.021 at 1e6; the ansatz K(N*) sits at a stable -0.10 on all six fresh objects, also at l = 8.3.
+Cause proposed after that run (post hoc on round 228's data, hence this registration): step 2 of the derivation
+took the tilt of the density deficit eps under the weight e^(-3X/2) in its Gaussian form, -(3/2) cov(eps, X).
+The weight is the Euler product prod_p |1 - z_p|^(3/2) and the tilt is exact prime by prime:
+    E[Re(z/(1-z)) |1-z|^(3/2)]/E|1-z|^(3/2) = -(3/4) tau_p,  tau_p = x 2F1(1/4,1/4;2;x)/2F1(-3/4,-3/4;1;x),  x = 1/p
+  (identity Re z/(1-z) = r d/dr(-ln|1-z|); quadrature agrees to 1e-10 at p = 2, 3, 7),
+  tau_2 = 0.3966, tau_3 = 0.2837, tau_5 = 0.1809 against the Gaussian -ln(1-1/p) = 0.6931, 0.4055, 0.2231.
+Law (first order in 1/l, heuristic; nothing else changed):
+    ln K_L = ln K_CUE(2l) + 9 ct(q)/(8 l) + O(1/l^2),  ct(q) = lim_X [sum_{p <= X, p not | q} ln p tau_p - ln X],
+    ct(1) = -1.55741 (direct sum to 1e6: -1.55675).  9 ct/8 = -1.752 against -1.138 (Gaussian).
+On the data of round 228 (post hoc): ln Khat/law = -0.058 (zeta, l = 3.7), -0.020 +- 0.021 (1e6), -0.073 +- 0.039 (1e8);
+ l ln(Khat/K(2l)) = -1.97, -1.87, -2.36 (+- 0.12, 0.13, 0.33). At l = 4 the residual is -0.09 to -0.24 (second order).
+Estimator, conventions, bootstrap: exactly those of round228.txt (Khat = P a35 rho/CP), code r228.py unchanged.
+Known bias of Khat (Monte Carlo CUE, round 228): 0 to -5 % for N = 8 to 16; P falls by about 4 % from gap 0 to 0.35
+ on the known data. Both push ln Khat down by up to 0.08; not corrected.
+
+Fresh objects (zeta, Riemann-Siegel; windows not touched before; density-weighted predictions):
+  name    window               h       zeros   l      first order exact  first order Gaussian  K(N*)   K(2l)   rho
+  zeta_f  1e5 + [0.5, 32449]   0.02    50725   4.911  0.4329             0.4905                0.4645  0.6184  0.930
+  zeta_d  1e7 + [0.5, 13199]   0.0135  29999   7.140  0.5030             0.5482                0.5354  0.6429  0.967
+  zeta_e  1e9 + [0.5, 3993]    0.0105  12000   9.443  0.5450             0.5816                0.5741  0.6561  0.974
+Rules (pass probabilities: my estimates if the law holds).
+ S1  pooled ln(Khat/first order exact) within 0.08 of 0.                                             (0.75)
+ S2  the Gaussian first-order law is rejected: pooled ln(Khat/first order Gaussian) < -0.08.          (0.80)
+ S3  l ln(Khat/K(2l)), pooled with weights 1/(l sd)^2, in [-2.3, -1.5] (exact tilt -1.75 plus second order;
+     Gaussian -1.14).                                                                                (0.80)
+ S4  each object: |ln(Khat/first order exact)| <= max(3 sd, 0.10).                                   (0.80)
+Power: sd of ln Khat about 0.023, 0.03, 0.05; the two laws differ by 0.125, 0.086, 0.065 in ln K.
+Checklist: 1 positive quantities only; 2 steps as in the table, stencil 3h; 3 no slope fit (S3 is a pooled mean);
+ 4 no symmetry used; 5 r228b.py theory ends in PASS (tilt by quadrature, ct by direct sum), r228.py consts PASS;
+ 6 conventions of round228.txt; 7 check script with exit code; 8 absolute tolerances on logarithms; 9 logs to files;
+ 10 usage lines; 11 probabilities above; 12 grids after this commit.
+Hashes. sha256 r228b.py           9f6007d542f4d92dcb6e8e65a6eb7fe4e0295b122eabb2f9874a3dae18503b59
+        sha256 r228b_theory.json  c6f674a2d3eb505159c990c511eaa10d4665fbe41247d8255098e642ce9d8703
+        sha256 r228.py            534cc74967b69c9a259214cf95f6136736b4115028b9e3f3bdccc91523d67aaf
+Slips known at registration: the law was found on round 228's objects; zeta near 5e5 (15,000 zeros, l = 5.65) was
+ seen in the dry run of round 228 (ln Khat/K(N*) = -0.085 +- 0.035, which is ln Khat/first order exact = +0.00);
+ only zeta is tested here, so the dependence of ct on q is not registered (characters at these heights cost too much).
