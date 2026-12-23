@@ -1,0 +1,124 @@
+Round 216 (registered 23 Dec 2026, before any estimate on the primes)
+
+Goal. The third and fourth cumulants, in ln-mean, of the prime error E(x) = (psi(x) - x)/sqrt x and of the
+interval statistic Y_delta(x) = M_delta(x)/sqrt x, M_delta(x) = psi((1+delta)x) - psi(x) - delta x, at
+macroscopic delta. Three layers: (a) the limit under RH + LI (linear independence of the positive ordinates):
+skewness 0 and a closed form for the excess kurtosis; (b) the finite-range value on [1e6, 1e10], computed
+from 40,000 zeros on the same grid: the comparison that must agree; (c) the place of the primes' value in the
+random-phase sampling distribution.
+
+Conventions. rho = 1/2 + i gamma (RH). "all" = sum over both signs of gamma; "pos" = gamma > 0.
+w_rho(delta) = ((1+delta)^rho - 1)/rho, and w_rho = 1/rho for E. Y(x) = -sum_all x^(i gamma) w_rho
+(+ for E the terms -ln(2 pi)/sqrt x - ln(1 - x^-2)/(2 sqrt x)). Identity used throughout:
+Y_delta(x) = sqrt(1+delta) E((1+delta)x) - E(x). gamma_E = 0.5772156649 (Euler), gamma_1 = -0.0728158455
+(Stieltjes, zeta(s) = 1/(s-1) + gamma_E - gamma_1 (s-1) + ...).
+Sample cumulants over base points: m1 = mean Y, k2 = mean (Y-m1)^2, k3 = mean (Y-m1)^3,
+k4 = mean (Y-m1)^4 - 3 k2^2, g1 = k3/k2^1.5, g2 = k4/k2^2 (plain means over the grid, uniform in ln x).
+
+Theory (derived before registration; r216.py theory, output in r216_theory.json).
+ T1 (proved, elementary). X = sum_pos 2|w| cos(theta_gamma + arg) with independent uniform phases has
+    kappa_2 = 2 sum_pos |w|^2 = sum_all |w|^2, all odd cumulants 0 (symmetry theta -> theta + pi, derived:
+    each term is symmetric and the terms are independent), kappa_4 = -6 sum_pos |w|^4 = -3 sum_all |w|^4
+    (a cos theta has fourth cumulant 3a^4/8 - 3(a^2/2)^2 = -3a^4/8, a = 2|w|). Excess kurtosis
+    K = kappa_4/kappa_2^2 = -(3/2) sum_pos |w|^4/(sum_pos |w|^2)^2 = -3 sum_all |w|^4/(sum_all |w|^2)^2 < 0.
+ T2 (proved given RH; classical ingredients sum 1/rho and sum 1/rho^2). For E:
+    sum_all 1/|rho|^2 = c_1 = 2 + gamma_E - ln 4pi = 0.0461914179;
+    sum_all 1/rho^2 = sigma_2 = 1 + gamma_E^2 + 2 gamma_1 - pi^2/8 = -0.0461543173;
+    sum_all 1/|rho|^4 = 2 (c_1 + sigma_2) = 6 + 2 gamma_E + 2 gamma_E^2 + 4 gamma_1 - pi^2/4 - 2 ln 4pi
+                      = 7.420127288e-5   (first 40,000 zeros: 7.420127285e-5, tail estimate 2.6e-14);
+    kappa_4(E) = -2.226038e-4,  K_E = -3 * 7.420127e-5 / c_1^2 = -0.104330.
+ T3 (proved, no hypothesis for the zero sum; RH to read it as sum |w|^4). With y = 1 + delta, L = ln z,
+    Phi(z) = sum_all z^rho/(rho(1-rho))^2
+           = z (L^2/2 - (2+gamma_E) L + 3 + 2 gamma_E + eta_1) - (L+2) ln 2pi + eta_1 - pi^2/12
+             - sum_(k>=1) z^(-2k)/(2k(2k+1))^2 - sum_(n<=z) Lambda(n) [(1 + z/n) ln(z/n) - 2 (z/n - 1)],
+    eta_1 = gamma_E^2 + 2 gamma_1 (Perron with kernel 1/(s(1-s))^2; residues at 1, 0, the trivial zeros),
+    sum_all |w_rho(delta)|^4 = (y^2 + 4y + 1) Phi(1) - 4 (1+y) Phi(y) + 2 Phi(y^2),  Phi(1) = 2 (c_1 + sigma_2),
+    K(delta) = -3 sum_all |w|^4 / (delta D(delta))^2, D of fact 2050.
+    Checked against the 40,000 zeros: Phi at 9 values of z to 3e-14, sum |w|^4 at 11 deltas to 4e-13
+    (inside the tail bound (1+sqrt y)^4 * 2.6e-14).
+    K: 0.05: -0.04029; 0.1: -0.09921; 0.2: -0.21132; 0.5: -0.09400; 1: -0.16814; 2: -0.15938; 3: -0.08003.
+    K -> 0 as delta -> 0 (short intervals Gaussian), no monotone limit shape; K(delta) oscillates around K_E for large delta.
+ T4 (proved from T3). Corners. The kernel f(t) = (1+t) ln t - 2(t-1) vanishes to third order at t = 1, so
+    sum |w|^4 is C^2 in delta with jumps in the THIRD derivative: -16 Lambda(n)/n^(3/2) at delta = sqrt(n) - 1
+    (from Phi(y^2), n any prime power) and +4(1+n) Lambda(n)/n^3 at delta = n - 1 (from Phi(y)); at
+    delta = n - 1 both occur (n and n^2 are prime powers): total
+    4 (n-3) Lambda(n)/n^3. K itself inherits the first-derivative corners of D at delta = p^k - 1:
+    slope jump of K = -2 K J/D, J = -2 Lambda(n)/(n(n-1)). Finite differences of the closed form
+    (step 1e-4 for the slopes, one-sided third differences with step 5e-4): slope jumps -1.2422, -0.9068,
+    -0.2317, -0.4698 at delta = 1, 2, 3, 4 against -1.2425, -0.9070, -0.2317, -0.4698; third-derivative jumps
+    -3.902, -3.369, -2.296, -1.675, -0.484 at sqrt 2, 3, 5, 7, 8 minus 1 against -3.921, -3.383, -2.303,
+    -1.681, -0.490; controls at 0.3 and 0.9: 0.019, 0.012 (the step bias).
+ T5 (heuristic: generic ordinates). The ln-mean of Y^3 over an infinite range is -sum over triples with
+    gamma_1 + gamma_2 + gamma_3 = 0 of w_1 w_2 w_3: zero under LI. Over a finite range the triples with
+    |gamma_1 + gamma_2 + gamma_3| below 1/range survive; the finite-range value is computed directly from
+    the zeros on the grid (below), not from the triple sum.
+
+Grid. u_j = ln(1e6) + j h, h = ln(2)/1386 (ratio 1.00050023), x_j = exp(u_j). Base points j = 1..N,
+N = 18416 (x_N <= 1e10; ln-range 9.21). (1 + delta_k) = exp(k h) with k = 191, 811, 1386, 2197:
+delta_k = 0.100231, 0.500182, 1 (exact), 2.000363 (labels M0.1, M0.5, M1, M2; every prediction is
+evaluated at delta_k). Extended grid j = 0..20613, x up to 3.0004e10. psi(x_j) = sum_(n <= x_j) Lambda(n)
+(prime powers included), from an odd-only segmented sieve (segments of 2^24 numbers), float64 sums.
+The statistics are E_j = (psi(x_j) - x_j)/sqrt(x_j) and Y_j = exp(k h/2) E_(j+k) - E_j.
+
+Zero side (computed before registration; r216.py zeros, r216_zero.json).
+ Finite-range prediction: E from the first 40,000 zeros (direct sum on the grid, plus the two elementary
+ terms), then the same estimators. Truncation: the tail (zeros beyond the 40,000th, gamma > 37586) has
+ variance V = (limit variance) - (sum over the 40,000 zeros), exact from the closed forms; on the grid it is
+ modelled as white noise of variance V independent of the main part (heuristic; gamma h > 18). This gives
+ k2_primes = k2_zeros + V +- ..., and standard deviations of the differences
+   sd(k2) = (2 sqrt(m2) sqrt V + sqrt 2 V)/sqrt N, sd(k3) = 3 sqrt(m4) sqrt V/sqrt N,
+   sd(k4) = (4 sqrt(m6) + 12 m2^1.5) sqrt V/sqrt N      (m_k = mean Y^k on the zero side).
+ Registered tolerance = 5 sd + 1e-9. For information: the change from 20,000 to 40,000 zeros (a tail of
+ about the same variance) is 1.2e-5 (k3) and 6.5e-6 (k4) for E, and at most 7.7e-5 and 2.0e-4 for the M's.
+ Predictions (40,000 zeros), tail variance, tolerances, LI limits:
+  E     k2 0.046503  k3 +5.5126e-04  k4 -6.2834e-04  g1 +0.0550  g2 -0.2906 | tail V 9.180e-05 | tol: k2 1.57e-04  k3 8.11e-05  k4 8.97e-05 | limit: k2 0.046191  K -0.10433
+  M0.1  k2 0.112126  k3 -1.2266e-03  k4 -1.8079e-03  g1 -0.0327  g2 -0.1438 | tail V 1.928e-04 | tol: k2 3.53e-04  k3 2.91e-04  k4 5.03e-04 | limit: k2 0.110342  K -0.09950
+  M0.5  k2 0.101594  k3 +1.2301e-03  k4 -1.5640e-03  g1 +0.0380  g2 -0.1515 | tail V 2.295e-04 | tol: k2 3.68e-04  k3 2.87e-04  k4 4.75e-04 | limit: k2 0.102347  K -0.09405
+  M1    k2 0.188218  k3 +5.2719e-04  k4 -1.0543e-02  g1 +0.0065  g2 -0.2976 | tail V 2.887e-04 | tol: k2 5.58e-04  k3 5.81e-04  k4 1.29e-03 | limit: k2 0.187597  K -0.16814
+  M2    k2 0.261128  k3 -2.6645e-03  k4 -1.7511e-02  g1 -0.0200  g2 -0.2568 | tail V 3.693e-04 | tol: k2 7.43e-04  k3 9.19e-04  k4 2.42e-03 | limit: k2 0.257298  K -0.15957
+ Random-phase null: 200 draws (numpy default_rng(216)) of independent uniform phases for the same 40,000
+ weights on the same grid, by one FFT of length 2^22 per draw with each gamma rounded to the FFT grid
+ (phase drift over the window <= 0.015 rad; with the true phases this model reproduces the direct sum to
+ 6.2e-3 pointwise and g1, g2 to 1.3e-3). Sampling sd under the null: g1 0.038-0.044, g2 0.13-0.14 for all
+ five statistics; mean g2 of the null -0.106, -0.111, -0.088, -0.170, -0.158 (limits K above); fraction of
+ draws with g2 < 0: 0.78-0.93. So over ln-range 9.2 neither "skewness 0" nor "K < 0" is decidable on its own;
+ the informative test is RA. Percentiles of the zero-side prediction in the null: g1 90.5, 21.0, 81.0, 63.0,
+ 31.0; g2 8.0, 45.5, 31.5, 15.5, 22.5 (E, M0.1, M0.5, M1, M2).
+
+Code checks (before the run; done): c_1 from the zeros 0.0460996170 + tail estimate 9.180e-5 = 0.0461914
+(exact 0.0461914179); D(1) = 0.187597; a sieve pass printing only pi(1e9) = 50847534 and psi(1e6) =
+999586.597 (theta(1e6) = 998484.175): all reproduced. No cumulant of the primes has been computed.
+
+Pass rules (primes).
+ RA (must agree; 15 inequalities): for each of E, M0.1, M0.5, M1, M2:
+    |k2_primes - k2_zeros - V| <= tol(k2), |k3_primes - k3_zeros| <= tol(k3), |k4_primes - k4_zeros| <= tol(k4),
+    with the numbers of the table. All 15 must hold. (Absolute differences: no ratio on a statistic that
+    can cross zero.) In particular the primes must show the finite-range skewness of E, k3 = +5.5e-4
+    (g1 = +0.055), which LI puts at 0 in the limit.
+ RB (random-phase test at third and fourth order): the rank of each of the 10 primes' values (g1 and g2 of
+    the five statistics) among the 200 null draws; pass if none lies outside the range of the draws
+    (percentile strictly between 0 and 100). Reported: the 10 percentiles and the number outside the
+    central 95 %. Stated in advance: given RA, RB follows from the zero-side percentiles above; RB tests
+    the primes only through RA and tests the LI model through the zeros.
+ RC (reported, not a rule): distance from the limit, g1/sd_null and (g2 - K)/sd_null.
+If RA fails for k3 or k4 while k2 holds, the white-tail model of the truncation is the first suspect
+(the tail is large near prime powers); the check script then recomputes with 20,000 zeros to size it.
+
+Validation. r216_check.py (independent): psi from sympy.primerange with exact integer bookkeeping on the
+sub-window [1e6, 3e7] (right endpoints <= 9.1e7), the same estimators written again, must reproduce r216.py
+on that sub-window to 1e-9; zero side recomputed by a direct matrix evaluation (no recurrence) on a
+sub-grid; closed forms recomputed with mpmath (zeta derivatives for the constants, Phi from the formula)
+and against the zeros; a random-phase Monte Carlo of the limit law (2,000 zeros, 2e5 draws) for K_E.
+
+Registration checklist. (1) no ratio rule on a statistic that can cross zero: RA uses absolute
+differences, RB ranks. (2) finite-difference steps stated (T4: 1e-4 and 5e-4). (3) no slope rule.
+(4) symmetry (odd cumulants 0 under LI) derived in T1. (5) code checked against c_1, D(1), psi(1e6),
+pi(1e9). (6) every constant with its convention (all / pos) above.
+
+Prior art (three searches, result summaries only, no full text read): Wintner 1935 and Rubinstein-Sarnak
+1994 (limiting distribution of the prime error under RH; under LI a sum of independent terms, hence
+symmetric), Akbary-Ng-Shahabi 2014 (general existence theorem), Montgomery 1980 / Monach 1980 (tails),
+Brent-Platt-Trudgian (mean square, sum 1/|rho|^2 = 2 + gamma - ln 4pi). sum 1/rho^2 is classical. An
+explicit kurtosis value, the closed form of sum 1/|rho|^4 and the interval version K(delta) were not found
+in the summaries: status "ours, prior art not excluded" (the kurtosis is one line from the classical
+characteristic function prod J_0(2 xi |w_gamma|)).
