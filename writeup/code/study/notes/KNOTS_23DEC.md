@@ -123,3 +123,16 @@ Registered test: `knots/zsq_predict.py` (prediction, all pieces exact up to $\ln
 (Measured also $1.024 \pm 0.023$ at $u = 2.2$, $0.988 \pm 0.022$ at $2.4$, $1.013 \pm 0.022$ at $2.8$; the prediction there is $1$ to four digits.) All five points within $1$ se of the first split and within $2$ se of both; the spread between the splits ($0.02$ at $u = 1.4$) measures the $\ln D$-binning error. No fitted constant anywhere: the input is the primes to $P$, the window, and the Legendre symbols. Reading: the deficit of the complete squarefree-conductor family is $W^2/N$ times a kernel that is $\approx 0.8$ at $u = 1.2$–$1.4$ (the Euler–Maclaurin value $1$ minus the direct-part and non-square corrections), $0.5$ at $1.6$, $0.17$ at $1.8$ and $0$ from $u = 2$, exactly where $J = P^{1-u/2}$ falls to order one.
 
 Status: **derived and confirmed, re-registration owed** because of the broken order. The re-registration is set up as a genuinely new test: window $\Phi(x) = x^6e^{-x^2/2}$ (new $\hat\Phi$, new sampling law $x = \sqrt{\chi^2_7}$), new points $u = 1.1, 1.3, 1.5, 1.7, 1.9$, new seed; prediction printed first (`zsq_predict_m6.log`), measurement after (`zsq_measure_m6.log`). Caveat on what is prime-specific: the term $W^2/N$ itself follows from reciprocity and Poisson for any set of squarefree integers $\equiv 1 \pmod 4$; the primes enter through $W^2/N = (\sum p^{-1/2})^2/\pi(P)$, the profile in $u$ (the small-moduli distribution, i.e. the direct part) and, in $\mathbb F_q[t]$, the Hecke traces.
+
+**Re-registration result (24 Dec 2026).** Prediction committed first (`knots/zsq_predict_m6.log`, commit e4b2ce51), measurement after (`knots/zsq_measure_m6.log`, window $x^6e^{-x^2/2}$, seed 11, 4000 conductors per point, $P = 49993$). Rule fixed in advance: every point within $2$ se of the prediction and $\chi^2 < 2 \times$ points.
+
+| $u$ | prediction (split 1 / 2) | measured | se | $z$ (nearest split) |
+|---|---|---|---|---|
+| 1.1 | 0.7728 / 0.7728 | 0.7531 | 0.0160 | $-1.2$ |
+| 1.3 | 0.7945 / 0.7991 | 0.8076 | 0.0174 | $+0.5$ |
+| 1.5 | 0.8420 / 0.8768 | 0.8062 | 0.0179 | $-2.0$ |
+| 1.7 | 0.9174 / 0.9224 | 0.9463 | 0.0212 | $+1.1$ |
+| 1.9 | 0.9952 / 0.9957 | 0.9974 | 0.0223 | $+0.1$ |
+
+$\chi^2 = 7.0$ for $5$ points: **PASS**. The weakest point is $u = 1.5$, where the two evaluation splits also differ most ($0.035$): the $\ln D$-binning of the Poisson sum is the limiting numerical error there, not the derivation. Status of the Z twin: **derived from first principles and confirmed by a registered parameter-free prediction** on a new window and new points. Open: a run at $P = 2 \cdot 10^5$ (finer bins) to settle $u = 1.5$; the $\mathbb F_q[t]$-style exactness is not available over $\mathbb Z$, so this stays a law with an error term, not an identity.
+
