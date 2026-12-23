@@ -1,0 +1,162 @@
+Round 231 (registered 23 Dec 2026, before the fresh windows are sieved)
+
+Goal. The tail of the distribution of gaps between consecutive primes, and the largest gap in a window, from the
+Hardy-Littlewood k-tuple conjecture alone, with no fitted constant; tested on three windows that no earlier run touched.
+
+Definitions and conventions.
+  gap: g = q - p for consecutive primes p < q; it is counted at its lower prime p; the window (LO, HI] holds the gaps
+  with LO < p <= HI (q may lie above HI).
+  Q(g; L) = P(no prime in n+1 .. n+g-1 | n prime, ln n = L).  Model (z fixed, first order in u, exponentiated):
+    Q = E_n[(1-theta)^m prod_{a in S}(1 - tau u(a-n)) exp(tau^2 sum_{a<b in S} u(b-a))],
+    S = odd numbers of (n, n+g) surviving the primes 3..z for a uniform residue of n mod each p (n itself not 0 mod p),
+    m = |S|, V = prod_{p<=z}(1 - 1/p) (p = 2 included), theta = 1/(L V), tau = theta/(1-theta),
+    u(d) = prod_{p>z}(1 - 1/(p-1)^2) prod_{p|d, p>z}(p-1)/(p-2) - 1;  -tau u is expanded as ln(1 - tau u) = -tau u - tau^2 u^2/2.
+  Counts: N(>= g) = int_LO^HI Q(g; ln t) dt/ln t (Simpson with the three nodes LO, mid, HI; L is ln t under the
+  integral); gaps equal to g: N(>= g) - N(>= g+2).  Largest gap M of the window: P(M < g) = exp(-N(>= g));
+  "q-point" = smallest even g with P(M < g) >= q; median = 0.5-point; 90 % interval = [0.05-point, 0.95-point], M inside
+  iff 0.05-point <= M <= 0.95-point (coverage computed from the model, stated below).
+  Main evaluation z = 97 (384,000 samples, 32 chunks, jackknife over chunks for the Monte Carlo covariance);
+  second evaluation z = 199 (192,000 samples).  Seed 20261323 (= 20261223 + 100) + z.  No finite-difference step is used.
+  Rivals: Cramer Q = exp(-g/L); "Granville rendering" Q = exp(-g e^gamma/(2L)) (our rendering of the asymptotic
+  claim as a tail law, not his statement); HL-2 = second-cumulant form on the odd lattice,
+  P0(k odd numbers free of primes) = exp(-2k/L - 2k/L^2 + (4/L^2) sum_{j<k}(k-j)(S(2j)/2 - 1)), Q = (L/2)(P0(k) - P0(k+1)),
+  i.e. ln P0 = -g/L - (g/2L^2)(ln g - 1 + gamma + ln 2pi) with the exact pair sum.  (The pilot's HL-2 column left out the
+  site term -2k/L^2; found in this round before registration; the corrected form is the rival here.)
+  Tail of a window: gaps >= T0 = smallest even number >= 8 ln HI.  All sums over the tail run to g = 1920.
+
+Known before this registration (not blind): everything of the pilot: the histogram on (1e8, 4e10] (tail >= 196:
+117694 gaps; model expected/observed 0.9976, deviance 129.5 on 253 bins, chi2 87.5 on 75 bins; observed/Cramer 0.2885
+against the model's 0.2878), the 85 maximal gaps of r231_records.txt, the largest gaps below 1e11 .. 1e20 (10 of 10
+inside the model's 90 % intervals), the dry-run window W0 = (2e10, 2.2e10] (inside the pilot's range; all rules below
+pass on it).  Also known: the 1e8-long and 2e6-long slices just below 1e12, 1e14, 1e15 used to time and to check the
+sieve (their largest gaps 330, 400, 466 were printed; no number inside a fresh window has been produced).
+
+Fresh windows (blind; fixed after timing the sieve on slices outside them: 0.2 to 0.5 s per 1e8):
+  W1 = (1e12, 1e12 + 2e10],  W2 = (1e14, 1e14 + 2e10],  W3 = (1e15, 1e15 + 2e10].
+  Full segmented sieve with every base prime up to sqrt(HI) (78,498; 664,579; 1,951,958 base primes).
+
+Predictions (file r231_predictions.json, sha256 below; every number here is copied from it).
+Expected number of gaps >= g at g = smallest even >= k ln HI, k = 4 .. 16:
+ W1   k    g       z = 97 (MC sd)      z = 199       Cramer    Granville r.        HL-2
+      4  112    8886520.6 (10268.9)   8927860.7   12581539.9   19604778.7    9459804.1
+      5  140    2704705.4 (3513.7)    2709450.4    4568757.0    7953956.8    2987362.1
+      6  166     924216.2 (1556.5)     928957.0    1783554.2    3441824.4    1048512.4
+      7  194     275562.2 (471.5)      277622.9     647665.3    1396400.6     325638.7
+      8  222      85605.7 (135.8)       86347.7     235187.9     566541.0     104516.6
+      9  250      25955.0 (51.2)        26200.6      85404.2     229854.3      32976.5
+     10  278       7632.7 (14.6)         7698.4      31013.0      93255.4      10184.2
+     11  306       2391.6 (5.4)          2418.0      11261.8      37835.1       3285.7
+     12  332        731.1 (2.0)           740.2       4396.4      16372.0       1067.3
+     13  360        235.5 (0.6)           238.8       1596.5       6642.4        352.4
+     14  388         69.0 (0.2)            70.2        579.7       2694.9        108.2
+     15  416         19.9 (0.1)            20.3        210.5       1093.4         33.1
+     16  444          6.1 (0.0)             6.1         76.4        443.6         10.5
+ W2   4  130    8187074.1 (8358.9)    8214323.1   10997552.1   17100534.9    8582810.0
+      5  162    2666603.7 (3438.4)    2678092.9    4075537.7    7064633.5    2857777.5
+      6  194     842451.0 (1107.8)     847314.2    1510336.8    2918566.4     929085.3
+      7  226     272341.3 (356.0)      274087.4     559709.5    1205728.5     308322.3
+      8  258      89587.2 (129.3)       90236.3     207420.5     498114.8     103422.9
+      9  292      26027.9 (39.5)        26243.0      72243.0     194721.7      31178.4
+     10  324       8398.8 (15.4)         8481.5      26772.3      80444.1      10317.7
+     11  356       2574.0 (4.9)          2601.2       9921.4      33233.4       3289.0
+     12  388        840.8 (1.7)           851.1       3676.7      13729.5       1097.2
+     13  420        268.3 (0.5)           271.4       1362.5       5672.0        360.9
+     14  452         79.8 (0.2)            80.6        504.9       2343.2        112.6
+     15  484         25.7 (0.1)            26.0        187.1        968.0         37.3
+     16  516          8.2 (0.0)             8.3         69.3        399.9         12.3
+ W3   4  140    7509948.0 (6968.3)    7526188.3   10054201.7   15669132.4    7855523.0
+      5  174    2542655.4 (3170.9)    2552155.3    3756884.7    6521134.5    2697635.4
+      6  208     835293.7 (989.2)      839673.4    1403809.4    2713947.0     905476.9
+      7  242     261587.7 (337.6)      263249.5     524551.9    1129482.7     292388.0
+      8  278      81338.7 (107.4)       81862.5     184978.2     446439.3      93093.7
+      9  312      26907.7 (42.6)        27126.3      69119.5     185797.8      31450.8
+     10  346       8654.5 (15.3)         8733.2      25827.4      77324.8      10402.9
+     11  380       2767.0 (5.5)          2795.8       9650.8      32180.8       3422.7
+     12  416        844.0 (1.5)           852.7       3403.2      12719.8       1071.5
+     13  450        280.5 (0.5)           282.9       1271.7       5293.7        363.5
+     14  484         87.7 (0.2)            88.5        475.2       2203.1        117.7
+     15  520         26.6 (0.0)            26.8        167.6        870.8         36.7
+     16  554          8.3 (0.0)             8.3         62.6        362.4         11.8
+Largest gap of the window, median [0.05-point, 0.95-point] (coverage of the model's interval):
+        z = 97                  z = 199          Cramer            Granville r.      HL-2
+ W1   494 [462, 554] (0.894)  494 [462, 554]   574 [534, 646]   646 [600, 726]   510 [476, 572]
+ W2   584 [544, 656] (0.901)  584 [544, 656]   666 [618, 750]   748 [694, 842]   598 [556, 672]
+ W3   630 [586, 708] (0.902)  630 [586, 708]   710 [660, 800]   798 [740, 898]   642 [598, 722]
+Shares among the gaps >= T0 (T0 = 222, 258, 278):
+        multiples of 6: z = 97 (MC sd), z = 199, Cramer, HL-2      multiples of 30                       multiples of 210
+ W1   0.5228 (0.0005)  0.5226  0.3577  0.4853      0.0910 (0.0002)  0.0910  0.0550  0.0833      0.0000
+ W2   0.5179 (0.0003)  0.5174  0.3542  0.4840      0.1187 (0.0002)  0.1183  0.0684  0.1085      0.0004
+ W3   0.4635 (0.0002)  0.4632  0.3142  0.4340      0.0906 (0.0001)  0.0904  0.0513  0.0829      0.0012
+ (the tails start above 210, so the share of multiples of 210 is near zero in every model: reported, not a rule;
+  the effect of 210 is tested on the single gap 420 = 2 x 210 instead)
+Gaps equal to 420: z = 97 / z = 199 / Cramer / HL-2 (neighbours 418 and 422 in the model):
+ W1   2.88 / 2.95 / 12.71 / 4.10   (1.29, 0.78)
+ W2  37.52 / 38.20 / 81.97 / 44.37  (16.20, 10.32)
+ W3  99.02 / 100.66 / 170.53 / 111.05  (42.23, 27.48)
+
+Rules (z = 97 throughout; O = observed, E = model).
+ R1 (shape). Bins: every single g >= T0 with E >= 5, plus one pooled bin of all other g >= T0 (its E is >= 5 in
+    all three windows): 84, 99, 105 bins.  chi2 = (O-E)^T C^-1 (O-E), C = diag(E) + jackknife covariance of E.
+    Pass: chi2 < 0.99 quantile of chi-square with as many degrees as bins: 117.1, 134.6, 141.6; and the pooled
+    statistic over the 288 bins with the joint Monte Carlo covariance < 346.8.  Pass probability if the model is exact:
+    0.99 each, about 0.97 for all four.
+ R2 (level, as instructed by the plan: 3 % truncation uncertainty). |O_tail - E_tail| <= 0.03 E + 2.576 sqrt(E + sd_MC^2):
+    E = 85605.7, 89587.2, 81338.7; bounds 3399.1, 3527.5, 3225.2.
+ R2b (level, sharp). The same with 0.01 instead of 0.03: bounds 1687.0, 1735.7, 1598.4.  Reason: the all-orders check of
+    this round (r231_allorders.json: exact in u, z = g) differs from the first-order model by at most 0.006 in ln Q on
+    12 cells, L = 13 .. 46, g = 44 .. 1000, mean -0.003; z = 199 against z = 97 moves the tail totals by +0.9, +0.7, +0.6 %.
+    Pass probability 0.99 if the systematic error is below 1 %; R2b can fail while R2 passes: that outcome is reported as
+    "level within 3 %, not within 1 %".
+ R3 (against the rivals). Poisson ln-likelihood on the single-g bins T0 .. 1920.  ln L(model) - ln L(rival) must be
+    at least half its expectation under the model:  Cramer 34714.5, 24694.3, 21207.9;  Granville rendering 163787.1,
+    131824.4, 116868.1;  HL-2 1078.6, 634.2, 501.7  (W1, W2, W3).  Pass probability above 0.999 if the model is right.
+ R4 (arithmetic). |share_O - share_E| <= tol, tol = 0.005 + 2.576 sqrt(p(1-p)/E_tail + sd_MC^2):
+    multiples of 6: tol 0.0096, 0.0094, 0.0095; multiples of 30: tol 0.0076, 0.0079, 0.0076.
+    Gaps equal to 420: O inside [Poisson 0.005-quantile at 0.97 E, 0.995-quantile at 1.03 E] = [0, 8], [22, 56], [72, 129].
+    Nine tests, each with pass probability >= 0.99 if the model is exact: all nine about 0.93 or better.
+ R5 (largest gap). M inside the model's 90 % interval in at least 2 of the 3 windows.  Pass probability 0.972
+    (all three: 0.727).
+ R6 (trend with height). rho = O_tail / E_tail(Cramer).  The model's values at the four heights:
+    known (1e8, 4e10]: 0.2878 (observed 0.2885, known);  W1: 0.3640;  W2: 0.4319;  W3: 0.4397.
+    Pass: each fresh rho within the R2 bound divided by E(Cramer) (0.0145, 0.0170, 0.0174); the order
+    rho(W1) < rho(W2) < rho(W3); and rho(W3)/rho(W1) = 1.2081 within the relative tolerance 0.0337
+    (= 0.02 + 2.576 sqrt(1/E1 + 1/E3 + the two relative Monte Carlo variances)).  The differences between the windows come
+    from the height and from the rounding of T0 to an even number (8 ln HI = 221.2, 257.9, 276.3 against 222, 258, 278);
+    both are in the model's numbers.  No slope is fitted (three points).
+ Reported, not rules: the z = 199 evaluation next to z = 97 in every table; the share of multiples of 210; the deviance of
+ every model; the rivals' medians of the largest gap.
+
+For the record (cannot be checked today): the largest gap below x, model median [0.05-point, 0.95-point], from the same
+model on the grid L = 41 .. 57 (48,000 samples; z = 199 in brackets where it differs), integral from L = 42:
+    x = 1e21:  1932 [1870, 2042]     (Cramer 2138, Granville rendering 2400, HL-2 1960)
+    x = 1e22:  2136 [2070, 2252]     (z = 199: [2072, 2252]; Cramer 2354, Granville rendering 2644, HL-2 2164)
+    x = 2^80:  2592 [2520, 2722]     (z = 199: [2520, 2720]; Cramer 2838, Granville rendering 3186, HL-2 2622)
+    control on known data, x = 1e20: 1740 [1682, 1844], actual 1724.
+
+Checklist.
+ 1. No ratio rule on a statistic that can cross zero: rho and the tail counts are sums of tens of thousands of gaps.
+ 2. No finite-difference step anywhere.  3. No slope rule.  4. No symmetry is used.
+ 5. Code against exact constants before the run (r231_check.py pre, 28 of 28 PASS): pi(1e9) = 50847534; the sieve against
+    gmpy2.next_prime on the 2e6 below each window (72450, 62165, 57742 primes, histograms equal); the pilot's deviance 129.5
+    and expected/observed 0.998 reproduced (the Q table is bit-identical to the pilot's); 1132 at 1693182318746371 in the table;
+    the resummation identity exact to 4e-15 for z = 3, 5, 7, 11; the polynomial over all 2^19 subsets at g = 40;
+    a second Monte Carlo (own code, z = 61) within 0.007 in ln of the registered counts at 12 thresholds.
+ 6. Conventions: above.  7. r231_check.py ends in PASS/FAIL lines and exits 1 on failure.
+ 8. Every tolerance on a share or a count that can be zero is absolute.  9. Logs go to files.
+ 10. r231.py and r231_check.py print their usage and exit 2 on a missing or unknown argument.
+ 11. Pass probabilities stated with each rule.
+ 12. The fresh sieve outputs r231_gaps_W1.json, _W2, _W3 are created after this commit.  r231.py is not edited after the
+     blind run; post-hoc analysis goes into r231_posthoc.py.
+     sha256 r231.py                 6b06ae1517453434e3a7636947ba2fc8f82fe6f5e7fd441a00879c2ec88d290e
+     sha256 r231_predictions.json   949a87bfd079282ff2bc48a373155865dc1eb0284f3d39c8c717817e7e90bb67
+     sha256 r231_check.py           b0ac6f2282c4a8c865f66a04952bc90b37e77a54d1e0a3be4217f72fbd797a6a
+     sha256 r231_records.txt        ba39223953b81c17074a5dd457f28f1e5e37ceb54ae80aec8649fb486e32d8f4
+
+Run after the commit.
+  r231.py sieve 1000000000000 1020000000000 writeup/data/study/r231_gaps_W1.json      (and W2, W3)
+  r231.py score SCR W1 W2 W3        r231_check.py post
+
+Literature (from memory, not opened in this round): Hardy-Littlewood 1923; Cramer 1936; Gallagher 1976 (the k-tuple
+conjecture implies the Poisson law at fixed lambda); Brent 1974 (counts of small gaps from inclusion-exclusion); Shanks 1964,
+Cadwell 1971, Wolf (heuristics for maximal gaps); Granville 1995; Montgomery-Soundararajan 2004; Banks-Ford-Tao (random
+sieve model for large gaps).  Status of the model and of the record curve: ours, prior art not checked.
