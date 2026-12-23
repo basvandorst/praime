@@ -30,3 +30,8 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
   - 222/226: Conrey–Snaith "Applications of the ratios conjectures" (math/0509480) has no two-L-function section (Theorem 4.1 is zeta only); the AIM note u8.pdf is a dead link (404). Still open: the Conrey–Snaith note on pair correlation of different L-functions (other host) and Rudnick–Sarnak's uncorrelatedness. Not gated.
   - 227/230: no inverse-direction source found. Not gated (super-resolution literature unopened).
   - Booking: nothing booked yet; a referee with own code is still owed on 228, 229 and 230 before any point moves. Candidate ranking after the gate: 230 (front derivation) > 229 (corner function) > 228 (1/theta' term, heuristic).
+- Lanes run in the main session after Bas asked to pick them up in this thread (pure number theory, no cryptanalysis):
+  - Lane E done and closed: [WORLDS_ADDITIVE_23DEC.md](WORLDS_ADDITIVE_23DEC.md). Additive closure is a tautology plus a construction artefact; no principle.
+  - Lane C produced the evening's result: [KNOTS_23DEC.md](KNOTS_23DEC.md). Legendre matrix of primes: spectrum compressed; real-character prime sums have variance (1 - c(u)/ln P) N for conductor between P and P^2.5, against a first-principles baseline of 1; registered tests passed except the end point of the deficit. Provisional: +1 to +2 points once c(u) is derived or a referee confirms.
+  - Lane B parked: r_K = W - (lam_tw_ex + lam_diag) is already an exact enumeration; a theorem needs the connected four-point term of irreducibles in F_q[t] at fixed q, beyond tonight.
+  - Lane D not started.
