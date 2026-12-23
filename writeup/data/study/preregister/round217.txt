@@ -1,0 +1,206 @@
+Round 217 (registered 23 Dec 2026, before any count on the fresh objects)
+
+Goal. A registered test of the amplitude law that round 214 found post hoc (ASYMMETRY_22DEC.md, fact 2088):
+a base function Z_b perturbed by eps Z_p loses c eps^(3/2) N pairs of zeros, and the constant depends on the
+pair (base, perturbation) through one number from the primes,
+  H1:  c = c_gen exp(-(9/4) kappa),    kappa = cov(ln|L_b|, ln|L_p|).
+Fresh objects: conjugate families mod 13 and mod 7, new shifted copies mod 5, 7, 13, cross-modulus pairs.
+
+What was known when this was written (NOT blind).
+ - Round 214, 14 shifted copies mod 5 (one replica, median over the three largest eps): ln c = -0.637 - 2.24 kappa,
+   SE of the slope 0.145, SE of the intercept 0.034, residual sd 0.124, correlation -0.976; the mod-5 family
+   itself (kappa = -0.459): (c_+ + c_-)/2 = 1.477 against 1.480 from the line.
+ - On those 14 old shifts also (computed today, old data only): the "boost" of |z|^1.5 at the 5 % closest pairs
+   regressed on kappa_1 (defined below) has slope -1.22 +- 0.11 (residual sd 0.124; on kappa: -1.55 +- 0.21,
+   residual sd 0.179); ln c on (kappa, kappa_1): -1.74 +- 0.23 and -0.44 +- 0.17; corr(kappa, kappa_1) = 0.85.
+ - Validation run on old objects only (r217.py validate, log before this file): all lines pass (see Checks).
+ - For the fresh objects only kappa, kappa_1, r and the model constants were computed (r217.py theory: prime sums
+   and L-values at s = 1 - iD; no value of any L-function on the critical line, no extremum, no count).
+   The grids for q = 7 and q = 13 do not exist yet; 18 single values L(1/2 + it, chi) for q = 7, 13 were
+   compared with mpmath (code validation).
+
+Conventions (every constant with its convention).
+ chi_k mod q (q prime): chi_k(g^j) = e^{2 pi i jk/(q-1)}, g = 2 (q = 5, 13), g = 3 (q = 7); conj(chi_k) = chi_{q-1-k};
+ parity a = 0 (k even), 1 (k odd). W = tau(chi)/(i^a sqrt q), omega = sqrt W (principal branch; the sign of
+ omega drops out of every family).  vartheta(t) = (t/2) ln(q/pi) + Im lnGamma(1/4 + a/2 + it/2), l = vartheta'(t).
+ Z_k(t) = omega_k^-1 e^{i vartheta(t)} L(1/2 + it, chi_k), real; Z_k(-t) = Z_{q-1-k}(t) (checked numerically, V3).
+ For q = 5: Z_1, Z_3 are round 206's Z_1, Z_2 (the stored grid; V1: same sign convention).
+ Object = (base Z_b, perturbation Z_p(. + D)); Z = Z_b(t) + eps Z_p(t + D).
+ Extrema: zeros of Z_b' + g Z_b, g = -(1/2) Im psi(1/4 + a/2 + it/2) (extrema of the completed function), with
+ 14 <= t_c < (top of the common grid) - 1; v = Z_b(t_c), z = Z_p(t_c + D).  A pair is lost at eps (first order) iff
+ |v| < |eps| |z| and eps z v < 0 (the curvature has the sign of -v).  "Plus" = eps > 0.
+ N = number of extrema of the base in the window, summed over the replicas of the object (= zeros of the base
+ function(s) in the window up to +-1).  k(e) = lost pairs at |eps| = e, both signs; k_+-(e) per sign.
+ Sign-blind constant per sign: c(e) = k(e)/(2 N e^1.5); per sign: c_+-(e) = k_+-(e)/(N e^1.5); c = (c_+ + c_-)/2.
+ Estimator: eps in {0.0132, 0.0181, 0.0247, 0.0339, 0.0464}; median of c(e) over the eps with k(e) >= 30 if at least
+ three eps qualify; else the pooled value sum_e k(e)/(2 N sum_e e^1.5) over all five (merged eps, flagged
+ "pooled"); if sum_e k(e) < 30 the object is excluded and listed.  Same rule per sign with k_+-.
+ Error: Poisson bootstrap over the lost extrema (400 draws, seed 217), SE of ln c; the eps set is the one chosen
+ on the data.  Replicas of one object share base extrema (shift +D and -D): the bootstrap ignores that.
+ Cross-modulus perturbations are multiplied by sqrt(E Z_b^2(t)/E Z_p^2(t + D)),
+ E Z^2 = (1 - 1/q)(2 l + 2 gamma + 2 ln q/(q - 1)) (round 214's M_0 for general prime q), so that eps has the
+ same meaning as inside one modulus.
+ Replicas (pooled; t -> -t maps the first to the second, derived: Z_k(-t) = Z_conj(t), so
+ Z_k(t) + eps Z_m(t + D) at -t is Z_conj k(t) + eps Z_conj m(t - D)):
+   family (q, k): (Z_k, Z_conj k), (Z_conj k, Z_k), D = 0;
+   shift (q, k, D): (Z_k, +D), (Z_k, -D), (Z_conj k, +D), (Z_conj k, -D)  (kappa(D) is even in D for a copy);
+   cross / control: (Z^5_1, Z^7_k(. + D)), (Z^5_3, Z^7_conj k(. - D)).
+ theta -> -theta (eps -> -eps) is NOT a symmetry and none is assumed; the signs are pooled only in c.
+
+Derivation of H1 (heuristic; factorised amplitude model).
+ 1. (round 206/214) Between two zeros of the base at distance g the extremum has height |v| = |C| g^2/8, C the
+    curvature; the pair is lost iff |eps z| > |v| (and the sign fits).  With the cubic small-gap law
+    P(g l/pi < x) = A x^3:  P(lost) = A (l/pi)^3 8^1.5 |eps|^1.5 E[(|z|/|C|)^1.5].
+ 2. Amplitudes. ln L(s, chi) = sum_p sum_k chi(p)^k p^{-ks}/k.  The terms of the small primes vary on the
+    scale 1/ln p, slow against the zero spacing pi/l when ln p << l.  Model: Z_b = e^X w_b, Z_p = e^Y w_p
+    locally, X, Y the slow log-amplitudes (jointly Gaussian over t, the phases p^{-it} independent uniform),
+    w_b, w_p unit-scale fast factors; the zeros and gaps of Z_b are those of w_b and do not depend on X.
+    Then C = e^X C_w, z = e^Y z_w and
+      E[(|z|/|C|)^1.5] = E[e^{1.5 (Y - X)}] E[(|z_w|/|C_w|)^1.5]
+                       = exp(1.5 (mu_Y - mu_X) + (9/8) Var(Y - X)) x (fast factor)
+                       = exp((9/8)(s_X^2 + s_Y^2)) exp(-(9/4) cov(X, Y)) x (...).
+    Exact exponent of the model: -2 x (9/8) = -(3/2)^2 = -9/4 times kappa = cov(X, Y).  Within a class of
+    objects with the same marginal laws of X and Y (copies and conjugates inside one modulus) everything else
+    is common, so c(kappa)/c(0) = exp(-(9/4) kappa)                                              (heuristic).
+ 3. Prefactor.  The model does not fix c(0): the factor exp((9/8)(s_X^2 + s_Y^2)) and the fast factor are not
+    separately defined (where "slow" ends is a convention).  Registered prefactor: the constant of round 214's
+    Gaussian model for an independent perturbation of equal variance, curvature weighted by its 4th power,
+      c_gen = (pi^2/9)(l/pi)^3 8^1.5 (s_2/s_c)^1.5 E|x|^2.5 E|y|^1.5/(2 E|x|^4),  s_2^2 = M_0,
+      s_c^2 = M_4 - M_2^2/M_0,  M_k = 2 sum_{n <= e^l, q !| n} (l - ln n)^k/n = 2 k! sum_j c_j l^(k-j)/(k-j)!,
+      c_j the Laurent coefficients of zeta(1+s)(1 - q^(-1-s)); moments averaged over the band [14, T - |D|].
+    Values: q = 5, [14, 8000]: 0.5461; q = 7, [14, 5000]: 0.5540; q = 13, [14, 4700]: 0.5772.
+    (Round 214 quoted 0.538: that number used the mod-5 family's conditional variance of Z_2, not M_0; the
+    independent value is 0.546.  Round 214's fitted intercept is 0.529.)  Status of the prefactor: empirical
+    (one modulus, one height), tested here on q = 7, 13.
+ 4. kappa (derived; random-phase model).  With U_p = p^{-it} independent and uniform,
+    ln|L(1/2 + it, chi_b)| = Re sum_{p,k} chi_b(p)^k U_p^k/(k p^{k/2}), and cov(Re(a U^k), Re(b U^k)) = Re(a conj b)/2:
+      kappa = cov(ln|L(1/2 + it, chi_b)|, ln|L(1/2 + i(t + D), chi_p)|)
+            = (1/2) Re sum_p sum_{k>=1} (psi(p) p^{iD})^k/(k^2 p^k),         psi = chi_b conj(chi_p),
+            = (1/2) Re [ ln L(1 - iD, psi) - sum_p sum_{k>=2} (1/k - 1/k^2)(psi(p) p^{iD})^k/p^k ].
+    Family: psi = chi^2, D = 0.  Shifted copy: psi = principal mod q, L = zeta(s)(1 - q^-s).  Cross-modulus:
+    psi = chi^5 conj(chi^7) mod 35.  All primes enter (also p > e^l): convention of round 214, kept.
+    Evaluation: ln L(1 - iD, psi) by mpmath (Hurwitz form; digamma form at s = 1), the correction over
+    p <= 1e5, k < 60 (absolutely convergent; tail < 1/(4 P ln P) = 2e-7; P = 1e6 changes the mod-5 family value
+    by 9e-8).  Checks: the truncated prime sum (p <= 1e5, k <= 4, round 214's) reproduces round 214's 15 values
+    to 4e-16 (family -0.459147, shift 137.5 +0.220040); the closed form differs from them by at most 1.0e-3
+    (family -0.459798, shift 137.5 +0.220761): that is the truncation error of round 214's conditionally
+    convergent sum.  kappa of the two replicas of every object agree to 1e-16 (computed).
+ 5. Signed version.  Not derived.  Registered as secondary: c_+- = (Palm-4 share) x 2c, share of the minus sign
+    = J_-/(J_+ + J_-) from r = corr(Z_b'', Z_p | Z_b = Z_b' = 0), with E[Z_1^(a) Z_2^(b)] = 2 Re[i^a (-i)^b W^-1 m_{a+b}],
+    m_j from the Taylor coefficients of L(1+s, chi^2) (complex for orders 12, 6, 3).  Round 214 found this share
+    too low for mod 5 (0.752 against 0.83); only the direction and the ordering are made a rule (R10).
+ 6. Second-order candidate H2 (heuristic, ours; registered as secondary S2).  The local zero density is
+    rho = (1/pi)(l - Re sum_{p,k} ln p chi_b(p)^k p^{-k/2-ikt}); close pairs per unit length go like rho^4 g^3, the
+    curvature like rho^2 e^X, so lost pairs per unit length go like rho^4 (e^{Y-X}/rho^2)^1.5 = rho e^{1.5(Y-X)}
+    and c gets the extra factor exp(1.5 cov(delta rho/rho, Y)) = exp(-(3/2) kappa_1/l),
+      kappa_1 = (1/2) Re sum_{p,k} ln p (psi(p) p^{iD})^k/(k p^k)
+              = (1/2) Re [ -(L'/L)(1 - iD, psi) - sum_p sum_{k>=2} (1 - 1/k) ln p (psi(p) p^{iD})^k/p^k ].
+      H2: c = c_gen exp(-(9/4) kappa - (3/2) kappa_1/l).
+    The same picture predicts ln boost = -(6/l) kappa_1 = -1.55 kappa_1 for round 214's boost; the old data give
+    -1.22 +- 0.11 (known, see above).  Without the curvature scaling the coefficient of kappa_1/l in ln c would
+    be -6 instead of -3/2.
+
+Objects (all fresh; chosen before any count; kappa by the closed form; c_pred = c_gen exp(-(9/4) kappa)).
+ Heights: q = 5 to T = 8000 (stored grid of round 206, 9879 zeros, step 0.025); q = 7 to T = 5000
+ (vartheta(T)/pi = 6068 zeros); q = 13 to T = 4700 (6121 zeros); grids by Euler-Maclaurin per residue class
+ (r206.py's L_pair generalised to modulus q), step 0.025.
+ (a), (b) conjugate families, cos(theta) omega^-1 L(s, chi) + sin(theta) omega L(s, conj chi), both signs:
+   object                      kappa     c_gen   c_pred   kappa_1   l      H2      r        share_minus
+   q=13 k=1  (order 12)       -0.0529   0.5772  0.6501   -0.1649   4.100  0.6905  -0.2368   0.770
+   q=13 k=5  (order 12)       -0.0529   0.5772  0.6501   -0.1649   4.100  0.6905  -0.0437   0.554
+   q=13 k=2  (order 6)        -0.2125   0.5772  0.9311   -0.2511   4.100  1.0207  -0.2809   0.809
+   q=13 k=3  (order 4)        -0.2563   0.5772  1.0275   -0.3520   4.100  1.1688  -0.0846   0.604
+   q=13 k=4  (order 3)        -0.2125   0.5772  0.9311   -0.2511   4.100  1.0207  +0.0161   0.480
+   q=7  k=1  (order 6)        -0.2905   0.5540  1.0650   -0.3346   3.821  1.2144  -0.0756   0.594
+   q=7  k=2  (order 3)        -0.2905   0.5540  1.0650   -0.3346   3.821  1.2144  -0.2447   0.777
+   Twins: (13,1)/(13,5), (13,2)/(13,4), (7,1)/(7,2) have equal kappa (chi^2 conjugate) and different r.
+ (c) shifted copies of the mod-5 function (k = 1; 16 shifts).  Selection rule (r217.py theory --select; uses
+   the truncated prime sum only): scan D = 25.0 (0.1) 400.0, drop D within 2.0 of a shift of round 214
+   {37.5, 61.3, 88.8, 100.0, 117.3, 137.5, 151.9, 169.2, 186.5, 203.8, 221.1, 238.4, 255.7, 290.3}; three
+   anchors = smallest |kappa| in each third of [25, 400]; then for 13 equally spaced targets from the minimum
+   to the maximum of kappa on the scan (-0.5028, +0.5312) the nearest D, at least 2.0 from every chosen D.
+   D       kappa     c_gen   c_pred   kappa_1   H2          D       kappa     c_gen   c_pred   kappa_1   H2
+   53.2   -0.0003   0.5459  0.5463   -0.2185   0.5944      233.9   +0.0148   0.5454  0.5275   -0.2740   0.5866
+   55.7   +0.1866   0.5459  0.3588   +0.2792   0.3221      245.4   +0.4446   0.5454  0.2006   +0.4397   0.1691
+   65.0   -0.0718   0.5459  0.6416   -0.3363   0.7307      267.8   -0.1582   0.5453  0.7784   -0.2149   0.8461
+   105.2  -0.4155   0.5458  1.3900   -0.5415   1.7139      273.4   +0.0007   0.5453  0.5445   -0.3825   0.6315
+   112.1  -0.3304   0.5457  1.1478   -0.3494   1.3140      292.7   -0.0013   0.5452  0.5468   +0.1274   0.5205
+   120.0  +0.2732   0.5457  0.2951   +0.4060   0.2522      326.1   +0.5321   0.5451  0.1647   +0.5440   0.1333
+   158.2  -0.2442   0.5456  0.9452   -0.0184   0.9520      337.9   +0.0993   0.5451  0.4359   +0.1979   0.4037
+   231.4  -0.5031   0.5454  1.6917   -0.6092   2.1423      343.7   +0.3574   0.5451  0.2439   +0.3350   0.2141
+   (l = 3.86 to 3.88.)
+ (d) shifted copies mod 7 and mod 13 (k = 1; same rule on D = 25.0 (0.1) 300.0 with two anchors, two targets):
+   q=7  D=149.3  -0.0000  0.5533  0.5533  +0.2402  0.5033      q=13 D=151.8  -0.0006  0.5765  0.5773  +0.1458  0.5472
+   q=7  D=179.6  +0.0018  0.5531  0.5509  -0.0369  0.5590      q=13 D=177.3  +0.0016  0.5763  0.5742  +0.2433  0.5251
+   q=7  D=217.8  +0.5221  0.5529  0.1708  +0.5666  0.1366      q=13 D=185.5  -0.5645  0.5763  2.0525  -0.7125  2.6672
+   q=7  D=231.8  -0.5423  0.5529  1.8731  -0.6703  2.4409      q=13 D=280.7  +0.5595  0.5758  0.1635  +0.5781  0.1321
+ Primary set P = (a) + (b) + (c) + (d): 31 objects, kappa from -0.5645 to +0.5595.
+ Anchors (|kappa| < 0.02, absolute): q=5: 53.2, 233.9, 273.4, 292.7; q=7: 149.3, 179.6; q=13: 151.8, 177.3.
+ (e) cross-modulus, base Z^5_1 on [14, 5000], perturbation Z^7_k normalised, D = 0 (secondary set):
+   k=1: kappa +0.0593, c_pred 0.4684;  k=5: -0.1077, 0.6819;  k=2: -0.3189, 1.0969;  k=4: +0.3453, 0.2461
+   (c_gen 0.5352).
+ Control.  A perturbation "of a different modulus" is NOT independent of the base: the two share the phases
+   p^{-it}, and kappa = (1/2) Re ln L(1, chi^5 conj chi^7) + ... is not zero (values in (e)).  A real-on-the-line
+   combination exists only as a combination of the real functions Z (the gamma factors and conductors differ:
+   it is not a function with one functional equation; the first-order count is still defined).  Control =
+   base Z^5_1, perturbation Z^7_1(. + D) normalised, with D in [25, 300] where the prime sum gives kappa = 0:
+   one per third of the range, smallest |kappa|: D = 29.9 (+0.0009), 120.0 (-0.0003), 284.0 (-0.0000);
+   c_gen = 0.5351, 0.5346, 0.5338.  The law predicts no effect: c = c_gen.  (kappa_1 = -0.15, -0.12, +0.05.)
+
+Checklist.
+ 1. No ratio rule on a statistic that can cross zero: all rules are on ln of positive constants, on counts, or
+    on shares in (0, 1) with absolute tolerances; at least 30 lost pairs per object and eps, else merged as above.
+ 2. Finite differences: 6th-order central difference, stencil 3 steps = 0.075 on each side, grid step 0.025;
+    mean zero spacing at the top height: 0.717 (q = 5, 8000), 0.728 (q = 7, 5000), 0.684 (q = 13, 4700):
+    at least 27 grid points per spacing.
+ 3. Slope rules: R1 on 31 points (kappa in [-0.5645, 0.5595]), R5 on 15 points; no slope rule on the 7 families.
+ 4. Symmetries: only t -> -t (derived above; kappa of both replicas computed equal).
+ 5. Checks before the run (r217.py validate, passed; log kept): V1 generalised code against the stored mod-5
+    grid, 1500 points: 2.8e-12; V2 18 values mod 7, 13 against mpmath: 5.4e-12; V3 Z_k(-t) = Z_conj(t): 4e-16;
+    K1 E[Z_1 Z_2] = 0.732255 (formula; grid mean 0.7320); K2 Davenport-Heilbronn zero
+    0.8085171825 + 85.6993484854 i by Newton with the generalised code; K5 round 214's c_+ = 0.4675,
+    c_- = 2.2748, control (137.5) 0.3393 reproduced to 4 digits (bootstrap errors: factors 1.06, 1.15);
+    K6 kappa as in Derivation 4.
+ 6. Conventions: above (c per sign; N = extrema of the base over the replicas).
+ 7. r217_check.py ends in PASS/FAIL lines and exits non-zero on failure.
+ 8. No relative tolerance on a quantity that can be zero: kappa enters rules only as a regressor; the anchor
+    and control sets are defined by |kappa| < 0.02 (absolute); tolerances on ln c are absolute.
+ 9. Every job: (ulimit -v 900000; timeout 1500 nice python3 ... > LOG 2>&1), log read afterwards.
+ 10. Every script prints a usage line and exits with status 2 on a missing argument.
+
+Rules (y = ln(c_meas/c_gen); OLS, unweighted, SE from the residuals).
+ R1 (slope): fit y = a + b kappa on P (>= 8 points required; excluded objects listed):
+    |b + 9/4| <= max(3 SE_b, 0.45)   (0.45 = 3 x round 214's SE of the slope).
+ R2 (intercept): |a| <= max(3 SE_a, 0.15)   (round 214: ln(0.529/0.546) = -0.03).
+ R3 (object by object): at least three quarters of P have |ln(c_meas/c_pred)| <= ln 1.5.
+ R4 (null "kappa does not matter" rejected): corr(y, kappa) <= -0.8 and the rms of y + (9/4) kappa is below
+    0.6 times the rms of y about its mean.
+ R5 (new moduli alone, 15 objects mod 7 and 13): |b + 9/4| <= max(3 SE_b, 0.5625) and |a| <= max(3 SE_a, 0.2).
+ R6 (families, 7 objects, kappa from -0.29 to -0.05): at least 5 within a factor 1.5 of c_pred and
+    |mean ln(c_meas/c_pred)| <= max(3 SE, ln 1.3).
+ R7 (twins): for the three pairs of families with equal kappa, |ln(c/c')| <= max(3 combined bootstrap SE, ln 1.25).
+ R8 (anchors, 8 objects): |mean y| <= max(3 SE, 0.15).
+ R9 (control, 3 objects): each |y| <= ln 1.5 and |mean y| <= max(3 SE, 0.2).
+ R10 (sign, secondary to the law): the three families with r <= -0.2 ((13,1), (13,2), (7,2)) have c_- > c_+,
+    and their mean share c_-/(c_+ + c_-) exceeds that of the four families with |r| < 0.1 by at least 0.08
+    (predicted 0.785 against 0.558).
+ S1 (cross-modulus, secondary): at least 3 of the 4 objects (e) within a factor 1.5 of c_pred.
+ S2 (H2, secondary, three-way, no pass/fail): fit y = a + b kappa + d kappa_1/l on P; "H2 supported" if
+    |d + 3/2| <= max(2 SE_d, 0.5) and |d| > 2 SE_d; "H1 sufficient" if |d| <= 2 SE_d; else "neither".
+    Reported: rms of the residuals about H1 and about H2 (no free constants), corr(kappa, kappa_1/l).
+ Fail criterion of the law: H1 FAILS if |b + 9/4| > max(3 SE_b, 0.5625) (outside 3 SE and outside 25 %) on P, or
+    if R3 fails (more than a quarter of the fresh objects off by more than a factor 1.5).
+ Reported without a rule: c_+ and c_- per family against (share) x 2 c_pred; the fit on the 16 mod-5 shifts
+    alone; c(e) per eps.
+
+Validation. r217_check.py (independent): (i) kappa of every object from a plain prime sum with its own sieve
+ (p <= 1e6, k <= 8), agreement with the registered values to 5e-4 absolute; (ii) L by mpmath (Hurwitz zeta) on a
+ sub-window for q = 13 and q = 7, against the grids at the common points (1e-9); (iii) all counts recomputed
+ from the grids by its own extremum finder (cubic spline of Z, root of Z' + g Z by bracketing; no finite
+ differences), counts equal to r217.py's within max(2, 2 %) per object and eps; (iv) the fit and R1-R3
+ recomputed from its own counts.
+
+Budget: grids about 4 CPU minutes, run 1, check 4; memory below 800 MB.  No literature search in this round.
+Classical: mean values and the random-phase (Euler product) model of ln|L|; Selberg's central limit theorem
+for ln|L| and its joint version for several L-functions.  Ours (heuristic): the amplitude law for the count
+of lost pairs, kappa and kappa_1 as its inputs.
