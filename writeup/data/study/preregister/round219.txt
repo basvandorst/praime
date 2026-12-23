@@ -1,0 +1,148 @@
+Round 219 (registered 23 Dec 2026, before any measurement on the primes)
+
+Goal. The short-interval law (S) "variance of psi(x + H) - psi(x) is H (ln(x/H) - gamma - ln 2pi)" and the
+long-interval law (L) of fact 2050, D(delta) -> ln(1/delta) + 1 - gamma - ln 2pi, differ by 1 in the constant.
+Where does the 1 come from: convention, or a pair-correlation term that depends on the averaging window?
+Is there a crossover function?
+
+Conventions (all of them). psi(x) = sum_{n <= x} Lambda(n), prime powers included, no half-weights.
+The mean subtracted is the interval length: Delta = psi(x + H) - psi(x) - H, with H fixed or H = delta x.
+gamma = Euler's constant. CMS := 1 - gamma - ln 2pi = -1.415093. c1 = 2 + gamma - ln 4pi = 0.0461914.
+D(delta) = fact 2050. "Hann mean over ln x on [A, B]": weights 1 - cos(2 pi (j + 1/2)/n) on the n grid points
+x_j = A e^{j s} < B. "Uniform mean on [a, b)": equal weights on x = a, a + 1000, ..., < b.
+
+Derivations made before the registration (r219.py theory, zeros; note CROSSOVER_23DEC.md to follow).
+ D1 (local law). Under RH, Delta(x)^2/H = (1/delta) |sum_rho w_rho(delta) x^{i gamma}|^2 with delta = H/x,
+    w_rho = ((1+delta)^rho - 1)/rho, for fixed and for proportional H alike. Diagonal: D(H/x), pointwise in x.
+    So for ANY weight W(x) dx: diagonal of the mean of Delta^2/H = int W(x) D(H/x) dx.
+    Fixed H, uniform on [X, 2X]: (1/X) int_X^2X D(H/x) dx = (H/X) int_{H/2X}^{H/X} D(d') dd'/d'^2
+    (weight d'^-2 on the dyadic range of delta).
+ D2 (dictionary; pure calculus on D1 with D = ln(1/delta) + CMS + 7 delta/4 + ...):
+      proportional H = delta x, any window in x:         V/H - ln(1/delta)  -> CMS             = -1.415093
+      fixed H, uniform on [0, X] (also weight on [1,X]): V/H - ln(X/H)      -> CMS - 1         = -2.415093
+      fixed H, uniform on [X, 2X]:                       V/H - ln(X/H)      -> CMS + 2 ln 2 - 1 = -1.028798
+      fixed H, weight x^a dx on [0, X]:                  V/H - ln(X/H)      -> CMS - 1/(a+1)
+    The literature form "H (ln(X/H) - gamma - ln 2pi)" is the second line, X the top of the range [1, X]
+    (Montgomery-Soundararajan, quoted from memory, not re-read in this round); the proportional form with
+    1 - gamma - ln 2pi is the first line (Chan; fact 2050). The 1 is int_0^1 ln t dt = -1.
+    On the sieve side the same 1: the density of Lambda(n)^2 at n is ln n (local), and
+    (1/X) sum_{n <= X} Lambda(n)^2 = ln X - 1. Hardy-Littlewood at x: V/H = ln x - 1 + f(H),
+    f(H) = (2/H) sum_{1 <= h < H} (H - h)(S(h) - 1), S(h) the twin singular series (0 for odd h),
+    and f(H) = -ln H + 2 - gamma - ln 2pi + o(1) (Montgomery-Soundararajan's sum of the singular series).
+ D3 (the smooth zero density alone gives the constant). (2/delta) int_0^inf 4 sin^2(ut/2)/t^2 *
+    ln(t/2pi)/(2pi) dt = ln(1/delta) + 1 - gamma - ln 2pi with u = ln(1+delta) (uses int_0^inf sin^2 v/v^2
+    ln v dv = (pi/2)(1 - gamma - ln 2)). Computed: D from the 40,000 zeros (height 33190.01) + smooth tail
+    + S(T) boundary term agrees with the closed form to 1.2e-9 at delta = 0.001, 5e-10 at 0.01, 2e-10 at 0.1,
+    2e-9 at 0.5 (at delta = 1 the tail needs Landau's term 2 Lambda(2)/(pi delta T) = 1.33e-5: then 2e-10).
+    So in the ln-mean the diagonal carries the full constant; no pair correlation enters it.
+ D4 (off-diagonal term of a finite window). Hann window of ln-length L centred at c:
+    mean = D(delta) + O, O = (1/delta) sum_{rho != rho'} w_rho conj(w_rho') e^{i(gamma - gamma')c} h((gamma - gamma')L/2),
+    h(z) = sin z/(z (1 - z^2/pi^2)). O is a sum over unresolved pairs but each carries the phase e^{i(gamma-gamma')c}:
+    its expectation is the form factor of the zeros at time c = ln x against the Heisenberg time ln(t/2pi) at
+    height t. Zeros that matter have t <~ 1/delta = x/H < x, so the time is beyond the Heisenberg time, where
+    the form factor is 1 (pair-correlation conjecture; equivalently Hardy-Littlewood): E O = 0 for every L.
+    Hence the brief's variable u = ln(1/delta)/(2 pi Lw) is NOT a crossover variable for the mean; it only
+    sets the size of the fluctuation of O.
+    Zero side, computed (40,000 zeros, band |gamma - gamma'| L <= 200): dyadic windows k = 0..13,
+      delta = 0.001 (u = 1.59): mean O = +0.054, sd 0.415 (SE of mean 0.111); the candidate -1 is 9.5 SE away;
+      delta = 0.01  (u = 1.06): mean O = -0.021, sd 0.328;   delta = 0.1 (u = 0.53): -0.056, sd 0.263;
+      delta = 1: -0.006, sd 0.030.   [X, 16X]: delta = 0.1: +0.092, +0.068, +0.064.   [1e6, 1e10]: -0.0014,
+      -0.0176, -0.0033, -0.0003 at delta = 0.001, 0.01, 0.1, 1.
+    Under RH the primes must reproduce these for delta >= 0.001 (rule R5): at those delta the prime
+    measurement is a code and truncation check, not fresh evidence. Fresh: delta = 1e-5, 1e-4 (zeros to
+    height 3e6 would be needed), all fixed-H cells, and the small-H cells.
+ D5 (the genuine crossover is at H ~ 1, not at H ~ x). The form factor is below 1 only before the
+    Heisenberg time, i.e. for zeros above height ~ x, i.e. H = delta x <~ 1. On the sieve side this is exact
+    under Hardy-Littlewood: V/H = D(H/x) + e(H), e(H) := f(H) + ln H - 2 + gamma + ln 2pi, e -> 0 as
+    H -> inf, e(H) = ln H - 2 + gamma + ln 2pi for H <= 1 (then V/H = ln x - 1: Montgomery's theorem range
+    F(alpha) = alpha). Computed (S(h) to 2e6): e(1) = +0.41509, e(2) = +0.10824, e(3) = +0.39392,
+    e(4) = +0.12171, e(6) = -0.15250, e(8) = +0.11567, e(12) = -0.03136, e(16) = +0.13661, e(30) = -0.11054,
+    e(64) = +0.01392, e(100) = +0.03677, e(300) = +0.00073, e(1000) = +0.00525, e(3000) = +0.00313,
+    e(1e4) = +0.00184, e(1e5) = +0.00006, e(1e6) = +0.00003; max |e| on [1e3, 1e4]: 0.0085, on [1e5, 1e6]: 4e-4.
+    e is taken as 0 beyond 2e6.
+ Status: D1 diagonal and D3: proved under RH (fact 2050; D3 computed). D2: calculus. D4 E O = 0 and
+ D5: conjecture (form factor / Hardy-Littlewood); D5's formula is exact given Hardy-Littlewood with a
+ power-saving error. The composite D(H/x) + e(H) is a uniform approximation (D exact for fixed delta, e exact
+ for H = o(x)); it is not derived as one formula.
+
+Data. One segmented sieve pass to 3e10 (r219.py sieve):
+ (a) psi on the geometric grid x_j = 1e6 e^{j s}, s = ln 2/2^18 = 2.6442e-6, j = 0..3,898,782 (x_j <= 3e10);
+     right endpoints are grid points: 1 + delta_k = e^{k s}, k = 4, 38, 378, 3763, 36046, 262144, i.e.
+     delta_k = 1.0576643e-05, 1.0048262e-04, 9.9998709e-04, 9.9995889e-03, 0.1000008, 1 (nominal 1e-5 .. 1);
+     every prediction is evaluated at delta_k.
+ (b) sums of Lambda over the cells (1000 c, 1000 (c+1)], c < 3e7 (float32, error per cell 1e-4).
+ (c) Lambda(n) for n in (1.008e9, 1.2e9], for fixed integer H in {1, 2, 3, 4, 6, 8, 12, 16, 30, 64, 100,
+     300, 1000, 3000}: sum over all n of (psi(n + H) - psi(n) - H)^2 in 48 blocks of 4e6.
+ Zeros: writeup/data/riemann/zeros_40000_flint.txt (height 33190.01 = 33/delta at delta = 0.001: the zero
+ side is valid for delta >= 0.01 (max |O40 - O20| <= 8e-4) and marginal at 0.001 (<= 0.010); not below).
+
+Statistics.
+ Proportional cells: M(window, delta) = Hann mean of Delta^2/(delta x); r = M - D(delta_k) - <e(delta_k x)>
+ (the Hann mean of e; it is <= 0.0005 except at delta = 1e-5, 1e-4 in the lowest windows:
+ dyadic k = 0..4 at 1e-5: +0.1158, -0.0002, +0.0181, +0.0176, +0.0086; at 1e-4: +0.0128, +0.0112, +0.0029).
+ Windows: dyadic [1e6 2^k, 1e6 2^(k+1)], k = 0..13 (k <= 12 at delta = 1); [X, 16X] for X = 1e6, 1.6e7,
+ 2.56e8; [1e6, 1e10]. 107 cells; u = ln(1/delta)/(2 pi Lw): dyadic 2.63, 2.11, 1.59, 1.06, 0.53, 0;
+ [X,16X] 0.66, 0.53, 0.40, 0.26, 0.13, 0; long 0.20, 0.16, 0.12, 0.08, 0.04, 0 (16 distinct values).
+ Registered per-window SE: delta >= 0.01: the random-phase sd of O from the 40,000 zeros
+ (sqrt(8 sum_{gamma > gamma'} |b|^2)): dyadic 0.4451, 0.3514, 0.0481 at 0.01, 0.1, 1; [X,16X] 0.1676, 0.0663,
+ 0.0092; long 0.0288, 0.0037, 0.00056. delta <= 0.001: the Gaussian white formula SE_G = D sqrt(2 delta/Lw):
+ dyadic 0.0555, 0.1327, 0.2952 at 1e-5, 1e-4, 1e-3; [X,16X] 0.0277, 0.0663, 0.1476; long 0.0152, 0.0364,
+ 0.0810 (conservative for the long windows: the random-phase value at 0.001 is 0.034, the zeros repel).
+ Fixed-H cells: V/H = uniform mean of Delta^2/H, H in {1e3, 1e4, 1e5, 1e6}, windows [0, 1e10), [0, 2e10),
+ [1e10, 2e10). Prediction: the mean of D(H/x) + e(H) over the same sample points (D := c1 at x = 0).
+ SE_G = pred sqrt(2 (1000/|W|) sum_k rho_k^2), rho_k = (1 - |k| 1000/H)+; a 16-block SE is reported.
+ Small-H cells: V/H over all n in the range; SE from the 48 blocks.
+
+Predictions.
+ P1 fixed H: V/H (and V/H - ln(X/H), X = 1e10 or 2e10 for the windows from 0, X = 1e10 for [1e10, 2e10)):
+      H        [0,1e10)            [0,2e10)            [1e10,2e10)
+      1e3   13.70826 (-2.4098)  14.40141 (-2.4098)  15.09455 (-1.0235)
+      1e4   11.40229 (-2.4132)  12.09543 (-2.4132)  12.78856 (-1.0270)
+      1e5    9.09817 (-2.4148)   9.79118 (-2.4149)  10.48420 (-1.0287)
+      1e6    6.79752 (-2.4128)   7.48962 (-2.4139)   8.18172 (-1.0286)
+ P2 proportional: r = 0 in every cell, at every u (candidate (b) below: r -> -1 for u >> 1).
+    D(delta_k) = 10.041794, 7.790659, 5.494924, 3.212514, 1.102700, 0.187597.
+ P3 small H on (1.008e9, 1.2e9], <ln x> = 20.82094: V/H = <ln x> - 1 + f(H):
+      H: 1 19.82094; 2 18.82094; 3 18.70116; 4 18.14127; 6 17.46159; 8 17.44208; 12 16.88959; 16 16.76987;
+      30 15.89411; 64 15.26089; 100 14.83745; 300 13.70280; 1000 12.50335; 3000 11.40261.
+      The asymptotic law <ln x> - ln H + CMS is off by e(H) (D5).
+
+Pass rules.
+ R0 (code, before anything else): pi(1e9) = 50847534; psi(1e6) = 999586.597 to 1e-3; D(1) = 0.187597;
+    c1 = 0.0461914; D from the 40,000 zeros + tail at delta = 0.5, 0.1, 0.01 within 1e-5 of the closed form.
+ R1 (dictionary, fixed H): all 12 cells |V/H - pred| <= 4 SE_G + 0.005.
+ R2 (dyadic means): for each of the 6 delta, m = mean of r over the dyadic windows, sem = sd/sqrt(n):
+    |m| <= 3.5 sem + 0.003; and for delta = 1e-5, 1e-4, 1e-3 (u >= 1.59): m >= -0.5.
+ R3 (single cells): at most 2 of the 107 cells with |r| > 4 SE + 0.003, none with |r| > 6 SE + 0.003.
+ R4 (no dependence on u; "collapse" in its strongest form: all curves are the zero curve): weighted least
+    squares of the 18 group means (dyadic, [X,16X], long; 6 delta each; 16 distinct u; weights from the
+    registered SE/sqrt(n)) on u: |slope| <= 4 SE_slope + 0.01, with SE_slope <= 0.08 required (else the rule
+    is void and counts as failed), and |weighted mean| <= 4 SE_mean + 0.003.
+ R5 (zero side reproduces the primes): max over the cells of |r - O40| <= 0.003 at delta = 0.01,
+    <= 0.001 at delta = 0.1 and 1, <= 0.03 at delta = 0.001.
+ R6 (crossover at H ~ 1): all 14 small-H cells |V/H - pred| <= 4 SE_block + 0.005; and at H = 1 and 3 the
+    asymptotic law is off by at least 0.2.
+ No rule uses a ratio or a relative tolerance; no finite-difference rule; the slope rule has 18 points;
+ no symmetry is registered.
+
+Verdict criteria.
+ (a) "the +1 is convention": R1 passes (the fixed-H constant is -2.41 on [0, X) and -1.03 on [X, 2X), both
+     from the one local law with CMS) and R2, R4 pass (no correction growing with u; dyadic means at
+     u >= 1.59 above -0.5).
+ (b) "the +1 is a pair-correlation term in u = ln(1/delta)/(2 pi Lw)": the dyadic means at delta = 1e-5 and
+     1e-4 lie within 4 sem of -1 and the R4 slope is negative beyond 4 SE.
+ Anything else: undecided, reported as such.
+ Fail criterion for the crossover formula D(H/x) + e(H): R6 or R1 fails, or R3 fails in the cells with
+ <e> >= 0.01.
+ Consequence for fact 2086 (iii): if (a), the "Montgomery-Soundararajan law D -> ln(1/delta) + 1 - gamma - ln 2pi"
+ is the local form of the same sieve constant (D2), B - A = 1 + gamma + ln 2pi stands, and the step that
+ remains heuristic is uniformity (D4: form factor 1 beyond the Heisenberg time), not a constant.
+
+Validation. r219_check.py (PASS/FAIL lines, exit 1 on failure): psi from sympy.primerange with plain sums on
+[1e6, 4.5e6] and its own estimator: the dyadic cells k = 0, 1 at delta = 1e-5 .. 0.1 to 1e-6; the fixed-H
+check window [0, 2e7) at H = 1e3, 1e4 to 1e-6; the first small-H block (1.008e9, 1.008e9 + 4e6] from
+sympy primes, all 14 H, exactly; D by mpmath; e(H) for H <= 100 by a direct double loop with factorint;
+O for one dyadic cell by a direct time-domain sum over the zeros; the dictionary constants by quadrature.
+
+Runs. Every job as (ulimit -v 900000; timeout 1500 nice python3 r219.py <phase> <scratch> > log 2>&1);
+r219.py and r219_check.py print a usage line and exit 2 on a missing argument.
