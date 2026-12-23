@@ -108,9 +108,35 @@ So the deficit below the cutoff is, at leading order, the density of irreducible
 
 Status: identity, cutoff and the $d = 2n+1$ value are proved; the flat $-1/n$ law is proved given the equidistribution input and checked on exact rationals; the correction term is the next computation.
 
+## 8. Exact values from the dual side and closed forms (proved by exact computation; `exact_dual.py`, logs `dual_*.log`, `enum_q5.log`)
+
+Identity (1) needs, for $n + 2 \le d$, only the dual sums $W(i) = \sum_{\deg h = i}[T_h^2 - I_n(h)]$ for $i \le n-1$ ($T_h = \sum_f (f/h)$ over all monic $h$, $W(0) = I_n(I_n-1)$): the functional equation $c^{\ast}_{2n-2-j} = q^{n-1-j}c^{\ast}_j$ supplies the high coefficients. With $D(n,d) = I_n A(d)$, $A(d) = \mathrm{Sq}(d) - A(d-n)$ (squarefree of degree $d$ coprime to a fixed irreducible of degree $n$), this gives $V'(q;n,d)$ as an exact rational without enumerating $g$. **Check:** it reproduces every enumerated value of sections 4–5 and of `exact_n4.log` digit for digit, and at $q = 5$ the independent enumeration gives $V'(5;4,6) = 813/1040$, $V'(5;4,7) = 475/624$, equal to the dual values.
+
+Exact $V'(3; n, d)$ (float, exact rationals in the logs):
+
+| $n$ | $d = n+2$ | $n+3$ | $\dots$ | $2n-2$ | $2n-1$ | $2n$ | $2n+1$ | $2n+2$ |
+|---|---|---|---|---|---|---|---|---|
+| 5 | 0.8182 | 0.8182 | | 0.8182 | 0.8058 | 0.8020 | 1.0971 | 0.99997 |
+| 6 | 0.8686 | 0.8475 | 0.8475 | 0.8420 | 0.8420 | 0.8409 | 1.0790 | 0.999997 |
+| 7 | 0.8757 | 0.8630 | 0.8592, 0.8592 | 0.8577 | 0.8577 | 0.8572 | 1.0711 | 1.000000 |
+| 8 | 0.9074 | 0.8792 | 0.8811, 0.8770, 0.8770 | 0.8767 | 0.8767 | 0.8765 | 1.0617 | 1.000000 |
+
+$q = 5$: $n = 4$: $0.7817, 0.7612, 0.7607, 1.0597, 0.999996$ for $d = 6..10$; $n = 5$: $0.8033, 0.8033, 0.8006, 0.8003, 1.0499, 1.0000000$ for $d = 7..12$.
+
+Closed forms read off the rationals and then verified on every case:
+
+- **$d = 2n-1$:** $V'(q;n,2n-1) = 1 - \dfrac{I_n - 1}{q^n - 1}$ exactly, in all nine cases ($q = 3$, $n = 3..8$: $19/26$, $63/80$, $195/242$, $613/728$, $1875/2186$, $5751/6560$; $q = 5$, $n = 4, 5$: $475/624$, $2501/3124$). Proof from (1): the off-diagonal at $d = 2n-1$ is $-q^{n-1}W_0 - q^{n-1}(W_0 + W_1) + q^{n-2}(W_0 + W_1 + W_2)$ and $D = I_n(q-1)q^{n-2}(q^n - 1)$, so the closed form is equivalent to $W_2 = qW_0 + (q-1)W_1$, which holds exactly in all nine cases (a relation between the distribution of the irreducibles of degree $n$ modulo polynomials of degree 1 and 2; the characters involved have trivial $L$-functions, so each case is a finite Moebius computation, and a general proof is the next step).
+- **$d = 2n$:** off-diagonal $= -q^nW_0 + q^{n-1}(W_0 + W_1) + 2W_0$: exact given $W_1$ (the value distribution of irreducibles at the $q$ points of $\mathbb F_q$, explicit by Moebius inversion since $L(u,\chi) = 1$ for characters modulo a linear polynomial; e.g. $T_a = -2$ for $n = 4$, $0$ for $n = 3, 5, 7$ at $q = 3$).
+- **$d = 2n+1$:** $V' = 1 + I_n(I_n-1)q^n/D$ exactly (section 7).
+- **$d \ge 2n+2$:** $1$ up to $10^{-5}$ (section 3).
+- Equalities $V'(n, 2n-3) = V'(n, 2n-2)$ for $n = 5, 6, 7, 8$ (and $(3,3) = (3,4)$, $(4,4) = (4,5)$): a further relation among $W_0..W_4$, not yet written down.
+
+Reading: at the square of the prime range the law is exact and transparent, $1 - V' = (I_n - 1)/(q^n - 1)$: the deficit is the number of the other primes divided by the number of nonzero residues. Its $\mathbb Z$ translation, conductor $m \approx P^2$: $1 - g \approx (\pi(P) - 1)/(P - 1) \approx 1/\ln P$. For $d$ below $2n-1$ the exact values rise slowly ($0.8577 \to 0.8757$ at $n = 7$, $0.8767 \to 0.9074$ at $n = 8$ from $d = 2n-1$ down to $n+2$): the dual sums $W_i$ with $i \ge 3$ enter, i.e. the variance of the irreducibles modulo polynomials of degree $3$ and more, which is the $\mathbb F_q[t]$ Hooley–Montgomery–Soundararajan quantity. In $\mathbb Z$ the corresponding motion is the measured $c(u)$ rising from $0.5$ at $u = 1.9$ to $2.7$ at $u = 1.3$ (the opposite direction in $V$: in $\mathbb Z$ the deficit grows toward small $u$, in $\mathbb F_q[t]$ at $q = 3$ it shrinks; the sign of the $W_{i \ge 3}$ corrections differs between the two settings at these sizes, to be understood).
+
 ## Rerun
 ```
 cd writeup/code/study/fq_quadratic
+(ulimit -v 1200000; timeout 1500 nice ../../../../.venv/bin/python3 exact_dual.py 3 7 17)   # exact V' for n = 7 from the dual sums, 1 min
 (ulimit -v 1200000; timeout 1200 nice ../../../../.venv/bin/python3 fqvar.py 3 5 8)          # exact table, 10 min
 (ulimit -v 1200000; timeout 2400 nice ../../../../.venv/bin/python3 fqvar_mc.py 3 6 4000 7,8,9,12,15)
 (ulimit -v 1200000; timeout 2400 nice ../../../../.venv/bin/python3 fqvar_mc.py 3 7 3000 8,9,11,14,18)
