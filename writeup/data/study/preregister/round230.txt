@@ -1,0 +1,151 @@
+Round 230 (registered 23 Dec 2026, before the fresh zero lists are made)
+
+Goal. Round 227 (fact 2099) recovers the coefficients of an L-function from its zeros up to height T,
+exactly, up to a sharp front P_rec(T) ("computed, not derived"; the registered front of round 227 was
+false in detail). This round derives the front and predicts it, case by case, for fresh objects, heights
+and tapers, without using any zero of the object.
+
+Conventions (those of r227_rec.py). Analytic normalisation, critical line Re s = 1/2.
+x_m = Lambda_f(m)/sqrt(m); weight k: Lambda_f(p) = a_p ln p / p^((k-1)/2), a_p the integer coefficient
+(weight 2: the trace of Frobenius); degree 1: Lambda_f(p) = chi(p) ln p. sigma = T/c (c = 6 in round 227),
+kappa(t) = sigma/sqrt(2 pi) exp(-sigma^2 t^2/2), kappa0 = kappa(0). Data: y(u) = Sm(u) - F(u) on the grid
+u = 0.40, 0.40 + h, ..., < ln(13T) - 5/sigma, h = 1/(2 sigma). Unknowns: x_m, m = p^j <= 13T, prior sd
+ps = ln p / sqrt p (j = 1). Noise sd eta = rms of F - Sm on 6/sigma <= u < ln 2 - 6/sigma; eta_rel = eta/kappa0.
+Claim rule for the rounded quantity A_p (a_p for weight k; chi(p) in degree 1): |A_est - A_rounded| + zc sd(A) < h_A,
+zc = 5, h_A = 1/2 (integers), 1 (values +-1), sin(pi/n) (n-th roots of unity, n = phi(q)).
+Front P_rec: the largest P such that every prime <= P is claimed and correct (correctness against point counts).
+Distances between fronts are counted in primes.
+
+The model (labels: proved / heuristic / computed; details in the note FRONT_23DEC.md to be written).
+ M1 (proved, linear algebra, for the algorithm as coded). Let I(p) = posterior sd / prior sd of x_p in the ridge
+    system when every prime below p is known and every prime in (p, 13T] is unknown ("innovation" of the front
+    prime). All I(p) come from one QR factorisation of [B; 1] with the columns in descending order:
+    I(p_k) = 1/|R_kk|. The posterior sd of the front prime in any round is at least I(p) ps, so the front
+    prime can be claimed only if
+          |error of A_p| + zc b(p) < h_A,      b(p) = I(p) S(p),   S(p) = p^((k-1)/2) (weight k), 1 (degree 1).
+    Hence P_rec <= P0 := the last prime before the first p with zc b(p) >= h_A. Lattice-decoding form: the
+    decoding radius of the front prime is h_A/zc in units of the sd; the alphabet enters only through S(p)/h_A:
+    2 sqrt p (curves), 1 (real character), 1/sin(pi/n) (complex), 2 p^(11/2) (Delta).
+ M2 (heuristic; checked numerically in four settings to 0.1-0.6 in ln I and 1-8 % in the eta-derivative).
+    Level of the innovation for spikes of density rho = P/ln P per unit of u (Szego/Kolmogorov for the half line):
+          ln I(P) ~ -(1/(4 pi rho)) int ln(1 + exp((w_c^2 - w^2)/sigma^2)) dw ~ - w_c^3 / (3 pi rho sigma^2),
+          w_c^2 = sigma^2 ln(4 pi ln P / (sigma eta_rel^2))      (w_c/T = 1.03 to 1.05 at c = 6),
+    so the mean-level front solves  P/ln P = c^2 T (w_c/T)^3 / (3 pi ln(zc S(P)/h_A)):  for curves
+    pi(P) ~ (T/pi) c^2 (w_c/T)^3 / (3 ln(10 sqrt P)), about 2 T/pi; the actual front is lower because it stops at
+    the first cluster where ln I exceeds its level by the margin (sd of ln I about 2; ln I is 3 higher for a prime
+    whose next neighbour is at distance 2 than for one with gap >= 8).
+ M3 (heuristic; eta predicted to 0.3-3 % on 11 known lists). The noise is the cut at T, not floating point:
+    with the explicit formula applied to the cut weight exp(-r^2/2 sigma^2) 1(|r| <= T),
+          y(u) = sum_m x_m kappa_T(u - ln m) + conj-terms + Sm_{>T}(u),   kappa_T = kappa - kappa_{>T},
+          kappa_{>T}(t) = kappa0 exp(-c^2/2) Re[exp(iTt) w((sigma t + i c)/sqrt 2)]   (w = Faddeeva function),
+          Sm_{>T}(u) = (1/pi) int_T^inf exp(-r^2/2 sigma^2) cos(ru) [ln Q + PhiG(r)] dr,
+    prime powers m <= 39T. In the prime-free window Sm_{>T} dominates: eta_rel ~ e^(-c^2/2) x (density of zeros
+    at T) x O(1). Not in the model: the conditionally convergent far tail of the prime sum (primes > 39T).
+ M4 (forward model = the prediction). r227_rec.deconvolve is run unchanged on the synthetic y of M3 built from
+    the true coefficients (PARI: ellap, kronecker, chareval, ramanujantau) and the band limit. No zero is used.
+    P_fwd = its front. Band: the same with zc = 5.2 (P_lo) and zc = 4.8 (P_hi).
+Symmetries: none used.
+
+Known fronts (allowed before registration; r230.py known, known-band; writeup/data/study/r230_known.json).
+21 fronts of round 227 (14 blind lists incl. the repaired complex character; 7 validation runs):
+P_fwd equals the observed front in 19 of 21; P0 >= observed in 21 of 21; observed inside [P_lo, P_hi] in 21 of 21;
+the band is a single value in 15 cases (all exact) and not in 6 (4 exact, 2 at the other end: 19a1 at 300:
+predicted 1013, observed 1021; 15a1 at 1000: predicted 2683, observed 3271 = P_hi). Predicted eta_rel against
+observed on 11 lists: within 3.3 %. Reproduced exactly: 1013 (3 of 3), 1021 (5 of 6), 1069 (3 of 3), 2683 (2 of 2),
+3271 (0 of 1), 2221, 1993 (2), 1259 (2), 23 (Delta), 7 (weight 16). Not modelled: the defective list (593).
+Baseline fitted on the known fronts: "the last prime before the first twin pair (p, p+2) with p > beta T":
+best beta = 2.95 for curves (total error 151 primes on 14 fronts; forward model 75, of which 73 in one case),
+beta = 6.5 for real characters (error 30 on 2; forward model 0).
+
+Fresh cases (28; zero lists by PARI lfunzeros(L, T, 32) after this commit; one list per object to its
+largest T, lower heights by the Tcut argument). Predictions (file writeup/data/study/r230_predictions.json):
+  case            P_fwd  [P_lo, P_hi]     P0     eta_rel   first unclaimed prime, gaps to the next primes   baseline
+  14a1@150          563  [  563,   563]    563  4.15e-09    569 [2, 8]          457
+  14a1@200          631  [  631,   631]    631  5.63e-09    641 [2, 6, 12]      593
+  14a1@450         1259  [ 1259,  1259]   1259  4.61e-09   1277 [2, 6, 12]     1423
+  14a1@600         1861  [ 1861,  1861]   1861  3.96e-09   1867 [4, 6, 10, 12] 1783
+  15a1@150          563  [  563,   563]    563  4.15e-09    569 [2, 8]          457
+  15a1@200          631  [  631,   631]    631  5.61e-09    641 [2, 6, 12]      593
+  15a1@450         1259  [ 1259,  1259]   1259  4.51e-09   1277 [2, 6, 12]     1423
+  15a1@600         1861  [ 1861,  1861]   1861  3.93e-09   1867 [4, 6, 10, 12] 1783
+  43a1@150          563  [  563,   563]    563  5.02e-09    569 [2, 8]          457
+  43a1@200          593  [  593,   631]    631  6.36e-09    599 [2, 8]          593
+  43a1@450         1259  [ 1259,  1259]   1259  5.03e-09   1277 [2, 6, 12]     1423
+  43a1@600         1861  [ 1861,  1861]   1861  4.29e-09   1867 [4, 6, 10, 12] 1783
+  20a1@300         1021  [ 1021,  1021]   1069  5.21e-09   1031 [2, 8]         1013
+  21a1@300         1069  [ 1021,  1069]   1069  5.00e-09   1087 [4, 6, 10]     1013
+  24a1@300         1013  [ 1013,  1013]   1069  5.32e-09   1019 [2, 12]        1013
+  27a1@300         1069  [ 1013,  1069]   1069  5.24e-09   1087 [4, 6, 10]     1013
+  30a1@300         1021  [ 1021,  1021]   1069  5.42e-09   1031 [2, 8]         1013
+  kron5@300        1993  [ 1993,  1993]   2221  2.49e-09   1997 [2, 6]         1993     Kronecker (5/.)
+  kron8@300        2221  [ 2221,  2221]   2221  2.95e-09   2237 [2, 6]         1993     Kronecker (8/.)
+  chi13_2@300      1423  [ 1423,  1423]   1423  3.24e-09   1427 [2, 6, 12]     -        Conrey chi_13(2,.), order 12
+  delta@200          19  [   19,    19]     19  4.28e-09     23 [6, 8]         -        weight 12
+  14a1@300c5        797  [  797,   797]    797  1.33e-06    809 [2, 12]        -        taper sigma = T/5
+  14a1@300c7       1069  [ 1069,  1069]   1069  2.51e-10   1087 [4, 6, 10]     -        taper sigma = T/7
+  20a1@300c5        797  [  631,   797]    797  1.39e-06    809 [2, 12]        -
+  20a1@300c7       1069  [ 1069,  1259]   1259  9.54e-12   1087 [4, 6, 10]     -
+  kron5@300c5      1423  [ 1423,  1423]   1601  6.69e-07   1427 [2, 6, 12]     -
+  kron5@300c7      1993  [ 1993,  1993]   2221  3.54e-10   1997 [2, 6]         -
+  14a1@300c8       1069  [ 1069,  1069]   1069  4.59e-11   1087 [4, 6, 10]     -        reported only, in no rule
+(14a1 at T = 300, c = 6 is known from round 227: 1021.) The curves 20a1, 21a1, 24a1, 27a1 (CM), 30a1 are new;
+the Weierstrass coefficients are in r230.py, conductors checked by ellglobalred.
+Taper (model, r230.py taper; 14a1 at T = 300): forward front 563, 797, 1021, 1069, 1069, 631, 631 at
+c = 4, 5, 6, 7, 8, 9, 10; eta_rel 1.1e-4, 1.3e-6, 5.0e-9, 2.5e-10, 4.6e-11, 5.8e-10, 2.0e-10. Predicted: the gain
+of c^2 per unit of M2 holds from c = 4 to 6 and saturates at c = 7 to 8, because the noise window of the code
+ends 6/sigma before ln 2 (leak e^-18 of the kernel of p = 2 into eta) and the grid step 1/(2 sigma) has Nyquist
+frequency 2 pi T/c < T for c > 2 pi; the best taper of the code as it stands is c = 7 to 8, one barrier
+beyond c = 6. The model has no floating-point floor; the c = 8 case is therefore reported only.
+
+Rules. The rule set is the 27 cases other than 14a1@300c8.
+ R0 (integrity) no wrong claim in any reconstruction; class and conductor right in all; no list flagged after
+    the completeness procedure below.
+ R1 (the front, case by case) observed front = P_fwd exactly in at least 21 of the 27 cases, and at most 2
+    cases outside their band [P_lo, P_hi]. Own estimate from the known fronts: exact with probability 0.95 when
+    the band is one value (22 cases) and 0.6 otherwise (5 cases): expected 23.9 exact; pass probability 0.85.
+ R1b (upper bound) observed front <= P0 (computed with the predicted eta) in all cases but at most one.
+    Pass probability 0.9.
+ R2 (cluster type) in each of the 26 cases of degree 1 or weight 2, the first unclaimed prime q is the lower
+    member of a twin pair or a twin pair starts in (q, q + 6]. Reported: whether q equals the predicted q.
+    Null rate for a random prime near 1000: about 1 in 3. Pass probability 0.9.
+ R3 (taper) for each of 14a1, 20a1, kron5 at T = 300: front(c = 5) < front(c = 7); and at least 5 of the 6
+    taper fronts inside their band. Predicted sizes: 797 -> 1069, 797 -> 1069, 1423 -> 1993
+    (c = 6: 1021 known, 1021, 1993). Pass probability 0.85.
+ R4 (classes, c = 6) at T = 300: every real-character front > the complex-character front > every curve front;
+    and the front of Delta at T = 200 (19) is below every curve front at every height (>= 563 predicted).
+    Predicted values: 1993 and 2221; 1423; 1013 to 1069; 19. Pass probability 0.95.
+ R5 (baseline) on the 19 cases with a baseline value (curves and real characters at c = 6), the total error in
+    number of primes of P_fwd is smaller than that of the baseline rule with beta = 2.95 (curves), 6.5 (real
+    characters), fitted on round 227. Pass probability 0.95.
+ Overall verdict PASS only if R0-R5 all pass. No rule is a ratio or a relative tolerance; all are counts.
+
+Checklist. 1. no ratio rule. 2. no finite differences; quadrature steps: Sm_{>T} trapezoid dr = 0.01 on
+[T, T sqrt(1 + 70/c^2)], gamma part as in r227_rec.py (dr = 0.05). 3. no slope rule. 4. no symmetry used.
+5. r230.py selftest (11 of 11): kappa_{>T} against quadrature, erfc(6/sqrt 2) = 1.973e-9, conductors of 16
+curves by ellglobalred, a_p of 11a1 and 37a1, tau(2), tau(3), tau(23), first zeros 6.36261389 (11a) and
+5.00317001 (37a), r227_rec.py rerun on the stored lists obj01 (1021) and obj04 (1069), the QR shortcut for I(p)
+against a direct solve; r230_rec.py with c = 6 reproduces obj01 (1021, 172 claims, eta 4.99e-9).
+r230_check.py pre (4 of 4): own b(p) (mpmath, analytic Gram matrix, window 20/sigma) against r230.py at 1019,
+1087 (T = 300), 2687 (T = 1000), 2237 (real character): 0.08406/0.08455, 0.46565/0.46669, 0.09354/0.09356,
+0.23506/0.23512. 6. conventions above. 7. r230.py score and r230_check.py post end in PASS/FAIL, exit 1 on
+failure. 8. no relative tolerance. 9. logs to files in the scratch folder. 10. usage lines, exit 2 on missing
+arguments. 11. pass probabilities above. 12. fresh lists are made by r230.py blind-make, which refuses unless
+this file is committed unchanged and contains the sha256 of the prediction file; each list is tested with the
+completeness residual of round 227 (structure step, limit 1e-6) and regenerated with subdivision 64, then 128,
+if flagged (reported).
+Independent check after the run: r230_check.py post: own fronts from the reconstruction outputs with own
+coefficients (point counts by Legendre symbols, own Kronecker symbol, own Conrey character mod 13, own tau).
+r230_check.py post and r230.py blind-make, rec-all, score have not been executed before this commit.
+
+sha256.
+  r227_rec.py (reconstruction, unchanged)   39326ba58b62b591ef3e996c7c752808bd41e950176a9ae7aedadf8abcbaeb9f
+  r230_rec.py (same with the taper c)       ce636641a84d33b1c361307f4d97d3b7c18122715c63225099f985e2cfeff98a
+  r230.py                                   4f2414fab4bc1fdb35a9b762288a3048b925fbc15aacd91de29de88726e4aa45
+  r230_check.py                             db1f792504033456c4d8e66474cbee0c84d263d1e481852468b01cd8af774b13
+  r230_predictions.json                     3807457ecc604113728ac79e264c08f1b9b48a37b769bed2d38708480d8831a2
+  r230_rules.json                           576c4c27c10dd383f5d83cc0143243996c19d9bc38d2a86ab2638a5077de9428
+
+Prior art: not searched in this round (no literature search allowed). From memory, unverified: super-resolution
+of spike trains (Donoho 1992; Candes and Fernandez-Granda 2014), integer least squares / successive
+cancellation decoding (Babai; V-BLAST), the Kolmogorov-Szego prediction-error formula. The front law is
+"ours, prior art not checked".
