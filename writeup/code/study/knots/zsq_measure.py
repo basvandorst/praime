@@ -4,7 +4,8 @@ k sampled with density proportional to Phi(k/M) on odd squarefree integers: x = 
 accepted if squarefree (sympy factorint).  P = 5e4.  Seed 7.  Written before the prediction was run; not to be tuned."""
 import sys, math, numpy as np, gmpy2
 from sympy import factorint
-rng = np.random.default_rng(7)
+MEXP = int(sys.argv[1]) if len(sys.argv) > 1 else 4; SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 7
+rng = np.random.default_rng(SEED)
 
 def primes_1mod4_upto(X):
     s = np.ones(X + 1, dtype=bool); s[:2] = False
@@ -14,7 +15,7 @@ def primes_1mod4_upto(X):
 
 def sample_k(M):
     while True:
-        x = math.sqrt(rng.chisquare(5)); k = int(round(x * M)) | 1
+        x = math.sqrt(rng.chisquare(MEXP + 1)); k = int(round(x * M)) | 1
         if k < 3: continue
         if all(e == 1 for e in factorint(k).values()): return k
 
@@ -35,4 +36,6 @@ def main(X, nk, us):
         print('%5.2f %10.4f %8.4f %8.3f %8.3f' % (u, g, se, (1 - g) * N / W2, ks.mean()), flush=True)
 
 if __name__ == '__main__':
-    main(50000, 4000, [1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.8])
+    us = [float(a) for a in sys.argv[3:]] or [1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.8]
+    print('window exponent m = %d, seed %d' % (MEXP, SEED))
+    main(50000, 4000, us)

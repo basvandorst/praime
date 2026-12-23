@@ -22,6 +22,9 @@ import sys, math, numpy as np
 from sympy import mobius
 
 P0 = 50000
+MEXP = 4
+for _a in list(sys.argv[1:]):
+    if _a.startswith('m='): MEXP = int(_a[2:]); sys.argv.remove(_a)
 def primes_1mod4_upto(X):
     s = np.ones(X + 1, dtype=bool); s[:2] = False
     for i in range(2, int(X**0.5) + 1):
@@ -32,7 +35,7 @@ Q = primes_1mod4_upto(P0); N = len(Q); P = int(Q[-1]); Qi = [int(q) for q in Q]
 w = Q.astype(np.float64) ** -0.5; t = np.log(Q.astype(np.float64)); eps2 = np.where((Q % 8 == 1) | (Q % 8 == 7), 1.0, -1.0)
 h = 0.05; t0 = t.min(); nT = int((t.max() - t0) / h) + 2
 tb = ((t - t0) / h).astype(int)                      # bin of ln p
-nD = 2 * nT                                          # bins of ln D = ln p + ln p' (index i+j), D = exp(t0*2 + h*(i+j+1))
+nD = 2 * nT - 1                                      # bins of ln D = ln p + ln p (index i+j), length of the self-convolution
 LMAX = int(4.2 * P)                                  # frequencies l <= LMAX for the Poisson part
 BMAX = int(4.2 * P)                                  # moduli b <= BMAX for the direct part
 chi = {}                                             # chi[p] = Legendre table mod p (int8)
@@ -58,6 +61,8 @@ Psi = S * S - Nb; Psi2 = S2 * S2 - Nb
 print('Psi table done; mean Psi/N for b in [P/2, P]: %.4f, in [2P, 4P]: %.4f' % ((Psi[P // 2:P] / N).mean(), (Psi[2 * P:4 * P] / N).mean()), flush=True)
 
 # ---- B(l, Dbin), B2(l, Dbin) for l <= LMAX, by chunks, via self-convolution of t-histograms
+import os
+CACHE = os.path.exists('zsq_tables.npz')
 Bt = np.zeros((LMAX + 1, nD), dtype=np.float32); B2t = np.zeros((LMAX + 1, nD), dtype=np.float32)
 Dw = np.zeros(nD); Dsum = np.zeros(nD)                 # pair-weighted mean ln D per bin (weights w w')
 Hw = np.bincount(tb, weights=w, minlength=nT); Hwt = np.bincount(tb, weights=w * t, minlength=nT)
@@ -69,7 +74,9 @@ sqrtD_bin = np.exp(0.5 * lnD_bin); D_bin = np.exp(lnD_bin)
 Bm = np.zeros((N, nT)); Bm[np.arange(N), tb] = 1.0
 CH = 2000; nfft = 1
 while nfft < nD: nfft *= 2
-for start in range(1, LMAX + 1, CH):
+if CACHE:
+    _z = np.load('zsq_tables.npz'); Bt = _z['Bt']; B2t = _z['B2t']
+for start in (range(1, LMAX + 1, CH) if not CACHE else []):
     ls = np.arange(start, min(start + CH, LMAX + 1))
     X = legendre_matrix(ls).astype(np.float64)               # (N, ch)
     Xw = X * w[:, None]
@@ -85,26 +92,32 @@ for start in range(1, LMAX + 1, CH):
     np.add.at(D1, diag_bin, nz)
     Bt[ls, :] = (C1 - D1).T.astype(np.float32); B2t[ls, :] = (C2 - D1).T.astype(np.float32)
     if start % 20000 == 1: print('  B tables: l up to %d' % ls[-1], flush=True)
+np.savez_compressed('zsq_tables.npz', Bt=Bt, B2t=B2t, Psi=Psi, Psi2=Psi2, lnD_bin=lnD_bin)
 print('B tables done; check l = 1: sum_bins B(1,.) = %.3f vs (sum w)^2 - sum w^2 = %.3f' % (Bt[1].sum(), w.sum()**2 - (w * w).sum()), flush=True)
 
 def phihat(y):
+    # Fourier transform of x^MEXP e^{-x^2/2}: i^m (d/dz)^m sqrt(2 pi) e^{-z^2/2} = i^m He_m(z) (-1)^m ... ; m = 4: +(z^4-6z^2+3), m = 6: -(z^6-15z^4+45z^2-15)
     z = 2 * math.pi * y
-    out = np.zeros_like(z); m = z < 7.0
-    zz = z[m]; out[m] = math.sqrt(2 * math.pi) * np.exp(-zz * zz / 2) * (zz**4 - 6 * zz**2 + 3)
+    out = np.zeros_like(z); m = z < 7.5
+    zz = z[m]
+    if MEXP == 4: out[m] = math.sqrt(2 * math.pi) * np.exp(-zz * zz / 2) * (zz**4 - 6 * zz**2 + 3)
+    elif MEXP == 6: out[m] = -math.sqrt(2 * math.pi) * np.exp(-zz * zz / 2) * (zz**6 - 15 * zz**4 + 45 * zz**2 - 15)
+    else: raise ValueError
     return out
 
 def Phi(x):
-    out = np.zeros_like(x); m = x < 7.0
-    out[m] = x[m]**4 * np.exp(-x[m]**2 / 2); return out
+    out = np.zeros_like(x); m = x < 7.5
+    out[m] = x[m]**MEXP * np.exp(-x[m]**2 / 2); return out
+INTPHI = {4: 3 * math.sqrt(math.pi / 2), 6: 15 * math.sqrt(math.pi / 2)}[MEXP]   # int_0^inf Phi
 
 def E_poisson(alpha, table):
-    """(1/alpha) sum_{l>=1} sum_bin table(l, bin) Phihat(l/(alpha D_bin)) / sqrt(D_bin)."""
+    """(1/alpha) sum_{l>=1} sum_bin table(l, bin) Phihat(l/(alpha D_bin));  table(l, bin) = sum_{p != p', pp' in bin} (pp')^(-1/2) (l/pp')."""
     lmax = min(LMAX, int(1.12 * alpha * D_bin.max()) + 1)     # z < 7 <=> y < 1.114
     tot = 0.0
     for start in range(1, lmax + 1, 20000):
         ls = np.arange(start, min(start + 20000, lmax + 1))
         Y = ls[:, None] / (alpha * D_bin[None, :])
-        K = phihat(Y) / sqrtD_bin[None, :]
+        K = phihat(Y)                                   # the table already carries w_p w_p' = (pp')^(-1/2)
         tot += float((table[ls, :].astype(np.float64) * K).sum())
     return tot / alpha
 
@@ -113,8 +126,8 @@ def E_direct(alpha, psi):
     b = np.arange(1, bmax + 1)
     return float((Phi(alpha * b) * psi[:bmax]).sum())
 
-def predict(u):
-    M = P ** u; a_split = max(1, int(1.35 * P ** ((u - 1) / 2)))
+def predict(u, fac=1.35):
+    M = P ** u; a_split = max(1, int(fac * P ** ((u - 1) / 2)))
     pois = 0.0; direct = 0.0
     for a in range(1, a_split + 1, 2):
         mu = mobius(a)
@@ -125,14 +138,14 @@ def predict(u):
         mu = mobius(a)
         if mu == 0: continue
         direct += mu * (E_direct(a * a / M, Psi) - E_direct(2 * a * a / M, Psi2))
-    den = N * (4 / math.pi**2) * M * 3 * math.sqrt(math.pi / 2)
+    den = N * (4 / math.pi**2) * M * INTPHI
     return a_split, pois / den, direct / den
 
 if __name__ == '__main__':
     us = [float(x) for x in sys.argv[1:]] or [1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4]
     W2N = w.sum()**2 / N
-    print('W^2/N = %.4f;  g_pred = 1 + poisson + direct' % W2N, flush=True)
-    print('%5s %7s %10s %10s %10s %10s' % ('u', 'a_split', 'poisson', 'direct', 'g_pred', 'Phi_pred'), flush=True)
+    print('window exponent m = %d; W^2/N = %.4f;  g_pred = 1 + poisson + direct' % (MEXP, W2N), flush=True)
+    print('%5s %7s %10s %10s %10s %10s | %7s %10s %10s %10s' % ('u', 'a_split', 'poisson', 'direct', 'g_pred', 'Phi_pred', 'a_split2', 'poisson2', 'direct2', 'g_pred2'), flush=True)
     for u in us:
-        a_split, po, di = predict(u)
-        print('%5.2f %7d %10.4f %10.4f %10.4f %10.3f' % (u, a_split, po, di, 1 + po + di, -(po + di) / W2N), flush=True)
+        a_split, po, di = predict(u, 1.35); a2, po2, di2 = predict(u, 0.6)
+        print('%5.2f %7d %10.4f %10.4f %10.4f %10.3f | %7d %10.4f %10.4f %10.4f' % (u, a_split, po, di, 1 + po + di, -(po + di) / W2N, a2, po2, di2, 1 + po2 + di2), flush=True)
