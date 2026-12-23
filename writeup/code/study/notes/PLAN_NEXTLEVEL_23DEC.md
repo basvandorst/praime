@@ -43,3 +43,7 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 - 24 Dec 2026, 00:xx: Z twin re-registration PASS (chi2 7.0/5, all within 2 se; prediction committed before the measurement). Score 48 -> 50 (claimed; referee owed). Next: determinacy test in F_q[t] (det_test.py running), genus-2 fit (running), then the 60-route: does the conductor-moment tower determine the irreducibles?
 - 24 Dec 2026, 23:00: third registered Z-twin test at P = 1e5 PASS (chi2 0.4/3, se halved); F_q[t] 60-route tests negative (sections 15-17: no reconstruction from moments, no energy minimum, top step = random without replacement). Score 50 (solid for the derivation; referee/gate owed). Next: translate the genus crossover profile to Z; find what functional of the Hecke-trace steps is prime-specific; referee.
 
+
+### Night 24 Dec: short loops toward 60 (hypothesis -> test -> lesson)
+
+- Loop 1 (23:20). H: the square system (squarefree conductors of degree <= n, q^n of them) is invertible, so the irreducibles of degree n are the unique solution with trace right-hand sides needing only genus <= (n-1)/2. Test `fq_quadratic/square_system.py`. Result: NOT invertible; rank saturates below q^n with deficit 3, 8, 24 (q = 3, n = 4, 5, 6) and 10 (q = 5, n = 4), unchanged at D = n+1. Full rank only for n = 3 (D = 4). Lesson: quadratic characters of squarefree conductors do not span the functions on monics of degree n; the deficit looks like I_2 (n = 4) and I_3 (n = 5): suspect the non-squarefree f. Next: kernel structure, squarefree columns only.
