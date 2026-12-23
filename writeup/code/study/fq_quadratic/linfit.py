@@ -1,0 +1,27 @@
+"""Linear exact fit of the theory remainder (+ Siegel s[5,1] trace added back, coefficient fixed at -1):
+ T + Sieg = poly(q^0..q^{b+3}) + sum_{f in FORMS} f(q) * P_f(q),  P_f of degree <= JMAX.  Solve on the first n primes, check the rest.
+ Usage: linfit.py a,b FORMS JMAX   e.g. linfit.py 10,2 t8,t10,tau 2"""
+import sys
+from sympy import Rational, Matrix
+sys.path.insert(0, '/tmp/claude-1000/s/687288074341/scratchpad/fq_quadratic')
+import w1_theory as W
+from rule2_test import sieg
+qs = W.qs
+key = sys.argv[1]; a, b = map(int, key.split(',')); forms = sys.argv[2].split(','); JMAX = int(sys.argv[3])
+F = {'t8': lambda q: W.tnew(8, 2, q), 't10': lambda q: W.tnew(10, 2, q), 'tau': lambda q: W.tnew(12, 1, q), 't12_4': lambda q: W.tnew(12, 4, q),
+     't14p': lambda q: W.tsign(14, 1, q), 't14m': lambda q: W.tsign(14, -1, q), 't14_4': lambda q: W.tnew(14, 4, q), 'a16': lambda q: W.tnew(16, 1, q),
+     't16': lambda q: W.tnew(16, 2, q), 't16_4': lambda q: W.tnew(16, 4, q), 't10_4': lambda q: W.tnew(10, 4, q), 't6_4': lambda q: W.tnew(6, 4, q), 'a18': lambda q: W.tnew(18, 1, q), 't18': lambda q: W.tnew(18, 2, q)}
+m = W.branching(a, b)
+y = {}
+for q in qs:
+    T = Rational(int(W.Es[key][str(q)]), q * (q - 1)) + W.product_locus(a, b, q, m) - W.eis(a, b, q) - W.endo(a, b, q) - W.lifts(a, b, q)
+    y[q] = T + sieg.get((a - b, b + 3), {}).get(q, 0)
+cols = [(lambda q, j=j: Rational(q) ** j, 'q^%d' % j) for j in range(0, b + 4)]
+for f in forms:
+    for j in range(0, JMAX + 1):
+        cols.append((lambda q, f=f, j=j: Rational(F[f](q)) * Rational(q) ** j, '%s q^%d' % (f, j)))
+n = len(cols); print('unknowns %d, primes %d' % (n, len(qs)))
+A = Matrix([[c(q) for c, _ in cols] for q in qs[:n]]); bv = Matrix([y[q] for q in qs[:n]])
+sol = A.LUsolve(bv)
+ok = all(sum(sol[i] * c(q) for i, (c, _) in enumerate(cols)) == y[q] for q in qs[n:])
+print(key, 'EXACT (%d held out)' % (len(qs) - n) if ok else 'NO', ':', ' + '.join('(%s) %s' % (sol[i], lab) for i, (c, lab) in enumerate(cols) if sol[i] != 0))
