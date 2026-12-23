@@ -1,0 +1,194 @@
+Round 224 (registered 23 Dec 2026, before any count on the fresh objects and before the q = 11 grid exists)
+
+Goal. A first-principles prefactor for the eps^(3/2) law of lost pairs of zeros (facts 2079, 2088, 2091):
+Z_b + eps Z_p loses c_+ eps^(3/2) N pairs for eps > 0 and c_- eps^(3/2) N for eps < 0 (first-order count).
+Round 217 confirmed c = c_gen exp(-(9/4) kappa) with c_gen (0.546, 0.554, 0.577 for q = 5, 7, 13) taken from a
+Gaussian model. This round registers a law with no fitted constant for c_+ and c_- separately and tests it on
+objects not used in rounds 206-217.
+
+Conventions (as round 217). chi_k mod q, generator 2 (q = 5, 11, 13), 3 (q = 7); Z_k real on the line,
+Z_k(-t) = Z_{q-1-k}(t); omega = principal square root of the root number. Object: base Z_b, perturbation
+Z_p(. + D). Extrema of the completed base (zeros of Z_b' + g Z_b) with t_c >= 14: v = Z_b(t_c), z = Z_p(t_c + D).
+First-order rule: the pair of zeros around t_c is LOST at eps iff |v| < |eps z| and eps z v < 0. (No base
+extremum lies on the wrong side of the axis, so no pair can be CREATED at first order; the law counts lost
+existing pairs only.) "+": eps > 0, i.e. z v < 0, i.e. z and the curvature Z_b''(t_c) have equal sign.
+N = extrema of the base over all replicas. c(e) = k(e)/(2 N e^1.5) (mean per sign), c_+-(e) = k_+-(e)/(N e^1.5).
+Estimator: median over the e in {0.0132, 0.0181, 0.0247, 0.0339, 0.0464} with k(e) >= 30 (at least three), else
+pooled over the five (needs 30 pairs in all; else "insufficient": object left out of the rules that need it).
+Error: Poisson bootstrap (400), as ln factor. Share of the minus sign s = k_-/(k_+ + k_-) at e = 0.0464,
+SE binomial. Gaps and heights in absolute units of t; l = vartheta'(t); M0 = E Z^2 = (1 - 1/q)(2 l + 2 gamma +
+2 ln q/(q - 1)). Grid step 0.025, derivative stencil 0.075 (6th order), 4-point Lagrange interpolation.
+Heights: q = 7 to 5000, q = 13 to 4700 (grids of round 217), q = 11 to 4800 (to be built; about 6100 zeros).
+
+The law (derivation in the note; status of each step there).
+  c_+- = c0 * F * G_+-
+(1) Exact first-order statement. Near a close pair of gap g: |v| = |C| g^2/8, C = Z_b''. If pairs of gap g and
+    curvature C have density A g^2 dg times a Palm law of C, the lost fraction per sign is
+    (1/2)(8^(3/2)/3) A E_Palm[(|z|/|C|)^(3/2)] eps^(3/2) / (density of extrema).
+(2) Random matrices (exact for CUE(N)): two eigenvalues at distance g leave the other N - 2 distributed as
+    CUE(N-2) tilted by |Lam|^4, and C = 2 |Lam_{N-2}|. With the Keating-Snaith moments
+    E_N|Lam|^s = prod_{j<=N} Gamma(j) Gamma(j+s)/Gamma(j+s/2)^2:
+      P(extremum height < x) = B x^(3/2),  B = (4/(3 pi N)) E_{N-2}|Lam|^(5/2)
+      = (4/(3 pi)) K(N) N^(3/2) J,  J = mean over eigenvalues of |Lam'|^(-3/2) = E_{N-1}|Lam|^(1/2)/N,
+      K(N) = E_{N-2}|Lam|^(5/2)/(N^(3/2) E_{N-1}|Lam|^(1/2));  K(2) = 0.3278, K(inf) = 0.6974.
+    No Monte Carlo is needed for the constant; a Monte Carlo (CUE(6), 60000 matrices) confirms J, the Palm
+    moment and B.
+(3) c0, version A (random-matrix prefactor, no data of close pairs):
+      c0_A = (2/(3 pi)) < K(N_eff) (2 l sqrt(M0)/|Z_b'(gamma)|)^(3/2) >_zeros of the base * E[(|Z_p|/sqrt(M0))^(3/2)],
+    N_eff = (1 - a)^(-1/2), a(l) = small-gap coefficient of the pair correlation of the base relative to GUE,
+    from R2 = 1 + Re[D(1+ir) + e^(-2ilr) |zeta_q(1+ir)|^2 A(ir)]/(2 l^2) at r = 0.03 (prime sums; a = 0.68, 0.68,
+    0.72 for q = 5, 7, 13; N_eff = 1.78, 1.78, 1.90).
+    c0, version B (measured single-function ingredients, no joint count): the count that the base's own
+    extremum heights give against an independent draw from the marginal law of |Z_p|/sqrt(M0), same five eps,
+    median: c0_B = median_e (1/(2 N e^1.5)) sum_extrema P(|Z_p|/sqrt(M0) > |v|/(e sqrt(M0))).
+(4) F = prod_p I_p(w_p)/(I_p^+ I_p^-): exact Euler factor of E[(|L_p|/|L_b|)^(3/2)] against independence for
+    independent uniform phases p^(-it); I_p(w) = mean_theta |1 - w e^(i theta)/sqrt p|^(-3/2) |1 - e^(i theta)/sqrt p|^(3/2),
+    w_p = conj(psi(p) p^(iD)), psi = chi_b conj(chi_p); p <= 400 by quadrature (4096 points), larger p in the
+    Gaussian limit. Gaussian limit of F: exp(-(9/4) kappa) (round 217).
+(5) G_+- = <(s2^2/M0)^(3/4) J_+-(r)>/J_+(0): Gaussian linear layer given Z_b = Z_b' = 0. s2^2 = conditional
+    variance of Z_p, r = conditional correlation of Z_p with Z_b''; J_+-(r) = E[|x|^(5/2)|y|^(3/2); xy >< 0]
+    (the weight |C|^(5/2) = |C|^4 |C|^(-3/2) is the tilt of step 2). Cross moments (diagonal of the approximate
+    functional equation): E[Z_b^(i)(t) Z_p^(j)(t+D)] = 2 Re[i^i (-i)^j e e^(-i Phi) m_(i+j)],
+    m_k = k! sum_j d_j l^(k-j)/(k-j)!, d_j = Taylor coefficients of L(1 - iD + z, psi),
+    e = (omega_p/omega_b) exp(i(vartheta_b - vartheta_p)) (constant; e^(+-i pi/4) factor for mixed parity).
+    D = 0: Phi = 0. Shifted copy: Phi = vartheta(t+D) - vartheta(t) taken uniform (24 phases): G_+ = G_-.
+    l = mean of l over the extrema of the base.
+Scope. The Gaussian layer assumes a weak linear coupling. Registered scope: s2_min >= 0.45 (smallest
+conditional variance ratio over the phases; a theory-only number). On the known objects the three shifts with
+s2_min = 0.28, 0.38, 0.42 (kappa > 0.52) are under-predicted by factors 1.53, 1.39, 1.27; the lowest
+success has s2_min = 0.47. The threshold is post hoc on known data; objects out of scope are reported and
+enter rule R9 only.
+
+Ingredient checks on KNOWN objects before this registration (allowed; r224.py ingredients, precheck).
+  small-gap coefficient a: measured 0.632 (q = 5), 0.613 (q = 7), 0.705 (q = 13) (about 100-180 pairs below
+    0.3 mean spacings per function); formula 0.682, 0.680, 0.720.
+  Palm moment P = E_pairs[(4 l^2/|C|)^(3/2)]/E_zeros[(2 l/|Z'|)^(3/2)]: measured 2.28, 2.34, 2.37 (pairs of gap
+    below 0.35 mean spacings); CUE(N_eff): 1.77, 1.77, 1.83; N = infinity: 2.96.
+  c0: B 0.597, 0.618, 0.797; A 0.510, 0.530, 0.661; B/A = 1.17, 1.17, 1.20; round 217's c_gen 0.546, 0.554, 0.577.
+  So version A is low by a stable factor; the ingredient is the Palm moment (measured 1.29 times the
+  CUE(N_eff) value), partly offset by a (formula 1.02-1.11 times measured).
+  Full law on 46 known objects (31 of round 217, 14 shifts of round 214, the mod-5 family), ln(measured/predicted):
+    law B: mean -0.031 +- 0.018, rms 0.124; in scope (43): mean -0.056 +- 0.011, sd 0.073, rms 0.091
+    law A: mean +0.132 +- 0.018; in scope: +0.106 +- 0.011
+    round 217's law: mean -0.018 +- 0.019, rms 0.127; in scope: rms 0.125
+    families (8): law B rms 0.049, round 217's law 0.168. Shifts in scope (35): law B mean -0.066 +- 0.012.
+    bootstrap error (rms) 0.08.
+  Share of the minus sign, 8 known families: slope of measured on predicted 0.976 +- 0.205, sd 0.070.
+  Per sign, known families: c_- rms 0.138, c_+ rms 0.260 about law B.
+  Known shifts: pooled share 0.4991 +- 0.0037.
+  Known defects stated in advance: law B is 6 % high on shifts; c_+ of the mod-5 family is 0.487 against 0.660.
+
+Symmetries (derived before registration). t -> -t maps (Z_k, Z_j)(t) to (Z_{q-1-k}, Z_{q-1-j})(-t). For a
+shifted copy also D -> -D. The cross moments are invariant under t -> -t only when the parities of k and j are
+equal (vartheta_b - vartheta_p changes sign otherwise). Checked on the grids by covariances only (no count):
+E[Z_b Z_p] formula against grid for all 18 pair objects mod 7, 13 below, largest difference 0.009 (values from
+-2.46 to +2.78); for mixed parity the conjugate pair has a different covariance (e.g. +1.58 against -0.85) and
+is a separate object. Replicas: shift: (k=1, +-D), (k=q-2, +-D); family: (k, q-1-k), (q-1-k, k); pair of equal
+parity: (k, j), (q-1-k, q-1-j); pair of mixed parity: one replica. eps -> -eps is not a symmetry.
+
+Fresh objects (43; none used in rounds 206-217). Selection by theory only:
+  shifts: r217.select_shifts(q, 40, 350, ntar, nanch, used) on D = 40.0, 40.1, ..., 350.0 (at least 2.0 from the
+    shifts of round 217): q = 7, 13: 5 targets + 3 anchors; q = 11: 3 targets + 2 anchors.
+  families: the four conjugate families mod 11 (k = 1, 2, 3, 4).
+  pairs mod 7: all 8 ordered non-conjugate pairs (all of mixed parity).
+  pairs mod 13: by predicted share: equal parity (base k <= 5): 2 largest, 2 smallest, 2 nearest 1/2;
+    mixed parity: 2 largest, 2 smallest.
+c0 for q = 7, 13 from the stored grids (single-function data). c0 for q = 11 (no grid yet): transferred from
+q = 7 and q = 13 by the missing Euler factor and N^(9/8): c0(11) = mean over q of c0(q) I^ind(q)/I^ind(11)
+(l_11/l_q)^(9/8) = 0.7320 (B: 0.6954 from q = 7, 0.7687 from q = 13), 0.6169 (A); extra model error 0.07 on
+q = 11 objects. The value by the procedure of law B on the q = 11 grid is reported, not registered.
+
+Predictions (file writeup/data/study/r224_theory.json, sha256
+07677de194221a2e7d549a62da5a143361ff8310d11d2c7ed0871faa8e12fee5; code writeup/code/study/r224.py, sha256
+368ead3c2c8061b6a71902307d69f595c3e89a99b7a6971f417514e1ff4c135d):
+  object                       kappa    F       G_+     G_-    | c_+ B   c_- B   c B    | c A    | r.217  | share-
+  shift q=7 D=117.5           +0.2929  0.4900  0.8771  0.8771 | 0.2670  0.2670  0.2670 | 0.2325 | 0.2863 | 0.500
+  shift q=7 D=122.9           -0.5201  2.4735  1.0570  1.0570 | 1.6244  1.6244  1.6244 | 1.4144 | 1.7832 | 0.500
+  shift q=7 D=132.0           +0.0002  0.8691  1.0093  1.0093 | 0.5450  0.5450  0.5450 | 0.4745 | 0.5531 | 0.500
+  shift q=7 D=161.6           +0.0008  0.9390  1.1045  1.1045 | 0.6443  0.6443  0.6443 | 0.5610 | 0.5522 | 0.500
+  shift q=7 D=203.1           -0.2487  1.4055  1.0352  1.0352 | 0.9040  0.9040  0.9040 | 0.7871 | 0.9677 | 0.500
+  shift q=7 D=243.7           +0.0216  0.8710  1.0806  1.0806 | 0.5848  0.5848  0.5848 | 0.5091 | 0.5265 | 0.500
+  shift q=7 D=308.6           +0.5638  0.2904  0.4560  0.4560 | 0.0823  0.0823  0.0823 | 0.0716 | 0.1554 | 0.500  out of scope
+  shift q=7 D=318.9           +0.0000  0.9525  1.1051  1.1051 | 0.6540  0.6540  0.6540 | 0.5694 | 0.5524 | 0.500
+  shift q=13 D=58.3           +0.0025  0.8628  1.0253  1.0253 | 0.7175  0.7175  0.7175 | 0.5962 | 0.5737 | 0.500
+  shift q=13 D=86.7           +0.0010  0.8663  1.0224  1.0224 | 0.7184  0.7184  0.7184 | 0.5970 | 0.5755 | 0.500
+  shift q=13 D=145.8          -0.0000  0.9128  1.1115  1.1115 | 0.8229  0.8229  0.8229 | 0.6839 | 0.5765 | 0.500
+  shift q=13 D=199.7          +0.5360  0.3085  0.6472  0.6472 | 0.1619  0.1619  0.1619 | 0.1346 | 0.1725 | 0.500
+  shift q=13 D=295.1          -0.5329  2.5425  1.0456  1.0456 | 2.1563  2.1563  2.1563 | 1.7919 | 1.9097 | 0.500
+  shift q=13 D=310.8          -0.2665  1.5508  1.0613  1.0613 | 1.3349  1.3349  1.3349 | 1.1093 | 1.0486 | 0.500
+  shift q=13 D=324.1          +0.0002  0.9008  1.0451  1.0451 | 0.7636  0.7636  0.7636 | 0.6346 | 0.5753 | 0.500
+  shift q=13 D=344.3          +0.2695  0.5395  1.0607  1.0607 | 0.4642  0.4642  0.4642 | 0.3857 | 0.3138 | 0.500
+  shift q=11 D=113.1          -0.0005  0.8563  1.0055  1.0055 | 0.6303  0.6303  0.6303 | 0.5312 | 0.5721 | 0.500
+  shift q=11 D=171.6          +0.5457  0.3020  0.6214  0.6214 | 0.1374  0.1374  0.1374 | 0.1158 | 0.1673 | 0.500  out of scope
+  shift q=11 D=185.5          -0.5825  2.7958  1.0458  1.0458 | 2.1404  2.1404  2.1404 | 1.8037 | 2.1175 | 0.500
+  shift q=11 D=205.7          -0.0002  0.9073  1.0795  1.0795 | 0.7169  0.7169  0.7169 | 0.6042 | 0.5712 | 0.500
+  shift q=11 D=275.0          -0.0183  0.9219  1.0642  1.0642 | 0.7182  0.7182  0.7182 | 0.6052 | 0.5945 | 0.500
+  family q=11 k=1             -0.1105  1.1532  0.3236  2.1011 | 0.2732  1.7737  1.0235 | 0.8625 | 0.7333 | 0.867
+  family q=11 k=2             -0.2371  1.4342  0.4388  1.8043 | 0.4607  1.8943  1.1775 | 0.9923 | 0.9749 | 0.804
+  family q=11 k=3             -0.2371  1.4342  1.6797  0.4887 | 1.7635  0.5131  1.1383 | 0.9593 | 0.9749 | 0.225
+  family q=11 k=4             -0.1105  1.1532  0.5912  1.4029 | 0.4991  1.1843  0.8417 | 0.7094 | 0.7333 | 0.704
+  pair q=7 base 1 pert 2      -0.0339  0.9717  0.3422  1.9805 | 0.1997  1.1553  0.6775 | 0.6312 | 0.5979 | 0.853
+  pair q=7 base 2 pert 1      -0.0339  0.9717  0.3423  1.9804 | 0.1932  1.1175  0.6553 | 0.5797 | 0.5979 | 0.853
+  pair q=7 base 1 pert 4      +0.0117  0.8743  0.2516  2.1606 | 0.1321  1.1346  0.6334 | 0.5900 | 0.5396 | 0.896
+  pair q=7 base 4 pert 1      +0.0117  0.8743  0.2516  2.1606 | 0.1427  1.2252  0.6840 | 0.5507 | 0.5396 | 0.896
+  pair q=7 base 5 pert 4      -0.0339  0.9717  1.1657  0.7140 | 0.7267  0.4451  0.5859 | 0.4772 | 0.5979 | 0.380
+  pair q=7 base 4 pert 5      -0.0339  0.9717  1.1657  0.7140 | 0.7351  0.4502  0.5927 | 0.4772 | 0.5979 | 0.380
+  pair q=7 base 5 pert 2      +0.0117  0.8743  0.5101  1.3521 | 0.2860  0.7581  0.5221 | 0.4252 | 0.5396 | 0.726
+  pair q=7 base 2 pert 5      +0.0117  0.8743  0.5102  1.3521 | 0.2591  0.6868  0.4730 | 0.4184 | 0.5396 | 0.726
+  pair q=13 base 1 pert 5     -0.2125  1.3731  0.9996  0.9149 | 1.1135  1.0191  1.0663 | 0.8860 | 0.9311 | 0.478
+  pair q=13 base 5 pert 1     -0.2125  1.3731  0.9996  0.9149 | 1.0396  0.9514  0.9955 | 0.8530 | 0.9311 | 0.478
+  pair q=13 base 1 pert 3     -0.0529  1.0314  0.2965  2.1735 | 0.2479  1.8167  1.0323 | 0.8578 | 0.6501 | 0.880
+  pair q=13 base 3 pert 1     -0.0529  1.0314  0.2965  2.1735 | 0.2498  1.8309  1.0404 | 0.8605 | 0.6501 | 0.880
+  pair q=13 base 3 pert 5     -0.0529  1.0314  0.9547  0.9000 | 0.8043  0.7582  0.7813 | 0.6462 | 0.6501 | 0.485
+  pair q=13 base 5 pert 3     -0.0529  1.0314  0.9547  0.9000 | 0.7454  0.7027  0.7241 | 0.6202 | 0.6501 | 0.485
+  pair q=13 base 4 pert 5     +0.1684  0.6538  1.8386  0.3311 | 0.9912  0.1785  0.5848 | 0.4680 | 0.3952 | 0.153
+  pair q=13 base 5 pert 4     +0.1684  0.6538  1.8386  0.3311 | 0.9773  0.1760  0.5767 | 0.4689 | 0.3952 | 0.153
+  pair q=13 base 1 pert 2     +0.1684  0.6538  0.2545  2.1503 | 0.1367  1.1551  0.6459 | 0.5236 | 0.3952 | 0.894
+  pair q=13 base 2 pert 1     +0.1684  0.6538  0.2545  2.1503 | 0.1421  1.2004  0.6712 | 0.5202 | 0.3952 | 0.894
+Tolerance per object: bootstrap ln error (expected 0.05-0.15; larger per sign) plus model error 0.10 in ln
+(0.17 for q = 11). No rule is of the form "all rows within k sd".
+
+Rules (on the objects in scope with a sufficient count unless said otherwise; y = ln(c measured/c predicted),
+sign-blind c). Probabilities: my estimate if the known-object behaviour carries over.
+  R1  pooled ratio, law B: |mean y_B| <= max(3 SE, 0.10). Expected value 0 (known objects: -0.056). p = 0.8.
+  R2  improvement: rms of y_B < rms of y about round 217's law c_gen(q) exp(-(9/4) kappa) (c_gen(11) by the
+      same formula) on the same objects; else law B is rejected as an improvement. p = 0.85.
+  R3  at least 80 % of the objects within a factor 1.3 of law B. p = 0.85.
+  R4  law A, stable factor: mean y_A within 0.106 +- max(3 SE, 0.10). p = 0.8.
+  R4b law A with no factor: |mean y_A| <= max(3 SE, 0.10). Expected to FAIL (p = 0.15); if it fails and R4
+      passes, law A is rejected as it stands and the stable factor 1.11 (Palm moment) is confirmed.
+  R5  sign split: least squares of the measured share on the predicted share over the D = 0 objects (families
+      and pairs, 22 >= 8 points): slope within 1 +- max(3 SE, 0.35). p = 0.85.
+  R6  side: of the D = 0 objects with |predicted share - 1/2| >= 0.10, at least 80 % have the measured share
+      on the predicted side (needs >= 4 such objects). p = 0.9.
+  R7  shifts: pooled share of the minus sign (all shifts, e = 0.0464) within 0.5 +- max(3 SE, 0.03). p = 0.95.
+  R8  per sign: rms of ln(c_+- measured/c_+- law B) over the D = 0 objects (signs with a sufficient count)
+      smaller than the rms about the sign-blind law of round 217. p = 0.95.
+  R9  pattern (not a model statement): every object out of scope has c measured/c law B > 1.15. p = 0.6.
+  R10 D = 0 objects alone: |mean y_B| <= max(3 SE, 0.10). p = 0.8.
+Law B fails if R2 fails or R1 and R3 both fail. The sign model fails if R5 or R6 fails.
+Reported, no rule: fit of y against kappa; rms by kind; per-object table; the q = 11 value of c0 by procedure.
+
+Checklist. 1 no ratio rule on a statistic that can cross zero (ratios of positive counts only; shares enter by
+differences). 2 finite-difference steps: grid 0.025, 6th-order stencil 0.075; r = 0.03 in a(l); Taylor
+coefficients by a circle of radius 0.5, 64 points. 3 the slope rule R5 has 22 points. 4 symmetries derived above
+and checked by covariances. 5 code checked before the run: E[Z1 Z2] mod 5 = 0.732255; kappa -0.459798 (family
+mod 5), +0.220761 (shift 137.5); round 217's c, c_+, c_- reproduced to 1e-9 for three objects (family q=13 k=1:
+0.889749, 0.543609, 1.258130; shift q=7 D=231.8: 1.789847; shift q=5 D=105.2: 1.348691); Keating-Snaith moments
+E_4|Lam|^4 = 105, E_5|Lam|^2 = 6; CUE(2) small-height law (4/(6 pi)) x^(3/2) by hand; Monte Carlo CUE(6): J
+0.1945 (exact 0.1962), Palm 0.0918 (limit 0.0938), B(0.02) = 0.61 +- 0.025, B(0.05) = 0.633 +- 0.013 (limit
+0.696 as x -> 0; a second seed gives 0.668 +- 0.026 at 0.02). 6 conventions above (c per sign; N = extrema of
+the base, equal to the zeros up to 1; absolute gaps; unfolded only in a). 7 r224_check.py ends in PASS/FAIL,
+exit code 1 on failure. 8 no relative tolerance on a quantity that can vanish. 9 logs to files. 10 usage lines,
+exit 2 on missing arguments. 11 probabilities stated with each rule. 12 the q = 11 grid and every joint count of
+the fresh objects are created after this commit; the prediction file is hashed above.
+
+Independent check (r224_check.py, after the run): own extremum finder (cubic spline, no finite differences)
+and own counts for all fresh objects; own Palm moments and c0_B on its own extrema; F by its own quadrature;
+G for three objects by Monte Carlo of the Gaussian vector; the random-matrix constant by a second Monte Carlo,
+CUE(10), another seed.
+
+Budget. Grid q = 11 about 70 s; run about 60 s; check about 4 min. One process, memory below 900 MB.
+Deliverables. notes/PREFACTOR_23DEC.md, r224.py, r224_check.py, r224_*.json.
+Not done: no literature search (status of every statement: ours, prior art not checked; the Keating-Snaith
+moments and the CUE(N_eff) matching of Bogomolny et al. are quoted from memory).
