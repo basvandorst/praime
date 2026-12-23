@@ -1,0 +1,126 @@
+Round 221 (registered 23 Dec 2026, before the enumeration of variances and pair counts)
+
+Goal. The exact F_q[t] analogue of facts 2050, 2075, 2086, 2090: the variance of sum Lambda over short
+intervals and the correlation of Lambda(f) with Lambda(Kf + J), written once through the zeros of the
+L-functions of the even characters mod t^m (exact, finite) and once through pair counts (exact identity) and
+the Hardy-Littlewood singular series (conjecture for fixed q), for q = 2, 3, 5 by complete enumeration.
+Done before this file: tools and their validation (r221.py tools: counts of irreducibles = formula for
+q = 2, 3, 5, q = 2: 2, 1, 2, 3, 6, 9, 18, 30, 56, 99; sum of Lambda over M_n = q^n; the group of units;
+one trivial zero per even character; |inverse zero| in {1, sqrt q} to 7e-15 where zeros are simple, 2.3e-8
+at 8 + 2 characters with coinciding zeros, np.roots) and the singular-series numbers (r221.py theory: Euler
+products only, no primes of degree n enumerated). No variance and no pair count has been computed.
+
+Conventions. q = p prime. M_n = monic polynomials of degree n, |f| = q^deg f. Lambda(f) = deg P for
+f = P^k monic (k >= 1), else 0; sum over M_n of Lambda = q^n. Interval I(A, h) = {f : deg(f - A) <= h},
+A in M_n, 0 <= h <= n - 1 (so f is monic; no non-monic f in any interval sum), H = q^(h+1), m = n - h.
+nu(A; h) = sum_{f in I(A,h)} Lambda(f).  Var(n, h) = q^-n sum_{A in M_n} (nu(A; h) - H)^2 (mean exactly H),
+v(n, h) = Var/H = S2(n, h)/q^n, S2 = sum over the q^(m-1) distinct intervals of (nu - H)^2 (an integer).
+C(g) = q^-n sum_{f in M_n} (Lambda(f) - 1)(Lambda(f + g) - 1), g any polynomial of degree < n (also
+non-monic, also 0); exact identity v(n, h) = sum_{deg g <= h} C(g) (g = 0 included; deg 0 means g in F_q^*).
+L2(n) = sum_{M_n} Lambda^2 = sum_{d | n} d^2 pi_q(d); eps_n = n - L2(n)/q^n; C(0) = n - 1 - eps_n.
+Even characters mod t^m: characters of (F_q[t]/t^m)^* trivial on F_q^*, q^(m-1) of them; f* = t^deg f f(1/t).
+For chi even, non-principal, of conductor t^c (c >= 2): L(u, chi) = sum_{f monic} chi(f) u^deg f
+= (1 - u) prod_{j=1}^{c-2} (1 - alpha_j u), |alpha_j| = sqrt q (Weil; from memory, checked numerically above).
+T_n(chi) = 1 + sum_{f in M_n} Lambda(f) chi(f) = - sum_j alpha_j^n (n >= 1); T_n(chi_0) = q^n.
+(The 1 is the prime power t^n, which the map f -> f* sends to 1; it cancels the trivial zero.)
+Singular series: S(g) = prod_P (1 - 1/|P|)^-2 (1 - nu_P/|P|), nu_P = 1 if P | g, 2 if not (0 for q = 2 unless
+t(t+1) | g); for a monic K of degree kappa >= 1 and the pair (f, Kf + J): S_K(J) = [gcd(J, K) = 1] S(JK),
+S_K(0) = 0.  T_K(k) = sum over all J of degree k (non-monic included) of (S_K(J) - 1); T_1 for K = 1.
+G_K(v) = prod_{P | K} (|P| - v^d)/(|P| - 1) prod_{P not | K} (1 + (v^d - 1)/(|P| - 1)^2), d = deg P;
+T_K(k) = (q - 1) q^k (G_0 + ... + G_k - 1).
+
+Derivation (in the note FQ_EXACT_23DEC.md; summary of what is registered).
+(A) nu(A; h) = q^-(m-1) sum_{chi even mod t^m} conj chi(A*) T_n(chi)  (reversal f -> f*/f(0) turns the
+    interval into the classes c A* mod t^m, c in F_q^*; the sum over c keeps the even characters), hence
+        Var(n, h) = q^-2(m-1) sum_{chi != chi_0 even mod t^m} |T_n(chi)|^2.
+(B) Diagonal (|alpha|^2 = q; number of characters of conductor t^c is (q - 1) q^(c-2), each with c - 2 zeros):
+        Var = H [ D_q(n, h) + Off/H ],  D_q = (n - h - 2) - 1/(q - 1) + q^(h+2-n)/(q - 1),
+    Off = q^-2(m-1) sum_chi sum_{j != k} (alpha_j conj alpha_k)^n.  For fixed m the mean of Off over n is 0
+    when the zeros of each L are simple (>= 0 in general): the analogue of fact 2050.
+(C) Sieve side: sum_{k=0}^{h} T_1(k) = -(h + 1) - 1/(q - 1) + tau_h, tau_h -> 0 like q^(-h/2) (proof:
+    G(v) (1 - v/q) = E(v) is analytic in |v| < q^(3/2) with E(q) = 1, E'(q) = 0). Neutrality sum_{deg g < n}
+    C(g) = 0 forces a uniform background (q/(q-1)) q^-n per shift. Hardy-Littlewood (C(g) = S(g) - 1 + background):
+        v_pred(n, h) = L2(n)/q^n - 1 + sum_{k=0}^{h} T_1(k) + q^(h+2-n)/(q - 1)
+                     = D_q(n, h) + tau_h - eps_n.
+    So the constant -1/(q-1) and the background are the same on both sides (theorem), and Hardy-Littlewood
+    is the statement Off/H = tau_h - eps_n + o(1).
+(D) K monic, kappa = deg K >= 1, 0 <= h < n, m = n + kappa - h, P_K(n, h) = sum_{deg J <= h} sum_{f in M_n}
+    Lambda(f) Lambda(Kf + J) (J = 0 included):
+        P_K = q^(n+h+1) + q^-(m-1) sum_{chi != chi_0 even mod t^m} conj chi(K*) T_(n+kappa)(chi) conj T_n(chi)
+            = q^(n+h+1) - q^n Lambda(K) + q^(h+1) + Off_K,
+    (diagonal j = k: sum over all even chi of conj chi(K*) T_kappa(chi) = q^(m-1) Lambda(K) for m > kappa).
+    Sieve side, proved: sum over all J (0 included) of (S_K(J) - 1) = -Lambda(K) (E_K(q) = 0,
+    q E_K'(q) = -Lambda(K)); numerically -1 + sum_{k<60} T_K(k) = -Lambda(K) to 1e-12 for the 12 K below.
+    Hardy-Littlewood plus the background q^-n per J:
+        c_pred(K; n, h) = -1 + sum_{k=0}^{h} T_K(k) + q^(h+1-n) + J0/q^n,  for c = P_K/q^n - q^(h+1),
+    J0 = sum_f Lambda(f) Lambda(Kf) = d^2 if K is a power of P, deg P = d, d | n; else 0.
+(E) Ramp: for c >= n + 2 the mean of |T_n|^2 over the primitive even characters of conductor t^c is L2(n).
+Symmetry used: T_n(conj chi) = conj T_n(chi) (Lambda real), so the sum in (D) is real.
+
+Numbers registered (r221.py theory, mpmath 60 digits, Euler products to degree 110, constants to 600):
+  q   C_2            tau_0     tau_1     tau_2     tau_3     tau_4     tau_5
+  2   0              1.000000  0.000000  0.331514 -0.005459 -0.013648  0.080478
+  3   0.396104281655 0.292209  0.045460  0.021358  0.013320 -0.002712  0.002676
+  5   0.709544330307 0.088177  0.009359  0.002791  0.000758 -0.000018  0.000042
+Fixed-q correction to the Keating-Rudnick value H (n - h - 2) (q -> infinity), predicted for n - h large:
+v - (n - h - 2) -> -1/(q-1) + tau_h:  q = 2: 0, -1, -0.668486, -1.005459 (h = 0..3);
+q = 3: -0.207791, -0.454540, -0.478642, -0.486680;  q = 5: -0.161823, -0.240641, -0.247209, -0.249242.
+Form factor of the primitive even characters of conductor t^(N+2) (mean of |T_n|^2/q^n): n <= N: n - eps_n
+(exact); n = N + 1: N + 1 - C_2 - eps_n; n = N + 2 + h: N + kappa_h - eps_n, kappa_h = (q tau_h - tau_(h+1))/(q-1):
+q = 2: 2.000000, -0.331514, 0.668486; q = 3: 0.415583, 0.057511, 0.025376; q = 5: 0.107882, 0.011002, 0.003299.
+Partial sums -1 + sum_{k<=h} T_K(k), h = 0..3:
+  q = 2: K = t, t+1, t^2, t^2+1: -2, -0.66849, -1.33697, -1.00819;  K = t^2+t+1: -2, -4, -3.00273, -1.00819;
+         K = t^2+t: 1.33151, -0.66849, 0.32878, 0.10232.
+  q = 3: K = t, t+1, t^2: -1.41558, -1.07791, -0.97029, -1.04578;  K = t^2+1: -2.09462, -2.66233, -2.29603,
+         -1.94211;  K = t^2+t, t^2+2: 0.16883, 0.50650, -0.29125, 0.14026.
+
+Noise scale (random-phase model for the off-diagonal sums, unitary symmetry, n beyond the matrix size N = c - 2;
+chi and conj chi give conjugate terms):
+  sigma_v(m) = q^-(m-1) sqrt( 2 sum_{c=3}^{m} (q-1) q^(c-2) (c-2)(c-3) ),
+  sigma_K(m) = q^(kappa/2) q^-(m-1) sqrt( sum_{c=3}^{m} (q-1) q^(c-2) (c-2)(c-3) ).
+
+Data. q = 2: Lambda for all monic f of degree <= 22; variance cells n = 6..22, h = 0..n-1; characters mod
+t^18. q = 3: degree <= 13, n = 4..13, characters mod t^11. q = 5: degree <= 9, n = 3..9, characters mod t^8.
+Pairs: q = 2, n = 8..18, K in {t, t+1, t^2, t^2+1, t^2+t+1, t^2+t}; q = 3, n = 5..10, K in {t, t+1, t^2,
+t^2+1, t^2+t, t^2+2}; h = 0..n-1. Zero side wherever m <= 18, 11, 8.
+
+Rules (all absolute tolerances; the scales cannot vanish).
+ R1 exact, integers: S2(n, n-1) = 0, S2(n, n-2) = 0, S2(n, n-3) = (q - 1) q^(n-1) for every (q, n).
+ R2 exact (A): | sum_{2 <= cond <= m} |T_n(chi)|^2 - q^(m-1) S2(n, n-m) | <= 1e-8 q^(n+m) for every
+    (q, n in the variance list, 3 <= m <= min(n, m_max)).
+ R3 exact (E): | sum over cond = c of |T_n|^2 - (q-1) q^(c-2) L2(n) | <= 1e-8 q^(n+c) for every (q, n in the
+    list, n + 2 <= c <= m_max); and L2(n) = sum_{d|n} d^2 pi_q(d) (integers).
+ R4 exact (D): | Re Z - q^(m-1) (P_K(n,h) - q^(n+h+1)) | and |Im Z| <= 1e-8 q^(n+m+kappa), Z the character sum
+    of (D) over 2 <= cond <= m, for every (q, K, n, h) with m = n + kappa - h <= m_max.
+ R5 blind (C): z = (v(n,h) - v_pred(n,h))/sigma_v(n - h) over all cells with n - h >= 4: every |z| <= 5 and
+    the root mean square of z <= 2, for each q separately.
+ R6 control for R5: at h = 0 and the largest n of each q: |v - D_q(n, 0)| > 5 sigma_v(n) (the diagonal alone
+    fails: the singular series sits in the off-diagonal pairs of zeros), and v - D_q within
+    tau_0 - eps_n +- 5 sigma_v.
+ R7 blind (D): z = (c(K; n, h) - c_pred)/sigma_K(m) over all cells with m = n + kappa - h >= 4, h <= n - 1:
+    every |z| <= 5 and rms <= 2, for each q separately.
+ R8 control for R7: in every cell of R7 with Lambda(K) >= 1 and 10 sigma_K(m) < Lambda(K):
+    |c - (c_pred + Lambda(K))| > 5 sigma_K (the prediction without the line mass fails).
+ R9 code: the check script's own Lambda (trial division, plain integers) reproduces S2 (q = 2: n <= 10,
+    q = 3: n <= 6, q = 5: n <= 4, all h), P_K (q = 2: n = 8; q = 3: n = 5; all K, h; pair counts from the
+    definition, J by J), its own characters (discrete logarithm by search, L by direct summation, zeros by
+    np.roots) reproduce R2 for m <= 7 (q = 2), 5 (q = 3), 4 (q = 5) with tolerance 1e-6 q^(n+m) (double zeros),
+    and its own singular series (S(g) from the factorisation of each g, floats) reproduces T_1(k), T_K(k) for
+    k <= 4 (q = 2), 2 (q = 3, 5) to 1e-8.
+Reported, not rules: the form-factor table against kappa_h; per-J counts sum_f Lambda(f) Lambda(Kf + J) / q^n
+against S_K(J) for deg J <= 2 at the largest n; the mean of Off over n at fixed m <= 6 from the zeros
+(multiplicities); the split of Off by conductor.
+
+If R5 or R7 fails with rms between 2 and 4 and no trend in h, the noise model (not Hardy-Littlewood) is
+the first suspect: report the rms and the cells; no re-registration of the tolerance after the fact.
+
+Checklist. 1 no ratio rule. 2 no finite differences. 3 no slope rule. 4 the one symmetry (Z real) is derived
+above. 5 tools checked against the exact counts before the run. 6 conventions above (Lambda, monic,
+intervals, variance normalisation, J = 0 and non-monic shifts included). 7 r221_check.py ends in PASS/FAIL
+lines and exits non-zero on failure. 8 absolute tolerances only. 9 logs to files. 10 usage lines, loud
+failure on a missing argument.
+
+Known theorems quoted from memory, not verified: Weil (Riemann hypothesis for L(u, chi)); Keating-Rudnick 2014
+(Var = H (n - h - 2) for h < n - 3 as q -> infinity; the reduction of short intervals to even characters
+mod t^(n-h)); Katz (equidistribution of the Frobenius classes of the even primitive characters mod t^m in
+PU(m - 2)). No literature search in this round: nothing is claimed as new.
