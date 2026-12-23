@@ -1,0 +1,258 @@
+Round 222 (registered 23 Dec 2026, before any statistic between two different zero lists is computed)
+
+Goal. The first correction to the independence of the zeros of two L-functions. Round 217: ln|L(1/2+it, chi_a)| and
+ln|L(1/2+i(t+D), chi_b)| have covariance kappa (order 0.3-0.5). Standard belief: the zeros of distinct primitive
+L-functions are independent at the scale of the mean spacing. Both hold; this round predicts and measures the size,
+sign and shape of the deviation from independence: (i) the covariance of the counting fluctuations S_a, S_b,
+(ii) the cross two-point function of the zeros.
+
+Conventions. Characters: chi_k mod q (q = 5, 7, 13), chi_k(g^j) = exp(2 pi i j k/(q-1)), g = 2, 3, 2 (as in round 217);
+conj(chi_k) = chi_{q-1-k}; parity a = k mod 2; chiq_k is written "chi5_1" etc.; zeta = modulus 1.
+vartheta_c(t) = (t/2) ln(q/pi) + Im ln Gamma(1/4 + a/2 + it/2), l_c = vartheta_c' = pi x (smooth density of zeros).
+W = tau(chi)/(i^a sqrt q) (zeta: 1). Z = W^(-1/2) e^{i vartheta} L(1/2+it, chi) is real.
+S_c(t) = (1/pi) arg L(1/2+it, chi), the argument continued along the horizontal line from +infinity + it
+       = N_c(t) - vartheta_c(t)/pi + s0,  N_c(t) = number of zeros with 0 < gamma <= t,
+  s0 = -1 for zeta, s0 = (1/pi) Arg L(1/2, chi) (principal value; Re L(sigma, chi) > 0 on [1/2, 6] is asserted in the code).
+Zero lists: zeta: writeup/data/riemann/zeros_40000_flint.txt, used below 33180; chi mod 5 below 8000 (grid of round 206),
+mod 7 below 5000, mod 13 below 4700 (grids of round 217), step 0.025; zeros = sign changes of Z refined by bisection
+on the 4-point Lagrange interpolant, plus a search for two zeros inside one grid cell.
+psi = chi_a conj(chi_b); for a = zeta psi = conj(chi_b); for a = b psi is the principal character mod q.
+
+Derivation (heuristic; full text in notes/CROSSZEROS_23DEC.md).
+ (1) Explicit formula: the fluctuating zero density of L(s, chi_a) is d_a(t) = (1/pi) Re (L'/L)(1/2 + 0 + it, chi_a)
+     = -(1/pi) Re sum_n Lambda(n) chi_a(n) n^(-1/2-it); S' = d.
+ (2) Diagonal terms (n = m): <d_a(t + r) d_b(t)> = (1/(2 pi^2)) Re D_psi(1 + ir),
+     D_psi(s) = sum_n Lambda(n)^2 psi(n) n^-s = (ln L)''(s, psi) - sum_p ln^2 p z^2/(1-z)^2, z = psi(p) p^-s.
+     For psi non-principal D_psi is regular at s = 1: the cross correlation is finite at r = 0, of relative size
+     D_psi(1)/(2 l_a l_b) = O(1/ln^2 T), with a sign.
+ (3) Ratios recipe (Conrey-Farmer-Zirnbauer / Conrey-Snaith, applied to two characters; the swap term survives only
+     when the two functional equations have the same conductor): for q_a = q_b
+       C_ab(r; t) = <d_a(t+r) d_b(t)> - dbar_a dbar_b
+                  = (1/(2 pi^2)) Re[ D_psi(1+ir) + E_ab(t) e^{-2i(vartheta_a(t+r) - vartheta_a(t))} |L(1+ir, psi)|^2 A_psi(ir) ],
+       E_ab(t) = W_a conj(W_b) e^{-2i(vartheta_a(t) - vartheta_b(t))},
+       A_psi(ir) = prod_{p | q} (1-1/p)^-2 prod_{p not | q} (1-w)(1+w-2/p)/(1-1/p)^2, w = psi(p) p^(-1-ir);
+     for coprime moduli (zeta against chi, mod 5 against mod 7) only the D_psi term. For a = b = zeta this is the
+     Bogomolny-Keating / Conrey-Snaith formula (classical, from memory; used as code check V6).
+     In unfolded units x = r l_a/pi: R_ab(x) - 1 = pi^2 C_ab/(l_a l_b).
+ (4) Integrating twice (S' = d): cov(S_a(t), S_b(t+D)) = kappa/pi^2 + K_osc,
+       kappa = (1/2) Re sum_p sum_k (psi(p) p^{iD})^k/(k^2 p^k)
+             = (1/2) Re[ ln L(1-iD, psi) - sum_p sum_{k>=2} (1/k - 1/k^2)(psi(p) p^{iD})^k/p^k ]   (round 217's kappa),
+       K_osc = (1/(8 pi^2 l_a l_b)) Re[E_ab] |L(1, psi)|^2 A_psi(0) for D = 0 and q_a = q_b (at most 0.0013 here), else 0
+       (for |D| >= 25 the phase e^{-iD ln(qt/2pi)} averages out over the window).
+     The same follows from S = (1/pi) Im ln L and independent phases p^-it: cov(Im aU, Im bU) = (1/2) Re a conj(b).
+ Symmetry t -> -t (derived: zeros of conj(chi) are the negatives of the zeros of chi, and psi -> conj(psi), D -> -D leaves
+ kappa unchanged): the object (a, b, D) and its mirror (conj a, conj b, -D) have the same kappa and D_psi term, independent data,
+ and x -> -x (so V -> conj V); the oscillating terms of the two replicas are NOT equal when the parities of a and b differ
+ (E_ab changes); every prediction below is the mean over the replicas of the object (V_1 and conj(V_2)).
+ Not a symmetry and not used: D -> -D alone, a <-> b alone (a <-> b with D -> -D is the same statistic, not a replica).
+
+Statistics.
+ S-covariance: t = lo, lo + 0.05, ... < hi, lo = 20 + max(0, -D), hi = min(top_a, top_b - D) - 1;
+   cov = mean(S_a(t) S_b(t+D)) - mean(S_a) mean(S_b). SE: block bootstrap, blocks of height 100 (2000 samples),
+   1000 resamples. Correlation length of S: the autocovariance is -(1/(2 pi^2)) ln|tau| + c for 1/ln T < tau < 1 and
+   (1/(2 pi^2)) Re ln zeta(1 + i tau)-like, bounded by 0.06 and oscillating with mean 0, beyond: no decay, but
+   the block of 100 holds 80-130 mean spacings and over 100 units of the slowest prime phase 2^{i tau} makes 11 turns.
+   Object value = mean over replicas, SE = root of the sum of squares / number of replicas.
+ Short distance: b's zeros are moved to gamma_b - D and kept in [100 + max(0,-D), min(top_a, top_b - D) - 25];
+   x = (vartheta_a(gamma_a) - vartheta_a(gamma_b - D))/pi; per b-zero n = #{a-zeros with |x| <= 1},
+   v = sum over them of e^{2 pi i x}; U = mean(n) - 2, V = mean(v). Under independence U = 0, V = 0.
+   Prediction: U = <int_{-1}^{1} (R - 1) dx>, V = <int_{-1}^{1} (R - 1) e^{2 pi i x} dx>, average over the smooth density of b
+   (80 heights, 401 x-values); oscillating term only for D = 0, q_a = q_b. SE: block bootstrap over blocks of height 100.
+ Lag-resolved: histogram of r = gamma_a - gamma_b in 40 bins of width 1 on [-20, 20], b-zeros in [100, min(top) - 45];
+   y = count/E0 - 1, E0 = sum over the smooth densities; y_pred = int int C_ab/E0 (200 heights, lag step 0.02).
+ Nearest neighbour: u = distance (in x) from a b-zero to the nearest a-zero; under independence
+   P(u > x) = sum_n max(s_n - 2x, 0)/sum_n s_n, s_n the unfolded gaps of list a in the window (no GUE input).
+ Finite differences: (ln L)''(s, psi) for non-principal psi by a central second difference in s with step 1e-3
+   (principal psi: mpmath derivatives of zeta); checked against mpmath.diff (V4). Prime sums for D_psi and A_psi over
+   p <= 30000 (tails < 4e-4 and 1e-5), for kappa over p <= 1e5.
+
+Objects and predictions (cov_pred = kappa/pi^2 + K_osc; reps = number of replicas).
+  object                             reps    kappa  cov_pred    K_osc   U_pred           V_pred
+  zeta x chi5_1                         2  -0.0176  -0.00179 +0.00000  -0.0032  +0.0003 +0.0005i
+  zeta x chi5_1 D=55.9                  2  +0.4863  +0.04927 +0.00000  +0.0857  -0.0141 -0.0088i
+  zeta x chi5_1 D=-55.9                 2  -0.5395  -0.05467 +0.00000  -0.0685  +0.0233 -0.0068i
+  zeta x chi7_1                         2  -0.0339  -0.00344 +0.00000  +0.0010  +0.0039 -0.0030i
+  zeta x chi7_2                         2  -0.2905  -0.02943 +0.00000  -0.0379  -0.0029 +0.0002i
+  zeta x chi13_1                        2  +0.1684  +0.01706 +0.00000  +0.0095  +0.0029 -0.0035i
+  zeta x chi13_2                        2  -0.0529  -0.00536 +0.00000  -0.0180  -0.0001 -0.0042i
+  zeta x chi13_3                        2  +0.1193  +0.01209 +0.00000  +0.0176  +0.0005 -0.0010i
+  zeta x chi13_4                        2  -0.2125  -0.02153 +0.00000  -0.0153  -0.0031 +0.0012i
+  zeta x chi13_5                        2  -0.2634  -0.02669 +0.00000  -0.0459  +0.0046 -0.0392i
+  chi5_1 x chi5_3                       1  -0.4598  -0.04659 -0.00000  -0.0514  -0.0103 -0.0108i
+  chi7_1 x chi7_2                       2  -0.0339  -0.00344 -0.00000  +0.0011  +0.0006 -0.0011i
+  chi7_1 x chi7_4                       2  +0.0117  +0.00118 -0.00000  -0.0239  -0.0048 -0.0000i
+  chi7_1 x chi7_5                       1  -0.2905  -0.02969 -0.00025  -0.0324  -0.0022 +0.0029i
+  chi7_2 x chi7_4                       1  -0.2905  -0.02922 +0.00022  -0.0358  +0.0040 -0.0053i
+  chi13_1 x chi13_2                     2  +0.1684  +0.01706 -0.00000  +0.0059  +0.0005 -0.0032i
+  chi13_1 x chi13_3                     2  -0.0529  -0.00463 +0.00072  -0.0218  +0.0313 -0.0104i
+  chi13_1 x chi13_4                     2  +0.1193  +0.01209 +0.00000  +0.0075  +0.0003 +0.0002i
+  chi13_1 x chi13_5                     2  -0.2125  -0.02092 +0.00061  -0.0270  +0.0141 -0.0083i
+  chi13_1 x chi13_7                     2  -0.2563  -0.02661 -0.00064  -0.0364  -0.0367 +0.0226i
+  chi13_1 x chi13_8                     2  -0.2634  -0.02669 +0.00000  -0.0093  -0.0082 +0.0182i
+  chi13_1 x chi13_9                     2  -0.2125  -0.02107 +0.00047  -0.0297  +0.0099 -0.0116i
+  chi13_1 x chi13_10                    2  +0.1193  +0.01209 +0.00000  +0.0075  +0.0003 -0.0002i
+  chi13_1 x chi13_11                    1  -0.0529  -0.00570 -0.00034  -0.0150  -0.0098 +0.0264i
+  chi13_2 x chi13_3                     2  +0.1684  +0.01706 -0.00000  +0.0059  +0.0005 -0.0032i
+  chi13_2 x chi13_4                     2  -0.0529  -0.00482 +0.00053  -0.0173  +0.0247 -0.0234i
+  chi13_2 x chi13_5                     2  +0.1193  +0.01209 +0.00000  +0.0075  +0.0003 +0.0002i
+  chi13_2 x chi13_7                     2  -0.2634  -0.02669 -0.00000  -0.0093  -0.0082 -0.0182i
+  chi13_2 x chi13_8                     2  -0.2563  -0.02576 +0.00021  -0.0357  +0.0084 -0.0391i
+  chi13_2 x chi13_9                     2  -0.2634  -0.02669 -0.00000  -0.0093  -0.0082 +0.0182i
+  chi13_2 x chi13_10                    1  -0.2125  -0.02187 -0.00033  -0.0262  -0.0075 -0.0147i
+  chi13_3 x chi13_4                     2  +0.1684  +0.01706 +0.00000  +0.0059  +0.0005 -0.0032i
+  chi13_3 x chi13_5                     2  -0.0529  -0.00608 -0.00072  -0.0260  -0.0278 +0.0092i
+  chi13_3 x chi13_7                     2  -0.2125  -0.02219 -0.00066  -0.0230  -0.0140 +0.0063i
+  chi13_3 x chi13_8                     2  -0.2634  -0.02669 -0.00000  -0.0093  -0.0082 -0.0182i
+  chi13_3 x chi13_9                     1  -0.2563  -0.02533 +0.00064  -0.0354  +0.0310 -0.0226i
+  chi13_4 x chi13_5                     2  +0.1684  +0.01706 +0.00000  +0.0059  +0.0005 -0.0032i
+  chi13_4 x chi13_7                     2  +0.1193  +0.01209 -0.00000  +0.0075  +0.0003 +0.0002i
+  chi13_4 x chi13_8                     1  -0.2125  -0.02092 +0.00061  -0.0270  +0.0141 -0.0083i
+  chi13_5 x chi13_7                     1  -0.0529  -0.00610 -0.00075  -0.0243  -0.0283 +0.0039i
+  chi5_1 x chi7_1                       2  +0.0593  +0.00600 +0.00000  -0.0141  +0.0012 -0.0043i
+  chi5_1 x chi7_5                       2  -0.1077  -0.01091 +0.00000  -0.0071  +0.0018 -0.0021i
+  chi5_1 x chi7_2                       2  -0.3189  -0.03231 +0.00000  -0.0399  +0.0176 +0.0264i
+  chi5_1 x chi7_4                       2  +0.3453  +0.03499 +0.00000  +0.0217  +0.0024 -0.0032i
+  chi5_1 shift 231.4                    2  -0.5031  -0.05098 +0.00000  -0.0787  +0.0010 -0.0391i
+  chi5_1 shift 326.1                    2  +0.5321  +0.05391 +0.00000  +0.0898  -0.0044 +0.0002i
+  chi5_1 shift 245.4                    2  +0.4446  +0.04504 +0.00000  +0.0583  -0.0008 -0.0036i
+  chi5_1 shift 105.2                    2  -0.4155  -0.04210 +0.00000  -0.0456  +0.0061 +0.0188i
+  chi5_1 shift 120.0                    2  +0.2732  +0.02768 +0.00000  +0.0721  -0.0065 -0.0020i
+  chi5_1 shift 158.2                    2  -0.2442  -0.02475 +0.00000  -0.0411  +0.0130 -0.0015i
+  chi7_1 shift 217.8                    2  +0.5221  +0.05290 +0.00000  +0.0860  -0.0024 -0.0020i
+  chi7_1 shift 231.8                    2  -0.5423  -0.05495 +0.00000  -0.0950  +0.0151 +0.0364i
+  chi13_1 shift 185.5                   2  -0.5645  -0.05720 +0.00000  -0.0807  -0.0076 +0.0346i
+  chi13_1 shift 280.7                   2  +0.5595  +0.05669 +0.00000  +0.0736  -0.0005 -0.0031i
+  zeta shift 280.8                      1  +0.5281  +0.05351 +0.00000  +0.0756  -0.0012 +0.0008i
+  zeta shift 185.4                      1  -0.5722  -0.05798 +0.00000  -0.0974  +0.0180 +0.0410i
+  control chi5_1 shift 53.2             2  -0.0003  -0.00003 +0.00000  -0.0223  +0.0004 -0.0254i
+  control chi5_1 shift 273.4            2  +0.0007  +0.00007 +0.00000  -0.0245  -0.0195 +0.0083i
+  control chi5_1 shift 292.7            2  -0.0013  -0.00013 +0.00000  -0.0038  -0.0200 +0.0013i
+  control chi5_1 x chi7_1 D=29.9        2  +0.0009  +0.00009 +0.00000  -0.0303  -0.0010 +0.0541i
+  control chi5_1 x chi7_1 D=120.0       2  -0.0003  -0.00003 +0.00000  +0.0162  -0.0369 -0.0298i
+  control chi5_1 x chi7_1 D=284.0       2  -0.0000  -0.00000 +0.00000  +0.0035  +0.0315 +0.0187i
+  control zeta shift 129.0              1  -0.0013  -0.00013 +0.00000  +0.0009  +0.0141 -0.0262i
+  control zeta shift 242.2              1  +0.0004  +0.00004 +0.00000  +0.0148  +0.0039 -0.0209i
+  V_pred above is the mean over the replicas (V_1 and conj(V_2)). Per replica, same-modulus objects (used in R2d):
+  chi5_1 x chi5_3        -0.0103-0.0108i   U: -0.0514
+  chi7_1 x chi7_2        -0.0208+0.0030i   +0.0220+0.0052i   U: +0.0053 -0.0031
+  chi7_1 x chi7_4        +0.0035-0.0083i   -0.0130-0.0083i   U: -0.0188 -0.0290
+  chi7_1 x chi7_5        -0.0022+0.0029i   U: -0.0324
+  chi7_2 x chi7_4        +0.0040-0.0053i   U: -0.0358
+  chi13_1 x chi13_2      +0.0184-0.0414i   -0.0175-0.0349i   U: -0.0064 +0.0183
+  chi13_1 x chi13_3      +0.0313-0.0104i   +0.0313+0.0104i   U: -0.0218 -0.0218
+  chi13_1 x chi13_4      -0.0183-0.0443i   +0.0189-0.0446i   U: -0.0151 +0.0302
+  chi13_1 x chi13_5      +0.0141-0.0083i   +0.0141+0.0083i   U: -0.0270 -0.0270
+  chi13_1 x chi13_7      -0.0367+0.0226i   -0.0367-0.0226i   U: -0.0364 -0.0364
+  chi13_1 x chi13_8      -0.0235+0.0036i   +0.0072-0.0327i   U: -0.0223 +0.0037
+  chi13_1 x chi13_9      +0.0099-0.0116i   +0.0099+0.0116i   U: -0.0297 -0.0297
+  chi13_1 x chi13_10     +0.0452-0.0066i   -0.0446-0.0063i   U: +0.0085 +0.0066
+  chi13_1 x chi13_11     -0.0098+0.0264i   U: -0.0150
+  chi13_2 x chi13_3      +0.0334+0.0323i   -0.0325+0.0388i   U: +0.0168 -0.0049
+  chi13_2 x chi13_4      +0.0247-0.0234i   +0.0247+0.0234i   U: -0.0173 -0.0173
+  chi13_2 x chi13_5      -0.0405-0.0291i   +0.0411-0.0294i   U: -0.0057 +0.0208
+  chi13_2 x chi13_7      -0.0218-0.0230i   +0.0055+0.0134i   U: -0.0035 -0.0151
+  chi13_2 x chi13_8      +0.0084-0.0391i   +0.0084+0.0391i   U: -0.0357 -0.0357
+  chi13_2 x chi13_9      +0.0099+0.0260i   -0.0262-0.0104i   U: -0.0031 -0.0154
+  chi13_2 x chi13_10     -0.0075-0.0147i   U: -0.0262
+  chi13_3 x chi13_4      -0.0047-0.0483i   +0.0057-0.0418i   U: -0.0083 +0.0202
+  chi13_3 x chi13_5      -0.0278+0.0092i   -0.0278-0.0092i   U: -0.0260 -0.0260
+  chi13_3 x chi13_7      -0.0140+0.0063i   -0.0140-0.0063i   U: -0.0230 -0.0230
+  chi13_3 x chi13_8      -0.0141-0.0307i   -0.0022+0.0056i   U: +0.0034 -0.0220
+  chi13_3 x chi13_9      +0.0310-0.0226i   U: -0.0354
+  chi13_4 x chi13_5      -0.0126-0.0479i   +0.0136-0.0414i   U: -0.0081 +0.0200
+  chi13_4 x chi13_7      +0.0189+0.0446i   -0.0183+0.0443i   U: +0.0302 -0.0151
+  chi13_4 x chi13_8      +0.0141-0.0083i   U: -0.0270
+  chi13_5 x chi13_7      -0.0283+0.0039i   U: -0.0243
+  sha256 of r222_theory.json (all predictions, incl. the 16 x 40 lag-resolved values): 25ce004af7d4284051a72310c697f56559b68a387c9e999831f95c7f40126d65
+  Shifts: mod 5, 7, 13 as in round 217 (its extreme and zero-kappa values); zeta shifts by the rule "D in [25, 300], step 0.1:
+  argmax kappa, argmin kappa, and the smallest |kappa| in [25, 162.5) and [162.5, 300]" = 280.8, 185.4, 129.0, 242.2;
+  zeta x chi5_1 shifts: argmax and argmin of kappa over D in [-60, 60] = 55.9, -55.9 (truncated prime sum; r222.py theory --select).
+  Controls = the 8 objects named "control" (|kappa| < 0.002). Their U and V predictions are NOT zero: kappa = 0 is the second
+  integral of the cluster function, not the cluster function; no shift is a null for the pair statistics.
+Lag-resolved pairs (16), rms of y_pred over the 40 bins:
+  zeta       x chi5_1     rms 0.0310  max |y_pred| 0.0628  E0 per bin 9782
+  zeta       x chi5_3     rms 0.0310  max |y_pred| 0.0629  E0 per bin 9782
+  chi5_1     x chi5_3     rms 0.0258  max |y_pred| 0.0545  E0 per bin 12282
+  chi5_1     x chi7_1     rms 0.0253  max |y_pred| 0.0516  E0 per bin 7050
+  chi5_1     x chi7_2     rms 0.0319  max |y_pred| 0.0615  E0 per bin 7050
+  chi5_1     x chi7_4     rms 0.0279  max |y_pred| 0.0480  E0 per bin 7050
+  chi5_1     x chi7_5     rms 0.0262  max |y_pred| 0.0606  E0 per bin 7050
+  chi7_1     x chi7_5     rms 0.0246  max |y_pred| 0.0552  E0 per bin 7368
+  chi7_2     x chi7_4     rms 0.0245  max |y_pred| 0.0560  E0 per bin 7368
+  chi7_1     x chi7_2     rms 0.0271  max |y_pred| 0.0672  E0 per bin 7368
+  chi13_1    x chi13_11   rms 0.0238  max |y_pred| 0.0508  E0 per bin 7944
+  chi13_3    x chi13_9    rms 0.0241  max |y_pred| 0.0376  E0 per bin 7944
+  chi13_2    x chi13_10   rms 0.0259  max |y_pred| 0.0432  E0 per bin 7944
+  chi13_1    x chi13_2    rms 0.0250  max |y_pred| 0.0451  E0 per bin 7944
+  chi13_1    x chi13_3    rms 0.0236  max |y_pred| 0.0508  E0 per bin 7944
+  zeta       x chi13_1    rms 0.0358  max |y_pred| 0.0650  E0 per bin 5500
+
+Power (before the run). Expected SE: covariance 0.002-0.005 (variance of S 0.165-0.175 by V2, 45-330 blocks) against
+|cov_pred| up to 0.058: 10 SE and more. U: the number of a-zeros in a window of 2 mean spacings has variance about 0.4,
+so SE(U) is about 0.007-0.012 per object against |U_pred| up to 0.05 at D = 0 (9 of the 42 D = 0 objects have |U_pred| >= 0.03)
+and up to 0.097 for shifts: detectable for the larger ones, not for each object. V: SE about 0.012-0.02 per component
+against |V_pred| up to 0.05: 1-3 SE per object, so V is tested by the projection over the 30 same-modulus objects only.
+If the run shows SE(U) above 0.02 the U rules are to be read as "no detectable deviation, bound 3 SE".
+
+Rules (all tolerances absolute or in SE units; no ratio of a signed quantity is used).
+ R1 covariance of S, the 56 objects that are not controls:
+   R1a at least 90 % of them have |cov - cov_pred| <= max(3 SE, 0.004);
+   R1b least squares of cov on cov_pred (56 points, cov_pred from -0.058 to +0.057): slope within max(3 SE, 0.10) of 1 and
+       intercept within max(3 SE, 0.002) of 0;
+   R1c every object with |cov_pred| >= 0.015 has the predicted sign;
+   R1d rms(cov - cov_pred) < 0.5 rms(cov).
+   Reported: the correlation coefficient cov/sqrt(var S_a var S_b) (predicted up to 0.33 in size).
+ R2 pair statistics, the 42 objects with D = 0 between two different lists:
+   R2a least squares of U on U_pred: slope within max(3 SE, 0.25) of 1, intercept within max(3 SE, 0.01) of 0;
+   R2b of the objects with |U_pred| >= 0.03 at least 90 % have the predicted sign;
+   R2c at least 90 % have |U - U_pred| <= max(3 SE, 0.01);
+   R2d (oscillating term; every replica of the 30 same-modulus objects against its own V_pred, because the mirror replica of a pair
+       of different parities has another E_ab and the mean over the two replicas loses the term): b = sum Re(V conj V_pred)/sum |V_pred|^2
+       within max(3 se, 0.25) of 1 and the quadrature sum Im(V conj V_pred)/sum |V_pred|^2 within max(3 se, 0.25) of 0, se from the
+       bootstrap errors; reported, not a rule: the same projection for the alternative H2 (Gaussian-process model: the oscillating
+       part turned by the phase conj(L(1,psi))^2/|L(1,psi)|^2);
+   R2e (zeta x chi and mod 5 x mod 7 objects: no oscillating term) the z-scores of Re and Im of V - V_pred: at most one
+       beyond 3, mean within 3/sqrt(n);
+   R2f lag-resolved, 16 pairs x 40 bins: slope of y on y_pred within max(3 SE, 0.2) of 1 for at least 14 pairs and the
+       median correlation over the pairs at least 0.7;
+   R2g the remaining objects (D != 0, controls included): slope of U on U_pred within max(3 SE, 0.25) of 1, intercept within
+       max(3 SE, 0.01).
+ R3 controls (8 objects, |kappa| < 0.002): z = cov/SE: at most one beyond 3 and |mean z| <= 3/sqrt(n); (U - U_pred)/SE: at most
+    one beyond 3.
+ R4 independence at the scale of the mean spacing (the D = 0 objects of R2): Kolmogorov distance between the distribution of u and
+    the superposition formula <= 0.03 for every replica; |mean u - sum s^2/(4 sum s)| <= 0.01; the fraction of b-zeros with
+    u < 0.1 lies in [0.17, 0.23] (no repulsion: the formula gives about 0.2; zeros of one list would give about 0.01).
+ The law of (4) fails if R1b fails or R1c fails; the cluster formula fails if R2a and R2f both fail; the oscillating term
+ is not confirmed if R2d fails while R2a passes.
+
+Validation before this registration (single lists only; r222.py zeros, all lines PASS):
+  V1 first zeros: zeta 14.134725142; mpmath: chi5_1 6.18357820, chi5_3 4.13290371, chi7_1 5.19811620, chi13_1 4.24460934; the grid lists agree to 5.6e-09.
+  V2 counts: N(t) - vartheta(t)/pi + s0 over the whole range of each of the 17 lists: max |S| 1.545, max |mean S| 0.0007;
+     zeros: zeta 39986, chi5_1 9878, chi5_3 9879, chi7_1 6068, chi7_2 6068, chi7_4 6068, chi7_5 6069, chi13_1 6120, chi13_2 6120, chi13_3 6121, chi13_4 6120, chi13_5 6121, chi13_7 6120, chi13_8 6121, chi13_9 6121, chi13_10 6121, chi13_11 6121.
+     var S: 0.165 to 0.175. Cells with two zeros found: none.
+  V3 unfolded nearest-neighbour spacings above height 100: mean 0.9998 to 1.0001, variance 0.1422 to 0.1586 (GUE 0.178), smallest 0.0215.
+  V4 L(1+ir, psi) against mpmath: 3.0e-15; D_psi(1+0.37i) against mpmath.diff: 2.4e-04.
+  V5 kappa against 7 values of round 217: max difference 2.6e-07.
+  V6 classical case, zeta against itself (39275 zeros in [1000, 33135], lags 0.25-20.25, 40 bins): slope 0.965 +- 0.008, intercept -0.0002,
+     correlation 0.997, rms predicted 0.0510, rms residual 0.0041: the pair-count code and the D, A, oscillating terms reproduce
+     the known two-point function of the zeta zeros with its arithmetic terms.
+
+Independent check (r222_check.py, after the run; own code, no import of r222.py): zeros on sub-windows by mpmath
+(zetazero; mpmath.dirichlet with exact character values + findroot); S(t) as (1/pi) arg L by continuous variation against
+the list count at heights up to 4000 (an integer difference = a missing zero); the covariance with another sampling step;
+kappa by a plain prime sum (p <= 2e6, k <= 8); U by brute force; D_psi(1) by mpmath.diff; own fit for R1b.
+Ends in PASS/FAIL lines, exit status 1 on failure. All scripts print a usage line and stop on a missing argument; logs go to files.
+
+Checklist. 1 no ratio rule on a signed statistic: yes (absolute and SE tolerances). 2 finite-difference step stated: 1e-3 in s.
+3 slope rules: R1b 56 points, R2a 42, R2d 30, R2f 40 bins per pair, R2g 22. 4 symmetry derived before use: the mirror rule above,
+with the parity caveat. 5 code against external constants: V1-V6. 6 conventions: above. 7 check script exit status: yes.
+8 no relative tolerance on a quantity that can vanish: yes. 9 logs to files: yes. 10 usage lines: yes.
+
+Classical (from memory, not verified): Selberg's central limit theorem for S(t) and for ln|L|, its joint version with
+independence of distinct primitive L-functions at leading order (Selberg; Bombieri-Hejhal); the explicit formula; the diagonal
+and off-diagonal computation of the two-point function of the zeta zeros (Bogomolny-Keating) and the ratios recipe
+(Conrey-Farmer-Zirnbauer, Conrey-Snaith). Ours, prior art not checked (no search in this round): the application to two different
+characters: cov(S_a, S_b) = kappa/pi^2 as a measurable O(1) correlation, the cross cluster function with D_psi and with the
+swap term W_a conj(W_b) |L(1+ir, psi)|^2 A_psi for equal moduli, and the test.
+Known before registration: all single-list statistics above; round 217's kappa values; nothing between two lists
+(round 214 measured E[Z_1 Z_2] on the mod-5 grid: an amplitude moment, not a zero statistic).
