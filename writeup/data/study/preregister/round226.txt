@@ -1,0 +1,116 @@
+Round 226 (registered 23 Dec 2026, before the corrected statistics are computed)
+
+Goal. Two local statistics of round 222 (fact 2094, notes/CROSSZEROS_23DEC.md) put right.
+ (1) The pair correlation of the zeta zeros on round 222's pipeline had slope 0.965 +- 0.008 on the classical formula.
+ (2) Rule R4 (nearest-neighbour law of two zero lists against independence, Kolmogorov distance <= 0.03) failed: up to 0.041.
+
+Conventions. Characters, vartheta_c, l_c = vartheta_c', W, E_ab, psi = chi_a conj(chi_b), D_psi, A_psi, windows (T0 = 100, margin 25),
+replicas (a, b, D) and the mirror rule as in round 222 (r222.py is imported, not changed). Unfolding by list a: x = vartheta_a(t)/pi
+(density 1). For a replica (a, b, D): every zero of b in the window is moved to gamma_b - D; u = distance in x to the nearest zero of a
+on either side (two-sided: u <= x means a zero of a in J = [-x, x] around the b-zero, an interval of length 2x).
+F_N = empirical distribution of u (N = number of b-zeros in the window). Kolmogorov distance KS = sup over all sample points of
+|F_N - F| (both one-sided suprema); K = sqrt(N) KS. c(y) = R_ab(y) - 1 with y = x(a-zero) - x(b-zero), averaged over the window with
+the density of b: c = Re[D_psi(1 + i(pi y/l_a - D)) + swap]/(2 l_a l_b), swap = E_ab(t) e^{-2 pi i y} G(pi y/l_a) for D = 0, equal
+moduli, a != b, G(r) = |L(1 + ir, psi)|^2 A_psi(ir) (complex), 60 heights per window; (ln L)'' by a central second difference in s with
+step 1e-3; prime sums over p <= 30000; lag grid of D_psi: step 0.04, linear interpolation; y grid: midpoints, step 0.02, |y| < 10.
+
+Part 1: cause found on zeros 1-20,000 (not blind). r222.py takes Re(phase) Re(G) for the swap term Re[e^{-2i(vartheta(t+r) -
+vartheta(t))} G(r)]. G is complex (A(ir) = prod_p (1 - p^{-1-ir})(1 + p^{-1-ir} - 2/p)/(1 - 1/p)^2; G(0.5) = 5.03 - 0.90i,
+G(1) = 1.34 - 1.04i, G(2) = -0.04 - 0.58i): the term -Im(phase) Im(G) was missing. The formula of the note is right, the code was not.
+Statistic V6 of round 222 (zeta against itself, lags 0.25 .. 20.25, 40 bins of width 0.5, count/E0 - 1 against the prediction, least
+squares with intercept, block bootstrap with blocks of height 100, 300 resamples), zeros 1-20,000, window [1000, 18026.2], N = 19325:
+   as coded in r222:               slope 0.9660 +- 0.0102, rms residual 0.0056
+   full complex G:                 slope 0.9925 +- 0.0101, rms residual 0.0033
+   full G, phase at mean height:   slope 0.8165 +- 0.0108 (candidate b: the exact window average is needed, and r222 has it)
+   200 or 2000 heights in the window average: identical to 4 digits
+   fit ranges (full G): lags > 1.25: 0.9675 +- 0.030; lags < 5.25: 0.9969 +- 0.012; lags > 5.25: 0.9700 +- 0.031
+   zero list: N(t) - vartheta(t)/pi - 1 on the window has mean -0.0015, max 1.35 (complete).
+Candidates (b) averaging, (c) estimator and fit range, (d) zero list: no effect. Candidate (a) in the form "code lacks a term": the cause.
+The same omission is in r222's cross predictions (pred_short, pred_lag) for pairs of equal modulus.
+
+Part 2: the first-order nearest-neighbour law (heuristic; derivation in the note).
+The intensity of b at 0 given the configuration of a is, by the explicit formula, a linear statistic of a. So the law of a seen from
+a b-zero is the law of a tilted by 1 + sum_i h(x_i) - mean. With the sine kernel K for a:
+   P(u > x) = E_a(0; 2x) (1 + delta(x)),   delta(x) = int h(y) m_x(y) dy,
+   m_x(y) = -1 for |y| < x,  rho_J(y) - 1 for |y| > x,  rho_J(y) = 1 + int int_J K(y,s) (1 - K_J)^{-1}(s,t) K(t,y) ds dt
+   (the density of the sine process given that J = [-x, x] is empty; int m_x = 0: a constant h has no effect).
+h is fixed by the requirement that the tilt produces the cross density 1 + c: c = h + T_2 * h, T_2 = -sinc^2, in Fourier space
+h^(k) = c^(k)/S(k), S(k) = min(|k|/2pi, 1). So delta(x) = int c(y) w_x(y) dy with w_x = S^{-1} m_x (even in y).
+E_a(0; 2x) is taken from the gaps s_n of list a in the window: sum max(s_n - 2x, 0)/sum s_n (exact for an independent uniform point;
+it contains the lower-order terms of a's own statistics; the GUE value by Fredholm determinant is reported beside it).
+Numerics: Nystrom with 40 Gauss-Legendre nodes on J; m_x on a grid of 32768 points of step 0.02; S^{-1} by FFT; x = 0, 0.02, .., 1.6.
+Symmetries (derived): w_x is even, so only the even part of c enters and the mirror replica (conj a, conj b, -D) has the same delta
+up to the height dependence and, for unequal parities, its own swap phase; c constant gives delta = 0; for a slow modulation
+c = c0 cos(ky), k -> 0, the law reduces to a change of density: delta = c0 2x E'(2x)/E(2x) (verified: k = 0.2: -1.146 against -1.145
+at x = 0.3). Second-order terms (order (sup |E delta|)^2) are not in the law.
+
+Known before registration (not blind).
+ - Round 222's Kolmogorov distances of the 76 replicas (r222_run.json, field ks, on every 7th sample point): median 0.0193, max 0.0412.
+ - Null calibration (r226.py null; lists with the arithmetic alignment destroyed: b shifted by 1200 and 2100 mean spacings in its own
+   unfolded coordinate; 136 replicas, 56 of equal modulus, 80 of different modulus): K = sqrt(N) KS has median 1.132, quartiles 0.823
+   and 1.346, 95 % point 1.963, maximum 2.422 (Kolmogorov's law for independent samples: median 0.828, 95 % 1.358). The sampling noise
+   is 1.37 times Kolmogorov's. Consequence: the bound 0.03 of R4 had pass probability about 0.3 for exactly independent lists.
+ - Predictions (r226_theory.json, no statistic between two lists used): sup |E delta| per replica; K_pred = sqrt(N) sup |E delta|:
+   old 76: quartiles 0.58, 0.95, 1.35, max 2.41 (chi13_1 x chi13_4: sup 0.031 at x = 0.20-0.22, from the swap term);
+   fresh 16: 2.27 to 10.75 (sup 0.030 to 0.069); reversed 10: 0.35 to 2.41.
+   The correlation of K_pred with round 222's known sqrt(N) ks over the 76 replicas is 0.88 (computed from known numbers).
+ - Pair correlation on zeros 1-20,000 (above). U, V and lag counts of round 222 (measured values known).
+
+Blind (computed after the registration commit).
+ (i) KS1 = Kolmogorov distance to the corrected law on the 76 old replicas; KS0 (uncorrected) and KS1 on 16 fresh replicas and on 10
+     reversed replicas.
+     Fresh: shifted copies and one shifted pair, shifts D not used in round 222, chosen from theory alone as the largest and the
+     smallest Re D_psi(1 - iD) on D = 25.0, 25.1, .., 300.0 (at least 3 from every shift of round 222): chi5_1 43.3, 212.6;
+     chi7_1 271.5, 288.7; chi13_1 56.4, 270.7; zeta 72.1, 264.3; chi5_1 x chi5_3 297.3, 298.1; with mirror replicas: 16.
+     (For |D| >= 25 the swap term has a phase winding over the window and averages out; the fresh shifts test the diagonal part.)
+     Reversed: the 10 old equal-modulus replicas with the largest swap term, roles exchanged (nearest zero of b seen from a): a new
+     statistic on old lists, not independent of the old replicas: reported, no rule.
+ (ii) The zeta pair-correlation slope with the full complex G on zeros 20,001-40,000 (window [18047.1, 33169.7]), same statistic.
+ Also computed after the commit (not blind in the strict sense: measured values known, predictions change by the fix of part 1):
+ round 222's slope of U (0.945 +- 0.054), projection of V (0.995 +- 0.046), lag-resolved slopes (mean 1.005 +- 0.008). Expected: the U
+ slope moves towards 1 (chi13_1 x chi13_7, replica 1: predicted U -0.0364 as coded, -0.0460 with the full term; measured -0.0462 +- 0.0035
+ for the object).
+
+Rules (thresholds in r226_thresholds.json, from the null calibration; pass probabilities under: law exact, noise as in the null set,
+replicas independent; replicas share lists, so the stated probabilities are nominal).
+ N1A  median of K1 over the 76 old replicas <= 1.200 (97.5 % point of the median of 76 draws from the null law, null set resampled).
+      Pass probability 0.975.
+ N2A  maximum of K1 over the 76 old replicas <= 2.890 (null 95 % point 1.963 scaled on Kolmogorov's tail: 1.446 sqrt(ln(2/(1 - p))/2),
+      p = 0.95^(1/76)). Pass probability 0.95.
+ N1B  median of K1 over the 16 fresh replicas <= 1.328. Pass probability 0.975 nominal; the second-order term sqrt(N) (sup |E delta|)^2
+      is 0.1 to 0.6 on these replicas, so the estimate is 0.8.
+ N2B  maximum of K1 over the 16 fresh replicas <= 2.594. Pass probability 0.95 nominal, estimate 0.8.
+ N3   sign test: of the 43 replicas (27 old, 16 fresh) with K_pred >= 1.132 (predicted effect above the null median), at least 31 have
+      KS1 < KS0. Probability under "the correction is unrelated" (coin): 0.0027; under the law about 0.9.
+ P1   zeros 20,001-40,000, 40 bins: |slope - 1| <= 3 SE with the full G, and SE in [0.005, 0.02]. Pass probability 0.997 nominal;
+      about 0.95 given the first half (0.9925 +- 0.0101).
+ P2   same data: slope with the full G minus slope as coded >= 0.01 (first half: 0.027). Pass probability above 0.95.
+ Reported without rule: K0 and K1 medians and maxima per class; number of replicas above the null 95 % point before and after; the
+ diagonal part alone; the GUE leading law in place of the gap formula; the projection of F_N - F_0 on the predicted F_1 - F_0.
+ Predicted: after the correction K1 is distributed like the null set (median 1.13, i.e. KS 0.0146 at N = 6000 and 0.0114 at N = 9800;
+ maximum over 76 about 2.4 to 2.9, i.e. KS 0.031 to 0.037 at N = 6000): a Kolmogorov distance of 0.03 to 0.04 remains on one or two
+ replicas by sampling alone.
+
+Checklist. 1 no ratio rule on a quantity that can cross zero (rules on K >= 0, counts, and a slope with absolute tolerance). 2 steps:
+(ln L)'' step 1e-3 in s; tilt derivative test eps = 1e-3 (central). 3 slope rule P1 on 40 points. 4 symmetries derived above.
+5 code against constants (r226.py selftest, all pass before registration): E(0; 1) = 0.1702174214 (0.17021742...); E(0; s) against
+1 - s + pi^2 s^4/36 at s = 0.05, 0.1, 0.2 to the size of the next term; variance of the GUE spacing 2 int E ds - 1 = 0.179994
+(0.1799..., from memory); number conservation int m_x = 0 (-0.001, tail); response identity w + T_2 * w = m (0.0005); the first-order
+law against exact tilted Fredholm determinants (d ln E/d eps: -0.388116 both); Poisson lists: gap formula against exp(-2x), sqrt(N) KS
+0.55; first zero of zeta 14.134725142; D_psi against mpmath (6e-6); r222's U and V rebuilt as coded (2e-5). 6 conventions above.
+7 r226_check.py ends in PASS/FAIL, exit status 1 on failure. 8 no relative tolerance on a quantity that can be zero. 9 logs to files.
+10 usage lines; missing arguments stop with exit 2. 11 pass probabilities stated. 12 r226_run.json, r226_pc2.json are created after
+this commit. sha256 (files not committed):
+   r226_theory.json      04f99f40cee480e2fb766e19687f8bbe323bd05c43e79110e06406d4d3d3adf6
+   r226_thresholds.json  f9284d6612a19d65df90ddae549e82ec5c9d9c140bcc43e5f84583b972c15348
+   r226_null.json        4e054b30844fc749d205e9034372884d33d24242672eee2a641b524fdf70670b
+   r226_pc1.json         6c1769c0d0f66f91c1643125f903ef9af727f32b2e2178400f83c86340046a22
+
+Independent check (r226_check.py, own code, no import of r226.py): Fredholm determinant and rho_J by another discretisation
+(Clenshaw-Curtis Nystrom) and E(0; s) from the eigenvalues of the kernel; own response function by solving h + T_2 * h = c in real
+space for one replica; own nearest-neighbour estimator (brute force) and own Kolmogorov distance on 6 replicas; own pair-correlation
+binning (histogram of differences) on zeros 20,001-40,000; rules recomputed from r226_run.json.
+
+Prior art: not searched in this round (no literature search allowed). From memory: the two-point formula is Bogomolny-Keating /
+Conrey-Snaith; gap probabilities by Fredholm determinants: Bornemann 2010; conditional (Palm, Janossy) densities of determinantal
+processes are classical. The first-order cross nearest-neighbour law is ours as far as we know; status "prior art not checked".
