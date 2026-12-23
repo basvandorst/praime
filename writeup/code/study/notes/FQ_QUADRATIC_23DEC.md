@@ -222,3 +222,16 @@ cd writeup/code/study/fq_quadratic
 (ulimit -v 1200000; timeout 2400 nice ../../../../.venv/bin/python3 fqvar_mc.py 3 6 4000 7,8,9,12,15)
 (ulimit -v 1200000; timeout 2400 nice ../../../../.venv/bin/python3 fqvar_mc.py 3 7 3000 8,9,11,14,18)
 ```
+
+## 15. Can the moment tower reconstruct the irreducibles? (24 Dec 2026, negative)
+
+Question (the step from a law to a principle): is the set $S^{\ast}$ of irreducibles of degree $n$ determined, among subsets of the monic polynomials of degree $n$ of the same size, by the conductor moments $M_{k,d}(S) = \sum_{g \text{ sqfree}, \deg g = d} S_g(S)^k$, $S_g(S) = \sum_{f \in S}\chi_g(f)$?
+
+Test at $q = 3$, $n = 5$ ($243$ monics, $48$ irreducibles; conductors of degree $6, 7, 8$: $486, 1458, 4374$; $k = 2, 3, 4$), `fq_quadratic/det_local.py`, log `det_local.log`:
+
+- Jacobian of the moment map at $S^{\ast}$ with respect to the $243$ membership weights: rank $= $ number of moments ($3, 6, 9$), nowhere near $243$. So there is a $234$-dimensional manifold of real weightings with the same nine moments. Aggregated statistics, however many, cannot pin the set down: each law is one number per degree.
+- Even the full per-conductor Gram matrices $J_d^{\mathsf T}J_d$ have rank $232, 231, 235$ of $243$ for $d = 6, 7, 8$.
+- Among $0/1$ sets: no single swap ($0$ of $9360$) and no double swap ($0$ of $3{,}007{,}485$) preserves the nine moments exactly. That is integer rigidity, not a principle; a simulated-annealing search (`det_test.py`) found neither $S^{\ast}$ nor any other exact match and was stopped.
+
+Conclusion (computed): the variance and moment laws of sections 8–14 are consequences of what the irreducibles are, not a characterisation. A reconstruction principle must be a functional of the whole character-sum vector $(S_g)_g$, for instance an extremal property (next: is $S^{\ast}$ the minimiser of the small-conductor energy $\sum_{\deg g \le D} S_g^2$ among sets of its size?).
+
