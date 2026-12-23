@@ -144,3 +144,5 @@ $\chi^2 = 7.0$ for $5$ points: **PASS**. The weakest point is $u = 1.5$, where t
 
 Measurement to follow with 8000 conductors per point, seed 13 (`knots/zsq_measure_P1e5.log`); same rule (every point within 2 se, $\chi^2 < 6$).
 
+**Third test result** (`knots/zsq_measure_P1e5.log`, seed 13, 8000 conductors per point): $u = 1.4$: $0.8093 \pm 0.0128$ ($z = +0.6$); $u = 1.5$: $0.8299 \pm 0.0131$ ($z = -0.5$); $u = 1.6$: $0.8633 \pm 0.0138$ ($z = -0.5$). $\chi^2 = 0.4$ for $3$ points: **PASS**. With the error halved and a second $P$, the $u = 1.5$ tension of the second test is gone. Summary of the Z-twin law: three registered tests (two clean), two values of $P$, two windows, eleven points, no fitted constant; the deficit is $W^2/N$ times a kernel in $u$ computed from the primes alone. Status: confirmed law; referee and formal prior-art gate owed; a proof of the error term is open.
+
