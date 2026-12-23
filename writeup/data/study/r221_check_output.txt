@@ -1,0 +1,55 @@
+R9a PASS  own Lambda (trial division): counts of irreducibles, sum Lambda = q^n, S2 and L2 of the run reproduced exactly for q=2 n<=10, q=3 n<=6, q=5 n<=4, all h
+R9b PASS  pair sums P_K(n, h) from the definition, J by J (q=2 n=8, q=3 n=5, six K each, all h) equal the run exactly
+R9c PASS  own characters (searched discrete logarithm), L by direct summation, zeros by np.roots: q^-(2(m-1)) sum |sum alpha^n|^2 = Var for m <= 7, 5, 4 (q = 2, 3, 5), all n of the run; max | |alpha| - sqrt q | = 3.1e-08
+R9d PASS  own singular series (factorisation of every shift): C_2, T_1(k), T_K(k) for k <= 4, 2, 2 and the totals -Lambda(K): max difference 6.9e-15
+R1 PASS  S2(n, n-1) = S2(n, n-2) = 0 and S2(n, n-3) = (q-1) q^(n-1), integers, every (q, n)
+R2 PASS  zero side = enumeration: max |sum |T_n|^2 - q^(m-1) S2| / q^(n+m) = 3.9e-14 over 283 cells
+R3 PASS  ramp: primitive characters of conductor t^c, c >= n+2: max scaled difference 8.1e-14 over 97 cells; L2(n) = sum d^2 pi(d) exact
+R4 PASS  pairs (f, Kf + J): character sum = enumeration, max scaled difference 6.1e-16 over 1110 cells
+   R5 q=2: 187 cells, max |z| = 4.45 at (n, h) = (22, 8), rms z = 1.188, mean z = +0.119, share |z| > 3: 0.032
+   R6 q=2 n=22 h=0: v - D_q = +0.99461, tau_0 - eps_n = +0.99461, sigma_v = 0.01811 (54.9 sigma from 0)
+   R5 q=3: 55 cells, max |z| = 6.61 at (n, h) = (12, 7), rms z = 1.955, mean z = +0.224, share |z| > 3: 0.091
+   R6 q=3 n=13 h=0: v - D_q = +0.29435, tau_0 - eps_n = +0.29219, sigma_v = 0.01945 (15.1 sigma from 0)
+   R5 q=5: 21 cells, max |z| = 9.86 at (n, h) = (8, 1), rms z = 3.722, mean z = +0.592, share |z| > 3: 0.381
+   R6 q=5 n=9 h=0: v - D_q = +0.11366, tau_0 - eps_n = +0.08779, sigma_v = 0.01415 (8.0 sigma from 0)
+R5 FAIL  blind: v(n, h) against Hardy-Littlewood plus background, |z| <= 5 and rms <= 2 for each q
+R6 PASS  control: the diagonal alone fails at h = 0 (more than 5 sigma), and v - D_q = tau_0 - eps_n within 5 sigma
+   fixed-q correction v - (n - h - 2) at the largest n (observed, predicted -1/(q-1) + tau_h, sigma):
+     q=2: h=0 -0.0054 / +0.0000 (0.0181); h=1 -1.0054 / -1.0000 (0.0242); h=2 -0.6885 / -0.6685 (0.0323); h=3 -1.0156 / -1.0055 (0.0430); h=4 -0.9794 / -1.0136 (0.0569); h=5 -0.7362 / -0.9195 (0.0749); h=6 -0.8390 / -1.0174 (0.0982); h=7 -0.7647 / -0.9915 (0.1279)
+     q=3: h=0 -0.2057 / -0.2078 (0.0194); h=1 -0.5856 / -0.4545 (0.0303); h=2 -0.5451 / -0.4786 (0.0467); h=3 -0.5502 / -0.4867 (0.0709); h=4 -0.3059 / -0.5027 (0.1055); h=5 -0.2987 / -0.4973 (0.1527); h=6 -0.4028 / -0.4998 (0.2127); h=7 -2.0969 / -0.5001 (0.2794)
+     q=5: h=0 -0.1363 / -0.1618 (0.0142); h=1 -0.3058 / -0.2406 (0.0266); h=2 -0.3597 / -0.2472 (0.0482); h=3 +0.2629 / -0.2492 (0.0825); h=4 -0.7224 / -0.2500 (0.1280); h=5 -0.0800 / -0.2500 (0.1600)
+   R7 q=2: 770 cells, max |z| = 4.28 at (K, n, h) = ('111', 16, 9), rms z = 1.013, mean z = -0.026
+   R7 q=3: 222 cells, max |z| = 3.44 at (K, n, h) = ('101', 10, 4), rms z = 1.016, mean z = -0.115
+R7 PASS  blind: pairs (f, Kf + J) against Hardy-Littlewood plus background, |z| <= 5 and rms <= 2
+R8 PASS  control: without the line mass -Lambda(K) the prediction fails in all 68 cells with 10 sigma < Lambda(K)
+Reported (no rules):
+   form factor of the primitive characters, q=2 (n - N; N; observed K - N + eps_n; predicted; noise): 1: N=16 +1.0000 / +1.0000 (0.0856); 2: N=16 +2.0000 / +2.0000 (0.0856); 3: N=16 -0.3822 / -0.3315 (0.0856); 4: N=16 +0.7635 / +0.6685 (0.0856); 5: N=16 +0.1010 / +0.0027 (0.0856); 6: N=16 -0.2172 / -0.1078 (0.0856)
+   form factor of the primitive characters, q=3 (n - N; N; observed K - N + eps_n; predicted; noise): 1: N=9 +0.6190 / +0.6039 (0.0605); 2: N=9 +0.3894 / +0.4156 (0.0605); 3: N=9 +0.1927 / +0.0575 (0.0605); 4: N=9 -0.0425 / +0.0254 (0.0605); 5: N=8 -0.1723 / +0.0213 (0.0924); 6: N=7 +0.1905 / -0.0054 (0.1386)
+   form factor of the primitive characters, q=5 (n - N; N; observed K - N + eps_n; predicted; noise): 1: N=6 +0.2850 / +0.2905 (0.0310); 2: N=6 +0.0761 / +0.1079 (0.0310); 3: N=6 -0.0420 / +0.0110 (0.0310); 4: N=5 -0.2650 / +0.0033 (0.0566); 5: N=4 +0.7596 / +0.0010 (0.0980); 6: N=3 -0.6326 / -0.0000 (0.1549)
+   per J (deg J <= 2), q=2 K=01 n=18: max |count/q^n - S_K(J)| = 0.01377 = 0.392 n q^(-n/2)
+   per J (deg J <= 2), q=2 K=11 n=18: max |count/q^n - S_K(J)| = 0.01377 = 0.392 n q^(-n/2)
+   per J (deg J <= 2), q=2 K=001 n=18: max |count/q^n - S_K(J)| = 0.07917 = 2.252 n q^(-n/2)
+   per J (deg J <= 2), q=2 K=101 n=18: max |count/q^n - S_K(J)| = 0.07917 = 2.252 n q^(-n/2)
+   per J (deg J <= 2), q=2 K=111 n=18: max |count/q^n - S_K(J)| = 0.03259 = 0.927 n q^(-n/2)
+   per J (deg J <= 2), q=2 K=011 n=18: max |count/q^n - S_K(J)| = 0.08798 = 2.503 n q^(-n/2)
+   per J (deg J <= 2), q=3 K=01 n=10: max |count/q^n - S_K(J)| = 0.04556 = 1.107 n q^(-n/2)
+   per J (deg J <= 2), q=3 K=11 n=10: max |count/q^n - S_K(J)| = 0.04556 = 1.107 n q^(-n/2)
+   per J (deg J <= 2), q=3 K=001 n=10: max |count/q^n - S_K(J)| = 0.13778 = 3.348 n q^(-n/2)
+   per J (deg J <= 2), q=3 K=101 n=10: max |count/q^n - S_K(J)| = 0.04947 = 1.202 n q^(-n/2)
+   per J (deg J <= 2), q=3 K=011 n=10: max |count/q^n - S_K(J)| = 0.07022 = 1.706 n q^(-n/2)
+   per J (deg J <= 2), q=3 K=201 n=10: max |count/q^n - S_K(J)| = 0.07022 = 1.706 n q^(-n/2)
+   mean over n <= 4000 of Off/H at fixed (q, m) = (2,3): +0.00000; characters with coinciding zeros: 0 of 3; distinct L-polynomials: 3
+   mean over n <= 4000 of Off/H at fixed (q, m) = (2,4): -0.00006; characters with coinciding zeros: 0 of 7; distinct L-polynomials: 7
+   mean over n <= 4000 of Off/H at fixed (q, m) = (2,5): -0.00039; characters with coinciding zeros: 0 of 15; distinct L-polynomials: 15
+   mean over n <= 4000 of Off/H at fixed (q, m) = (2,6): -0.00072; characters with coinciding zeros: 0 of 31; distinct L-polynomials: 31
+   mean over n <= 4000 of Off/H at fixed (q, m) = (2,7): -0.00141; characters with coinciding zeros: 0 of 63; distinct L-polynomials: 61
+   mean over n <= 4000 of Off/H at fixed (q, m) = (3,3): +0.00000; characters with coinciding zeros: 0 of 8; distinct L-polynomials: 5
+   mean over n <= 4000 of Off/H at fixed (q, m) = (3,4): -0.00012; characters with coinciding zeros: 0 of 26; distinct L-polynomials: 14
+   mean over n <= 4000 of Off/H at fixed (q, m) = (3,5): +0.04890; characters with coinciding zeros: 2 of 80; distinct L-polynomials: 44
+   mean over n <= 4000 of Off/H at fixed (q, m) = (5,3): +0.00000; characters with coinciding zeros: 0 of 24; distinct L-polynomials: 7
+   mean over n <= 4000 of Off/H at fixed (q, m) = (5,4): -0.00008; characters with coinciding zeros: 0 of 124; distinct L-polynomials: 24
+Post hoc (not registered): R5 with sigma_v multiplied by sqrt(q - 1) (the substitution t -> ct, c in F_q^*, permutes the even characters and keeps L(u, chi): q - 1 characters share each L-function)
+   q=2: max |z| = 4.45, rms = 1.188, mean = +0.119 (h <= 2: +0.044, h > 2: +0.148)
+   q=3: max |z| = 4.68, rms = 1.382, mean = +0.158 (h <= 2: -0.043, h > 2: +0.353)
+   q=5: max |z| = 4.93, rms = 1.861, mean = +0.296 (h <= 2: +0.431, h > 2: -0.043)
+TOTAL FAIL: R5 (11 of 12)
