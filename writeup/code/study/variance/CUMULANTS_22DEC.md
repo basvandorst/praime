@@ -80,7 +80,7 @@ $$K(\delta) = -3\,\frac{\sum_{\rm all}|w_\rho(\delta)|^4}{(\delta\,\mathfrak D(\
 
 **Grid.** $x_j = 10^6 e^{jh}$, $h = \ln 2/1386$ (ratio $1.00050023$), base points $j = 1..18416$ ($x \le 10^{10}$, ln-range $9.21$); $1 + \delta_k = e^{kh}$, $k = 191, 811, 1386, 2197$: $\delta_k = 0.100231, 0.500182, 1, 2.000363$. $\psi(x_j)$ from an odd-only segmented sieve to $3.0004\cdot10^{10}$ (code checks: $\pi(10^9) = 50847534$, $\psi(10^6) = 999586.597$). Estimators: plain means over the grid; $k_2, k_3, k_4$ central sample cumulants, $g_1 = k_3/k_2^{3/2}$, $g_2 = k_4/k_2^2$.
 
-**Zero side.** $E$ from the first 40,000 zeros on the same grid (direct sum), same estimators. Truncation: the tail beyond $\gamma = 37586$ has variance $V$ (exact from the closed forms); modelled as white noise on the grid (heuristic), giving standard deviations of the differences; registered tolerance $= 5$ sd. **Null.** 200 draws of independent uniform phases with the same weights and grid.
+**Zero side.** $E$ from the first 40,000 zeros on the same grid (direct sum), same estimators. Truncation: the tail beyond $\gamma = 33190 (corrected in round 218; the registration prints 37586)$ has variance $V$ (exact from the closed forms); modelled as white noise on the grid (heuristic), giving standard deviations of the differences; registered tolerance $= 5$ sd. **Null.** 200 draws of independent uniform phases with the same weights and grid.
 
 | | $k_2$ primes | $k_2$ zeros $+ V$ | $k_3$ primes | $k_3$ zeros | tol | $k_4$ primes | $k_4$ zeros | tol |
 |---|---|---|---|---|---|---|---|---|
