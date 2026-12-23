@@ -18,11 +18,13 @@ Approximations: ln D bins of width 0.05 (kernel at the pair-weighted mean of eac
 (relative effect ~ 1/sqrt(N) on the direct part); Phihat cut at z > 7, Phi cut at x > 7.
 Output: for each u, Poisson part, direct part, g_pred.  Registered before reading zsq_measure.log.
 """
-import sys, math, numpy as np
+import sys, os, math, numpy as np
 from sympy import mobius
 
 P0 = 50000
 MEXP = 4
+for _a in list(sys.argv[1:]):
+    if _a.startswith('P='): P0 = int(_a[2:]); sys.argv.remove(_a)
 for _a in list(sys.argv[1:]):
     if _a.startswith('m='): MEXP = int(_a[2:]); sys.argv.remove(_a)
 def primes_1mod4_upto(X):
@@ -33,10 +35,11 @@ def primes_1mod4_upto(X):
 
 Q = primes_1mod4_upto(P0); N = len(Q); P = int(Q[-1]); Qi = [int(q) for q in Q]
 w = Q.astype(np.float64) ** -0.5; t = np.log(Q.astype(np.float64)); eps2 = np.where((Q % 8 == 1) | (Q % 8 == 7), 1.0, -1.0)
-h = 0.05; t0 = t.min(); nT = int((t.max() - t0) / h) + 2
+h = float(os.environ.get('ZSQ_H', 0.05)); t0 = t.min(); nT = int((t.max() - t0) / h) + 2
 tb = ((t - t0) / h).astype(int)                      # bin of ln p
 nD = 2 * nT - 1                                      # bins of ln D = ln p + ln p (index i+j), length of the self-convolution
-LMAX = int(4.2 * P)                                  # frequencies l <= LMAX for the Poisson part
+_us = [float(a) for a in sys.argv[1:]] or [1.2]
+LMAX = int(float(os.environ.get('ZSQ_LFAC', 4.2)) * P ** (2 - min(_us))) + 100   # frequencies l <= LMAX for the Poisson part (need 1.12 D_max/M ~ P^(2-u))
 BMAX = int(4.2 * P)                                  # moduli b <= BMAX for the direct part
 chi = {}                                             # chi[p] = Legendre table mod p (int8)
 for q in Qi:
@@ -62,7 +65,7 @@ print('Psi table done; mean Psi/N for b in [P/2, P]: %.4f, in [2P, 4P]: %.4f' % 
 
 # ---- B(l, Dbin), B2(l, Dbin) for l <= LMAX, by chunks, via self-convolution of t-histograms
 import os
-CACHE = os.path.exists('zsq_tables.npz')
+CACHE = os.path.exists('zsq_tables_%d.npz' % P0)
 Bt = np.zeros((LMAX + 1, nD), dtype=np.float32); B2t = np.zeros((LMAX + 1, nD), dtype=np.float32)
 Dw = np.zeros(nD); Dsum = np.zeros(nD)                 # pair-weighted mean ln D per bin (weights w w')
 Hw = np.bincount(tb, weights=w, minlength=nT); Hwt = np.bincount(tb, weights=w * t, minlength=nT)
@@ -75,7 +78,7 @@ Bm = np.zeros((N, nT)); Bm[np.arange(N), tb] = 1.0
 CH = 2000; nfft = 1
 while nfft < nD: nfft *= 2
 if CACHE:
-    _z = np.load('zsq_tables.npz'); Bt = _z['Bt']; B2t = _z['B2t']
+    _z = np.load('zsq_tables_%d.npz' % P0); Bt = _z['Bt']; B2t = _z['B2t']
 for start in (range(1, LMAX + 1, CH) if not CACHE else []):
     ls = np.arange(start, min(start + CH, LMAX + 1))
     X = legendre_matrix(ls).astype(np.float64)               # (N, ch)
@@ -92,7 +95,7 @@ for start in (range(1, LMAX + 1, CH) if not CACHE else []):
     np.add.at(D1, diag_bin, nz)
     Bt[ls, :] = (C1 - D1).T.astype(np.float32); B2t[ls, :] = (C2 - D1).T.astype(np.float32)
     if start % 20000 == 1: print('  B tables: l up to %d' % ls[-1], flush=True)
-np.savez_compressed('zsq_tables.npz', Bt=Bt, B2t=B2t, Psi=Psi, Psi2=Psi2, lnD_bin=lnD_bin)
+np.savez_compressed('zsq_tables_%d.npz' % P0, Bt=Bt, B2t=B2t, Psi=Psi, Psi2=Psi2, lnD_bin=lnD_bin)
 print('B tables done; check l = 1: sum_bins B(1,.) = %.3f vs (sum w)^2 - sum w^2 = %.3f' % (Bt[1].sum(), w.sum()**2 - (w * w).sum()), flush=True)
 
 def phihat(y):
@@ -147,5 +150,5 @@ if __name__ == '__main__':
     print('window exponent m = %d; W^2/N = %.4f;  g_pred = 1 + poisson + direct' % (MEXP, W2N), flush=True)
     print('%5s %7s %10s %10s %10s %10s | %7s %10s %10s %10s' % ('u', 'a_split', 'poisson', 'direct', 'g_pred', 'Phi_pred', 'a_split2', 'poisson2', 'direct2', 'g_pred2'), flush=True)
     for u in us:
-        a_split, po, di = predict(u, 1.35); a2, po2, di2 = predict(u, 0.6)
+        a_split, po, di = predict(u, 1.35); a2, po2, di2 = predict(u, 2.5)
         print('%5.2f %7d %10.4f %10.4f %10.4f %10.3f | %7d %10.4f %10.4f %10.4f' % (u, a_split, po, di, 1 + po + di, -(po + di) / W2N, a2, po2, di2, 1 + po2 + di2), flush=True)

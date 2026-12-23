@@ -136,3 +136,11 @@ Status: **derived and confirmed, re-registration owed** because of the broken or
 
 $\chi^2 = 7.0$ for $5$ points: **PASS**. The weakest point is $u = 1.5$, where the two evaluation splits also differ most ($0.035$): the $\ln D$-binning of the Poisson sum is the limiting numerical error there, not the derivation. Status of the Z twin: **derived from first principles and confirmed by a registered parameter-free prediction** on a new window and new points. Open: a run at $P = 2 \cdot 10^5$ (finer bins) to settle $u = 1.5$; the $\mathbb F_q[t]$-style exactness is not available over $\mathbb Z$, so this stays a law with an error term, not an identity.
 
+**Correction and third registration (24 Dec 2026, 22:30).** The "split 2" columns above used a split point below the validity threshold of the direct sum (which runs over $b \le 4.2P$ and is exact only for $a \ge 1.3\,P^{(u-1)/2}$), so their spread was a truncation artefact, not binning. With both splits valid ($1.35\times$ and $2.5\times$ the threshold) the predictions agree to $0.005$. Third test, at $P = 10^5$ ($N = 4783$, $W^2/N = 0.2433$), bins $h = 0.02$, window $x^4e^{-x^2/2}$, points $u = 1.4, 1.5, 1.6$, prediction committed first (`knots/zsq_predict_P1e5.log`):
+
+| $u$ | 1.4 | 1.5 | 1.6 |
+|---|---|---|---|
+| prediction (splits 1.35 / 2.5) | 0.8019 / 0.7964 | 0.8371 / 0.8326 | 0.8695 / 0.8670 |
+
+Measurement to follow with 8000 conductors per point, seed 13 (`knots/zsq_measure_P1e5.log`); same rule (every point within 2 se, $\chi^2 < 6$).
+

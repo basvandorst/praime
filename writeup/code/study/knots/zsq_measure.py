@@ -38,4 +38,5 @@ def main(X, nk, us):
 if __name__ == '__main__':
     us = [float(a) for a in sys.argv[3:]] or [1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.8]
     print('window exponent m = %d, seed %d' % (MEXP, SEED))
-    main(50000, 4000, us)
+    import os
+    main(int(os.environ.get('ZSQ_P', 50000)), int(os.environ.get('ZSQ_NK', 4000)), us)
