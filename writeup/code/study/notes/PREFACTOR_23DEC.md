@@ -250,3 +250,5 @@ J=/home/bas/.claude/jobs/984f6317/tmp; P=.venv/bin/python3; S=writeup/code/study
 ```
 
 `theory` rewrites r224_theory.json; the check compares its sha256 with the registered one.
+
+**Correction (round 228, 23 Dec 2026).** The small-gap coefficients quoted in this note as "a from the formula" ($0.682$, $0.680$, $0.720$) were computed with the swap-term coding fault found in round 226 ($\operatorname{Re}(\text{phase})\operatorname{Re}(G)$ for $\operatorname{Re}(\text{phase}\cdot G)$). Corrected values: $a(0) = 0.571, 0.562, 0.623$ for $q = 5, 7, 13$. $N_{\rm eff}$, version A of $c_0$ and the factor $1.29$ (corrected: $1.36$–$1.43$) change with them; law B and the registered rule outcomes do not. See [PALM_23DEC.md](PALM_23DEC.md) and FACTS 2100.
