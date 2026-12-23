@@ -133,6 +133,28 @@ Closed forms read off the rationals and then verified on every case:
 
 Reading: at the square of the prime range the law is exact and transparent, $1 - V' = (I_n - 1)/(q^n - 1)$: the deficit is the number of the other primes divided by the number of nonzero residues. Its $\mathbb Z$ translation, conductor $m \approx P^2$: $1 - g \approx (\pi(P) - 1)/(P - 1) \approx 1/\ln P$. For $d$ below $2n-1$ the exact values rise slowly ($0.8577 \to 0.8757$ at $n = 7$, $0.8767 \to 0.9074$ at $n = 8$ from $d = 2n-1$ down to $n+2$): the dual sums $W_i$ with $i \ge 3$ enter, i.e. the variance of the irreducibles modulo polynomials of degree $3$ and more, which is the $\mathbb F_q[t]$ Hooley–Montgomery–Soundararajan quantity. In $\mathbb Z$ the corresponding motion is the measured $c(u)$ rising from $0.5$ at $u = 1.9$ to $2.7$ at $u = 1.3$ (the opposite direction in $V$: in $\mathbb Z$ the deficit grows toward small $u$, in $\mathbb F_q[t]$ at $q = 3$ it shrinks; the sign of the $W_{i \ge 3}$ corrections differs between the two settings at these sizes, to be understood).
 
+## 9. Proof of $W_2 = qW_0 + (q-1)W_1$ for $n \ge 3$, hence of the closed form at $d = 2n-1$ (proved)
+
+For $h$ of degree $\le 2$ every character modulo $h$ has an $L$-polynomial of degree $\le 1$, so $T_h = \sum_{\deg f = n}(f/h)$ is explicit. Write $A_\chi(m) = \sum_{\deg g = m}\Lambda(g)\chi(g)$ and, for quadratic $\chi$, $A_\chi(m) = \sum_{k \mid m,\ k\ \mathrm{odd}}\tfrac mk T_\chi(m/k) + E_\chi(m)$, $E_\chi(m) = \sum_{k \mid m,\ k\ \mathrm{even}}\tfrac mk I'_\chi(m/k)$, where $T_\chi(j)$ is the sum of $\chi$ over irreducibles of degree $j$ and $I'_\chi(j)$ counts those coprime to the modulus. Moebius inversion over the odd divisors gives
+$$T_\chi(n) = \frac1n\sum_{k \mid n,\ k\ \mathrm{odd}}\mu(k)\,[A_\chi(n/k) - E_\chi(n/k)].$$
+Three types of $h$ of degree $\le 2$ (for $n \ge 3$ every $f$ is coprime to $h$, so $I_n(h) = I_n$):
+- $h = t + a$: $\chi_h(c) = \chi_2(c)$ for constants, an odd character, $L(u,\chi_h) = 1$, so $A \equiv 0$; $I'(1) = q - 1$, i.e. $E_a(m) = E_0(m) - [m\ \mathrm{even}]$ with $E_0$ built from the plain $I_j$.
+- $h = (t+a)(t+b)$, $a \ne b$: even character, $L = 1 - u$, $A \equiv -1$; $I'(1) = q - 2$: $E_{ab}(m) = E_0(m) - 2[m\ \mathrm{even}]$.
+- $h = P$ irreducible quadratic: even, $L = 1 - u$, $A \equiv -1$; $I'(2) = I_2 - 1$: $E_P(m) = E_0(m) - 2[4 \mid m]$.
+- $h = (t+a)^2$: $\chi_h = \chi_0$ on coprime $f$, $T_h = I_n$.
+
+*Odd $n$.* No even $k$ divides $n$, so $E \equiv 0$ and $T_a(n) = 0$, $T_{ab}(n) = T_P(n) = -\tfrac1n\sum_{k\mid n}\mu(k) = 0$ for $n > 1$. Hence $W_1 = -qI_n$ and $W_2 = q\,I_n(I_n - 1) + \binom q2(-2I_n) + \tfrac{q^2-q}2(-2I_n) \cdot$ (the $q(q-1)/2$ irreducible quadratics) $= qW_0 - q(q-1)I_n = qW_0 + (q-1)W_1$.
+
+*Even $n$.* With $S_0 = -\tfrac1n\sum_{k\ \mathrm{odd}}\mu(k)E_0(n/k)$ and $\sigma = \tfrac1n\sum_{k \mid n,\ k\ \mathrm{odd}}\mu(k) = [n = 2^j]/n$: $T_a = S_0 + \sigma$, $T_{ab} = S_0 + \sigma$ (the $-1$ of $A$ and the $+2$ of $E_{ab}$ combine to $+1$), $T_P = S_0 - \sigma + 2\sigma[4 \mid n]$. For $4 \mid n$ all three are equal; for $n \equiv 2 \pmod 4$, $n > 2$, $\sigma = 0$ and again all three are equal. So $T_a = T_{ab} = T_P =: T$ for every $n \ge 3$, and $W_1 = q(T^2 - I_n)$, $W_2 = qW_0 + \big[\binom q2 + \tfrac{q^2-q}2\big](T^2 - I_n) = qW_0 + (q-1)W_1$. $\square$
+
+Check: $n = 8$, $q = 3$: $E_0(8) = 4I_4 + 2I_2 + I_1 = 81$, $T = -81/8 + 1/8 = -10$, $W_1 = 3(100 - 810) = -2130$, as computed. $n = 4$: $T = -(2I_2 + I_1)/4 + 1/4 = -2$.
+
+**Theorem.** For $n \ge 3$ and odd $q$,
+$$V'(q;n,2n-1) = \frac{\sum_{g}S_g(n)^2}{\sum_g I_n(g)} = 1 - \frac{I_n - 1}{q^n - 1},$$
+$g$ over monic squarefree of degree $2n-1$. Proof: identity (1) at $d = 2n-1$ reduces to $W_2 = qW_0 + (q-1)W_1$ (section 8), now proved. The theorem holds exactly in the nine computed cases.
+
+Consequence for $\mathbb Z$ (heuristic translation, registered as a test in [knots/square_test.py](../knots/square_test.py)): for primes in a fixed residue class up to $P$, $N$ of them, and a real character of conductor just below $P^2$, the variance of the prime sum should be $(1 - N/P)\,N$: the deficit is the density of the primes being summed. The Legendre-set bins at $u = 1.9$ gave $0.949$–$0.955$ at $\ln P = 10$–$11.5$, against $1 - N/P = 0.950$–$0.957$.
+
 ## Rerun
 ```
 cd writeup/code/study/fq_quadratic
