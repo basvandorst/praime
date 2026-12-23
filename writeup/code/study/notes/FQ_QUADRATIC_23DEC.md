@@ -286,3 +286,21 @@ Setting: the matrix $A = (\chi_g(f))$ with rows the squarefree monic conductors 
 
 **What the right-hand sides need.** $-a_k(g) = \sum_{\deg f \mid k} \deg f \cdot \chi_g(f)^{k/\deg f}$ (Frobenius trace of $y^2 = g$ over $\mathbb F_{q^k}$), so $t_g$ is $a_n(g)$ plus terms over irreducibles of degree $d \mid n$, $d < n$; and $a_n(g)$ follows from $a_1(g), \dots, a_{\gamma}(g)$ with $\gamma = \lfloor(\deg g - 1)/2\rfloor \le \lfloor (n-1)/2 \rfloor$ by the Weil polynomial. So the information used is: irreducibles of degree $\le \lfloor (n-1)/2 \rfloor$ and of degree dividing $n$, plus the Weil structure. For prime $n$ that is $\lfloor n/2 \rfloor$, the depth of the sieve of Eratosthenes; for composite $n$ the divisor terms bring the same. **Conclusion:** the reconstruction is exact and unique, but its information content equals the sieve; Weil's polynomial structure together with the quadratic characters is a reformulation of Eratosthenes, not a step beyond it. The one new-looking statement is the linear-algebra fact itself (full rank on squarefree $f$ at $D = n$, kernel on the squares); gate owed before calling it new.
 
+## 19. Which sets obey the top-step law? (24 Dec 2026, night, loops 3–4)
+
+Normalisation first. The theorem of section 9 is about $V'(S) = \sum_g S_g(S)^2 / \sum_g m_g(S)$ with $m_g(S) = \#\{f \in S : \gcd(f,g) = 1\}$, and says $V'(S^{\ast}) = \mathrm{fp}(m) := (N_0 - m)/(N_0 - 1)$ at $d = 2n-1$. A uniformly random $m$-subset of a *balanced* population (every nontrivial character summing to zero over it) has $\mathbb E \sum S_g^2 / \mathbb E \sum m_g = \mathrm{fp}(m)$ exactly. The monics of degree $n$ are not balanced for $\deg g > n$ (they are $q^n$ of $q^{\deg g}$ residues), and a random quintic shares a factor with a random squarefree nonic with probability $0.27$, so random subsets of the monics give $R' := V'/\mathrm{fp} = 1.37 \pm 0.17$ (40 samples), not $1$. `fq_quadratic/top_char.py` ($q = 3$, $n = 5$, $d = 9$, exact):
+
+| set | $\lvert S \rvert$ | $R'$ |
+|---|---|---|
+| irreducibles, type $(5)$ | 48 | $1.00000$ |
+| $S_1$ (no linear factor) $= (5) \cup (2,3)$ | 72 | $1.00057$ |
+| type $(2,3)$ | 24 | $1.030$ |
+| type $(1,4)$ | 54 | $0.971$ |
+| types with a linear factor | 18–48 | $2.1$–$5.4$ |
+| $f(0) = 1$; $f(0) = 0$ | 81 | $1.42$; $3.33$ |
+| irreducibles with one random swap | 48 | $1.004 \pm 0.012$ |
+
+Reading: the law $V' = \mathrm{fp}$ holds exactly for the irreducibles alone among factorization types; it is a necessary condition that a nearby sieved set almost meets and a single swap already breaks at the $1\%$ level. The irreducibles behave as a random sample from a balanced population; this is the content of the theorem, not a characterisation of the set (sections 15–16). `sieve_flow.py` gives the full profile $R_k(d)$ of the sieve flow $S_k$ for $n = 5, 6$ (log alongside): the crossover is present from $k = 1$ on, i.e. it measures sieve depth.
+
+**Idea 2 of the plan (Hecke traces as a fingerprint in $\mathbb Z$), closed by argument:** the traces in sections 10–14 arise from Birch's moments of $a_n$ over all elliptic curves at fixed $q$ (Eichler–Shimura on the cohomology of the moduli space). The $\mathbb Z$ counterpart of that average is Birch's theorem over $\mathbb F_p$ itself, not a prime-sum variance; the dual moduli in $\mathbb Z$ give the symplectic one-level density of the quadratic family (Özlük–Snyder, Hooley), which is the $u$-profile already in KNOTS section 9. Nothing new to measure there.
+
