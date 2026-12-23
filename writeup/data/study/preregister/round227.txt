@@ -1,0 +1,145 @@
+Round 227 (registered 23 Dec 2026, before any blind zero list exists)
+
+Goal. Turn the explicit formula into a reconstruction procedure: from the list of zeros gamma_j,
+|gamma| <= T, of an unknown L-function of degree 1 or 2 (plus the order of its central zero as seen in
+the list) recover the class (pole, degree, gamma factor), the conductor, and the coefficients
+Lambda_f(n), hence a_p, with error bars; and find the resolution law P(T).
+Scripts: writeup/code/study/r227_rec.py (reconstruction; numpy and scipy only, no PARI, no key),
+r227.py (validate, blind-make, rec-all, score), r227_check.py (independent check). No helper agents, no
+literature search: what is called classical below is from memory.
+
+Conventions. Analytic normalisation, critical line Re s = 1/2. -L'/L(s) = sum Lambda_f(n) n^-s,
+x_n = Lambda_f(n)/sqrt(n). Degree 1: L(s, chi), chi primitive mod q, parity a, completed function
+(q/pi)^(s/2) Gamma((s+a)/2) L. Degree 2, weight k, level N: (sqrt(N)/2pi)^s Gamma(s + (k-1)/2) L;
+Lambda_f(p) = a_p ln p / p^((k-1)/2) with a_p the integer coefficient (k = 2: the trace of Frobenius);
+good p: Lambda_f(p^j) = (alpha^j + beta^j) ln p, alpha + beta = a_p/p^((k-1)/2), alpha beta = 1;
+p | N: Lambda_f(p^j) = (a_p/p^((k-1)/2))^j ln p. A list with only gamma >= 0 is symmetric (self-dual
+object); a list with negative ordinates is complete (complex character). gamma = 0 appears r times.
+
+A. The estimators (derived before registration; validated on zeta, 11a, 37a, chi_-4, a complex
+character mod 5 and mod 29, the weight-16 form of level 1: r227.py validate, 37 of 37 checks).
+ A1 (exact identity, Weil's explicit formula with a Gaussian; classical). sigma = T/c,
+   F(u) = sum over zeros of exp(-gamma^2/(2 sigma^2)) exp(i gamma u)
+        = P(u) + Sm(u) - sum_n [x_n kappa(u - ln n) + conj(x_n) kappa(u + ln n)],
+   kappa(t) = sigma/sqrt(2 pi) exp(-sigma^2 t^2/2),
+   Sm(u) = (1/pi) int_0^inf exp(-r^2/(2 sigma^2)) cos(ru) [ln Q + PhiG(r)] dr,
+   degree 1: Q = q, PhiG = -ln pi + Re psi((1/2 + a + ir)/2); degree 2: Q = N,
+   PhiG = -2 ln 2pi + 2 Re psi(k/2 + ir); P(u) = 2 exp(1/(8 sigma^2)) cosh(u/2) for zeta, else 0.
+   With the list cut at T the only error is the omitted tail, of relative size about exp(-c^2/2).
+ A2 (structure). c = 6, window 0 <= u <= ln 2 - 6/sigma (no prime term there). For each class in
+   {zeta; degree 1, a = 0, 1; degree 2, k = 2, 4, ..., 16}: least squares for ln Q (one parameter), residual
+   rms relative to kappa(0). The class with the smallest residual is taken; N = round(Q).
+   Second routes, reported only: the counting function N(t) = d (t/2pi) ln(t/2pi e) + (t/2pi) ln Q + c0
+   (least squares on 6000 points of t in [0.02 T, T]); the level of K(delta) at delta = 0.5.
+ A3 (coefficients). c = 6, grid u from 0.40 to ln(13 T) - 5/sigma, step 0.5/sigma; unknowns x_m for all
+   prime powers m <= 13 T; linear Gaussian model y = Sm + P - F = sum x_m kappa(u - ln m) + noise, noise sd
+   = rms of the residual in the prime-free window (measured, no fit), prior sd of x_m: ln p / p^(j/2)
+   (times 1.5 for j >= 2), mean 0; solved by QR of the ridge system; posterior sd = error bar.
+   Rounding: weight k: A = x_p p^(k/2)/ln p is an integer; claimed when |A - round(A)| + 5 sd(A) < 1/2
+   and |round(A)| <= 2 p^((k-1)/2). Degree 1: chi(p) = x_p sqrt(p)/ln p lies in {+-1} (symmetric list) or in
+   the phi(q)-th roots of unity (complete list), 0 allowed for p | q; claimed when the distance to the
+   nearest allowed value plus 5 sd is below half the distance between allowed values. A claimed prime and
+   all its powers are fixed at their exact values and the system is solved again (at most 80 rounds).
+   P_rec = the largest P with every prime <= P claimed.
+ A4 (consistency flags; any flag = "reconstruction failed"). Structure residual > 1e-6; |Q - round Q| > 0.1;
+   a pole with Q != 1; Hasse bound violated by a rounding that is otherwise unique; an independent
+   estimate of a prime power more than 6 sd from the value forced by the claimed a_p; prime-side fit
+   residual above 10 times the noise.
+ A5 (the corner route = the variance law of round 220). K_T(y) = sum_{|gamma|<=T} (y + 1 - 2 sqrt(y)
+   cos(gamma ln y))/(1/4 + gamma^2) (central zeros: 4 (sqrt(y) - 1)^2 each). Second difference with step
+   exactly 1: D2(n) = K(n+1) - 2K(n) + K(n-1); for the full sum D2 = sm2(n) - 2 Lambda_f(n)/n exactly, because
+   the second difference with step 1 integrates K'' against the hat function of half-width 1, which
+   vanishes at n +- 1 (the step equals the distance to the next possible corner, and this is exact).
+   K''_smooth(y) = -2 sum over trivial zeros y^(s-2) (+ 2/y + 2/y^2 for zeta).
+   Raw estimator: raw(n) = -(n/2) [D2_T(n) + (tail of the smooth density) - sm2(n)], real part of Lambda_f.
+   Derived law (the omitted zeros carry the density -(1/pi) sum_m x_m cos(gamma ln m) on each side):
+     raw = (I + R) Lambda,  R_nm = (n/(pi sqrt(m))) sum_{j=-1,0,1} c_j sqrt(n+j) [I(ln((n+j)/m)) + I(ln((n+j) m))],
+     c = (1, -2, 1), I(theta) = int_T^inf cos(gamma theta)/gamma^2 d gamma = cos(theta T)/T - |theta| (pi/2 - Si(|theta| T)).
+   Leading order: raw(n) - Lambda(n) = -(n/(pi T)) [2 Lambda(n) - Lambda(n-1) - Lambda(n+1)]: error exponents
+   a = 1 in n, b = 1 in T; the other entries of R are O(n^2/((m-n) T^2)).
+ A6 (linear route, raw). psi_f(n + 1/2) - psi_f(n - 1/2) from the explicit formula cut at T.
+
+B. Linear against quadratic (derived; said plainly). K(delta) = (y+1) c_1 - 2 sum_rho y^rho/(rho(1-rho)): the
+"quadratic" variance sum is a single sum over zeros, linear in the zero measure, with kernel 1/(s(1-s));
+it is the explicit formula for y int_1^y psi_f(t) t^-2 dt. Its second difference is the linear explicit
+formula with a triangular test function, the jump of psi_f is the same with a box. Both use each zero
+through y^(i gamma) and need gamma to the same accuracy; neither uses phase relations between zeros.
+Both raw routes have error exponents (1, 1); the box leaks to every m with weight n/(T |m - n|), the
+triangle only to n +- 1 at first order. The Gaussian of A1 has no power law at all: a threshold.
+So the quadratic route is equivalent to a linear route with a smoother kernel, not a new channel.
+
+C. Predictions (calibrated on the known objects; the blind objects test them).
+ C1. Structure: class correct; |Q - N| < 0.1 (seen: 1e-7 relative); central order = rank.
+ C2. Resolution law, heuristic + computed: the peeling front stops at the first twin-prime pair
+   (p, p+2) it cannot split; a pair is split iff 2T/p > tau, tau = 0.55 to 0.75 for weight-2 integers
+   (0.27 to 0.31 for values +-1), c = 6, zeros in double precision. So P(T) is the same for every
+   weight-2 curve: P_rec = 1021 at T = 300 (172 primes; seen on 11a and 37a; next twins 1031, 1033),
+   P_rec = 2683 at T = 1000 (389 primes; seen on 11a; next twins 2687, 2689). Calibration at other
+   heights (11a, 37a): 108 primes at T = 160, 205 at 450, 284 at 600: pi(P) is 1.2 to 2.1 times the
+   Nyquist count T/pi, and P(T) is about 2.7 T to 3.7 T. Real character: 301 claimed (P_rec 1993) seen
+   on chi_-4; complex character: 301 (mod 5), 205 (mod 29, 28 allowed values). Weight 12: the tolerance
+   p^-6 limits the claims to p <= 19 (8 primes) by the precision 3e-9 of x_p, not by resolution
+   (weight 16: 4 primes seen).
+ C3. Error bars: first-pass z = (estimate - truth)/sd over the informative entries (sd below half
+   the prior sd): chi2/dof seen 0.07 to 0.85 (the white-noise model is conservative), max |z| 3.65.
+ C4. Corner route: raw error = R Lambda (seen: regression 0.989 to 0.996, correlation 0.998);
+   exponents on the curves: a = 1.10, b = 1.02 (model 1.10, 1.03).
+
+D. Blind objects (r227.py blind-make, seed 227227, run after this file is committed; the script
+refuses to run otherwise). Elliptic curves 14a1, 15a1, 17a1, 19a1, 26a1, 26b1, 43a1 (rank 1), 53a1
+(rank 1), 389a1 (rank 2), coefficients written in the script from memory, conductor checked by
+ellglobalred, rank by lfunorderzero (the central zero is written r times): zeros to T = 300 for all
+nine, and to T = 1000 for 14a1 and 15a1 (cost: 11a to 1000 took 116 s; 389a1 to 1000 is too dear);
+one real character kronecker(D, .), D drawn by the seed from {-23, -20, -19, -15, -11, -8, -7, 8, 12, 13,
+17, 21, 24, 28, 29}; one complex character mod q, q drawn from {7, 11, 13, 17, 19, 23}, Conrey index
+drawn from 2..q-2 (complete signed list); Ramanujan's Delta (weight 12, level 1; the weight is unknown
+to the reconstruction: classes k = 2..16). 14 lists obj01..obj14 in seeded random order; the key
+(label, N, rank, a_p) goes to <scratch>/key/key.json, which r227_rec.py never opens (it has no code
+path to it; rec-all starts it as a separate process per list). None of these objects has been
+examined; for Delta only the first zero 9.2224 was seen in a timing test of lfunzeros.
+Controls (made from the first two curve lists at T = 300 in the shuffled order): ctrl1 = the 10th
+positive zero removed; ctrl2 = the zero nearest T/2 removed; ctrl3 = two curves merged; reported only:
+ctrl4 = the zero nearest 0.95 T removed (weight exp(-16): expected NOT to be detected), ctrl5 = the
+10th zero moved by 1e-4 (seen flagged on 11a at residual 2.3e-6).
+
+E. Rules (absolute tolerances throughout; no ratio of a quantity that can vanish).
+ R1 (structure): for each of the 14 lists: class (pole, degree, parity or weight) correct, round(Q) = N
+    and |Q - N| < 0.1, central order = rank. Pass probability 0.97.
+ R2 (coefficients): no wrong value among the claimed a_p (or chi(p)), zero errors allowed, over all
+    lists; and the number claimed is at least: curves 138 at T = 300 (0.8 x 172), 312 at T = 1000
+    (0.8 x 389); real character 241 (0.8 x 301); complex character 164 (0.8 x 205); Delta 5
+    (0.625 x 8). Pass probability 0.85.
+ R2b (the twin-prime law, sharp form): P_rec = 1021 for at least 7 of the 9 curve lists at T = 300 and
+    P_rec = 2683 for both lists at T = 1000. Pass probability 0.7.
+ R3 (error bars): pooled over all lists, first-pass z of every prime power m <= 13 T with sd below half
+    the prior sd (real and imaginary parts for the complex character): 0.15 <= sum z^2 / count <= 1.3 and
+    max |z| <= 4.5. Pass probability 0.9 (from the calibration; not a derived distribution).
+ R4 (law of the corner route, 9 blind curves, lists cut at T): RMS over the curves of the raw error,
+    (i) against n at T = 300 in the 8 bins [2,3], [4,5], [6,8], [9,12], [13,17], [18,24], [25,32], [33,40]:
+    log-log slope a in [0.7, 1.5] (derived 1, with the logarithm of Lambda in the mix); (ii) against T at
+    n = 2..12 for the 8 heights 150, 170, 190, 210, 230, 250, 275, 300: b in [0.8, 1.25] (derived 1);
+    (iii) regression of the actual raw error on R Lambda (n = 2..40, T = 300, all nine curves, through the
+    origin) in [0.9, 1.1] with correlation >= 0.8. Pass probability 0.85.
+ R5 (controls): ctrl1, ctrl2, ctrl3 are flagged as failed and none of the 14 genuine lists is flagged.
+    Pass probability 0.9.
+Reported, not rules: the two second routes for degree and conductor; the linear route's errors; the
+corrected corner route; ctrl4 and ctrl5; the number of zeros against the number of coefficients.
+
+F. Checklist. 1. No ratio rule on a statistic that can cross zero: R2 counts, R3 a mean square, R4 RMS
+and a regression through the origin on 351 points. 2. Finite-difference step: 1 in y, equal to the
+distance to the next integer; exact by the hat-function argument of A5 (K is continuous). 3. Slope
+rules: 8 points each. 4. Symmetry: a symmetric list is self-dual and Lambda_f real; a complete list gives
+complex x_m, the term kappa(u + ln m) is below exp(-1000) on the grid. 5. Code checked against exact
+constants in r227.py validate: first zeros 14.134725, 6.36261389 (11a), 5.00317001 (37a); a_p of 11a
+(-2, -1, 1, -2, 1, 4) and 37a (-2, -3, -2, -1, -5, -2); Lambda(n) = ln p for zeta by the corner route to
+0.003 for n <= 12; conductors 1, 11, 37, 4, 5, 29, 1 recovered to 1e-7; r227_check.py selftest: point
+counts of 11a and 37a, tau(2..7), own functional (conductor and a_2 to 1e-4). 6. Conventions: above.
+7. r227_check.py ends in PASS/FAIL with exit status 1 on failure; r227.py score likewise. 8. As 1.
+9. Logs to files in the scratch folder. 10. Usage lines in all three scripts; missing arguments stop
+with status 2. 11. Pass probabilities stated per rule. 12. Blind lists are created after this commit;
+r227_rec.py imports numpy and scipy only.
+
+G. What would falsify. A wrong claimed coefficient (the error bars or the rounding rule are wrong); a
+conductor off by more than 0.1; a genuine list flagged or a control not flagged (the consistency
+checks are not rigid); P_rec varying from curve to curve (the twin-prime law is wrong); raw corner
+errors not following R Lambda.
