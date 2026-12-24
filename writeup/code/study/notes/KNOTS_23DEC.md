@@ -1114,7 +1114,7 @@ Files: [`knots/z_crossF/`](../knots/z_crossF/) (`RESULT.md`, `PREDICTION.txt` re
 
 Score 90. The map of what is known is now complete at the level of structure: one per-pair profile per class mod 8, in kernel units, scale-free, with a near field that is a three-body resonance $k \approx p \approx p'$ and a reproducible off-diagonal field. *(registered)*
 
-### 9vv. The mod-8 class contrast is the covariance of the Legendre column $k$ with the column $2k$: exact identity, derived plateaus, registered 17/17 (loop 144, hand-off, 19:45 UTC)
+### 9vv. The mod-8 class contrast is the covariance of the Legendre column $k$ with the column $2k$: exact identity, derived plateaus, registered 17/17 (loop 144, hand-off, 19:29 UTC)
 
 Files: [`knots/z_even/`](../knots/z_even/) (`RESULT.md`, `PREDICTION.txt` registered 19:16:25 UTC before any test column sum, `register.py`, `colsums.py`, `analyze.py`, logs, `X_*.json`, `verdict.log`).
 
