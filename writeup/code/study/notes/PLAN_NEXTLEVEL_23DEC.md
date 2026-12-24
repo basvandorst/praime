@@ -147,3 +147,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loops 62-63 (10:15-10:35 UTC).** 9w: the odd-part excess was the finite-cut linear term of the direct odd kernel (removed analytically); modulation law registered v2 at P = 3989: 8/8 pass (fact 2109). Score 76 -> 77.
 
 **Loop 64 (10:35-10:45 UTC).** 9x: two-small-prime quadruple modulations predicted (24/24); the full deterministic quadruple term is only 1/3-1/10 of the fourth cumulant: the cumulant lives in four-large-prime quadruples (non-square frequencies). quad_X by cutoff running. Score 77.
+
+**Loops 65-67 (10:45-11:05 UTC).** Quadruples: kernel law holds per quadruple at fixed J; residual Q - Wick - det is a coherent sum of fluctuations; not prime-times-square frequencies; one-loop heuristic matches class-odd residuals (3 types) and class-even of 31/13 but fails type 22 even by 20x. Score 77.
