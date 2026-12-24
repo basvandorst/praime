@@ -119,3 +119,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 41 (07:38-07:43 UTC).** u = 1.2 excess localised: non-square dual frequencies of a = 1 (-0.061) and a = 3 (-0.025) at P = 397 = low dual frequencies ell <~ J^2 where the Chebyshev bias of sum_p (ell/p) lives. Derivation (bias -c sqrt P / log P from the explicit formula) is the next step. 9p. Score 70.
 
 **Loop 42 (07:42-07:45 UTC).** Bias of small-ell Legendre sums = -pi_1(sqrt P) (classical, checked); mean R(ell) = -sigma^2 (9d plateau, checked). Excess model: right sign and u-trend, amplitude 4-8x short, wrong P-dependence. Open. Score 70.
+
+**Loop 43 (07:45 UTC).** Excess is not a Möbius-tail artifact (AMAX 201-4001 stable; dropped Mertens term <= 0.003). Real, open. Score 70.
