@@ -1,0 +1,32 @@
+REGISTERED PREDICTION (fork z_crossF), written before any Legendre symbol of the fresh lattice is computed.
+Date: see the `date -u` line in the log directly above this file's creation (24 Dec 2026, about 18:30 UTC).
+
+Object: cross profile F(a,b) = E_k[S_i S_j - delta_ij P_i]/sqrt(N_i N_j) on the sixth-octave lattice (primes p = 1 mod 4, odd squarefree k,
+a = n - i, b = n - j), exactly as in z_onemap/lattice.py. Fresh lattice: x0 = 400000, 6 cells ([4e5, 8e5)), k <= 8e6, 16 prime groups.
+Training: z_onemap/train.npz (x0 = 1e5, 10 cells, k <= 3e6), values below with group-bootstrap s.e.
+
+Finding on the training lattice (computed, basis of the registration): the geometric-mean hypothesis H1, F(a,b) = F0((a+b)/2) with F0 the diagonal,
+is refuted (chi2 37282 for 504 off-diagonal cells vs 8885 for F = 0); the diagonal structure (peak +0.227 at a = 0, dip -0.05..-0.06 at a = 1..5)
+extends only to |a - b| = 1 (g(1) = 0.77, g(d >= 2) ~ 0). Off-diagonal cells carry structure at 5-15 bootstrap s.e. with no low-rank form.
+
+Predictions for the fresh lattice (combined s.e. = sqrt(se_train^2 + se_fresh^2); no inflation):
+ P1 diagonal: F(0,0) = +0.227 +- 0.012; F(1,1) = -0.054 +- 0.008; F(-1,-1) = -0.030 +- 0.008.
+ P2 d = 3: F(1,-2) = -0.043 +- 0.006; F(2,-1) = +0.043 +- 0.007.
+ P3 d = 6: F(3,-3) = -0.059 +- 0.008; F(2,-4) = -0.025 +- 0.009; F(4,-2) = -0.025 +- 0.009.
+ P4 d = 9: F(4,-5) = +0.024 +- 0.017; F(5,-4) = -0.008 +- 0.015.
+Clauses:
+ (A) each of the ten values within 2 combined s.e. of the training value (universality of the full two-variable profile, the 9pp law cell by cell).
+ (B) signs at the self-dual mean: F(3,-3) < 0 and F(1,-2) < 0, F(2,-1) > 0 (as in training).
+ (C) H1 refuted independently on the fresh lattice: F(3,-3) < 0.1 and F(4,-5), F(5,-4) < 0.1 (H1 would give ~ +0.23 and ~ +0.13).
+ (D) reproducibility of the off-diagonal field: Pearson correlation between training and fresh F over the 113 off-diagonal cells
+     (2 <= a - b <= 12, -12 <= b, a <= 20) exceeds 0.3 (if the off-diagonal structure is arithmetic, not noise). Alternative that refutes: correlation < 0.1.
+ Refutation of universality: any of the ten cells off by more than 4 combined s.e.
+
+AMENDMENT (written at the `date -u` time printed just above, while the fresh lattice run is still computing and before any fresh value has been read).
+The ten training values above were transcribed from the (m2, d) table by hand and four are wrong; the exact training values (a, b) -> F +- se are:
+ (0,0) +0.227 +- 0.012; (1,1) -0.054 +- 0.008; (-1,-1) -0.030 +- 0.008;
+ (1,-2) -0.043 +- 0.006; (2,-1) -0.044 +- 0.007;
+ (3,-3) +0.017 +- 0.008; (2,-4) -0.028 +- 0.009; (4,-2) -0.002 +- 0.008;
+ (4,-5) +0.024 +- 0.017; (5,-4) -0.008 +- 0.015.
+These replace P1-P4. Clause (B) becomes: F(1,-2) < 0 and F(2,-1) < 0, and |F(3,-3)| < 0.05. Clause (C) unchanged (H1 predicts ~ +0.23 at (3,-3) and ~ +0.13 at d = 9).
+Clause (D): the off-diagonal region 2 <= a-b <= 12, -12 <= b, a <= 20 holds 220 cells (not 113); threshold unchanged (r > 0.3 pass, r < 0.1 refutes).
