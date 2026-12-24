@@ -1,0 +1,54 @@
+z_window: registered predictions, written BEFORE any Legendre symbol of a prime is computed (prep.py/predQ.py use primes only).
+Date (UTC): Thu Dec 24 10:22:43 PM UTC 2026
+
+Setting. x_c = 350000. Moduli: odd squarefree k, k/x_c in [0.95, 1.05], split k mod 4. Windows RELATIVE TO EACH k, symmetric:
+W_a(k) = [k(1-a/2), k(1+a/2)), a in {0.1, 0.2, 0.3, 0.5, 1.0, 1.5, 2.0}, and L = [0, 4k): the lattice-complete window
+(the j = 1 mod 4 in [0, 4k) form a complete residue system mod k, the Z twin of 'all monic P of degree n' in F_q[t]).
+Weights: primes p = 1 mod 4 (V = E_k[S^2 - P]/P); integers j = 1 mod 4 (V_int = E[S^2]/M - 1); sieved integers coprime to the
+odd primes <= z, z = 3, 5, 7 (same raw normalisation). Errors: primes by 16-group prime bootstrap with the correct baselines
+(sum w_g^2 P_g) and by k-scatter; integers by k-scatter.
+
+Derived inputs (pred.json, pred_table.txt):
+ G(a, class) = chi(-1) E[C_HL]/P - [class 1] 2P/k : the folded-Goldbach term of 10d from the Hardy-Littlewood singular series
+      over the window's primes (exact identity of z_vint/fold.py for the m = m' part).
+ Q(a, class) = F_HL * (E B_fam)^2 / P : the square-family own term of 10a with the full family rule (centred residue of p mod k is
+      +-m^2, m >= 1; sign +1 / chi(-1)), PNT density 2/ln p, HL variance factor F_HL = prod_{q = 1 (4)} (1 + 1/(q-1)^2) = 1.0790.
+      Class 3 has no family for a <= 1 (proved: k +- m^2 is never 1 mod 4 for k = 3 mod 4); for a >= 1.5 it has 2k - m^2 (m odd,
+      sign -1) and at L also 3k +- m^2.
+ V_int / V_z(a, class) = the exact dual-square formula of z_vint (Gauss expansion + E[chi_k(n)] = rho(n) 1[square]), M = 3000,
+      60 moduli per class per window. For symmetric windows class 3 integer sums vanish identically (chi(2k - j) = -chi(j)),
+      so V_int(class 3) = -1 exactly (proved); at L the complete sum vanishes for both classes: V_int(L) = -1 exactly (proved).
+Table (P, G, Q, E_Bfam, 2P/k, Vint z=2,3,5,7):
+a0.1  class 1: P=   1371  G=+0.1358  Q=+0.3330  E_Bfam=+20.6  2P/k=0.0078  Vint(z2)=+2.4783 z3=+2.4485 z5=+2.3778 z7=+2.2073
+a0.1  class 3: P=   1370  G=-0.1471  Q=+0.0000  E_Bfam=+0.0  2P/k=0.0078  Vint(z2)=-1.0000 z3=-0.6496 z5=-0.5463 z7=-0.4315
+a0.2  class 1: P=   2742  G=+0.1279  Q=+0.3345  E_Bfam=+29.1  2P/k=0.0157  Vint(z2)=+1.9584 z3=+1.9638 z5=+1.9290 z7=+1.7810
+a0.2  class 3: P=   2741  G=-0.1472  Q=+0.0000  E_Bfam=+0.0  2P/k=0.0157  Vint(z2)=-1.0000 z3=-0.6660 z5=-0.5680 z7=-0.4979
+a0.3  class 1: P=   4104  G=+0.1202  Q=+0.3361  E_Bfam=+35.7  2P/k=0.0235  Vint(z2)=+1.3270 z3=+1.4315 z5=+1.4666 z7=+1.3505
+a0.3  class 3: P=   4104  G=-0.1472  Q=+0.0000  E_Bfam=+0.0  2P/k=0.0235  Vint(z2)=-1.0000 z3=-0.6817 z5=-0.6074 z7=-0.5329
+a0.5  class 1: P=   6843  G=+0.1046  Q=+0.3367  E_Bfam=+46.2  2P/k=0.0391  Vint(z2)=+1.2548 z3=+1.3507 z5=+1.2000 z7=+1.1047
+a0.5  class 3: P=   6843  G=-0.1473  Q=+0.0000  E_Bfam=+0.0  2P/k=0.0391  Vint(z2)=-1.0000 z3=-0.6865 z5=-0.6660 z7=-0.5709
+a1.0  class 1: P=  13744  G=+0.0656  Q=+0.3373  E_Bfam=+65.5  2P/k=0.0785  Vint(z2)=+0.9837 z3=+0.8723 z5=+0.9757 z7=+0.9053
+a1.0  class 3: P=  13744  G=-0.1477  Q=+0.0000  E_Bfam=+0.0  2P/k=0.0785  Vint(z2)=-1.0000 z3=-0.6238 z5=-0.6044 z7=-0.5303
+a1.5  class 1: P=  20769  G=+0.0263  Q=+0.2906  E_Bfam=+74.8  2P/k=0.1187  Vint(z2)=-0.4093 z3=-0.2449 z5=-0.1318 z7=-0.0952
+a1.5  class 3: P=  20768  G=-0.1485  Q=+0.0044  E_Bfam=-9.2  2P/k=0.1187  Vint(z2)=-1.0000 z3=-0.8094 z5=-0.5709 z7=-0.4954
+a2.0  class 1: P=  28248  G=-0.0138  Q=+0.3582  E_Bfam=+96.8  2P/k=0.1614  Vint(z2)=+0.3257 z3=+0.0774 z5=+0.0317 z7=+0.0345
+a2.0  class 3: P=  28247  G=-0.1513  Q=+0.0374  E_Bfam=-31.3  2P/k=0.1614  Vint(z2)=-1.0000 z3=-0.8598 z5=-0.5605 z7=-0.5224
+L     class 1: P=  53492  G=-0.2277  Q=+0.1892  E_Bfam=+96.8  2P/k=0.3057  Vint(z2)=-1.0000 z3=-0.7622 z5=-0.6320 z7=-0.5610
+L     class 3: P=  53491  G=-0.0799  Q=+0.0201  E_Bfam=-31.5  2P/k=0.3057  Vint(z2)=-1.0000 z3=-0.9299 z5=-0.7235 z7=-0.6887
+
+
+Hypotheses. R(a) := V_1(a) - G(a) is the class-1 remainder after the Goldbach term; the 10a/10d picture says R ~ Q at the quarter
+window. 10e (F_q[t]) says: at the complete residue window the primes' square family is cancelled by the composites' (complete sum
+= 0), so the HL additive picture must fail as the window approaches L. I PREDICT the cancellation (A), not the additive picture (A').
+
+Clauses (pass/fail):
+ A  (10e cancellation, DECISIVE): at L, |V_1(L) - G(L)| <= 0.10, i.e. kappa(L) := (V_1(L) - G(L))/Q(L) <= 0.5  (G(L) = -0.228, Q(L) = +0.189).
+ A' (additive alternative, registered as the competitor): |V_1(L) - G(L) - Q(L)| <= 0.10, i.e. kappa(L) >= 0.5.  Exactly one of A, A' holds.
+ B0 (10a/10d transfer to the symmetric quarter window): |R(0.3) - Q(0.3)| <= 0.10  (Q(0.3) = 0.336).
+ B  (monotone loss of the family): the deficit Delta(a) = Q(a) - R(a) over the ordered windows (0.1, 0.2, 0.3, 0.5, 1.0, 1.5, 2.0, L)
+    has Spearman rank correlation >= 0.7 with the order, and Delta(L) - Delta(0.3) >= 0.15.
+ C  (class 3 = Goldbach): |V_3(a) - G(a)| <= 0.03 for every a in {0.1, 0.2, 0.3, 0.5, 1.0}  (G = -C_HL/P ~ -0.147), 5 sub-clauses.
+ D  (parameter-free integer/sieved windows): |V_direct - V_formula| <= max(2 k-s.e., 0.02) for all 8 windows x 2 classes x 4 z = 64 entries;
+    pass if >= 58 of 64.
+ E  (kernel-law sanity at L): V_1(L) < 0 and V_3(L) < 0 (the far-field primes p << k carry the plateau -1 in kernel units).
+Refutation of the 10e reading: A' holds with kappa(L) >= 0.8 AND Delta(L) - Delta(0.3) <= 0.05.
