@@ -4,6 +4,8 @@ S_k = sum_{p <= P, p = 1 mod 4, p not | k} (p/k) = sum (k/p) (reciprocity, p = 1
 No Poisson, no Moebius, no sampling: a plain weighted sum over k <= 7.5 M, in segments.  Usage: zsq_exact.py P u1 u2 ...
 """
 import sys, math, numpy as np
+MEXP = 6 if 'm=6' in sys.argv else 4
+sys.argv = [a for a in sys.argv if a != 'm=6']
 P0 = int(sys.argv[1]); us = [float(a) for a in sys.argv[2:]]
 s = np.ones(P0 + 1, dtype=bool); s[:2] = False
 for i in range(2, int(P0**0.5) + 1):
@@ -30,7 +32,7 @@ for lo in range(1, KMAX + 1, SEG):
     Psi = S.astype(np.float64) ** 2 - Nk
     kf = k.astype(np.float64)
     for u in us:
-        x = kf / P ** u; w = np.where(x < 7.5, x**4 * np.exp(-x * x / 2), 0.0)
+        x = kf / P ** u; w = np.where(x < 7.5, x**MEXP * np.exp(-x * x / 2), 0.0)
         num[u] += float((w * Psi).sum()); den[u] += float((w * Nk).sum())
     print('  segment to %d done' % hi, flush=True)
 print('%5s %10s %10s %8s' % ('u', 'g_exact', 'kernel', 'J=P^(1-u/2)'))
