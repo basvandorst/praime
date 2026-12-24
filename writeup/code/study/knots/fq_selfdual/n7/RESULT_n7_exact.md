@@ -17,7 +17,7 @@ Pi(7,5) = H_7/49 - q^4(q-1) I_7 and Pi(7,6) = H6_7/49 - q^5(q-1) I_7 with H_7, H
 f(7;q) = 1 + ku = (2q^11 + 6q^9 - 2q^8 + 6q^7 + 2q^5 + 7q^4 + q^3 + 6q^2 + q + 7 + q^4 tau(q) + 2q a18(q)) / ((q-1)(q^2-q+1)(q^2+q+1)(q^7-q-7))
 
 - Smooth part: f = 2/q + 2/q^2 + 6/q^3 + 4/q^4 + 4/q^5 + O(q^-6).  (n = 3: 2/q + 2/q^2 + 5/q^3; n = 5: 2/q + 2/q^2 + 4/q^3.)
-- Modular part: tau(q)/q^9 (1 + O(1/q)) + 2 a18(q)/q^12 (1 + O(1/q)), both O(q^{-7/2}) by Deligne. a16, t14+, t16+ cancel exactly between the cubic part (a16), and the quintic/sextic parts (t14+, t16+ cancel in the combination A(5) + A(6), i.e. H6_7 - q H_7 against ... ; a16 from M_14 against the genus-2 a16).
+- Modular part: tau(q)/q^8 (1 + O(1/q)) + 2 a18(q)/q^11 (1 + O(1/q)) (denominator degree 12), both O(q^{-5/2}) by Deligne. (Powers corrected after referee; an earlier line had q^9, q^12, q^{-7/2}.) a16, t14+, t16+ cancel exactly between the cubic part (a16), and the quintic/sextic parts (t14+, t16+ cancel in the combination A(5) + A(6), i.e. H6_7 - q H_7 against ... ; a16 from M_14 against the genus-2 a16).
 - q f(7;q) -> 2: 2.136 (19), 2.088 (23), 2.047 (31), 2.034 (59), 2.021 (97), 2.016 (113).
 
 Caveat: the cubic moment formulas use the x-shift equivalence of monic cubics with the (A,B) family (q >= 5); the assembled Pi(7,7) nevertheless equals the enumerated 11760 at q = 3.
