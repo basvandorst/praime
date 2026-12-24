@@ -973,3 +973,15 @@ Technical note: the prime bootstrap for $(A^2 - P)/P$ must use $\sum m_p^2w_p^2$
 3. **Side finding**: the mean of the column sums is $-7.9, -9.9, -6.7$ ($13$ s.e.) for $m \in [0.3, 0.7)\bar p$, $-1.3 \pm 0.25$ at $[1.4, 2.2)\bar p$, $0$ above $2.8\bar p$; the sub-$\bar p$ means are the square terms $k = j^2$ of the Pólya Fourier expansion of $\sum_{n \le x}(n/p)$, coherent over $p$ (predicted $-6.6, -11.4, -7.5$ vs measured $-7.1, -8.7, -5.9$ for all odd $m$); mean$^2$ adds up to $12$ units below $0.5\bar p$ and nothing in the dip.
 
 So the near field of the Legendre matrix is the form factor of the quadratic family at $\tau \approx 1$ (zeros of $L(s, \chi_k)$ correlated at one mean spacing), which in Bogomolny–Keating is itself a sum over primes: the two sides are one identity, and the content is the **off-diagonal (Hardy–Littlewood) part of the pair correlation of low zeros across the family**. Target for the derivation: the Bogomolny–Keating / ratios-conjecture two-point function of the quadratic family at $\tau = 1$ with its arithmetic factor, evaluated at conductor $\approx 1.5\,\bar p$. Score 87. *(computed)*
+
+*Addendum to 9mm (loop 131, hand-off, 19:30 UTC): the square-core resonance model locates the peak but is refuted as a derivation.* Files: [`knots/z_resonance/`](../knots/z_resonance/). Exact decomposition *(proved)*: for $k \nmid pp'$, $\chi_k(pp') = \chi_k(nn')$ with shifts $n = p - k$, $n' = p' - k$; $nn' = cs^2$ with signed squarefree core $c$ gives $\chi_k(c)$; pairs with $c = +1$ contribute $+1$, $c = -1$ contribute $\mathrm{sign}(k^{\ast})$, the rest $\chi_k(c)$. The deterministic part $R(k)$ per $P_k$, computed for all $k$ on D2:
+
+| $r$ bin | $R$ | $V_A$ measured | $V_A - $ USp |
+|---|---|---|---|
+| $0.55$–$0.71$ | $+0.28$ | $+0.06$ | $+0.16$ |
+| $0.91$–$1.17$ (peak) | $+1.21$ | $+0.19$ | $+0.26$ |
+| $1.17$–$1.52$ | $+0.41$ | $-0.12$ | $-0.07$ |
+| $1.52$–$1.95$ | $+0.14$ | $-0.08$ | $-0.04$ |
+| $4.19$–$5.41$ | $+0.02$ | $+0.05$ | $+0.06$ |
+
+$R$ has the right location (peak at $k = p$, $\sim 1/r$ decay) but is $4$–$6$ times too large at the peak, has the wrong sign in the dip and misses the $4.2$–$7$ excess; the $-$square term is negligible ($\le 0.005$). Over the peak bin the non-deterministic pairs give exactly $-1.02 \pm 0.03$, cancelling $85\,\%$ of the resonance count, and no $|c|$ class averages to zero ($[10, 100)$: $-0.41$; $[10^4, 10^5)$: $-0.86$): since $|nn'|$ reaches $0.1k^2$, the cores run up to $k^2$ and $E_k[\chi_k(c)]$ over a bin is not small (the Pólya–Vinogradov scale $\sqrt c$ exceeds the bin width). **The heuristic step "other cores average to zero" is refuted**; the $+0.26$ excess is the residue of two cancelling terms of size $1.2$, consistent with the cross-height-covariance reading. No fresh-cell prediction was registered (the 30 % condition was not met). *(decomposition proved; model refuted)*
