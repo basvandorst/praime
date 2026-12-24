@@ -151,3 +151,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loops 65-67 (10:45-11:05 UTC).** Quadruples: kernel law holds per quadruple at fixed J; residual Q - Wick - det is a coherent sum of fluctuations; not prime-times-square frequencies; one-loop heuristic matches class-odd residuals (3 types) and class-even of 31/13 but fails type 22 even by 20x. Score 77.
 
 **Loop 68 (11:05 UTC).** Conditional Wick at cell resolution r = 0..6 diverges from the exact quadruple sums: conditional Gaussianity (mixture picture of 9t) refuted as the source of the kurtosis; one-loop agreement was coincidental. Fourth cumulant: open, characterised. Score 77.
+
+**Loop 69 (11:10 UTC).** 9y: one proposition for all squarefree conductors (restricted kernels, inclusion-exclusion, plateau 1 - omega(D)); verified instances listed. Score 77. Running: exact dual decomposition of the quadruple sum by frequency at X = 200.
