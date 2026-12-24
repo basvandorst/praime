@@ -163,3 +163,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 78 (11:50 UTC).** 9aa status page; state header updated; BDH-real-character gate: one extended search, nothing direct (Gao/ERR nearest). Score 77.
 
 **Loop 79 (11:39 UTC).** Remainder of the pair law vs u and P: a function of u alone (0.16 at u = 1, 0.03 at u = 1.2, 0 at u >= 1.4), no decay in P. Score 77.
+
+**Loops 80-82 (12:40-13:05 UTC).** 9bb: R(u) stable in P to 64000 (0.16-0.26 at u = 1, 0.03 at 1.2); dual per-a split: remainder = column-sum content, diagonal negligible, a-sum not truncatable; narrow modulus bins oscillate (Gauss sums) — lesson; Soundararajan Poisson-lemma gate pointer. Smooth-weight test running. Score 77.
