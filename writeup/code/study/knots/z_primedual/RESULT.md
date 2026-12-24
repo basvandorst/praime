@@ -1,0 +1,34 @@
+# z_primedual: the off-diagonal (free-half) part of the prime near field sits on the Farey major arcs of the dual variable and its pair weights are derived; registered 3/3 on a fresh cell
+
+Fork, 24 Dec 2026, 21:30–23:00 UTC. Scratch only. Files: `common.py` (from z_vint), `arcs.py` (first scan), `arcs2.py` (3000-moduli exact split, correlation with 10a), `arcs3.py` (first sigma-rule), `arcs4.py` (full derived rule, also `derivedonly` mode), `diag.py` (label-pair diagnostic), `directR.py`, `conv.sh`/`conv3.sh`, `PREDICTION.txt` + `PREDICTION.sha` (registered 22:35:11 UTC, before any column sum or exact pair sum of cell C), logs `arcs2_A1/A3.log`, `arcs3_*`, `arcs4_*`, `conv_A1/A3.log`, `der_C1/C3.log`, `directR_C.log`, `rows*.npy` (per-modulus rows).
+
+## 1. Exact decomposition (proved; checked to 1e-13)
+$S_k = \sum_p (p/k) = \frac{2}{\sqrt k}\sum_{m=1}^{(k-1)/2}\chi_k(m)X(m)$, $X = \mathrm{Re}/\mathrm{Im}\,W(m)$, $W(m) = \sum_p e(mp/k)$ (one FFT of the residue counts per $k$). Gauss identity verified on 6000 moduli: max error $8.5\cdot10^{-14}$. Per $k$: $V_k = (S_k^2-P)/P = \mathrm{diag}_k + \mathrm{off}_k$, $\mathrm{diag}_k = (\chi_k(-1)C_k - 2P^2/k[\text{even}])/P$ (folded Goldbach, 10d), $\mathrm{off}_k = \frac{4}{kP}\sum_{m\ne m'}\chi_k(mm')X(m)X(m')$ (exact by Parseval).
+
+## 2. Where $R = \mathbb E[\mathrm{off}_k]$ sits: the Farey major arcs (computed, 3000 moduli per class, cell A $[3\cdot10^5, 4\cdot10^5)$)
+Major-arc points: $mv = uk + t$, $|t|\le T$, $v \le V$ (arcs disjoint for $T < k/2V^2$). Split $\mathrm{off} = \mathrm{MM} + \mathrm{Mm} + \mathrm{mm}$ (both points major / one / none), $V = 12$, $T = 200$ (1496 major points of 175000):
+
+| class | off (= R) | MM | Mm | mm | MM same arc | MM cross arcs |
+|---|---|---|---|---|---|---|
+| 1 | $+0.276\pm0.036$ (all k: $+0.2825\pm0.017$) | $+0.330\pm0.019$ | $-0.021\pm0.024$ | $-0.033\pm0.019$ | $+0.023\pm0.004$ | $+0.306\pm0.017$ |
+| 3 | $-0.006\pm0.022$ (all k: $-0.010\pm0.011$) | $+0.006\pm0.004$ | $+0.031\pm0.012$ | $-0.043\pm0.018$ | $+0.002$ | $+0.004$ |
+
+The whole class-1 remainder is carried by pairs of major-arc points on *different* arcs. Largest exact groups $(v, v')$: $(1,4)$ $+0.088$, $(4,12)$ $+0.037$, $(3,4)$ $+0.035$, $(1,2)$ $+0.033$, $(2,6)$ $+0.022$, $(4,4)$ $+0.020$, $(3,12)$ $+0.018$, $(2,3)$ $+0.015$; the small-$m$ pairs $(1,1)$ are $-0.003$ (10d). The arcs with $4 \mid v$ exist only because the primes are $\equiv 1 \bmod 4$ ($e(p/4)$ coherent); they carry the biggest terms. Convergence in $T$: $T = 100$ and $400$ agree to $0.001$. The Farey ladder of the derived block (100 moduli, class 1): $V = 8$: $0.227$, $12$: $0.305$, $16$: $0.324$, $24$: $0.352$: still growing slowly while $R = 0.28$; so the complement (minor arcs, higher denominators) is negative, $\approx -0.05$ on A at $V = 12$. Per-modulus correlation of MM with the 10a square-shift term $(N_1^2-N_1)/P$: $-0.14$; the two decompositions share the mean, not the fluctuations.
+
+## 3. The pair weights derived (derived; checked group by group)
+On arc $(u,v)$: $mv \equiv t \pmod k$, so for $\gcd(k, v) = 1$: $\chi_k(m) = \chi_k(t)\chi_k(v)$ (exact, 0 violations). The arc condition $uk + t \equiv 0 \pmod v$ pins $k \bmod v_{\rm odd}$, hence $\chi_k(v_{\rm odd})$ is a constant of the sub-family (the plain rule "$E\chi_k(n) = \rho(n)\mathbf 1[n=\square]$" of 10d fails for exactly this reason: $(3/k)$, $(5/k)$ do not average out; `diag.py`). Rule, $n = tv\,t'v'$:
+$$\mathbb E_k[\chi_k(m)\chi_k(m')] = \prod_{q \mid v_{\rm o}v'_{\rm o}}\chi_k(q)^{e_q(n)}\;\rho'(f)\,\mathbf 1[f = \square]\;\chi_k(-1)^{[n<0]},\qquad f = |n|\ \text{with the pinned primes removed},\ \rho'(s^2) = \prod_{q\mid s,\ q\ \text{odd},\ q\nmid v_{\rm o}v'_{\rm o}}\frac{q}{q+1},$$
+and for $q \mid \gcd(k, vv')$ (then $q \mid t$) the local factor $\frac1{q-1}\sum_{r=1}^{q-1}L_m(r)L_{m'}(r)$, $L_m(r) = \chi_q(ur + t/q)\chi_q(v/q)$ if $q \mid v$, else $\chi_q(t)\chi_q(v)$, with the rest of the rule applied to $k/q$ (free residue $k' \bmod q$ averaged). Derived block $\mathrm{DER}(V,T) = \frac{4}{kP}\sum_{\text{arc pairs},\,m\neq m'}\mathbb E[\chi\chi']\,X(m)X(m')$: no Legendre symbol of a prime enters, only $\chi_k$ of the small pinned primes and the prime exponential sums.
+
+Cell A, $V=12$, $T=200$, 300 moduli: class 1 $\mathrm{DER} = +0.321\pm0.014$ vs exact MM $+0.330\pm0.019$ (3000 k); groups exact/derived: $(1,2)$ $.029/.032$, $(1,4)$ $.088/.090$, $(2,3)$ $.011/.015$, $(2,6)$ $.020/.021$, $(3,4)$ $.025/.034$, $(3,12)$ $.016/.018$, $(4,12)$ $.033/.038$, $(5,10)$ $.009/.008$, $(1,3)$ $.008/.011$. Class 3: $+0.009\pm0.003$ vs $+0.006\pm0.004$; groups $(3,12)$ $-.030/-.033$, $(3,6)$ $.010/.014$, $(5,5)$ $-.006/-.005$.
+
+## 4. Registered test, fresh cell C $= [8\cdot10^5, 10^6)$, $P = 7260$ (`PREDICTION.txt`)
+Predicted from the prime exponential sums alone (derivedonly, 250 k): class 1 $\mathrm{DER} = +0.342\pm0.015$, class 3 $+0.011\pm0.004$. Measured afterwards:
+- direct $R$ (18125 moduli per class): class 1 $+0.3207\pm0.0155$ ($V = +0.378$, Goldbach diag $+0.058$); class 3 $-0.0118\pm0.0096$.
+- exact MM$(12,200)$: class 1 $+0.372\pm0.041$ (750 k, two batches $0.327\pm0.061$, $0.411\pm0.056$), derived on the same k $+0.342\pm0.009$; class 3 MM $-0.007\pm0.012$, derived $+0.005\pm0.003$.
+- (A) MM $=$ DER within 2 combined s.e.: class 1 pull $0.7$, class 3 pull $1.0$: **pass**. (B) $R_C \in [0.24, 0.36]$: $0.321$: **pass**. (C) $|R_3| < 0.03$ and $|\mathrm{MM}_3| < 0.03$: **pass**. Refutation not triggered. **3/3.** Groups on C exact/derived (750 k): $(1,4)$ $.090/.088$, $(1,2)$ $.035/.034$, $(4,12)$ $.050/.038$, $(3,4)$ $.037/.032$, $(2,6)$ $.023/.019$, $(2,3)$ $.015/.015$, $(3,12)$ $.021/.017$, $(4,4)$ $.033/.024$.
+
+## 5. What this says (and what it does not)
+- The free half of the Legendre near field (10d's $R$) is the pair sum over the Farey major arcs of the dual variable $m/k \approx u/v$, with pair weights given by elementary arithmetic (pinned small symbols, square condition, local $q$-sums) and amplitudes given by the prime exponential sums at the arcs, $W((uk+t)/v) = \sum_p e(pu/v)e(pt/vk)$, i.e. primes in progressions mod $v$ times the window transform; the class-3 value $\approx 0$ comes out of the same rule. **Derived, registered 3/3.**
+- Not closed: the Farey series over denominators grows slowly ($0.23, 0.31, 0.32, 0.35$ for $V = 8, 12, 16, 24$) while the exact $R$ is $0.28$ (A) and $0.32$ (C); the complement (minor arcs) is $-0.05\pm0.02$ on A and $+0.02\pm0.04$ on C at $V = 12$. The series is conditionally convergent at best; a closed form needs the minor-arc part, i.e. the usual circle-method tail. The amplitudes $X$ were taken from the data, not replaced by the PNT-in-progressions model (that replacement is the remaining derivation step for a formula with no prime input).
+- Labels: §1 proved; §2 computed; §3 derived (rule) and computed (checks); §4 registered 3/3; §5 second bullet computed.
