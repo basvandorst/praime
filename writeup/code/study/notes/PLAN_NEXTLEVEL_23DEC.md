@@ -135,3 +135,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loops 49-50 (08:22-08:40 UTC).** 9s: exact dual expansion per pair (conductor 4D for mixed pairs; even-b term for same class), checked per pair (corr >= 0.9993); 9m refund verified per pair; spread law derived (multiplicative model with the right character) for both windows and both pair types. Score 72 -> 73.
 
 **Loop 51 (08:40-08:46 UTC).** Excess on the dual side: exact quadratic form, not localised in a or n (partial sums over a wander +-0.03); P-independence was coincidence; 9p model's shortfall explained. Open: rms law of the excess. Score 73.
+
+**Loops 52-54 (08:46-09:10 UTC).** 9t: within-class non-Gaussianity = mixture of Gaussians by residues of k mod small primes (class 1: 92 % of kappa4, cells Gaussian to 2 %); DeltaVar ~ -45 for every p0; exact identity via triples D' = p p' p0; saturation beyond pp' ~ 3M explained (coprimality of dual squares kills the boundary constant); corrected kernel passes same-type fixed-J' tests, mixed-type under test. Score 73 (74 if the corrected kernels assemble).
