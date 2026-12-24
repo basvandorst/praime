@@ -311,3 +311,18 @@ Nine of nine within $0.3$ absolute ($< 10^{-3}$ of $N$). Small known imperfectio
 *Exact.* $m_2 = 156.36, 168.91, 184.58$ ($\Delta_2 = 53.93, 41.38, 25.71$; kernel: $56.16, 42.71, 25.64$, the 9b check again), $\kappa_4 = -332, +145, -191$, i.e. $\kappa_4/m_2^2 = -0.014, +0.005, -0.006$. **Failed by two orders of magnitude.** *(registered; empirical)*
 
 *What the failure says (derived afterwards, heuristic).* The missing piece is $+3\Delta_2^2 + \Delta_4 - O(N)$: the distinct-quadruple sum is $+8166$ at $u = 1.2$ against $3\Delta_2^2 = 8725$. By reciprocity $\sum_{p,q,r,s}(pqrs)^{-1/2}\chi_{pqrs}(\ell) = (\sum_p(\ell/p)p^{-1/2})^4 + \dots$, so in the dual the non-square frequencies of a quadruple character carry the Wick pairings $E[(pq/k)]\,E[(rs/k)]$ of the pair means; they are not a remainder but the whole Gaussian structure. **The dual squares shift the mean of each pair character $(pq/k)$ by $-(pq)^{-1/2}K$; everything else is Wick.** Consequence: $S_k$ over odd squarefree conductors is Gaussian with variance $m_2 = \sum_p a_p - \Delta_2$, $\Delta_2$ from the kernel, to within $|\kappa_4|/m_2^2 < 0.015$ at $N = 211$; the residual $\kappa_4 + 2N - 12\Delta_2 = -557, +70, -77$ is of the size of the Rademacher term and not resolved. This is the statement needed for tail counts (9i).
+
+### 9i. First predictive use: tail counts of the prime Legendre sum (loop 33, 06:53 UTC; `knots/tail_pred.py`, `tail_pred_P2500.log` committed as 4840c037 before `tail_exact.py` → `tail_exact_P2500.log`)
+
+*Law (9b + 9h).* Over odd squarefree conductors $k$ with weight $\Phi(k/M)$, $S_k = \sum_{p \equiv 1 (4),\ p \le P}(p/k)$ is Gaussian with variance $\sigma^2 = \sum_p a_p - \Delta_2$, $a_p = 1 - 1/(p+1)$, $\Delta_2 = \sum_{p \ne p'}(pp')^{-1/2}[K(J) - \tfrac12(2/pp')K(\sqrt2J)]$. No fitted constant. Registered at a fresh $P = 2477$ ($N = 180$):
+
+| | $u = 1.3$ pred | exact | $u = 1.5$ pred | exact |
+|---|---|---|---|---|
+| $\sigma^2$ | 136.58 | 137.40 | 149.84 | 150.16 |
+| $E\lvert S_k\rvert$ | 9.325 | 9.352 | 9.767 | 9.798 |
+| weight with $\lvert S_k\rvert > 2\sigma$ | 0.0455 | 0.0459 | 0.0455 | 0.0434 |
+| $> 2.5\sigma$ | 0.0124 | 0.0125 | 0.0124 | 0.0122 |
+| $> 3\sigma$ | 0.0027 | 0.0026 | 0.0027 | 0.0029 |
+| $> 1\sigma$ | 0.317 | 0.334 | 0.317 | 0.304 |
+
+Variance to $0.6\,\%$ and $0.2\,\%$, mean absolute value to $0.3\,\%$, the $2\sigma$–$3\sigma$ tails to $1$–$7\,\%$ (the $1\sigma$ row shows the lattice: $S_k$ is an integer with $S_k \equiv N_k \pmod 2$, so a threshold near $11.7$ falls between two allowed values and the exact fraction jumps). **This is the first quantity about the primes we predict rather than describe: how many conductors below a given size carry a prime Legendre sum beyond a given threshold, from the window and the primes alone.** *(derived up to the 9g bookkeeping; registered pass at a fresh $P$)*

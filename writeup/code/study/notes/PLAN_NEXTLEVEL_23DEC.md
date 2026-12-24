@@ -99,3 +99,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 31 (06:44 UTC).** All three deficits (A^2, B^2, 2AB) registered at fresh P = 2999, u = 1.5/1.7/1.9: 9/9 within 0.3 absolute (< 1e-3 of N = 429). Second moment of the Legendre matrix fully predicted. Score 67 -> 68. Night ends; next session: (1) 9g bookkeeping (three-class split), (2) predictive use: fourth moment / tail counts of S_k, counts of conductors with |S_k| > t, from the kernels; (3) closed form S_bar_X.
 
 **Loop 32 (06:50-06:52 UTC).** Fourth cumulant from quadruple dual squares: registered, failed by 100x (predicted -14242/-10412/-7114, exact -332/+145/-191). S_k is Gaussian; the quadruple term is cancelled by Wick products of the pair means. Recorded as 9h. Score unchanged 68. Next: 9i tail counts.
+
+**Loop 33 (06:53 UTC).** Gaussian tails with kernel variance registered at fresh P = 2477, u = 1.3/1.5: variance 0.6 %/0.2 %, E|S| 0.3 %, 2-3 sigma tails within 1-7 %. First predictive use (9i). Score 68 -> 69.
