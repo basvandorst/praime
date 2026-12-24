@@ -7,7 +7,7 @@
 Prints Delta_cross for P = 1999 at u = 1.3 ... 2.1; observed so far: 17.4 (1.3), 22.4 (1.5), 25.9 (1.7).  u = 1.8-2.1 registered.
 """
 import math, sys, numpy as np
-sys.argv = ['x']
+sys.argv = ['x']; MEXP = 4
 src = open('zkernel_theory.py').read()
 exec(src[src.index('# ---- F and its Fourier transform'):src.index('AMAX = 201')])   # F, Fhat, JG, K1 machinery
 from sympy import mobius
