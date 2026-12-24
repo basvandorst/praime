@@ -145,3 +145,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loops 60-61 (09:50-10:05 UTC).** Modulation law matches shell by shell to J' = 5; direct odd kernels pass at J' = 5, 8, 12; the last-shell excess is a second small prime (p = 5..13) in the conductor needing the same restriction; multi-prime kernels (kern_S) running. Score 76.
 
 **Loops 62-63 (10:15-10:35 UTC).** 9w: the odd-part excess was the finite-cut linear term of the direct odd kernel (removed analytically); modulation law registered v2 at P = 3989: 8/8 pass (fact 2109). Score 76 -> 77.
+
+**Loop 64 (10:35-10:45 UTC).** 9x: two-small-prime quadruple modulations predicted (24/24); the full deterministic quadruple term is only 1/3-1/10 of the fourth cumulant: the cumulant lives in four-large-prime quadruples (non-square frequencies). quad_X by cutoff running. Score 77.
