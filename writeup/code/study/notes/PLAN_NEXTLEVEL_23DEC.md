@@ -121,3 +121,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 42 (07:42-07:45 UTC).** Bias of small-ell Legendre sums = -pi_1(sqrt P) (classical, checked); mean R(ell) = -sigma^2 (9d plateau, checked). Excess model: right sign and u-trend, amplitude 4-8x short, wrong P-dependence. Open. Score 70.
 
 **Loop 43 (07:45 UTC).** Excess is not a Möbius-tail artifact (AMAX 201-4001 stable; dropped Mertens term <= 0.003). Real, open. Score 70.
+
+**Loop 44 (07:47 UTC).** 9q: proposition with a proof for u > 3/2 under GRH (steps ii-iii exact identities; GRH only in the non-square frequencies, cancellation in p only, hence 3/2). 9k's error statement withdrawn. Score 70 -> 71 (conditional theorem for u > 3/2; the data show the law to u = 1.3).
