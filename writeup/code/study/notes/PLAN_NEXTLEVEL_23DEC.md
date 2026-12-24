@@ -113,3 +113,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 38 (07:20-07:26 UTC).** Kernel vs off-diagonal of E[L(1/2,chi_k)^2] at M = 1e4 (PARI, 15193 conductors): exact off-diagonal -1.235, kernel -0.250 (sign right, 20 %). Non-square dual frequencies (Soundararajan's k != square terms) carry the rest. Recorded 9n. Score unchanged 69. Decision: stay with prime sums / log L prime part for predictions; L-moments need the full recipe.
 
 **Loop 39 (07:27-07:33 UTC).** All-primes Gaussian tails registered: variance pass (0.16 %/0.08 %), tails fail at 2.5-3 sigma -> per-class diagnosis: k = 1 and 3 mod 4 have different variances. Derived the odd-character (sine-transform) kernel K_odd; per-class cross terms registered at u = 1.6: pass (variances 0.2 %/0.3 %). 9o, fact 2107. Open: within-class kurtosis +0.1..+0.3. Score 69 -> 70.
+
+**Loop 40 (07:34-07:40 UTC).** Within-class cumulants: kappa31/kappa13 (class 1) and kappa22 (class 3) carry the non-Gaussianity; quadruple dual squares predict 20 vs 2128 observed. Not dual squares; non-square frequencies beyond the Wick-of-means picture. Open. Score 70 unchanged.
