@@ -1,0 +1,30 @@
+REGISTERED Thu Dec 24 07:49:45 PM UTC 2026 (before any computation on the test cell [450000, 600000))
+
+Object: V_c(r) = mean over odd squarefree k = c mod 4 in an r-band (r = k/xc) of (S_k^2 - P_k)/P_k,
+S_k = sum over primes p = 1 mod 4 in the cell of (k/p). Fresh cell: p in [450000, 600000), xc = 519615.
+Training (loop 145, cell [300000,400000), N = 3920), band values (V_1, V_3, difference +- s.e.):
+  [0.31,0.36): +0.152  -0.170   +0.322 +- 0.047
+  [0.60,0.72): -0.182  +0.053   -0.235 +- 0.043
+  [0.90,1.10): +0.351  -0.093   +0.444 +- 0.037
+  [1.20,2.00): -0.100  -0.051   -0.049 +- 0.011
+  [4.00,5.50): +0.108  -0.053   +0.161 +- 0.012
+Scaling: V is per pair (9rr addendum): V ~ (N-1)/xc. Training (N-1)/xc = 3919/346410 = 0.01131; test: N ~ 5620 primes
+=1 mod 4 in [450000,600000) (to be counted), (N-1)/xc ~ 5620/519615 = 0.01082, ratio ~ 0.956. Predicted test values =
+training values x 0.956 (errors scaled the same way, plus the test bootstrap error in quadrature).
+
+Derivation (twist_core1.py, twist_core1.log): V_1 - V_3 = 2 x (chi_4-twisted pair term per k); its dual-square (core-1,
+kernel-law) part computed by Poisson with the odd character of conductor 4N (sine transform, odd squares only) is
+IDENTICALLY ZERO at every scale lambda = 0.25 .. 8 (|K| < 0.002 kernel units; each Mobius term a cancels separately:
+the odd-square theta sum is self-dual under the sine transform). Hence:
+ (C) PLATEAU: V_1 - V_3 -> 0 at large r: both parity classes share the kernel law exactly; the whole class contrast is
+     non-square (near-field) content. Prediction: band [7, 9): |V_1 - V_3| < 2 s.e. (consistent with 0), and
+     V_1, V_3 individually both negative (kernel law) and equal within 2 s.e.
+ (D) No derived leading near-field sign: the dual-square windows cancel exactly, so the sign of the contrast is not
+     fixed by the functional-equation side (consistent with 9kk/9oo: the near field is in the free half).
+     Registered as the training signs only.
+Clauses:
+ (A) the five band differences at the test cell equal 0.956 x training within 2 combined s.e.
+ (B) sign pattern of the differences (+, -, +, -, +)
+ (C) as above (far band [7,9): difference within 2 s.e. of 0)
+Refutation: any band difference beyond 4 s.e. from its prediction, or the peak-band difference below 4 s.e. significance.
+Also to be reported (not clauses): window pair terms per class at lambda = 0.5, 1, 2, 4 in kernel units and the twist.
