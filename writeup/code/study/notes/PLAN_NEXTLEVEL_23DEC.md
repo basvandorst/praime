@@ -161,3 +161,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 77 (11:45 UTC).** Self-referee pass on 9v-9z: corrected the 9v remark on the shortcut (it was the direct sum that carried the spurious term), the eleven kernel values (now from kodd_check62), the withdrawn tail guess, the refuted second-small-prime hypothesis, the quadruple x-statement, and marked the G-formula as superseded. Score 77.
 
 **Loop 78 (11:50 UTC).** 9aa status page; state header updated; BDH-real-character gate: one extended search, nothing direct (Gao/ERR nearest). Score 77.
+
+**Loop 79 (11:39 UTC).** Remainder of the pair law vs u and P: a function of u alone (0.16 at u = 1, 0.03 at u = 1.2, 0 at u >= 1.4), no decay in P. Score 77.
