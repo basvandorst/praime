@@ -1,0 +1,31 @@
+z_rough: smooth-rough cross term of the k ~ p Legendre column, fresh cell B = [600000, 750000), primes p = 1 mod 4 (P_B = 5554, a count),
+moduli k = 1 mod 4 odd squarefree with k/x_c in [0.9, 1.1] (K = 27182), smooth = squarefree core of |p - k| with all prime factors <= 7.
+Written BEFORE any Legendre symbol (p/k) of a prime of cell B is computed. Training cell A = [300000, 400000) (analyze_A.log, cells_A.log,
+meanshift_A.log, ladder_A.log). Inputs for B: sieved-integer window only (int_B.npz, predict_B.log), delta = P/J = 0.3240.
+
+Findings on A that these predictions transfer: (i) the cross term is reproduced by the conditional means given the signs
+e = ((2/k),(3/k),(5/k),(7/k)) (sum_e Pr E[S_sm|e] E[S_ro|e] 2/P = -0.834 vs -0.826 on k coprime to 210); (ii) the conditional means of the
+PRIMES are delta times those of the sieved INTEGERS, cell by cell (smooth part within 2 %); (iii) the rough part has in addition a constant
+mean shift Delta_ro = -6.36 +- 0.41 (same in every cell); (iv) cross^p = delta*cross^int + 2 Delta_ro E[S_sm]/P: -0.424 - 0.110 = -0.533 vs
+-0.536 measured; (v) the dual small-m part D_M = (2/sqrt k) sum_{m<=M} (m/k) X(m) is positive in every cell (E[D_7|e] = 4 to 17), does
+not track E[S_ro|e] (-102 in the all-plus cell), and its projection explains only -0.14 to -0.17 of the -0.54 cross term: the brief's
+hypothesis H (cross term = bias along the small characters from the dual small-m terms) FAILS on A.
+
+Registered for B (z = 7 unless stated; 'coprime' = k coprime to 210; conditional means over the 16 sign cells):
+R1 (thinning law, smooth part): in every cell with |delta E[S_sm^int|e]| > 40 (cells (1,1,1,1) 267.7, (1,1,1,-1) 104.0, (1,1,-1,1) 79.2,
+   (-1,1,1,1) 54.0, (-1,-1,-1,-1) 45.2), the prime mean E[S_sm^p|e] is within 5 % of delta E[S_sm^int|e]; and the overall smooth-part
+   mean shift |E[S_sm^p] - delta E[S_sm^int]| < 2.0.
+R2 (thinning law, rough part, dominant cell): E[S_ro^p | (1,1,1,1)] is negative and within [-97.1 - 15, -97.1 + 5] = [-112, -92]
+   (delta E[S_ro^int|all-plus] = -97.06 plus a rough-part mean shift between -15 and +5).
+R3 (mean shift): Delta_ro = E[S_ro^p] - delta E[S_ro^int] is negative at >= 5 s.e. (k-wise s.e.), with |Delta_ro| in [3, 12]
+   (training -6.36; scaled guess -8.4); the smooth-part shift is below 2 in absolute value.
+R4 (cross term, all k): measured cross^p(7) lies within 15 % of  delta*cross^int + 2 Delta_ro E[S_sm]/P  with the MEASURED Delta_ro of B
+   (an identity-level decomposition test, as on A where it held to 0.5 %); and the pure-thinning value -0.344 underestimates |cross^p|
+   (cross^p < -0.344) while lying within 35 % of it.
+R5 (all-plus cell): the cell (1,1,1,1) carries at least 70 % of the prime cross term (conditional-mean decomposition, coprime k).
+R6 (refutation of H, the dual small-m hypothesis): E[D_7 | (1,1,1,1)] > 0 while E[S_ro^p | (1,1,1,1)] < 0, and the fraction of the
+   cross term explained by the projection of S_ro on D_M is below 35 % for every M in {3, 7, 13, 30}.
+R7 (ladder jump): the sieved-integer ladder of the column mean, delta_z E[S^(z)], is larger at z = 499 than the prime column mean
+   E[S^p] by more than 5 s.e. (on A: 39.8 +- 1.1 vs 26.7).
+Refutation of the thinning picture: R1 fails in two or more cells, or R2 fails, or the sign in R3 is positive.
+Thu Dec 24 10:19:43 PM UTC 2026
