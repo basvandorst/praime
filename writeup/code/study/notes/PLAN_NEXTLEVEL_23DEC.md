@@ -155,3 +155,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 69 (11:10 UTC).** 9y: one proposition for all squarefree conductors (restricted kernels, inclusion-exclusion, plateau 1 - omega(D)); verified instances listed. Score 77. Running: exact dual decomposition of the quadruple sum by frequency at X = 200.
 
 **Loops 72-74 (11:12-11:30 UTC).** 9z: registered combined test at m = 6, u = 1.4, P = 4999: variances 0.05 % / 0.5 %, modulations 4/6 within 3 %, class-odd parts 17 % under in the last shell (J' > 5). The remainder identified as the incompleteness profile G(x = L/D) of real character sums, the same mechanism behind the u = 1.2 excess and the fourth cumulant; G being measured with 300 pairs per bin. Score 77.
+
+**Loop 75 (11:27-11:40 UTC).** Profile derived from Pólya's squares = Riemann's function f(2x)/(2 sqrt x), rms 0.073 on 22 points; prior art: Conrey-Farmer-Soundararajan 2000 (gated). Remainder of the kernel law reframed as the zeros content of the small moduli. Score 77.
