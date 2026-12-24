@@ -9,14 +9,14 @@ Q = np.nonzero(s)[0]; Q = Q[Q >= 3]; P = int(Q[-1]); M = P ** u; KMAX = int(7.5 
 tabs = [(-np.ones(p, dtype=np.int8)) for p in Q]
 for t, p in zip(tabs, Q): t[0] = 0; t[(np.arange(1, p) ** 2) % p] = 1
 acc = {(c, p0, X): np.zeros(3) for c in (1, 3) for p0 in SMALL for X in XS}   # W, W*(rest^2 - P2)*eps, W*S^2*eps
-SEG = 3_000_000
+SEG = 600_000
 for lo in range(1, KMAX + 1, SEG):
     hi = min(lo + SEG, KMAX + 1); k = np.arange(lo, hi); sq = np.ones(hi - lo, dtype=bool)
     for d in range(2, int(math.isqrt(hi)) + 1): sq[(-lo) % (d * d)::d * d] = False
-    k = k[sq & (k % 2 == 1)]; w = (k / M) ** 4 * np.exp(-(k / M) ** 2 / 2); epsk = np.where(k % 4 == 1, 1, -1).astype(np.int32)
+    k = k[sq & (k % 2 == 1)]; w = (k / M) ** 4 * np.exp(-(k / M) ** 2 / 2); epsk = np.where(k % 4 == 1, 1, -1).astype(np.int8)
     V = {}   # (p/k) per prime
     for p, t in zip(Q, tabs):
-        v = t[k % p].astype(np.int32)
+        v = t[k % p]
         if p % 4 == 3: v = v * epsk
         V[int(p)] = v
     for c in (1, 3):

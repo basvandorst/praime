@@ -143,3 +143,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loops 58-59 (09:35-09:55 UTC).** 9v: odd kernels with small-prime restriction = direct dual-square sum (11 points matched); registered DeltaVar test at P = 2999 u = 1.5: even part pass (1-5 %), odd part 50 % over (shared-prime bias of the non-square terms). Score 75 -> 76.
 
 **Loops 60-61 (09:50-10:05 UTC).** Modulation law matches shell by shell to J' = 5; direct odd kernels pass at J' = 5, 8, 12; the last-shell excess is a second small prime (p = 5..13) in the conductor needing the same restriction; multi-prime kernels (kern_S) running. Score 76.
+
+**Loops 62-63 (10:15-10:35 UTC).** 9w: the odd-part excess was the finite-cut linear term of the direct odd kernel (removed analytically); modulation law registered v2 at P = 3989: 8/8 pass (fact 2109). Score 76 -> 77.
