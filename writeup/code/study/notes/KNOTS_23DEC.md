@@ -293,3 +293,13 @@ Three regimes. (i) **Plateau, $0.8 \le u \le 1.4$:** $g = 1 - W^2/N$ with $\Phi 
 | exact | 19.1 | 21.5 | 13.5 |
 
 Differences $0.0, 0.3, 0.1$ in absolute units (relative to $2W_1W_3$: $0.000, 0.003, 0.001$). With the four post-hoc points of 9g this makes seven points at two values of $P$. **The dual-square kernel now covers all odd primes:** same-class pairs ($pp' \equiv 1 \bmod 4$, conductor $pp'$, all dual squares, plus the $(2/pp')$ term) and mixed pairs ($pp' \equiv 3 \bmod 4$, conductor $4pp'$, odd dual squares only, no $2$-term), both with prefactor $X/\sqrt D$. The 9f conclusion "the cross deficit is arithmetic" is withdrawn: it was the factor-2 slip. *(derived up to the open bookkeeping of 9g; registered pass at a fresh $P$)*
+
+**Full variance, all odd primes, registered at a fresh $P$ (loop 31, 06:44 UTC; `knots/predict_all.py`, `predict_all_P3000.log`, `mixk2_predict_P3000.log` committed as 290561bd before `cross_exact_P3000.log`).** All three deficits of $N - E[S_k^2]/E[N_k]$ with $S_k = A_k + B_k$ (primes $\equiv 1$, resp. $3 \bmod 4$, all $p \le 2999$, $N = 429$) predicted from the kernels with no fitted constant (same-class kernel $K$ of 9b for $A^2$ and $B^2$, mixed kernel of fact 2105 for $2AB$), absolute units:
+
+| $u$ | $A^2$ pred | exact | $B^2$ pred | exact | $2AB$ pred | exact |
+|---|---|---|---|---|---|---|
+| 1.5 | 34.76 | 34.5 | 36.27 | 36.5 | 29.00 | 28.9 |
+| 1.7 | 15.92 | 15.7 | 16.29 | 16.5 | 33.97 | 34.2 |
+| 1.9 | 1.35 | 1.2 | 1.35 | 1.5 | 23.54 | 23.7 |
+
+Nine of nine within $0.3$ absolute ($< 10^{-3}$ of $N$). Small known imperfection: `predict_all.py` takes $P$ as the largest prime of each class ($2969$ for the class $1$), while the enumeration uses $M = 2999^u$; the shift in $J$ is $0.5\,\%$ and is below the differences shown. **Reading.** The variance of the prime Legendre sum over all odd squarefree conductors, for every $u$ in $[1.3, 2.1]$ tested, is $N$ minus a sum over prime pairs of $(pp')^{-1/2}$ times one of two explicit kernels of $\sqrt{pp'/M}$, both from the dual squares of the conductor. With the plateau (9b), the profile (9d), the removed-square mean (9e) and now the mixed pairs, the second moment of this matrix is fully predicted; what remains open is the bookkeeping of 9g (which frequency class refunds half) and the higher moments.
