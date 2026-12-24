@@ -133,3 +133,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 48 (08:12-08:22 UTC).** Remainder at fixed J is pair noise (all within 1 s.e. of zero, three bands, 702-930 pairs); 9r's "0.1 J" withdrawn. New empirical law: per-pair spread of the non-square term is a band-independent function of J (pooled 0.31, 0.92, 2.22, 2.7; odd 0.38, 0.80, 2.47, 2.87 at J = 1, 1.5, 2, 3); two random-sign models fail. Score 72.
 
 **Loops 49-50 (08:22-08:40 UTC).** 9s: exact dual expansion per pair (conductor 4D for mixed pairs; even-b term for same class), checked per pair (corr >= 0.9993); 9m refund verified per pair; spread law derived (multiplicative model with the right character) for both windows and both pair types. Score 72 -> 73.
+
+**Loop 51 (08:40-08:46 UTC).** Excess on the dual side: exact quadratic form, not localised in a or n (partial sums over a wander +-0.03); P-independence was coincidence; 9p model's shortfall explained. Open: rms law of the excess. Score 73.
