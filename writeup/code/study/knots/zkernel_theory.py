@@ -15,6 +15,7 @@ Usage: zkernel_theory.py  -> table for P = 397, 1997, 9973, 49993, 99989 with th
 import math, sys, numpy as np
 from sympy import mobius
 MEXP = 6 if 'm=6' in sys.argv else 4
+MIXED_MODE = 'none' if 'mixed=none' in sys.argv else 'even4'
 CLS = 3 if 'c=3' in sys.argv else (0 if 'c=all' in sys.argv else 1)   # residue class of the primes mod 4; 0 = all odd primes
 
 # ---- F and its Fourier transform, tabulated once
@@ -64,8 +65,15 @@ def predict(P0, us):
             JD = np.sqrt(np.outer(Qc, Q) / M)
             KD = K(JD.ravel()).reshape(JD.shape); K2 = K(math.sqrt(2) * JD.ravel()).reshape(JD.shape)
             ww = np.outer(w[i0:i0 + 500], w); ee = np.outer(eps[i0:i0 + 500], eps)
-            if CLS == 0:   # mixed pairs p != p' mod 4 have D = 3 mod 4, chi_D odd: no square-frequency deficit at leading order -> keep same-class pairs only
-                same = (np.outer(Qc % 4, np.ones(N)) == np.outer(np.ones(len(Qc)), Q % 4)); ww = ww * same
+            if CLS == 0:
+                # CORRECTED (03:40 UTC, after the first exact run): for pp' = 3 mod 4 the Jacobi symbol (pp'/k) is the EVEN Kronecker character
+                # of discriminant 4pp' (conductor 4pp', Gauss sum 2 sqrt(pp')), not an odd one.  Mixed pairs therefore contribute
+                # -(1/2)(pp')^{-1/2} K(2 sqrt(pp'/M)) each, and no 2-term (2 divides the conductor).  MIXED_MODE = 'none' is the first, wrong prediction.
+                same = (np.outer(Qc % 4, np.ones(N)) == np.outer(np.ones(len(Qc)), Q % 4))
+                if MIXED_MODE == 'none': ww = ww * same
+                else:
+                    K4 = K(2 * JD.ravel()).reshape(JD.shape)
+                    S += (ww * (~same) * 0.5 * K4).sum(); ww = ww * same
             for r in range(len(Qc)): ww[r, i0 + r] = 0.0
             S += (ww * (KD - 0.5 * ee * K2)).sum()
         out.append(S / W2)   # kernel in units W^2/N;  g - 1 = -(W2/N) * kernel
@@ -78,11 +86,11 @@ exact = {397: {1.1: .675, 1.2: .620, 1.3: .560, 1.4: .478, 1.5: .372, 1.6: .256,
          99989: {1.4: .784, 1.5: .699, 1.6: .562}}                            # measured (zsq_measure_P1e5.log), se ~ 0.055
 if __name__ == '__main__':
     if CLS == 0:
-        us = [1.3, 1.4, 1.5, 1.6, 1.7]
-        N, P, w2n, pred = predict(2000, us)
+        us = [1.3, 1.4, 1.5, 1.6, 1.7] if 'fresh' not in sys.argv else [1.35, 1.45, 1.55, 1.65, 1.75]
+        N, P, w2n, pred = predict(2000 if 'fresh' not in sys.argv else 4000, us)
         Q = primes_1mod4(2000).astype(float); w = Q ** -0.5
         same = sum(((w[Q % 4 == c]).sum()**2 - (w[Q % 4 == c]**2).sum()) for c in (1, 3))
-        print('\nREGISTERED PREDICTION, ALL odd primes p <= %d (N = %d): S_k = sum_p (p/k) Jacobi; prediction uses same-class pairs only: (W_1^2 + W_3^2)/N = %.4f vs (W_1+W_3)^2/N = %.4f; the kernel column is in units of the same-class weight' % (P, N, same / N, w2n))
+        print('\nPREDICTION (mixed pairs: %s), ALL odd primes' % MIXED_MODE + ' p <= %d (N = %d): S_k = sum_p (p/k) Jacobi; same-class weight (W_1^2 + W_3^2)/N = %.4f vs (W_1+W_3)^2/N = %.4f; kernel column in units of the same-class weight' % (P, N, same / N, w2n)); print('(old header) p <= %d (N = %d): S_k = sum_p (p/k) Jacobi; prediction uses same-class pairs only: (W_1^2 + W_3^2)/N = %.4f vs (W_1+W_3)^2/N = %.4f; the kernel column is in units of the same-class weight' % (P, N, same / N, w2n))
         for u, k in zip(us, pred): print('   %4.2f   %7.2f   %8.4f   g_pred = %.4f' % (u, P ** (1 - u / 2), k * w2n / (same / N), 1 - w2n * k))
         sys.exit()
     if CLS == 3:
