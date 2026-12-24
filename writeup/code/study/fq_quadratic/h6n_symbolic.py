@@ -26,7 +26,7 @@ def S_sym(k, q):
     return sym('a%d' % k)
 def petersen_sym(a, b, q):
     v = -M.s(a + b + 4) * S_sym(a - b + 2, q) * q**(b + 1) + M.s(a - b + 2) - M.s(a + b + 4) * q**(b + 1) - S_sym(a + 3, q) + S_sym(b + 2, q) + (1 if a % 2 == 0 else 0)
-    if a == b and b % 2 == 1: v -= M.s(2 * b + 4) * (S_sym(2 * b + 4, q) + q**(b + 1) + q**(b + 2))
+    if a == b and b % 2 == 1: v -= S_sym(2 * b + 4, q) + M.s(2 * b + 4) * (q**(b + 1) + q**(b + 2))
     if (a - b, b + 3) in M.L1: v -= sym('mu_%d_%d' % (a - b, b + 3))      # genuine level-1 Siegel forms
     return v
 def e1_sym(i, q):

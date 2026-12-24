@@ -33,10 +33,10 @@ def SIEG(j, k, q): return sieg.get((j, k), {}).get(q, 0)
 def T_closed(a, b, q):
     """Remainder of the twisted dictionary (24 Dec 2026, clean_twist.log): zero for a > b >= 1 apart from the genuine level-2 Siegel
     form with character s[5,1] (coefficient -1); for a = b: -1 + c_b (L^{b+1} + L^{b+2}), c_b = 0 (b <= 2), 1 (3 <= b <= 6), 2 (b = 7)."""
-    if b == 0: return 0
+    # (b = 0: the Siegel term applies too; the first S_5-invariant genuine form at (a, 3) is at a = 26)
     v = -SIEG(a - b, b + 3, q)
     if a == b:
-        c = {0: 0, 1: 0, 2: 0, 3: 1, 4: 1, 5: 1, 6: 1, 7: 2, 8: 1, 9: 2, 10: 2, 11: 3}[b]   # empirical (clean_twist.log, fit22.log)
+        c = {0: 0, 1: 0, 2: 0, 3: 1, 4: 1, 5: 1, 6: 1, 7: 2, 8: 1, 9: 2, 10: 2, 11: 3, 12: 2, 13: 3}[b]   # empirical (clean_twist.log, fit22.log)
         v += -1 + c * (q**(b + 1) + q**(b + 2))
     return v
 def E_closed(a, b, q):

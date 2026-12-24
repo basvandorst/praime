@@ -44,7 +44,7 @@ for _fn in _glob.glob('/tmp/claude-1000/s/687288074341/scratchpad/dl_vdg/L1_j*_k
             for _t in _e['traces']: d[int(_t['q'])] = d.get(int(_t['q']), 0) + int(_t['value'])
 def petersen(a, b, q, sk):
     v = -s(a + b + 4) * S(a - b + 2, q) * q**(b + 1) + s(a - b + 2) - s(a + b + 4) * q**(b + 1) - S(a + 3, q) + S(b + 2, q) + (1 if a % 2 == 0 else 0)
-    if a == b and b % 2 == 1 and sk: v -= s(2 * b + 4) * (S(2 * b + 4, q) + q**(b + 1) + q**(b + 2))   # Saito-Kurokawa lifts in S[0, b+3], k = b+3 even
+    if a == b and b % 2 == 1 and sk: v -= S(2 * b + 4, q) + s(2 * b + 4) * (q**(b + 1) + q**(b + 2))   # Saito-Kurokawa lifts in S[0, b+3], k = b+3 even: motive S[2k-2] + s_{2k-2}(L^{k-2} + L^{k-1})
     v -= L1.get((a - b, b + 3), {}).get(q, 0)                                       # genuine level-1 forms
     return v
 
