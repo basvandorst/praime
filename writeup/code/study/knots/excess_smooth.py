@@ -10,13 +10,13 @@ D = np.outer(Q.astype(float), Q.astype(float)); WW = np.outer(wgt, wgt); np.fill
 W2 = (wgt * Q ** -0.5).sum() ** 2 - (wgt ** 2 / Q).sum(); Pc = P ** tc
 print('P = %d N = %d tc = %.2f s = %s: centre prime %.0f, effective weight count sum w = %.1f, W_w^2 = %.3f' % (P, N, tc, S, Pc, wgt.sum(), W2))
 for u in us:
-    M = Pc ** u; KMAX = int(7.5 * M) + 1; acc = np.zeros(3); SEG = 400_000
+    M = Pc ** u; KMAX = int(7.5 * M) + 1; acc = np.zeros(4); SEG = 400_000
     for lo in range(1, KMAX + 1, SEG):
         hi = min(lo + SEG, KMAX + 1); k = np.arange(lo, hi); sq = np.ones(hi - lo, dtype=bool)
         for d in range(2, int(math.isqrt(hi)) + 1): sq[(-lo) % (d * d)::d * d] = False
         k = k[sq & (k % 2 == 1)]; w = (k / M) ** 4 * np.exp(-(k / M) ** 2 / 2); Sw = np.zeros(len(k)); Nk = np.zeros(len(k))
         for i, p in enumerate(Q):
             v = tabs[int(p)][k % p].astype(float); Sw += wgt[i] * v; Nk += wgt[i] ** 2 * (v != 0)
-        acc += [w.sum(), (w * Sw * Sw).sum(), (w * Nk).sum()]
-    exact = (acc[1] - acc[2]) / acc[0]; kern = -(WWm * Dm ** -0.5 * K['Ks'](np.sqrt(Dm / M))).sum()
-    print('  u = %.2f (M = %.0f): exact %+9.4f kernel %+9.4f remainder %+8.4f = %+.4f kernel units, %+.2f %% of kernel' % (u, M, exact, kern, exact - kern, (exact - kern) / W2, 100 * (exact - kern) / kern), flush=True)
+        T = Sw * Sw - Nk; acc += [w.sum(), (w * Sw * Sw).sum(), (w * Nk).sum(), (w * w * T * T).sum()]
+    exact = (acc[1] - acc[2]) / acc[0]; se = math.sqrt(acc[3]) / acc[0]; kern = -(WWm * Dm ** -0.5 * K['Ks'](np.sqrt(Dm / M))).sum()
+    print('  u = %.2f (M = %.0f): exact %+9.4f kernel %+9.4f remainder %+8.4f = %+.4f kernel units, %+.2f %% of kernel   s.e. %.4f kernel units' % (u, M, exact, kern, exact - kern, (exact - kern) / W2, 100 * (exact - kern) / kern, se / W2), flush=True)

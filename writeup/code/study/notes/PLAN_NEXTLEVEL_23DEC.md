@@ -165,3 +165,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 79 (11:39 UTC).** Remainder of the pair law vs u and P: a function of u alone (0.16 at u = 1, 0.03 at u = 1.2, 0 at u >= 1.4), no decay in P. Score 77.
 
 **Loops 80-82 (12:40-13:05 UTC).** 9bb: R(u) stable in P to 64000 (0.16-0.26 at u = 1, 0.03 at 1.2); dual per-a split: remainder = column-sum content, diagonal negligible, a-sum not truncatable; narrow modulus bins oscillate (Gauss sums) — lesson; Soundararajan Poisson-lemma gate pointer. Smooth-weight test running. Score 77.
+
+**Loops 83-87 (13:05-13:30 UTC).** Kernel-table bug beyond J ~ 25 found and fixed (no registered test affected); corrected P-sweep with s.e. (u = 1.2 remainders are 1-2 sigma); smooth weights change the remainder; shells in p/M; 2D map (p/M, p'/M) at M = 21161: the law is exact for p, p' < 0.1 M, O(1) deviations of both signs at the self-dual point pp' ~ k^2. 9cc. Score 77. Next: derive the self-dual term (Gauss-sum expansion), register the map at a new M.

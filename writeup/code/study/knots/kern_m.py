@@ -13,8 +13,9 @@ def build(MEXP, AMAX=201):
     gh = lambda xi: np.interp(xi, XI, ghat, right=0.0)
     MU = [(a, int(mobius(a))) for a in range(1, AMAX + 1, 2) if mobius(a) != 0]
     NN = np.arange(-4000, 4001, dtype=float); SF = lambda h: Fcf(NN * h).sum()
-    K1s = lambda j: 1 - (SF(1 / j) - j * FH0) / F0
-    k1m = lambda j: -(1 / F0) * (SF(1 / (2 * j)) - SF(1 / j) - j * FH0)
+    # for j > 500 the n-sum (|n| <= 4000) would be truncated; there K1s = 1 and k1m = 0 to better than 1e-10 (Euler-Maclaurin, all odd derivatives of F vanish at 0)
+    K1s = lambda j: 1.0 if j > 500 else 1 - (SF(1 / j) - j * FH0) / F0
+    k1m = lambda j: 0.0 if j > 500 else -(1 / F0) * (SF(1 / (2 * j)) - SF(1 / j) - j * FH0)
     JG = np.exp(np.linspace(math.log(1e-3), math.log(400), 800)); Ks = np.zeros_like(JG); Km = np.zeros_like(JG); Ko = np.zeros_like(JG); ms = np.arange(1, 80)
     for a, mu in MU:
         Ks += mu / a**2 * np.array([K1s(a * j) for j in JG]); Km += mu / a**2 * np.array([k1m(a * j) for j in JG])

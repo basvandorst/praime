@@ -7,16 +7,16 @@ def run(P0, us):
     for p, t in tabs.items(): t[0] = 0; t[(np.arange(1, p) ** 2) % p] = 1
     D = np.outer(Q.astype(float), Q.astype(float)); np.fill_diagonal(D, 0.0); Dm = D[D > 0]; W2 = (Q ** -0.5).sum() ** 2 - (1 / Q).sum()
     for u in us:
-        M = P ** u; KMAX = int(7.5 * M) + 1; acc = np.zeros(3); SEG = 400_000
+        M = P ** u; KMAX = int(7.5 * M) + 1; acc = np.zeros(4); SEG = 400_000
         for lo in range(1, KMAX + 1, SEG):
             hi = min(lo + SEG, KMAX + 1); k = np.arange(lo, hi); sq = np.ones(hi - lo, dtype=bool)
             for d in range(2, int(math.isqrt(hi)) + 1): sq[(-lo) % (d * d)::d * d] = False
             k = k[sq & (k % 2 == 1)]; w = (k / M) ** 4 * np.exp(-(k / M) ** 2 / 2); S = np.zeros(len(k)); Nk = np.zeros(len(k))
             for p in Q:
                 v = tabs[int(p)][k % p].astype(float); S += v; Nk += (v != 0)
-            acc += [w.sum(), (w * S * S).sum(), (w * Nk).sum()]
-        exact = (acc[1] - acc[2]) / acc[0]; kern = -(Dm ** -0.5 * K['Ks'](np.sqrt(Dm / M))).sum()
-        print('P = %4d N = %3d u = %.2f: exact pair term %+9.4f kernel %+9.4f  remainder %+8.4f  = %+.4f kernel units (/W^2), %+.3f %% of kernel' % (P, N, u, exact, kern, exact - kern, (exact - kern) / W2, 100 * (exact - kern) / kern), flush=True)
+            T = S * S - Nk; acc += [w.sum(), (w * S * S).sum(), (w * Nk).sum(), (w * w * T * T).sum()]
+        exact = (acc[1] - acc[2]) / acc[0]; se = math.sqrt(acc[3]) / acc[0]; kern = -(Dm ** -0.5 * K['Ks'](np.sqrt(Dm / M))).sum()
+        print('P = %4d N = %3d u = %.2f: exact pair term %+9.4f kernel %+9.4f  remainder %+8.4f  = %+.4f kernel units (/W^2), %+.3f %% of kernel   s.e. %.4f kernel units' % (P, N, u, exact, kern, exact - kern, (exact - kern) / W2, 100 * (exact - kern) / kern, se / W2), flush=True)
 import sys
 for arg in sys.argv[1:]:
     P0, us = arg.split(':'); run(int(P0), [float(x) for x in us.split(',')])
