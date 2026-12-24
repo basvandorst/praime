@@ -18,13 +18,20 @@ for q in qs:
     y[q] = T + sieg.get((a - b, b + 3), {}).get(q, 0)
     if __import__('os').environ.get('RULE'):
         from rule_test import endo_motive
-        y[q] -= (q**(b + 1) - q) * endo_motive(a, b, q)
+        if __import__('os').environ.get('ENDO') == 'plain':
+            k_, kp_ = a + b + 4, a - b + 2
+            em = W.dnew(k_, 1) * W.tnew(kp_, 2, q) + (2 * W.dnew(k_, 1) + W.dnew(k_, 2)) * W.tnew(kp_, 1, q)
+            split = endo_motive(a, b, q) - em
+            y[q] -= (q**(b + 1) - q) * (em + (1 - W.dnew(k_, 1)) * split)   # plain part with L; sign-split part with L when S_k(1) = 0, with L^{b+1} when S_k(1) != 0
+        else:
+            y[q] -= (q**(b + 1) - q) * endo_motive(a, b, q)
     if __import__('os').environ.get('RULE3'):
         # weight a+b-2r level-2 newforms (r >= 1), present iff a+b-2r <= a+1, with sum_{e=1}^{min(b, r, (a-b)//2)} (1 - q^e)
         for r in range(1, 4):
             w = a + b - 2 * r
-            if w < 8 or w > a + 1: continue
-            emax = min(b, r, (a - b) // 2)
+            if w < 8: continue
+            emax = min(b, r, a + 2 - w)      # rule 3': read off from the 20 closed cases (a+b <= 14)
+            if emax <= 0: continue
             y[q] -= sum(1 - q**e for e in range(1, emax + 1)) * W.tnew(w, 2, q)
 cols = [(lambda q, j=j: Rational(q) ** j, 'q^%d' % j) for j in range(0, b + 4)]
 for f in forms:

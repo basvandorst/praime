@@ -348,3 +348,30 @@ exact on all 19 primes (8 held out), with $\lambda^{s[5,1]}_{(4,7)}$ the Hecke t
 $$H_5(q) = q(q-1)\big[4q^8 + 2q^7 + 2q^6 + 4q^5 + q^4 + 2q^3 + q^2 + (q+1)\,\tau(q)\big].$$
 The $\Gamma_0(2)$ motives of weight 8 and 10 that occur in the individual $E_{a,b}$ cancel in this combination; only $\tau$ survives, with the same factor $(q+1)$ as in $G_{10}$ (section 13b). $H_7(3) = 1143072$ reproduces the value used in section 14; its closed form (which must contain $\lambda^{s[5,1]}_{(4,7)}$ through $E_{8,4}$) needs the primes beyond 73.
 
+**Result E (loop 10 closed, 24 Dec 01:10 UTC; `linfit.py` with `RULE=1 RULE3=1 ENDO=plain`, `rule_final.log`, 21 primes $3 \le q \le 83$).** Every local system $V_{a,b}$ with $a + b \le 14$ is now exact. For $b \ge 1$ the theory remainder $T_{a,b}$ has the form
+$$T_{a,b} = P_{a,b}(q) + c_{a,b}(q)\,\tau(q) + (\mathbb L^{b+1} - \mathbb L)\big[E^{\rm pl}_{a,b} + (1 - \tau_{1,k})E^{\pm}_{a,b}\big] + \sum_{r \ge 1} \Big[\sum_{e=1}^{\min(b,\,r,\,a+2-w)} (1 - \mathbb L^e)\Big] S[\Gamma_0(2), w]^{\rm new}\Big|_{w = a+b-2r} - \lambda^{s[5,1]}_{(a-b,\,b+3)},$$
+with $k = a+b+4$, $k' = a-b+2$, $E^{\rm pl} = \tau_{1,k} S[\Gamma_0(2),k']^{\rm new} + (2\tau_{1,k} + \tau_{2,k}) S[1,k']$ (the part of Conj. 8.1 without sign split), $E^{\pm} = \tau^-_k S^+[k'] + \tau^+_k S^-[k']$ (the sign-split part), $\lambda$ the trace of the genuine level-2 Siegel form with character $s[5,1]$ (present at $(8,4), (12,2), (11,3), (10,4), (9,5), (8,6)$, coefficient $-1$ in all six, as registered), $P_{a,b}$ an integer polynomial of degree $\le b + 3$ with leading coefficient $3$ for $b \ge 1$, $a > b$ ($2$ for $a = b$), and $c_{a,b} \in \{0, 1 - \mathbb L, 4(1 - \mathbb L), (1-\mathbb L)(5 + \mathbb L)\}$ at $(11,1), (13,1)/(11,3), (12,2)$, else $0$. Reading: relative to Conj. 8.1 the plain endoscopic part enters with $\mathbb L$ instead of $\mathbb L^{b+1}$, the sign-split part keeps $\mathbb L^{b+1}$ exactly when $S_k(\mathrm{SL}_2(\mathbb Z)) \ne 0$ (both agree for $b = 0$, where Result A holds verbatim), and the boundary of the marked stack adds the $(1 - \mathbb L^e)$ ladder of lower-weight $\Gamma_0(2)$ newforms. Held out: 7–13 primes per system; all coefficients integers. Status: **computed, exact on 21 primes**; the $b \ge 1$ rule is read off and awaits a derivation from the boundary strata; the $b = 0$ formula is Bergström–Faber–van der Geer's (Cor. 4.5 + Conj. 8.1 restricted to $s[6] + s[5,1]$) plus the product-locus term, so the exactness is an independent check of their conjecture in 7 local systems up to weight 14.
+
+| $(a,b)$ | $P_{a,b}(q)$ | $\tau$ | Siegel |
+|---|---|---|---|
+| (7,1) | $3q^2 - 8q + 5$ | | |
+| (9,1) | $3q^2 - 10q + 7$ | | |
+| (11,1) | $3q^2 - 12q + 9$ | $(1-q)\tau$ | |
+| (13,1) | $3q^2 - 14q + 11$ | $4(1-q)\tau$ | |
+| (8,2) | $3q^3 - 5q^2 - 9q + 11$ | | |
+| (10,2) | $3q^3 - 7q^2 - 11q + 15$ | | |
+| (12,2) | $3q^3 - 9q^2 - 13q + 19$ | $(5 - 4q - q^2)\tau$ | $-\lambda_{(10,5)}$ |
+| (7,3) | $3q^4 - 3q^3 - 4q^2 - 9q + 13$ | | |
+| (9,3) | $3q^4 - 5q^3 - 6q^2 - 11q + 19$ | | |
+| (11,3) | $3q^4 - 7q^3 - 8q^2 - 13q + 25$ | $4(1-q)\tau$ | $-\lambda_{(8,6)}$ |
+| (6,4) | $3q^5 - q^4 - 2q^3 - 4q^2 - 5q + 9$ | | |
+| (8,4) | $3q^5 - 3q^4 - 4q^3 - 6q^2 - 7q + 17$ | | $-\lambda_{(4,7)}$ |
+| (10,4) | $3q^5 - 5q^4 - 6q^3 - 8q^2 - 9q + 25$ | | $-\lambda_{(6,7)}$ |
+| (7,5) | $3q^6 - q^5 - 2q^4 - 4q^3 - 2q^2 - 7q + 13$ | | |
+| (9,5) | $3q^6 - 3q^5 - 4q^4 - 6q^3 - 4q^2 - 9q + 23$ | | $-\lambda_{(4,8)}$ |
+| (8,6) | $3q^7 - q^6 - 2q^5 - 4q^4 - 2q^3 - 4q^2 - 5q + 15$ | | $-\lambda_{(2,9)}$ |
+| (6,6) | $2q^7 - 2q^4 - q^2 - q + 3$ | | |
+| (7,7) | $q^9 + 3q^8 - 2q^5 - 2q^3 + q^2 - 3q + 5$ | | |
+
+The polynomials themselves are regular in $a$ for fixed $b$ (for $b = 1$: $3q^2 - (a+1)q + (a-2)$; for $b = 2$: $3q^3 - (a-3)q^2 - (a+1)q + (2a-5)$; and so on), i.e. the marked stack's Eisenstein polynomial is linear in $a$, as Cor. 4.5 is.
+
