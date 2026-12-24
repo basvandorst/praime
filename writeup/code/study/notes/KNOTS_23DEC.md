@@ -195,7 +195,7 @@ Status: the $u$-profile of the $\mathbb Z$-twin law is **derived** for $J \lesss
 
 *Second registered test, new setting (prediction committed in e9d2bf3f, 02:33 UTC; exact run after): primes $p \equiv 3 \pmod 4$ (for these $(p/k) = (-1)^{(k-1)/2}(k/p)$, a sign that drops out of $S_k^2$, so the derivation predicts the same kernel with their own $W^2/N$ and $(2/p)$ signs), $P = 1999$, $N = 155$, window $x^4e^{-x^2/2}$.* Predicted $g$ at $u = 1.25, 1.35, 1.45, 1.55, 1.65, 1.75$: $0.7317, 0.7698, 0.8123, 0.8581, 0.9051, 0.9562$; exact: $0.7370, 0.7704, 0.8135, 0.8558, 0.9045, 0.9556$. Inside the derived range $J \le 10$ (five points) the largest difference is $0.0023$: **PASS**; the point at $J = 17.3$ ($u = 1.25$) is off by $+0.005$ in the direction and size of the non-square remainder seen for $p \equiv 1 \pmod 4$. The law is thus not specific to the class $1 \bmod 4$: the primes enter only through $W^2/N$, the $(2/p)$ signs and the distribution of $pp'/M$.
 
-### 9c. The law in one sentence, and the two regimes of the remainder (`rprofile.py`, `rprofile2000.log`, `rprofile10000.log`; 24 Dec 02:45 UTC)
+### 9c. The law in one sentence, and the two regimes of the remainder (`rprofile.py`, `rprofile2000.log`, `rprofile10000.log`; 24 Dec 02:37 UTC)
 
 *Why the deficit exists.* Average the smoothed character sum $\sum_b\Phi(b/M)\chi_{pp'}(b)$ over the pairs: only the squares $b = j^2$ survive the average ($\chi_D(j^2) = 1$), giving $+\sum_j\Phi(j^2/M) \approx \tfrac12\sqrt M\int_0^\infty\Phi(x^2)\,dx$ per pair, a positive bias at the $\sqrt M$ scale. A squarefree conductor is never a square: the Möbius sum removes exactly these direct squares ($\sum_{a\ {\rm odd}}\mu(a)/a = 0$), and by Poisson duality what remains is the dual square term, $-\tfrac{2}{\pi^2}F(0)\,M/\sqrt{pp'}$ per pair, times the finite-$J$ kernel $K$. **The variance of the prime Legendre sums over squarefree conductors is below $N$ by $W^2/N$ because squarefree conductors cannot be squares, and Poisson duality charges them the dual squares for it.** The $\mathbb F_q[t]$ step $(I_n - 1)/(q^n - 1)$ is the same statement with a sharp degree window.
 
@@ -208,6 +208,21 @@ Status: the $u$-profile of the $\mathbb Z$-twin law is **derived** for $J \lesss
 | $\ell \gg P^2$ | $0$ | $0$ | complete periods |
 
 Numbers at $P = 9973$: $\langle R\rangle_X = -0.34, -0.39, -0.44, -0.44, -0.40, -0.33, -0.25, -0.17$ at $X = 10^2, 3\cdot10^2, 10^3, 3\cdot10^3, 10^4, 3\cdot10^4, 10^5, 4\cdot10^5$ (the sd of $S_\ell$ rises from $0.33$ at $\ell \sim 100$ to $0.80$ at $\ell \sim 3\cdot 10^5$ against $\sqrt{\sigma} = 0.91$: the Legendre matrix is still $22\,\%$ short of independent-sign variance at moduli $40P$). The remainder of the law is the Möbius sum $\propto J\hat F(0)\sum_a\mu(a)a^{-1}\langle R\rangle_{a^2J^2}$ over this profile; evaluated with the measured profile and the flat-regime approximation it gives a kernel shortfall of $0.025, 0.011, 0.005$ at $u = 1.2, 1.3, 1.4$ ($P = 1997$) against the observed $0.040, 0.010, 0.001$: right size and trend, not yet a formula (the $pp'$-spread of $J$ and the sign changes of $\hat\Phi$ are not in the estimate; the $a = 1$ term alone is only $13\,\%$). Open, and now well posed: a closed form for $\langle R\rangle_X$ in the first regime, i.e. for the mean and variance of $\sum_{p \le P}(\ell/p)p^{-1/2}$ over $\ell \le X < P$.
+
+### 9d. The correlation profile derived (`cfunc.py`, `cfunc.log`; 24 Dec 02:50 UTC)
+
+Write $T(X) = \sum_{p\ne p'}(pp')^{-1/2}\sum_{\ell\le X}\chi_{pp'}(\ell)$, so that $\langle R\rangle^{\rm ns}_X = [T(X) - \sqrt X(W^2 - \sigma)]/(X - \sqrt X)$ exactly. Pólya–Vinogradov for the even primitive $\chi_D$, $D = pp'$: $\sum_{\ell\le X}\chi_D(\ell) = \frac{\sqrt D}{\pi}\sum_{m\ge1}\chi_D(m)\frac{\sin(2\pi mX/D)}{m}$. Keeping the square frequencies $m = j^2$ (the non-squares average out over the pairs to first order, as in 9b):
+$$\sum_{\ell \le X}\chi_D(\ell) \approx \sqrt X\,G(X/D),\qquad G(z) = \frac{1}{\pi\sqrt z}\sum_{j\ge1}\frac{\sin(2\pi j^2z)}{j^2},\qquad G(0) = 1,\quad G(z) = 1 - \sqrt z + O(z),\quad G(z)\to 0\ (z \gg 1),$$
+hence $T(X) \approx \sqrt X\,W^2C(X)$ with $C(X) = W^{-2}\sum_{p\ne p'}(pp')^{-1/2}G(X/pp')$, and
+$$\langle R\rangle^{\rm ns}_X \approx \frac{\sqrt X\,[W^2(C(X) - 1) + \sigma]}{X - \sqrt X}.$$
+No fitted constant. Against the measured cumulative means (9c):
+
+| $X$ | $10^3$ | $3\cdot10^3$ | $10^4$ | $3\cdot10^4$ | $10^5$ | $4\cdot10^5$ |
+|---|---|---|---|---|---|---|
+| $P = 1997$: predicted / measured | $-.401/-.362$ | $-.344/-.326$ | $-.266/-.254$ | $-.196/-.189$ | $-.132/-.128$ | $-.077/-.075$ |
+| $P = 9973$: predicted / measured | $-.550/-.440$ | $-.492/-.438$ | $-.419/-.395$ | $-.346/-.329$ | $-.260/-.251$ | $-.177/-.172$ |
+
+For $X \gtrsim P$ the profile is reproduced to $0.005$–$0.02$ at both $P$ (second regime **derived**: the non-squares pay for the squares, with the pair-by-pair completion function $G(X/pp')$; the approximate universality in $X/P^2$ of 9b is this $C$). For $X < P$ the prediction gives a plateau: since $1 - G(z) \approx \sqrt z$, $W^2(1 - C(X))/\sqrt X \to \sum_{p\ne p'}1/(pp') = \sigma^2 - \sum 1/p^2$, so the baseline of the first regime is the constant $-\sigma^2$ ($-0.46$ and $-0.61$ at the two $P$ after the $\sigma/\sqrt X$ term); the measured plateau is higher by $+0.15$ ($P = 1997$) and $+0.28$ ($P = 9973$) at $X = 100$, decaying to zero at $X \approx P$. This excess is the first-regime arithmetic: it has the size and shape of $\bar S_\ell^2$ (the Chebyshev–Keating–Snaith mean shift, $0.12$ and $0.18$ at $\ell \approx 100$) plus a part not yet named. Note the mechanism: the $-X/\sqrt D$ in $\sqrt X - X/\sqrt D$ is the Euler–Maclaurin boundary term $\tfrac12\cdot 2\pi z$ of the square frequencies in the Pólya–Vinogradov dual, i.e. the same $-\tfrac12F(0)$ mechanism that gives the main law. Status: second regime derived and checked at two $P$; first regime: baseline $-\sigma^2$ derived, excess identified with the mean shift, formula open.
 
 **The profile below $u = 1.4$ (24 Dec 2026, loops 7, 7b; `knots/zsq_measure_lowu.log`, `zsq_measure_lowu2.log`, $P = 49993$, $1 - W^2/N = 0.7385$).**
 
