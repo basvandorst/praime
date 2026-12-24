@@ -1,0 +1,30 @@
+REGISTERED PREDICTION, z_farband (fork), written before any Legendre-symbol computation on the test bands/cells.
+Context: KNOTS 9uu addendum / 9ww / 9ww addendum: far excess V_1 = +0.108 (k = 1 mod 4), V_3 = -0.053 (k = 3 mod 4) at r = k/x_c in [4, 5.5], cell A = [300000, 400000), primes p = 1 mod 4 (N = 3920).
+Existing-data observation used for H3 (z_rational profiles, cell A): V_1 far feature starts at r = 4.43 and runs to 5.5+; 5 x1/x_c = 4.33, 5 x2/x_c = 5.77. A V_3 feature (+0.10..+0.14) sits in [2.63, 3.41]; 3 x1/x_c = 2.60, 3 x2/x_c = 3.46. Nothing in the b = 4 window [3.46, 4.62] for either class.
+
+Mechanism H3 (square shifts at k ~ b p), exact facts (proved, elementary): for p = 1 mod 4, (p/k) = (k/p) = (n/p) with n = k - b p, and (n/p) = (c/p) where c is the squarefree core of |n| ((-1/p) = 1). Core c = 1 gives a deterministic +1. Parity bookkeeping:
+  b = 5: n even; n = 4 m^2 (core 1) forces k = 1 mod 4 and then p = 1 mod 4 automatically; n = 2 m^2 (core 2, symbol (2/p)) forces k = 3 mod 4.
+  b = 3: core-1 shifts n = +-4 m^2 force k = 3 mod 4; core-2 shifts force k = 1 mod 4.
+  b = 7: core-1 shifts force k = 3 mod 4.  b = 9: core-1 shifts force k = 1 mod 4.
+  b = 2, 4, 6, 8: n odd; core-1 shifts +-m^2 exist for both parities but only 1/8..1/4 of the m are admissible (mod-16/mod-32 conditions): weak.
+Heuristic size (heur.py, density 1/ln p, singular series C = 1, Poisson): Vdet = E_k[c1^2 - c1]/N = 0.027 C^2 at b = 5 for k = 1 mod 4 (0 for k = 3 mod 4), 0.026 C^2 at b = 3 for k = 3 mod 4 (0 for k = 1 mod 4), <= 0.011 C^2 in the b = 4 window, 0.02 C^2 at b = 2.
+Define per k: S = sum_p (p/k); c1 = #{p : core(|k - b p|) = 1}; T2 = sum_{core 2} (2/p); V = E[S^2 - P]/P; Vdet = E[c1^2 - c1]/P; Vdet2 = E[T2^2 - #core2]/P.
+
+CLAUSES (cell A unless stated; 16-group prime bootstrap; 'within 2 s.e.' uses the bootstrap s.e. of the measured quantity):
+(A1) b = 5, band r in [4.5, 5.5], k = 1 mod 4: Vdet_1 >= 0.15 V_1 (heuristic expectation 0.2-0.5 of V_1 for C^2 in 1-3). Refutation of H3 as the carrier: Vdet_1 < 0.10 V_1 at > 2 s.e.
+(A2) same band, k = 3 mod 4: Vdet_3 = 0 exactly (parity; a check of the bookkeeping, proved).
+(A3) b = 3, band [2.7, 3.4], k = 3 mod 4: Vdet_3 >= 0.15 (V_3 - V_3^{ctrl}) where V_3^{ctrl} = V_3 on [3.6, 4.3]; k = 1 mod 4: Vdet_1 = 0 exactly.
+(A4) b = 4, band [3.6, 4.3]: Vdet <= 0.03 for both parities (weak family); and the measured V excess of both parities there is < 0.05 above the pooled smooth level (consistent with no feature).
+(B) b = 5, band [4.5, 5.5], k = 3 mod 4: the core-2 family is coherent inside one prime class mod 8 and cancels when the classes are pooled. Prediction: X := (V_3^{(p=1 mod 8)} + V_3^{(p=5 mod 8)})/2 - V_3^{pooled} exceeds the same combination on the control band [3.6, 4.3] by at least +0.01 (heuristic 0.0135 C^2; the kernel-law class shift cancels in the band difference). Informative, low power.
+(C) LOCATION, fresh cell B = [450000, 540000) (x_c = 492950, x1/x_c = 0.9129, x2/x_c = 1.0954), primes p = 1 mod 4, 1/24-octave profile of V_1, V_3 for r in [2.5, 10]:
+  H3 predicts features tied to the cell edges: V_3 excess in [2.74, 3.29] (b = 3), V_1 excess in [4.56, 5.48] (b = 5), V_3 excess in [6.39, 7.67] (b = 7), V_1 excess in [8.22, 9.86] (b = 9); no feature of either class in the gaps [3.35, 3.6], [4.0, 4.5], [5.6, 6.3], [7.75, 8.1] and in the even-b windows.
+  H1 (Theorem 9 doubling image of the k ~ p peak, factor 4) predicts instead a V_1 feature in [3.65, 4.38] (and factor 8: [7.3, 8.76]); H1 is refuted if the V_1 feature's lower edge lies at 5 x1/x_c and not at 4 x1/x_c.
+  (C1) mean V_1 over [4.6, 5.45] >= mean V_1 over [4.0, 4.5] + 0.06 (expect +0.10 to +0.18).
+  (C2) mean V_3 over [2.75, 3.25] >= mean V_3 over [3.4, 3.6] + 0.05 (expect ~ +0.10 to +0.15) and >= mean V_1 over [2.75, 3.25] + 0.08.
+  (C3) mean V_3 over [6.45, 7.6] >= mean V_3 over [5.6, 6.3] + 0.04, and |mean V_1 over [6.45, 7.6] - mean V_1 over [5.6, 6.3]| < 0.04 + 2 s.e.
+  (C4) mean V_1 over [8.3, 9.8] >= mean V_1 over [7.75, 8.1] + 0.03.
+  (C5) H1 control: mean V_1 over [3.65, 4.38] < mean V_1 over [4.6, 5.45] - 0.05 (the feature is NOT at factor 4).
+  Refutation of H3's location claim: C1 fails or C5 fails.
+(D) H2 (conductor 4k alignment: V_3(r) vs V_1(4r)): decided on existing cell-A profiles (no new data): the V_3 near feature at r in [0.95, 1.15] is negative (-0.1..-0.18) while V_1 at 4r in [3.8, 4.6] is -0.01..+0.13; the V_1 far feature maps to r in [1.1, 1.4] where V_3 is -0.03..-0.12. Expected verdict: refuted (sign mismatch). Recorded here before computing anything further.
+Not implemented: the full Theorem 9 dual-sum image (the exact relation H(N,2L) = 2 s H(N,L) + (L/sqrt N)[O(N,L/2) - 2 s O(N,L)] mixes in dual-window sums of the same length, so there is no pure image; the location test (C5) is the discriminator).
+Thu Dec 24 08:22:55 PM UTC 2026
