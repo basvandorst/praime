@@ -7,7 +7,7 @@ For the w_2 split: for each eigenform f in the newspace, the Atkin-Lehner eigenv
 import json, cypari2
 from sympy import primerange
 pari = cypari2.Pari(); pari.allocatemem(2 * 10**9)
-QS = list(primerange(3, 114)); KS = list(range(2, 25, 2))
+QS = list(primerange(3, 114)); KS = list(range(2, 29, 2))
 out = {'primes': QS, 'dims': {}, 'traces': {}}
 for k in KS:
     out['traces'][k] = {}; out['dims'][k] = {}
@@ -29,7 +29,7 @@ for k in KS:
             def tr(x):
                 try: return int(x)
                 except Exception: return int(pari.trace(x)) if pari.poldegree(pari.minpoly(x)) > 1 else int(x)
-            a2 = co[2]; w2sign = -1 if pari.sign(pari.real(a2)) > 0 else 1    # a_2 = -w_2 2^{k/2-1}
+            a2 = pari.simplify(pari.liftall(co[2])); w2sign = -1 if pari.sign(pari.real(a2)) > 0 else 1    # a_2 = -w_2 2^{k/2-1} (rational; lift the POLMOD first)
             deg = int(pari.poldegree(pari.minpoly(co[3]))) if not pari.type(co[3]) == 't_INT' else 1
             for q in QS:
                 v = tr(co[q])

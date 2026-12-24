@@ -44,7 +44,7 @@ def trace_poly(a, b):
 if __name__ == '__main__':
     import pickle
     polys = {}
-    for s in range(0, 15, 2):
+    for s in range(0, int(__import__("sys").argv[1]) + 1 if len(__import__("sys").argv) > 1 else 15, 2):
         for b in range(0, s // 2 + 1):
             a = s - b
             p = trace_poly(a, b); polys[(a, b)] = p

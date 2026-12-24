@@ -3,7 +3,7 @@ import json, cypari2
 pari = cypari2.Pari(); pari.allocatemem(600_000_000)
 qs = [3, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113]
 out = {}
-for k in range(12, 25, 2):
+for k in range(12, 29, 2):
     mf = pari.mfinit([1, k], 1)
     if int(pari.mfdim(mf)) == 0: continue
     co = pari.mfcoefs(pari.mftraceform([1, k]), 113 * 113)
