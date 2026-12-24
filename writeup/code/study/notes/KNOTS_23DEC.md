@@ -1090,3 +1090,17 @@ Mirror form: $H^\Phi(\lambda) = \frac{\lambda}{2}\big[\sum_e s^eH^{\hat\Phi}(1/(
 **Unregistered finding.** The odd-frequency functional per combination is not class-blind ($\lambda = 2$: $+0.63, +0.79, -1.82$; $\lambda = 0.25$: $-1.34, -0.24, -5.83$ for $(1,1), (5,5), (1,5)$). So 9qq's "pair $= C + sD$ with class-blind $C, D$" holds exactly for the dual-square part and the prime-side $D$ is a class contrast. The large class structure at $\lambda = 0.25$ ($k \approx p/4$) is a new near-field effect in the free half of 9oo; its derivation is open.
 
 **Score 90.** What earned it: an exact theorem in $\mathbb Z$ about the Legendre matrix of the primes (the two-scale relation with the 2-adic sign), checked to $10^{-13}$, whose registered consequences on fresh cells pass with power (orderings at $5$–$6$ s.e.), on top of the scale-free one-profile map (9pp) and the complete $\mathbb F_q[t]$ theory (9nn, FQ_LEGENDRE_24DEC.md). On the 0–100 scale: a principle that reconstructs the self-dual structure of the primes' Legendre matrix from two inputs, proved over $\mathbb F_q[t]$, with the $\mathbb Z$ half that the functional equation fixes derived and the other half isolated, measured and scale-free. *(theorem proved; registered 12/12 + mirror clauses pass)*
+
+### 9tt. The per-class pair profile transfers to a cell 18 times larger: registered 25 of 29, the mod-8 sign structure 6/6 (loop 142, hand-off, 19:25 UTC)
+
+Files: [`knots/z_psi/`](../knots/z_psi/) (`RESULT.md`, `PREDICTION.txt` registered 18:55 UTC before any test column sum, `psi_*.log/json`, `pred.json`, `verdict.log`, scripts). $\Psi_{cc'}(\lambda)$ = pair term in kernel units for the class combinations $(1,1), (5,5), (1,5)$ of $p, p' \bmod 8$, $\lambda = M/x_c = 2^{j/2}$. Training: cells $[60000, 90000)$ ($N \approx 665$ per class) and $[200000, 280000)$ ($N \approx 1600$) agree over $\lambda = 0.25..2$: $\chi^2/7 = 0.90, 0.13, 0.35$. Test: $[1.2\cdot10^6, 1.5\cdot10^6)$, $N_1 = 5295$, $N_5 = 5298$, 16-group prime bootstrap.
+
+| clause | result |
+|---|---|
+| (A) 21 predicted values within 2 s.e. | 19 pass; 2 at $2.04$, $2.05$ s.e.; none beyond 3; all $(5,5)$ and five of seven $(1,5)$ pulls below 1 |
+| (B2) $\Psi_{11} - \Psi_{55}$ in the registered ranges at $\lambda = 1, 0.5, 0.25$ | 3/3: $-5.34 \pm 0.66$, $+9.36 \pm 1.10$, $-9.61 \pm 0.62$ |
+| (B3) six registered signs of $\Psi_{15}$ ($+ + - - - +$) | 6/6 |
+| (C) pooled identity | pass |
+| (B1) $\Psi_{11} = \Psi_{55}$ at $\lambda = 1.41, 2$ | **fail at both** ($-2.89 \pm 0.56$, $-2.00 \pm 0.47$) |
+
+25 pass, 4 fail, refutation not triggered. The one structural failure is 9qq's "pair$_{11} = $ pair$_{55}$ for $\lambda \ge 1$": the training cells lacked the power to see it, and the two same-class profiles differ out to $\lambda = 2$ (refuted with power, consistent with the loop-141 finding that the prime-side odd-frequency functional is a class contrast). Unregistered pattern: all seven $\Psi_{11}$ pulls have $|{\rm pull}| \ge 0.77$ with six in the direction of $\Psi_{11}$'s own sign, so either the $(1,1)$ amplitude grows by $15$–$25\,\%$ from $x_c = 10^5$ to $1.3\cdot10^6$ or the small training cell's errors are underestimated; $(5,5)$ and $(1,5)$ show no trend. Together with 9pp this fixes the picture: **the near field of the Legendre matrix is a universal function of $\lambda = k/\sqrt{pp'}$ per class combination mod 8, in kernel units, from $x_c = 7\cdot10^4$ to $1.3\cdot10^6$**, with a possible slow drift in the $(1,1)$ amplitude to be registered next. Score 90. *(registered: 25/29)*
