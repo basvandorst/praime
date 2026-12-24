@@ -1,0 +1,22 @@
+PREDICTION z_fracshift, registered Thu Dec 24 09:17:37 PM UTC 2026, before reading any measured V of the fresh cell B = [600000, 750000)
+(the measured profiles B_full_prof6.txt / B_full_prof12.txt of z_shiftprofile exist in the repo; this fork has not opened them;
+my own sparse-grid V (frac2.py phase V) was NOT run on B).
+Inputs fixed now: deterministic core-1 families u/v (v <= 6, |n| = m^2 <= k, symbol (v/p) exact), my B det profiles (B_prof6.json),
+saturation law Vsat(r) of z_sat2 (parity-blind, computed for aspect 1.33; B has aspect 1.25: used as is).
+Training facts (cell A, dense V of z_shiftprofile): dip V_1 = -0.100 +- 0.023, V_3 = -0.056 +- 0.027 on [1.26, 2.0] with det1 = +0.17/+0.04,
+det6 = +0.68/+0.43, Vsat = -0.018; level recipes 0.70*detL + Vsat overshoot by -0.13 (L = 1) to -0.65 (L = 6), 13-64 s.e.;
+class-contrast factor DV/Ddet1 = 0.35 +- 0.06 with 70 % sign agreement; fractional levels lower the factor (0.19, 0.13, 0.06) and do not raise sign agreement.
+B deterministic values on the dip band [1.26, 2.0]: det1 = +0.126 (class 1), +0.032 (class 3); det6 = +0.523, +0.367; Vsat = -0.0176.
+B 3/2-family increment det2 - det1 on [1.41, 1.59]: +0.151 (class 1), +0.047 (class 3) (positive, deterministic (2/p) = +1 / -1 per class).
+
+Clauses (1/6-octave bands 0.25*2^(j/6), j = 0..30; measured V_1, V_3, s.e. from z_shiftprofile/B_full_prof6.txt):
+R1 (dip is not deterministic and not saturation): inverse-variance pooled V over [1.26, 2.0] is negative for BOTH classes; V_1 <= -0.05 at >= 2 s.e.;
+   the pooled (both classes) dip is below 3*Vsat = -0.0527 at >= 2 s.e.
+R2 (level recipes refuted with power): mean residual of V - (0.70*det1 + Vsat) over all 31 bands is negative at >= 5 s.e. for each class;
+   for det6 at >= 20 s.e.
+R3 (class contrast): WLS factor DV/Ddet1 over bands with |Ddet1| > 0.05 in [0.15, 0.55], sign agreement >= 60 %;
+   the level-6 factor is below half the level-1 factor and the level-6 sign agreement does not exceed 70 %.
+R4 (no fractional bump at 3/2): V on [1.41, 1.59] does not exceed the mean of its neighbours [1.26, 1.41] and [1.59, 1.78] by more than 2 s.e., in either class,
+   although the 3/2 family adds a positive deterministic term of +0.151 / +0.047.
+Not registered (already published for B in loop 156): the [0.5, 0.63] contrast DV = -0.34.
+Refutation of this fork's reading: R1 fails (dip absent or positive at B) or R4 fails with a positive excess >= 3 s.e. at 3/2.
