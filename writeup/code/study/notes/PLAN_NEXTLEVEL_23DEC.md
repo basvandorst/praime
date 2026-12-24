@@ -107,3 +107,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 35 (07:00 UTC).** 9k: the kernel formula written as a conditional proposition with a five-step proof skeleton on Gao's lemmas (steps 1, 3, 5 exact; 2 Gao Poisson, audited; 4 Gao's GRH bound, not re-derived). Status derived/conditional. Score 67 (no change until the error terms are carried through).
 
 **Loop 36 (07:02 UTC).** p^{-1/2}-weighted variance (log-L proxy) registered at P = 2477: u = 1.0/1.2/1.4 pass (1.2 %, 0.5 %, 0.2 %), u = 0.8 fails (zeros regime). 9l. Score 67 -> 68.
+
+**Loop 37 (07:14 UTC).** 9g closed (9m): four-class split shows the odd-b restriction's 2j^2 frequencies refund exactly half of the dual squares; systematic pair term = K(J) alone; corrected and first formula within 0.02 at all stored exact points. Derivation of 9b complete. L-value bridge: corr(T_k, Lambda_k) = 0.64 at u = 1. Score 68 -> 69.

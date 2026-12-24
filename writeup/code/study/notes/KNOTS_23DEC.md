@@ -173,9 +173,9 @@ $$T_D(X) = \frac{X}{2\sqrt D}\Big[\sum_{\ell \ge 1}\chi_D(\ell)\hat\Phi(\ell X/D
 The square frequencies $\ell = j^2$ give $\sum_{j\ge1}F(j/J)$ with $F(y) = \hat\Phi(y^2)$ and $J = \sqrt{D/X} = a\sqrt{D/M}$, and by Poisson once more, exactly,
 $$\sum_{j \ge 1}F(j/J) = \tfrac12 J\hat F(0) - \tfrac12F(0) + J\sum_{m \ge 1}\hat F(mJ).$$
 The $\tfrac12J\hat F(0)$ terms carry $\sum_{a\ {\rm odd}}\mu(a)/a = 0$ and cancel; the rest, divided by $\mathrm{Den} = N\cdot\frac4{\pi^2}M\int\Phi$ and using $\hat\Phi(0) = 2\int_0^\infty\Phi$, gives
-$$g - 1 = -\frac1N\sum_{p \ne p'}\frac{1}{\sqrt{pp'}}\Big[K\big(\sqrt{pp'/M}\big) - \tfrac12\Big(\frac{2}{pp'}\Big)K\big(\sqrt{2pp'/M}\big)\Big] + (\text{non-square frequencies}),$$
+$$g - 1 = -\frac1N\sum_{p \ne p'}\frac{1}{\sqrt{pp'}}\Big[K\big(\sqrt{pp'/M}\big) + \Big(\frac{2}{pp'}\Big)\Big\{K\big(\sqrt{2pp'/M}\big) - \tfrac12K\big(\sqrt{pp'/2M}\big)\Big\}\Big] + (\text{non-square frequencies}),$$
 $$K(J) = \frac{\pi^2}{8}\sum_{a\ {\rm odd\ sqfree}}\frac{\mu(a)}{a^2}K_1(aJ),\qquad K_1(J) = 1 - \frac{2J}{F(0)}\sum_{m\ge1}\hat F(mJ),\qquad F(y) = \hat\Phi(y^2).$$
-$K_1 \to 1$ for $J \to \infty$ (the Euler–Maclaurin regime of section 9, deficit $-1/\sqrt{pp'}$ per pair) and $K_1 \to 0$ for $J \to 0$ (a pair with $pp' \ll M$ contributes nothing). No constant is fitted: the input is the window $\Phi$ and the primes. The non-square frequencies are left out; their size is what the comparison measures.
+*(Formula corrected 24 Dec 07:15 UTC, see 9m: the prefactor of the one-sided Poisson step is $X/\sqrt D$, the dual squares then give $-2K$ per pair and the odd-$b$ restriction returns $+K$ through the frequencies $2j^2$; the $(2/pp')$-weighted terms have mean zero over pairs and were mis-stated as $-\tfrac12(2/pp')K(\sqrt2J)$ in the first version. The tests of 9b–9i used the first version; the two differ by less than $0.02$ in kernel units at every tested point, `knots/kernel_corrected.log`.)* $K_1 \to 1$ for $J \to \infty$ (the Euler–Maclaurin regime of section 9, deficit $-1/\sqrt{pp'}$ per pair) and $K_1 \to 0$ for $J \to 0$ (a pair with $pp' \ll M$ contributes nothing). No constant is fitted: the input is the window $\Phi$ and the primes. The non-square frequencies are left out; their size is what the comparison measures.
 
 *Against the exact enumeration (kernel $(1-g)N/W^2$; theory, exact, difference):*
 
@@ -364,3 +364,17 @@ $T_k = \sum_{p \equiv 1 (4),\ p \le P}(p/k)\,p^{-1/2}$, the prime part of $\tfra
 | 1.4 | 171511 | 0.6404 | 0.6388 | $-0.2\,\%$ |
 
 Three of four pass; the failure at $u = 0.8$ is the known boundary (conductors below $P$, individual low zeros). The pair term is large here: at $u = 1$ it removes a third of the diagonal ($0.235$ of $0.698$), so this is not a small correction but the main structure of the variance of the $\log L$ proxy over squarefree conductors. *(registered; derived up to 9g/9k)*
+
+
+### 9m. The 9g bookkeeping closed: which frequencies refund half (loop 37, 07:14 UTC; `knots/factor2_classes.py`, `factor2_classes.log`, `kernel_corrected.py`, `kernel_corrected.log`)
+
+Exact four-class split of the dual sum (prefactor $X/\sqrt D$, verified in 9g) at $P = 149$, units $W^2/N$:
+
+| $u$ | A: $\ell = j^2$ in bracket 1 | B: $\ell = j^2$ in bracket 2 | C: $\ell = 2j^2$ (both brackets) | D: rest | total |
+|---|---|---|---|---|---|
+| 1.4 | $-0.859$ | $-0.035$ | $+0.461$ | $+0.035$ | $-0.399$ |
+| 1.6 | $-0.370$ | $-0.016$ | $+0.192$ | $-0.003$ | $-0.197$ |
+
+C is $-A/2$ to $4\,\%$ and $D \approx 0$. *Reason (proved, one line):* the odd-$b$ restriction is $\sum_{b\ {\rm odd}} = \sum_b - \sum_{b\ {\rm even}}$, and the dual of the even-$b$ sum (bracket 2, weight $-\tfrac12\chi_D(2)$, argument $\ell X/2D$) contains the frequencies $\ell = 2j^2$ with character value $\chi_D(2j^2) = \chi_D(2)$, so its systematic part is $-\tfrac12\chi_D(2)^2\sum_j\hat\Phi(j^2X/D) = -\tfrac12 A$: exactly half of the dual squares of bracket 1, with the opposite sign, for every pair. The $(2/pp')$-weighted classes (B, and the bracket-1 part of C) have mean zero over pairs. **Corrected pair term:** $-\frac1N(pp')^{-1/2}\big[K(J) + (2/pp')\{K(\sqrt2J) - \tfrac12K(J/\sqrt2)\}\big]$, systematic part $K(J)$ alone. Against the stored exact enumerations ($P = 397, 1997, 9973$; `kernel_corrected.log`) the corrected and the first formula differ by at most $0.02$ in kernel units and both agree with the exact values for $u \ge 1.4$ (differences $\le 0.016$); for $u \le 1.3$ both over-predict (the zeros regime (iii) of 9b, $+0.04$ at $u = 1.2$ for all three $P$: a $P$-independent excess, the next derivation target). **The derivation of 9b is now complete and consistent with its normalisation: dual squares $-2K$, odd-$b$ refund $+K$, net $-K$ per pair.** This also closes step 3 of the proposition in 9k (replace "$-\tfrac12F(0)K_1$" by "$-F(0)K_1$ from the squares and $+\tfrac12F(0)K_1$ from the even-$b$ correction"). *(computed and proved for the systematic part)*
+
+*Bridge to the $L$-values (exploratory, `knots/lbridge.py`, `lbridge_P2500_u1.log`).* Over $3009$ odd squarefree $k$ at $u = 1$ ($P = 2477$), the correlation between $T_k$ and $\Lambda_k = \tfrac12[\log|L(\tfrac12,\chi_D)| + \log|L(\tfrac12,\chi_{-4D})|]$ (PARI `lfun`, $D = \pm k \equiv 1 \bmod 4$) is $0.64$, regression slope $0.58$, $\mathrm{Var}\,\Lambda_k = 0.386$ against $\mathrm{Var}\,T_k = 0.465$. The kernel variance of 9l is therefore the main term of the variance of $\log L$ at the central point over squarefree conductors; the full prediction (prime powers, the smooth cutoff at $\sqrt{|D|}$ of the approximate functional equation, both $L$-functions) is the next registered target.
