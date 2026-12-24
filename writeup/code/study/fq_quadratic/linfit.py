@@ -16,6 +16,16 @@ y = {}
 for q in qs:
     T = Rational(int(W.Es[key][str(q)]), q * (q - 1)) + W.product_locus(a, b, q, m) - W.eis(a, b, q) - W.endo(a, b, q) - W.lifts(a, b, q)
     y[q] = T + sieg.get((a - b, b + 3), {}).get(q, 0)
+    if __import__('os').environ.get('RULE'):
+        from rule_test import endo_motive
+        y[q] -= (q**(b + 1) - q) * endo_motive(a, b, q)
+    if __import__('os').environ.get('RULE3'):
+        # weight a+b-2r level-2 newforms (r >= 1), present iff a+b-2r <= a+1, with sum_{e=1}^{min(b, r, (a-b)//2)} (1 - q^e)
+        for r in range(1, 4):
+            w = a + b - 2 * r
+            if w < 8 or w > a + 1: continue
+            emax = min(b, r, (a - b) // 2)
+            y[q] -= sum(1 - q**e for e in range(1, emax + 1)) * W.tnew(w, 2, q)
 cols = [(lambda q, j=j: Rational(q) ** j, 'q^%d' % j) for j in range(0, b + 4)]
 for f in forms:
     for j in range(0, JMAX + 1):
