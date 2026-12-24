@@ -5,13 +5,13 @@ No Poisson, no Moebius, no sampling: a plain weighted sum over k <= 7.5 M, in se
 """
 import sys, math, numpy as np
 MEXP = 6 if 'm=6' in sys.argv else 4
-CLS = 3 if 'c=3' in sys.argv else 1
-sys.argv = [a for a in sys.argv if a not in ('m=6', 'c=3')]
+CLS = 3 if 'c=3' in sys.argv else (0 if 'c=all' in sys.argv else 1)
+sys.argv = [a for a in sys.argv if a not in ('m=6', 'c=3', 'c=all')]
 P0 = int(sys.argv[1]); us = [float(a) for a in sys.argv[2:]]
 s = np.ones(P0 + 1, dtype=bool); s[:2] = False
 for i in range(2, int(P0**0.5) + 1):
     if s[i]: s[i*i::i] = False
-pr = np.nonzero(s)[0]; Q = [int(q) for q in pr[(pr % 4 == CLS) & (pr >= 3)]]; N = len(Q); P = Q[-1]   # p = 3 mod 4: (p/k) = (-1)^((k-1)/2) (k/p), sign drops out of S_k^2
+pr = np.nonzero(s)[0]; Q = [int(q) for q in pr[((pr % 4 == CLS) | (CLS == 0)) & (pr >= 3)]]; N = len(Q); P = Q[-1]   # p = 3 mod 4: (p/k) = (-1)^((k-1)/2) (k/p), sign drops out of S_k^2
 W2N = sum(q ** -0.5 for q in Q) ** 2 / N
 print('P = %d, N = %d, W^2/N = %.4f' % (P, N, W2N), flush=True)
 tabs = {}
@@ -28,8 +28,11 @@ for lo in range(1, KMAX + 1, SEG):
         sq[first::d2] = False
     k = np.arange(lo, hi, dtype=np.int64)[sq]; k = k[(k % 2 == 1) & (k >= 3)]
     S = np.zeros(len(k), dtype=np.int32); Nk = np.zeros(len(k), dtype=np.int32)
+    ksign = np.where(k % 4 == 3, -1, 1).astype(np.int8)   # reciprocity: (p/k) = (k/p) unless p = k = 3 mod 4
     for q in Q:
-        v = tabs[q][k % q]; S += v; Nk += (v != 0)
+        v = tabs[q][k % q]
+        if CLS == 0 and q % 4 == 3: v = v * ksign
+        S += v; Nk += (v != 0)
     Psi = S.astype(np.float64) ** 2 - Nk
     kf = k.astype(np.float64)
     for u in us:
