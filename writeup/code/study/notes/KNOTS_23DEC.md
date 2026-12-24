@@ -942,3 +942,15 @@ Files: [`knots/z_reconstruct/`](../knots/z_reconstruct/) (`PREDICTION.txt` regis
 | (D) $N = hp'$, $h = 7, 11, 13$: universal in $y$ | $y \le 1.25$: $100\,\%$; $y \ge 3$: no universal curve, std $0.5$–$1.07$ of $\sqrt{cy}$ | pass / partial fail |
 
 **Reading.** The self-dual scale of $N$'s Legendre column holds the sieve information exactly: $T_w(N) = 0$ iff $N$ has no prime factor below about $1.57\,N^{1/4}$; at $h \approx N^{1/4}$ a universal transition curve $v(1/y)$; for smaller $h$ an $N$-dependent Gaussian-like sum of size $\sim N^{1/4}/h$ whose odd class ($N \equiv 3 \bmod 4$) is $30$–$45\,\%$ below the independent-signs model (unexplained; the one open number here). Primality against a large semiprime sits only in the $e^{-\pi h^4/N}$ tail (AUC $0.55$). This is an exact identity, not an algorithm: $T_w$ costs about $6\sqrt N$ Jacobi symbols and detects exactly the trial-division range. For the programme: the Legendre matrix at the self-dual scale encodes small factors and nothing else; the information "prime or large semiprime" is not at that scale, so a reconstruction of the primes from the matrix must use the orthogonality and near-field scales ($V_A$), which is where the $2/q$ lives. Score 87 (registered 6 passes, 2 partial fails; the reconstruction question answered negatively and exactly at this scale). *(registered)*
+
+*Addendum to 9hh (loop 128, hand-off, 18:35 UTC): re-registered $\mathbb Z$ test of the four-prime excess, $X = (\kappa_4^c + 2N)/N$: four passes.* Files: [`knots/z_fourth2/`](../knots/z_fourth2/) (`PREDICTION.txt` registered 16:01:36 UTC, `zf3.py`, `zf4.py`, `combine.py`, logs, `RESULT.md`). New $x$ values, prime bootstrap (with the correct resample baselines $\sum w_p^2$ and $-2\sum w_p^4$; without them the s.e. is 30 times too large).
+
+| clause | $x$ | $M$ | $N$ | $m_2/N$ | $X$ | s.e. |
+|---|---|---|---|---|---|---|
+| (A) $4x^2$ | 700 | $1.96\cdot10^6$ | 50 | $0.9988$ | $+0.36$ | $0.52$ |
+| (A) | 1400 | $7.84\cdot10^6$ | 91 | $0.9991$ | $+0.34$ | $0.52$ |
+| (A) | 2800 | $3.14\cdot10^7$ | 161 | $0.9996$ | $+0.97$ | $0.42$ |
+| (B) $10x^2$ | 700, 1400 | | 50, 91 | | $-0.12$, $+0.06$ | $0.36$, $0.35$ |
+| (C) $2x$ | 2000, 4000, 8000 | | 122, 230, 421 | $1.009$–$1.012$ | $-25$, $-20$, $-25$ | $31$, $54$, $61$ |
+
+(A) pass: positive at all three $x$, all in $[0.1, 1.0]$, pooled $X = 0.62 \pm 0.28$ ($2.26$ s.e.). (B) pass: both controls within 2 s.e. of 0. (C) pass on the sign clause but not significant (each within 1 s.e.; the $k$-block jackknife of loop 120 underestimated this error about tenfold). (D) pass: $m_2/N - 1 \in [-0.0012, -0.0004]$. **$X$ equals the genuine four-distinct-primes term to $0.01$–$0.02$ at every point**: the excess at the four-prime self-dual point is the weighted family mean of $(p_1p_2p_3p_4/k)$ over ordered quadruples of distinct primes, positive, as Theorem 2$'$(4) predicts: the $\mathbb Z$ twin of $Q_4(n, 2n)$. Size $0.3$–$1.0\,N$, growing with $x$; the growth law is not fixed at this noise. Not attempted: a four-prime Möbius ladder to derive $X$. Score 87. *(registered: four passes, one of them without power)*
