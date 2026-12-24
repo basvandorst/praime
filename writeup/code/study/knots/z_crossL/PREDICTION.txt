@@ -1,0 +1,19 @@
+PREDICTION (z_crossL), registered before any zero is computed. Date: Thu Dec 24 08:20:53 PM UTC 2026
+
+Object. k odd squarefree in the peak band r = k/xc in [0.9, 1.1], cell xc = sqrt(450000*600000), 60 moduli per class k mod 4 (D = k* > 0 for k = 1 mod 4, D < 0 for k = 3 mod 4), drawn with numpy seed 5.
+Two L-functions per modulus: L1 = L(s, chi_D) (conductor |D| = k), L2 = L(s, chi_{-4D}) (conductor 4k). Zeros to height 40 (pari lfunzeros).
+Test function at form-factor time tau: prime-side Gaussian window w_tau(p) = exp(-(log p - tau log k)^2 / (2 sigma^2)), sigma = 0.1 (so tau = 1 is the window at p ~ k, the 9zz setting up to the xc vs k shift).
+Zero sums Z_i(tau) = sum_gamma hhat_tau(gamma) with hhat the transform of w_tau(x) x^{-1/2}/log x (explicit formula: A_i = -Z_i - C_i, A_i = sum_p chi_i(p) w_tau(p), C_i = prime-power terms).
+Normalisation: Pall(tau) = sum_p w_tau(p)^2 over all primes (PNT integral; checked against the exact count at tau = 1).
+Connected cross correlation: X(tau) = < (Z1 + C1)(Z2 + C2) - (P1 - P3)(tau) >_D / Pall(tau), where P1 - P3 = sum_p chi_{-4}(p) w^2 is the deterministic diagonal prime term of the cross (derived below); this equals the connected cross term of 9zz (Z1 Z2 / 2P1 up to the C and mean terms) at tau = 1.
+Own correlations: O_i(tau) = < (Z_i + C_i)^2 - Pall(tau) >_D / Pall(tau).
+Errors: modulus bootstrap (400 resamples).
+
+Clauses:
+(A) X(1) > 0 for D > 0 (class 1) at >= 1.5 s.e., and X(1) <= 0 within 1.5 s.e. for D < 0 (class 3). Expected from 9zz: about +0.2 (class 1), about -0.1 (class 3).
+(B) |X_1(tau) - X_3(tau)| (the class difference) is maximal for tau in [0.8, 1.3] over the grid tau in {0.25, 0.5, 0.65, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.5, 1.75, 2.0}.
+(C) O_1(1) and O_2(1) agree within 2 combined s.e. in each class.
+(D) |X_1(0.5) - X_3(0.5)| < (1/3) |X_1(1) - X_3(1)|.
+Refutation: the class difference X_1(1) - X_3(1) is not positive at 2 s.e. (then 9zz's cross-L identification does not reproduce on an independent draw of moduli).
+
+Degeneracy assessment (done before this registration, analytic only): the 9zz decomposition uses all primes (A1 = S1 + S3, A2 = S1 - S3), so it is NOT degenerate; its cross term equals [(S1^2 - P1) - (S3^2 - P3)] / (2 P1): half the difference between the pair terms of the primes 1 mod 4 and 3 mod 4.
