@@ -1,0 +1,20 @@
+REGISTERED 2026-12-24 17:35:16 UTC, before any computation on the test cell [60000, 90000).
+Setting: primes p in [60000, 90000), split into classes 1 and 5 mod 8 (N ~ 1130 each); odd squarefree k, window Phi_4(k/M),
+M = lam * x_c, x_c = sqrt(60000*90000) = 73485; pair terms in kernel units (per-pair mean x x_c / Den; plateau of the pooled
+1 mod 4 family = -1): pair11 = sum_k Phi [S1_k^2 - P1_k], pair55 likewise, pair15 = sum_k Phi S1_k S5_k (no diagonal),
+divided by Den * (ordered pairs)/x_c. Errors: prime bootstrap, 200 resamples, resample baselines sum w_p^2.
+Derivation (narrow-cell Poisson, exact per pair up to sqrt(pp') -> x_c): pair(c,c') = C(lam) + chi_N(2) D(lam), chi_N(2) = (2/p)(2/p')
+= +1 for (1,1) and (5,5), -1 for (1,5). C = even dual frequencies (class-blind), D = odd dual frequencies: D = D_core1 + D_ns, with
+D_core1 = -1.000 exactly at every lam (computed analytically, ksq_train.log, Moebius partial sums converge by a = 61), and the
+core-1 ('dual square', kernel-law) part of the pair term is -2.000 for same-class pairs and 0.000 for mixed pairs at every lam.
+Training cell [30000, 60000) (boot_train.log): D(lam) = +1.48 +- 0.43 (lam 0.5), -0.83 +- 0.36 (1), -0.22 +- 0.25 (2),
+-0.99 +- 0.16 (4), -0.85 +- 0.10 (10), -1.01 +- 0.07 (20).
+PREDICTIONS for the test cell:
+(A) pair11 = pair55 within 2 combined s.e. at each lam in {0.5, 1, 2, 4, 10, 20} (same chi_N(2); odd-core columns class-blind).
+(B) D_test(lam) = (pair11 + pair55 - 2 pair15)/4 equals D_train(lam) within 2 combined s.e. at each lam (universality in lam),
+    i.e. pair15 - pair11 = -2 D: at lam = 1 predicted +1.67 +- 0.72 (positive), at lam = 0.5 predicted -2.97 +- 0.86 (negative),
+    at lam >= 4 predicted +2.0 (D = -1).
+(B') derived: D_test(lam) = -1.00 within 2 s.e. for lam = 4, 10, 20 (D_ns = 0 there).
+(C) algebraic consistency: pooled 1 mod 4 pair term = [N1(N1-1) pair11 + N5(N5-1) pair55 + 2 N1 N5 pair15] / (N(N-1)), to rounding.
+(D) plateau, lam = 20: pair11 = -2.00 and pair55 = -2.00 within 2 s.e. each; pair15 = 0.00 within 2 s.e.; pooled = -1 within 2 s.e.
+Refutation: (A) fails at > 4 s.e. at any lam, or (D) mixed pairs below -1 at > 4 s.e. (then the class dependence of the kernel law is wrong).
