@@ -109,3 +109,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 36 (07:02 UTC).** p^{-1/2}-weighted variance (log-L proxy) registered at P = 2477: u = 1.0/1.2/1.4 pass (1.2 %, 0.5 %, 0.2 %), u = 0.8 fails (zeros regime). 9l. Score 67 -> 68.
 
 **Loop 37 (07:14 UTC).** 9g closed (9m): four-class split shows the odd-b restriction's 2j^2 frequencies refund exactly half of the dual squares; systematic pair term = K(J) alone; corrected and first formula within 0.02 at all stored exact points. Derivation of 9b complete. L-value bridge: corr(T_k, Lambda_k) = 0.64 at u = 1. Score 68 -> 69.
+
+**Loop 38 (07:20-07:26 UTC).** Kernel vs off-diagonal of E[L(1/2,chi_k)^2] at M = 1e4 (PARI, 15193 conductors): exact off-diagonal -1.235, kernel -0.250 (sign right, 20 %). Non-square dual frequencies (Soundararajan's k != square terms) carry the rest. Recorded 9n. Score unchanged 69. Decision: stay with prime sums / log L prime part for predictions; L-moments need the full recipe.
