@@ -164,6 +164,31 @@ Agreement to $10^{-3}$ at every point with $u \ge 1.4$ (14 points, two values of
 
 *Profile in $J = P/\sqrt M = P^{1-u/2}$ (empirical, from the exact runs).* The kernel $(1 - g)N/W^2$ at the four values of $P$ (397, 1997, 9973 exact; $10^5$ measured) read against $J$: $J \approx 10$: $0.62, 0.56, 0.54, 0.55$; $J \approx 6.5$: $0.48, 0.45, 0.41$; $J \approx 4.5$: $0.37, 0.32$; $J \approx 3$: $0.26$ ($J = 3.3$), $0.20$ ($3.1$), $0.17$ ($2.95$, $P = 5\cdot10^4$); $J \to 1$: $0.003$ at all $P$. The kernel is to first approximation a function of $J$ alone (the Euler–Maclaurin variable of section 9), with a slow downward drift of about $0.03$–$0.05$ per decade of $P$ at fixed $J$; it is not a universal function of $J$, consistent with the derivation, in which the non-square frequencies carry the primes' small-moduli distribution. What is fixed is the location of the step: $g \to 1$ exactly where $J$ falls to order one, independently of $P$.
 
+### 9b. The kernel in closed form (24 Dec 2026, 03:30 UTC; `zkernel_theory.py`, `zkernel_theory.log`, `zkernel_theory_P1e5.log`; registered test `zkernel_m6_predict.log` → `zsq_exact2000_m6.log`)
+
+*Derivation (the same Poisson argument as in section 9, but with the Möbius sum carried out in full, no split).* With $1_{\rm sqfree}(k) = \sum_{a^2 \mid k}\mu(a)$ and $T_D(X) = \sum_{b\ {\rm odd} \ge 1}\Phi(b/X)\chi_D(b)$ for $D = pp'$ ($\chi_D$ even, primitive, Gauss sum $\sqrt D$),
+$$T_D(X) = \frac{X}{2\sqrt D}\Big[\sum_{\ell \ge 1}\chi_D(\ell)\hat\Phi(\ell X/D) - \frac{\chi_D(2)}{2}\sum_{\ell\ge1}\chi_D(\ell)\hat\Phi(\ell X/2D)\Big].$$
+The square frequencies $\ell = j^2$ give $\sum_{j\ge1}F(j/J)$ with $F(y) = \hat\Phi(y^2)$ and $J = \sqrt{D/X} = a\sqrt{D/M}$, and by Poisson once more, exactly,
+$$\sum_{j \ge 1}F(j/J) = \tfrac12 J\hat F(0) - \tfrac12F(0) + J\sum_{m \ge 1}\hat F(mJ).$$
+The $\tfrac12J\hat F(0)$ terms carry $\sum_{a\ {\rm odd}}\mu(a)/a = 0$ and cancel; the rest, divided by $\mathrm{Den} = N\cdot\frac4{\pi^2}M\int\Phi$ and using $\hat\Phi(0) = 2\int_0^\infty\Phi$, gives
+$$g - 1 = -\frac1N\sum_{p \ne p'}\frac{1}{\sqrt{pp'}}\Big[K\big(\sqrt{pp'/M}\big) - \tfrac12\Big(\frac{2}{pp'}\Big)K\big(\sqrt{2pp'/M}\big)\Big] + (\text{non-square frequencies}),$$
+$$K(J) = \frac{\pi^2}{8}\sum_{a\ {\rm odd\ sqfree}}\frac{\mu(a)}{a^2}K_1(aJ),\qquad K_1(J) = 1 - \frac{2J}{F(0)}\sum_{m\ge1}\hat F(mJ),\qquad F(y) = \hat\Phi(y^2).$$
+$K_1 \to 1$ for $J \to \infty$ (the Euler–Maclaurin regime of section 9, deficit $-1/\sqrt{pp'}$ per pair) and $K_1 \to 0$ for $J \to 0$ (a pair with $pp' \ll M$ contributes nothing). No constant is fitted: the input is the window $\Phi$ and the primes. The non-square frequencies are left out; their size is what the comparison measures.
+
+*Against the exact enumeration (kernel $(1-g)N/W^2$; theory, exact, difference):*
+
+| $P$ | $u = 1.2$ | 1.3 | 1.4 | 1.5 | 1.6 | 1.7 | 1.8 | 1.9 | 2.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| 397 | $.712/.620/+.092$ | $.596/.560/+.036$ | $.489/.478/+.011$ | $.370/.372/-.002$ | $.254/.256/-.002$ | $.122/.120/+.002$ | $.037/.038$ | $.015/.016$ | $.003/.003$ |
+| 1997 | $.759/.719/+.040$ | $.669/.659/+.010$ | $.565/.564/+.001$ | $.454/.446/+.008$ | $.326/.321/+.005$ | $.196/.195/+.001$ | $.058/.058$ | $.017/.017$ | $.002/.003$ |
+| 9973 | $.819/.779/+.040$ | $.743/.733/+.010$ | $.652/.644/+.008$ | $.542/.540/+.002$ | $.415/.414/+.001$ | | | | |
+
+For $J = P^{1-u/2} \lesssim 10$ the closed form reproduces the exact kernel to $\pm 0.002$–$0.008$ (in $g$: $\pm 0.001$–$0.003$); the shortfall at $u \le 1.3$ ($J \ge 14$) grows toward small $u$ and is the non-square part (the small-moduli distribution of the primes, the Hooley–Montgomery–Soundararajan quantity), $+0.04$ at $u = 1.2$ for $P = 1997$ and $9973$, $+0.09$ at $P = 397$. Against the sampled measurements at $P = 10^5$ (se $0.055$): $-0.024, -0.036, -0.024$ at $u = 1.4, 1.5, 1.6$, within one se.
+
+*Registered test (prediction committed in 889a7094 before the run): new window $\Phi(x) = x^6e^{-x^2/2}$, $P = 1997$, $u = 1.45, 1.55, 1.65, 1.75, 1.85$.* Predicted $g$: $0.8295, 0.8739, 0.9184, 0.9717, 0.9929$. Exact: $0.8303, 0.8753, 0.9176, 0.9713, 0.9926$. Largest difference $0.0014$: **PASS** (5/5, no fitted constant, new window, prediction first).
+
+Status: the $u$-profile of the $\mathbb Z$-twin law is **derived** for $J \lesssim 10$ (i.e. $u \ge 2 - 2\ln 10/\ln P$): deficit $= W^2/N$ times a pair-average of the explicit kernel $K$, registered-tested. Open: the non-square part, which is the only remaining prime-specific ingredient beyond $W^2/N$ and which carries the drift with $P$ at fixed $J$. Reading against $\mathbb F_q[t]$: $K$ is the $\mathbb Z$ counterpart of the sharp step $(I_n - 1)/(q^n - 1)$ for $d < 2n$ (section 14); the smooth window spreads the step over $J \in [1, 7]$, and the non-square frequencies are the counterpart of the rational $q^{-3}$ corrections of FQ_QUADRATIC section 22.
+
 **The profile below $u = 1.4$ (24 Dec 2026, loops 7, 7b; `knots/zsq_measure_lowu.log`, `zsq_measure_lowu2.log`, $P = 49993$, $1 - W^2/N = 0.7385$).**
 
 | $u$ | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.85 | 0.9 | 0.95 | 1.0 | 1.2 | 1.4 | 1.6 | 1.8 | 2.0 |
