@@ -20,7 +20,8 @@ def G(z):
 print('G(z):', ', '.join('G(%g) = %.4f' % (z, G(z)[0]) for z in (0.001, 0.01, 0.1, 0.3, 1, 3, 10)))
 measured = {1997: {10: +0.095, 30: -0.155, 100: -0.307, 300: -0.345, 1e3: -0.362, 3e3: -0.326, 1e4: -0.254, 3e4: -0.189, 1e5: -0.128, 4e5: -0.075},
             9973: {10: +0.043, 30: -0.199, 100: -0.338, 300: -0.389, 1e3: -0.440, 3e3: -0.438, 1e4: -0.395, 3e4: -0.329, 1e5: -0.251, 4e5: -0.172}}
-for P0 in (2000, 10000):
+PS = [int(a) for a in sys.argv[1:]] or [2000, 10000]
+for P0 in PS:
     s = np.ones(P0 + 1, dtype=bool); s[:2] = False
     for i in range(2, int(P0**0.5) + 1):
         if s[i]: s[i*i::i] = False
@@ -29,7 +30,8 @@ for P0 in (2000, 10000):
     iu = np.triu_indices(N, 1); D = (Q[:, None] * Q[None, :])[iu]; wD = 2 * (w[:, None] * w[None, :])[iu]
     print('\nP = %d, N = %d, W^2 = %.2f, sigma = %.4f' % (P, N, W2, sigma))
     print('%8s %8s %10s %10s %10s' % ('X', 'C(X)', '<R>_pred', '<R>_meas', 'diff'))
-    for X, Rm in measured[P].items():
+    for X in (1e3, 3e3, 1e4, 3e4, 1e5, 4e5):
+        Rm = measured.get(P, {}).get(X, float('nan'))
         C = (wD * G(X / D)).sum() / W2
         Rp = math.sqrt(X) * (W2 * (C - 1) + sigma) / (X - math.sqrt(X))
         print('%8.0f %8.4f %+10.3f %+10.3f %+10.3f' % (X, C, Rp, Rm, Rp - Rm))
