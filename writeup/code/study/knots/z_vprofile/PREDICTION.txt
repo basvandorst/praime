@@ -1,0 +1,23 @@
+REGISTERED PREDICTION, written before any Legendre symbol of the test cells is computed.
+Hypothesis H (KNOTS 9jj, post hoc there): the column-variance profile V(r) of the Legendre matrix,
+V(r) = mean_k(S_k^2 - P_k)/mean_k P_k over odd squarefree k with r = k/x_c in a log-bin (bins exp(linspace(log 0.02, log 15, 41)),
+first 24 bins, r in [0.02, 9)), S_k = sum_{p in cell, p = 1 mod 4}(k/p), x_c = cell centre, is universal in r = k/p (not in k/M).
+Pooled training profile (three cells at M = 21161, 42322; cells [0.4,0.7)M and [0.7,1.0)M), V +- s.e.:
+[0.020,0.026) -0.378+-0.067 | [0.026,0.033) -0.474+-0.049 | [0.033,0.043) -0.268+-0.061 | [0.043,0.055) -0.244+-0.063
+[0.055,0.071) -0.126+-0.058 | [0.071,0.092) -0.234+-0.045 | [0.092,0.119) -0.290+-0.037 | [0.119,0.153) -0.111+-0.043
+[0.153,0.198) +0.017+-0.042 | [0.198,0.255) -0.101+-0.033 | [0.255,0.329) -0.019+-0.031 | [0.329,0.424) +0.040+-0.029
+[0.424,0.547) +0.093+-0.027 | [0.547,0.706) -0.012+-0.022 | [0.706,0.911) -0.005+-0.019 | [0.911,1.174) +0.066+-0.019
+[1.174,1.515) -0.113+-0.013 | [1.515,1.954) -0.103+-0.012 | [1.954,2.521) +0.009+-0.011 | [2.521,3.251) +0.023+-0.011
+[3.251,4.194) -0.020+-0.009 | [4.194,5.409) +0.053+-0.008 | [5.409,6.977) +0.044+-0.007 | [6.977,9.000) -0.022+-0.006
+Test cells (fresh, never used): C1 = primes p = 1 mod 4 in [4000, 8000), x_c = 6000; C2 = [16000, 24000), x_c = 20000.
+Clauses:
+(A) per cell, chi^2 = sum over the 24 bins of (V_cell - V_pooled)^2/(se_cell^2 + se_pooled^2) has chi^2/24 < 2.
+(B) dip: bins [1.174,1.515) and [1.515,1.954) combined are negative at >= 2 s.e. in each cell.
+(C) excess: bins [4.194,5.409) and [5.409,6.977) combined are positive at >= 2 s.e. in each cell.
+(D) control: binning the same columns in k/M with M = 21161 fixed (bins 0,.1,...,.8,1,1.2,1.5,2,2.5,3,4,5,7.5 as in analyze.py),
+    C1 vs C2 disagree with chi^2/dof > 3.
+Refutation of H: chi^2/24 > 4 in (A) at either cell, or a positive combined dip in (B) at either cell.
+Errors: bootstrap over primes (200 resamples) for the cell profiles; the pooled s.e. as given.
+Thu Dec 24 04:16:01 PM UTC 2026
+Amendment (before any computation): the training used x_c = sqrt(x1 x2) (geometric mean); the test uses the same: x_c = 5657 (C1), 19596 (C2). Thu Dec 24 04:16:28 PM UTC 2026
+Note (after a first run with wrong bin edges, the 41-edge grid of analyze.py to r = 15, which only reaches r = 1.06 in 24 bins): the pooled profile of 9jj uses 24 log-bins from 0.02 to 9, edges exp(linspace(log 0.02, log 9, 25)); the test uses these. Errors: both the k-spread s.e. (as in the training) and the prime bootstrap are reported; clause (A) is judged with the k-spread s.e. (the training definition), the bootstrap is given alongside. Thu Dec 24 04:17:16 PM UTC 2026

@@ -888,3 +888,16 @@ Files: [`knots/z_colsum/`](../knots/z_colsum/) (`RESULT.md`, `PREDICTION.txt`, `
 5. **Theory**: heuristic only. $V(r)$ is the family variance of a short prime sum over the first $10$–$30$ zeros of $L(s, \chi_k)$; a USp prediction needs the two-level density beyond the proved support.
 
 Reading for the programme: the self-dual phenomenon of 9cc–9ii is now one object, the function $V(r)$: how much the Legendre column of modulus $k$ over the primes near $k/r$ deviates from an independent-signs column, as a function of the ratio only. Everything else (kernel law, plateau, dip, excess, the 9cc oscillation) is $V$ convolved with windows. Next: register the pooled $V(r)$ bin by bin at a fresh cell ($[0.2, 0.4)^2$ or $[1.0, 1.4)^2$). Score 85 (structure identified; points on the registered $V(r)$ pass). *(1 proved; 2 computed; 3 registered; 4 post hoc)*
+
+*Addendum (loop 124, hand-off, 16:50 UTC): registered bin-by-bin test of $V(r)$ at two fresh cells: A, B, C pass, D fails; the class of $p$ flips the sign.* Files: [`knots/z_vprofile/`](../knots/z_vprofile/) (`PREDICTION.txt` registered 16:16 UTC, with two pre-computation amendments: $x_c = \sqrt{x_1x_2}$ as in the training, and the 24 log-bins $0.02$–$9$ after a first run with wrong edges; `vprof.py`, `c1.log`, `c2.log`, `c1_3mod4.log`, `verdict.log`, `RESULT.md`). Cells: C1 $=$ primes $\equiv 1 \pmod 4$ in $[4000, 8000)$ ($N = 230$), C2 $= [16000, 24000)$ ($N = 407$). Errors: $k$-spread s.e. (the training definition) and a 200-resample prime bootstrap, which is $3$–$5$ times larger because the columns share primes.
+
+| clause | C1 | C2 | verdict |
+|---|---|---|---|
+| (A) $\chi^2/24$ vs pooled profile | $1.50$ (boot $0.39$) | $0.54$ (boot $0.21$) | pass; C1 vs C2 directly $1.20$ |
+| (B) dip, $r \in [1.17, 1.95)$ | $-0.085$ ($2.8$ s.e. spread, $1.5$ boot) | $-0.115$ ($7.5$ / $4.1$) | pass with the training error; C1 below 2 boot s.e. |
+| (C) excess, $r \in [4.19, 6.98)$ | $+0.038$ ($2.1$ / $1.3$) | $+0.049$ ($4.9$ / $3.2$) | pass with the training error; C1 below 2 boot s.e. |
+| (D) $k/M$ control, $\chi^2/\mathrm{dof} > 3$ | $1.53$ over 13 bins | | **fail**: $k/M$ binning not excluded at this power (the $[1.2, 2.0)$ $k/M$ bin does flip sign: $+0.02$ vs $-0.14$) |
+
+Refutation clauses not triggered. Reading: the profile transfers to fresh cells with the right dip and excess (C2 strongly: dip at $4.1$ bootstrap s.e., excess at $3.2$); the training's error definition understates the real error by a factor $2$–$4$; only C2 has power on its own. *(registered: three passes, one fail)*
+
+**New, unregistered: the class of $p$ flips the sign.** For $p \equiv 3 \pmod 4$ in $[4000, 8000)$ ($N = 224$): dip bin $+0.089 \pm 0.034$, excess bin $-0.028 \pm 0.017$, both opposite to the $1 \bmod 4$ cells; $\chi^2/24$ against the pooled profile $6.4$; the orthogonality side ($r < 0.15$) is equally negative in both classes. Within C2 the split by $k \bmod 4$ shows the dip in both $k$-classes and the $4.2$–$5.4$ excess only for $k \equiv 1 \pmod 4$. This matches the mixed-class kernel of 9c (fact 2105), where the pair term changes sign between classes. Suggested registration: $V_3(r) = -V_1(r)$ for $r \ge 1$, $V_3 = V_1$ for $r \le 0.15$. Score 86 ($V(r)$ passes bin by bin at a fresh cell with power). *(computed)*
