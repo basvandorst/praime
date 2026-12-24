@@ -1113,3 +1113,24 @@ Files: [`knots/z_crossF/`](../knots/z_crossF/) (`RESULT.md`, `PREDICTION.txt` re
 3. **Caveat.** $F \propto N_{\rm cell}$ (lattice width over $\log p$), so 9pp's "$F$ depends only on $(a, b)$" holds at fixed lattice width up to a $1/\log p$ drift of about $10\,\%$ between $10^5$ and $4\cdot10^5$, consistent with 9pp's uniformly small negative pulls; the intensive object is the per-pair correlation in kernel units (9rr addendum, 9tt). Side observation: the diagonal's sixth-octave oscillation looks like rational resonances of $k/p$ ($1/2$ and $2/5$ positive), but $1/3$ shows nothing.
 
 Score 90. The map of what is known is now complete at the level of structure: one per-pair profile per class mod 8, in kernel units, scale-free, with a near field that is a three-body resonance $k \approx p \approx p'$ and a reproducible off-diagonal field. *(registered)*
+
+### 9vv. The mod-8 class contrast is the covariance of the Legendre column $k$ with the column $2k$: exact identity, derived plateaus, registered 17/17 (loop 144, hand-off, 19:45 UTC)
+
+Files: [`knots/z_even/`](../knots/z_even/) (`RESULT.md`, `PREDICTION.txt` registered 19:16:25 UTC before any test column sum, `register.py`, `colsums.py`, `analyze.py`, logs, `X_*.json`, `verdict.log`).
+
+**Identity** *(proved, elementary).* $(2k/p) = (2/p)(k/p)$ and the class indicators of $p \equiv 1, 5 \pmod 8$ are $(1 \pm (2/p))/2$, so $S^{(1)}_k = (S_k + E_k)/2$, $S^{(5)}_k = (S_k - E_k)/2$ with $E_k = \sum_p(2k/p)$ the Legendre column at the **even modulus $2k$**. In kernel units: $X_{oo} = (\Psi_{11} + \Psi_{55} + 2\Psi_{15})/4$ (odd-column pair term, the pooled family), $X_{ee} = (\Psi_{11} + \Psi_{55} - 2\Psi_{15})/4$ (even-column pair term), $X_{oe} = (\Psi_{11} - \Psi_{55})/4$ (odd–even covariance). Verified to $0.004$–$0.025$ kernel units on two cells. **So the "class contrast" of 9qq/9tt is the covariance of column $k$ with column $2k$, and $\Psi_{15} - (\Psi_{11} + \Psi_{55})/2$ is the even-minus-odd column variance.**
+
+**Plateaus** *(derived from the core-1 values $-2/0$ of 9qq)*: $X_{oo} \to -1$, $X_{ee} \to -1$, $X_{oe} \to 0$. Existing data (z_mod8): $\lambda = 20$: $-0.71, -1.01, +0.02$; $\lambda = 4$: $-0.11, -0.72, -0.02$. The even column and the cross term sit at their plateaus from $\lambda = 4$ while the odd column is still in its near field: **the slow approach of the pooled kernel law to $-1$ (9b, 9qq's one fail) is an odd-modulus effect.**
+
+**Registered test**, fresh cell $[700000, 900000)$, $N = 7336$, predictions from the three z_psi cells via the identity:
+
+| $\lambda$ | $X_{oo}$ pred / meas | $X_{ee}$ pred / meas | $X_{oe}$ pred / meas |
+|---|---|---|---|
+| $0.25$ | $+1.56$ / $+1.32 \pm 0.53$ | $-4.82$ / $-5.02 \pm 0.38$ | $-2.20$ / $-2.25 \pm 0.17$ |
+| $0.5$ | $-0.34$ / $-0.37 \pm 0.41$ | $+2.71$ / $+2.42 \pm 0.34$ | $+2.17$ / $+2.54 \pm 0.34$ |
+| $1$ | $-1.63$ / $-1.81 \pm 0.26$ | $-0.71$ / $-0.73 \pm 0.35$ | $-1.17$ / $-1.13 \pm 0.19$ |
+| $2$ | $+0.76$ / $+0.62 \pm 0.18$ | $+0.06$ / $+0.22 \pm 0.15$ | $-0.42$ / $-0.23 \pm 0.16$ |
+
+(B) 12/12 within 2 combined s.e., worst pull $0.85$; (C) signs of $X_{oe}$ $-, +, -$ at $13, 7.4, 5.8$ s.e.: 3/3; (D) $|X_{oe}|$ decays from $\lambda = 1$ to $2$: pass; (E) the even column is closer to its plateau than the odd at $\lambda = 2$: pass. **17/17, refutation not triggered.**
+
+**Reading.** The near field consists of three universal per-pair profiles, the odd-column variance, the even-column variance and the odd–even covariance, transferring over a factor 11 in $x_c$; the cross term $X_{oe}(\lambda)$ is the scale-2 correlation of the Legendre matrix that Theorem 9 relates across the scales $2^e\lambda$. Not derived: the near-field values themselves. **Score 91**: an exact identity turning a measured class effect into a named object (the column at $2k$), its plateaus derived and confirmed, and a 17/17 registered transfer with signs at $6$–$13$ s.e. *(identity proved; plateaus derived; registered 17/17)*
