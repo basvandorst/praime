@@ -141,3 +141,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loops 56-57 (09:20-09:35 UTC).** 9u: fourth kernel K_odd4 = K_odd(2J) - K_odd(J) (class split of same-type pairs), matched at 5 J without a constant; registered per-class variance test at P = 3989 u = 1.5 passes to 0.04 % / 0.02 % (the new term is 1.2 % of the variance). DeltaVar even part derived to 1-2 %; odd part needs the small-J' p0 correction. Fact 2108. Score 73 -> 75.
 
 **Loops 58-59 (09:35-09:55 UTC).** 9v: odd kernels with small-prime restriction = direct dual-square sum (11 points matched); registered DeltaVar test at P = 2999 u = 1.5: even part pass (1-5 %), odd part 50 % over (shared-prime bias of the non-square terms). Score 75 -> 76.
+
+**Loops 60-61 (09:50-10:05 UTC).** Modulation law matches shell by shell to J' = 5; direct odd kernels pass at J' = 5, 8, 12; the last-shell excess is a second small prime (p = 5..13) in the conductor needing the same restriction; multi-prime kernels (kern_S) running. Score 76.
