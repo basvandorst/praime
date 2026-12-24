@@ -15,6 +15,7 @@ Usage: zkernel_theory.py  -> table for P = 397, 1997, 9973, 49993, 99989 with th
 import math, sys, numpy as np
 from sympy import mobius
 MEXP = 6 if 'm=6' in sys.argv else 4
+CLS = 3 if 'c=3' in sys.argv else 1   # residue class of the primes mod 4
 
 # ---- F and its Fourier transform, tabulated once
 def F(y):   # F(y) = Phihat(y^2), Phi(x) = x^m e^{-x^2/2}
@@ -48,11 +49,11 @@ def primes_1mod4(X):
     s = np.ones(X + 1, dtype=bool); s[:2] = False
     for i in range(2, int(X**0.5) + 1):
         if s[i]: s[i*i::i] = False
-    p = np.nonzero(s)[0]; return p[(p % 4 == 1) & (p >= 5)]
+    p = np.nonzero(s)[0]; return p[(p % 4 == CLS) & (p >= 3)]
 
 def predict(P0, us):
     Q = primes_1mod4(P0).astype(float); N = len(Q); P = Q[-1]
-    w = Q ** -0.5; eps = np.where((Q % 8 == 1), 1.0, -1.0)
+    w = Q ** -0.5; eps = np.where((Q % 8 == 1) | (Q % 8 == 7), 1.0, -1.0)   # (2/p)
     W2 = w.sum()**2 - (w * w).sum()
     out = []
     for u in us:
@@ -74,6 +75,12 @@ exact = {397: {1.1: .675, 1.2: .620, 1.3: .560, 1.4: .478, 1.5: .372, 1.6: .256,
          49993: {1.2: .796, 1.4: .757, 1.6: .481, 1.8: .106, 2.0: -.026},     # measured (zsq_measure.log), se ~ 0.08 in kernel units
          99989: {1.4: .784, 1.5: .699, 1.6: .562}}                            # measured (zsq_measure_P1e5.log), se ~ 0.055
 if __name__ == '__main__':
+    if CLS == 3:
+        us = [1.25, 1.35, 1.45, 1.55, 1.65, 1.75]
+        N, P, w2n, pred = predict(2000, us)
+        print('\nREGISTERED PREDICTION, primes p = 3 mod 4, window m = %d, P = %d (N = %d, W^2/N = %.4f): u, J, kernel_sq_theory, g_pred' % (MEXP, P, N, w2n))
+        for u, k in zip(us, pred): print('   %4.2f   %7.2f   %8.4f   g_pred = %.4f' % (u, P ** (1 - u / 2), k, 1 - w2n * k))
+        sys.exit()
     if MEXP == 6:
         us = [1.45, 1.55, 1.65, 1.75, 1.85]
         N, P, w2n, pred = predict(1997, us)

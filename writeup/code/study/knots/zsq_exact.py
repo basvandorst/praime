@@ -5,12 +5,13 @@ No Poisson, no Moebius, no sampling: a plain weighted sum over k <= 7.5 M, in se
 """
 import sys, math, numpy as np
 MEXP = 6 if 'm=6' in sys.argv else 4
-sys.argv = [a for a in sys.argv if a != 'm=6']
+CLS = 3 if 'c=3' in sys.argv else 1
+sys.argv = [a for a in sys.argv if a not in ('m=6', 'c=3')]
 P0 = int(sys.argv[1]); us = [float(a) for a in sys.argv[2:]]
 s = np.ones(P0 + 1, dtype=bool); s[:2] = False
 for i in range(2, int(P0**0.5) + 1):
     if s[i]: s[i*i::i] = False
-pr = np.nonzero(s)[0]; Q = [int(q) for q in pr[(pr % 4 == 1) & (pr >= 5)]]; N = len(Q); P = Q[-1]
+pr = np.nonzero(s)[0]; Q = [int(q) for q in pr[(pr % 4 == CLS) & (pr >= 3)]]   # for p = 3 mod 4: (p/k) = (-1)^((k-1)/2) (k/p), the sign drops out of S_k^2; N = len(Q); P = Q[-1]
 W2N = sum(q ** -0.5 for q in Q) ** 2 / N
 print('P = %d, N = %d, W^2/N = %.4f' % (P, N, W2N), flush=True)
 tabs = {}
