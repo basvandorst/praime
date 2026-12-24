@@ -1,0 +1,24 @@
+PREDICTION z_cores4: fourth-order local Hardy-Littlewood cross-core model vs exact restricted cumulants, fresh cell [600000, 750000), peak band r = k/x_c in [0.9, 1.1].
+Registered at: Thu Dec 24 09:55:59 PM UTC 2026
+Written BEFORE any Legendre symbol of the fresh cell is computed (exact_cores.py 600000 750000 C starts after this file).
+Objects. Column S_k = sum_p (p/k) over cell primes p = 1 mod 4 (classes p mod 8), odd squarefree k (classes k mod 8), restricted to shifts
+|p - k| with squarefree core c <= C (C = 1,2,3,5,10,20,30,50,70,100,150,210) and the full column ('all'). V_C = E_k[(S_C^2 - P_C)/P],
+R4_C = E_k[D4_C/P^2] - 3 V_C^2 with the referee's D4 (four distinct primes), P = full class count; 16-group prime bootstrap and 8-way k-split errors.
+Model: local HL model (local_model.py), Monte Carlo over the symbols (k/q), q <= 3000, Poisson counts given k, PNT sizes with the fresh cell's geometry;
+no parameter is fitted. Training cell [300000, 400000): exact/model ratios rho(C, class) tabulated in predict_table.txt.
+Clauses:
+(A) PURE MODEL, small cores. For the classes (k1,p1), (k5,p1), (k1,p5), (k5,p5), (k1mod4, all) and C in {1, 2, 3, 5, 10}: exact R4_C within
+    max(12 %, 2 se_k, 0.005) of the model value (25 checks). Training: max deviation 8 %.
+(B) PURE MODEL, V_C for the same 25 cases within 10 % (training max 11 % at (k5,p5), else <= 6 %): 25 checks.
+(C) RATIO TRANSFER. For C in {30, 100, 210} and the five classes: exact R4_C within 20 % (or 2 se_k) of rho_A(C, class) x model_C (15 checks,
+    skipping |prediction| < 0.05). Predicted values: see predict_table.txt column predR4(rho). Key ones: (k1,p1) C=210: +8.73; (k5,p1) C=210: +0.67;
+    (k1,p5) C=210: +0.27; (k1mod4,all) C=210: +8.21, C=30: +2.61, C=100: +6.24.
+(D) FULL COLUMN. R4_full per class = rho_full(class) x model_C(210): (k1,p1) +0.673; (k5,p1) +0.258; (k1,p5) +0.007; (k5,p5) -0.130; (k1mod4,p1) +1.066;
+    (k1mod4,p5) -0.056; (k1mod4,all) +0.432; each within 2 se_boot + 25 % of |pred| (0.05 floor). Class order of R4_full: (k1,p1) > (k5,p1) > (k1,p5) > (k5,p5).
+(E) HYPOTHESES H_sq and H_lin on the full/model(210) ratio. Training: the second-order ratios V_full/V_mod(210) are 0.369 (k1,p1), 0.163 (k5,p1),
+    0.217 (pooled); the fourth-order ratios R4_full/R4_mod(210) are 0.033, 0.286, 0.027: neither H_sq (ratio^2: 0.136, 0.027, 0.047) nor
+    H_lin (0.369, 0.163, 0.217) holds across classes (H_sq is right for (k5,p1) only; both are 4x off for (k1,p1)). REGISTERED: at the fresh cell the
+    same pattern: R4_full/R4_mod(210) for (k1,p1) in [0.015, 0.07] (H_sq would give > 0.10) and for (k5,p1) in [0.15, 0.45].
+(F) DIVERGENCE. The exact restricted R4_C grows monotonically from C = 30 to 210 in (k1,p1), (k5,p1), (k1,p5) and (k1mod4,all) and exceeds the
+    full-column value by a factor > 5 at C = 210 in (k1,p1) and (k1mod4,all) (training: 13x and 19x).
+Refutation of the local model: any of the 25 clause-(A) checks off by more than 30 %.
