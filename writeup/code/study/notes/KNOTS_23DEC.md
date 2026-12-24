@@ -1134,3 +1134,17 @@ Files: [`knots/z_even/`](../knots/z_even/) (`RESULT.md`, `PREDICTION.txt` regist
 (B) 12/12 within 2 combined s.e., worst pull $0.85$; (C) signs of $X_{oe}$ $-, +, -$ at $13, 7.4, 5.8$ s.e.: 3/3; (D) $|X_{oe}|$ decays from $\lambda = 1$ to $2$: pass; (E) the even column is closer to its plateau than the odd at $\lambda = 2$: pass. **17/17, refutation not triggered.**
 
 **Reading.** The near field consists of three universal per-pair profiles, the odd-column variance, the even-column variance and the odd–even covariance, transferring over a factor 11 in $x_c$; the cross term $X_{oe}(\lambda)$ is the scale-2 correlation of the Legendre matrix that Theorem 9 relates across the scales $2^e\lambda$. Not derived: the near-field values themselves. **Score 91**: an exact identity turning a measured class effect into a named object (the column at $2k$), its plateaus derived and confirmed, and a 17/17 registered transfer with signs at $6$–$13$ s.e. *(identity proved; plateaus derived; registered 17/17)*
+
+*Addendum to 9uu (loop 145, hand-off, 19:45 UTC): rational resonances refuted; the near field splits by $k \bmod 4$, i.e. by conductor parity.* Files: [`knots/z_rational/`](../knots/z_rational/) (`PREDICTION.txt` registered 19:26:46 UTC, `colsums.py`, `analyze.py`, logs, `profile_mod*.txt`, `RESULT.md`). Fresh cell $[300000, 400000)$, $N = 3920$, $744102$ odd squarefree $k \in [0.2, 5.5]x_c$, $1/24$-octave bins. **Refuted as registered**: P1 (13/13 positive excesses at $a/b$ for $k \equiv 1 \bmod 4$): $5/13$, only $1/1$ above 1 s.e. ($+0.109 \pm 0.074$); P3 ($1/a$ ordering): fail; the refutation clause (no $3$ s.e. excess at $1/1$) triggered. Even the $k \approx p$ feature is not a local bump: it is wider than $\pm 15\,\%$ in $r$. *(registered: refuted)*
+
+**What the data show instead (unregistered, strong): a conductor-parity split.** $1/6$-octave band means, $V_1$ ($k \equiv 1 \bmod 4$, even character of conductor $k$) vs $V_3$ ($k \equiv 3 \bmod 4$, odd character of conductor $4k$):
+
+| $r$ band | $V_1$ | $V_3$ | difference |
+|---|---|---|---|
+| $[0.31, 0.36)$ | $+0.152$ | $-0.170$ | $+0.322 \pm 0.047$ |
+| $[0.6, 0.72)$ | $-0.182$ | $+0.053$ | $-0.235 \pm 0.043$ |
+| $[0.9, 1.1)$ peak | $+0.351$ | $-0.093$ | $+0.444 \pm 0.037$ ($12$ s.e.) |
+| $[1.2, 2.0)$ dip | $-0.100$ | $-0.051$ | $-0.049 \pm 0.011$ |
+| $[4, 5.5)$ excess | $+0.108$ | $-0.053$ | $+0.161 \pm 0.012$ ($14$ s.e.) |
+
+The peak at $k \approx p$ and the excess at $4$–$5.5\,p$ belong to the even characters and are absent or reversed for the odd ones; the band $0.6$–$0.72$ splits with the opposite sign; the dip is in both. Together with 9vv (odd vs even moduli, $k$ vs $2k$) this says the near field decomposes by the **2-adic type of the conductor** ($k$, $4k$, $8k$: the three conductor classes of real characters), exactly the structure Theorem 9 and $G(s)$ carry in their 2-adic factor. The next registration is the conductor-parity split at a fresh cell, and the derivation target becomes: why the even characters carry the $k \approx p$ peak. Score 91. *(computed, unregistered)*
