@@ -11,7 +11,7 @@ P0 = int(sys.argv[1]); us = [float(a) for a in sys.argv[2:]]
 s = np.ones(P0 + 1, dtype=bool); s[:2] = False
 for i in range(2, int(P0**0.5) + 1):
     if s[i]: s[i*i::i] = False
-pr = np.nonzero(s)[0]; Q = [int(q) for q in pr[(pr % 4 == CLS) & (pr >= 3)]]   # for p = 3 mod 4: (p/k) = (-1)^((k-1)/2) (k/p), the sign drops out of S_k^2; N = len(Q); P = Q[-1]
+pr = np.nonzero(s)[0]; Q = [int(q) for q in pr[(pr % 4 == CLS) & (pr >= 3)]]; N = len(Q); P = Q[-1]   # p = 3 mod 4: (p/k) = (-1)^((k-1)/2) (k/p), sign drops out of S_k^2
 W2N = sum(q ** -0.5 for q in Q) ** 2 / N
 print('P = %d, N = %d, W^2/N = %.4f' % (P, N, W2N), flush=True)
 tabs = {}
