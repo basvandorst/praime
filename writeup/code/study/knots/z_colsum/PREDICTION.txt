@@ -1,0 +1,18 @@
+REGISTERED 2026-12-24 16:11:43 UTC before computing any Legendre symbol of the test cells.
+Hypothesis H (heuristic, scale-free columns): the variance ratio of the Legendre columns of a prime cell,
+V(r) = E_k[S_k^2 - P_k]/E_k[P_k] with S_k = sum_{p in cell} (k/p) and r = k/x_c (x_c = geometric centre of the cell),
+depends on r only (not on the cell position relative to M, not on M). The profile V(r) was measured on the training
+cell [0.4,0.7)M, M = 21161 (analyze_train_M21161.log, profile_M21161.npz). Prediction (predict.log), f in kernel units
+of the cell, f = (A - kernel)/W2 with A = sum_k w(k) P_k V(k/x_c)/Den and the exact kernel law:
+  P1: cell [0.7,1.0)^2, M = 21161:  f = +1.07 +- 0.68   (kernel law would give 0; random columns +1.00)
+  P2: cell [0.7,1.0)^2, M = 42322:  f = +1.07 +- 0.73   (same)
+  Control (known from 9cc, loop 88): cell [0.4,0.7)^2, M = 42322: f = +1.83 +- 0.35 (measured there 1.66).
+Pass criterion for P1, P2: |f_measured - 1.07| < 2 * sqrt(0.68^2 + se_meas^2). Fail otherwise. Honest power statement:
+the prediction cannot separate f = 1.0 (random columns) from 1.07; it can separate the kernel law (0) only at 1.6 s.e.
+and the training value 1.76 at 1.0 s.e.: the test is weak and is registered as such.
+Mechanism predictions (sharper, from the column picture, M = 21161 test cell):
+  M1: the exact pair term A (in kernel units A/W2) comes from moduli k/M in [1.2, 4.0]: the contribution of k < M to A/W2
+      is below 0.15 in absolute value.
+  M2: every per-column variance ratio V in the k/M bins used in analyze.py with k > 0.3 M lies in [-0.25, +0.25]:
+      the self-dual map is a <= 25 % effect per column bin (training: all |V| <= 0.20 there).
+Refutation of H: P1 or P2 fail. Refutation of the mechanism reading: M1 or M2 fail.
