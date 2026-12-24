@@ -117,3 +117,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 40 (07:34-07:40 UTC).** Within-class cumulants: kappa31/kappa13 (class 1) and kappa22 (class 3) carry the non-Gaussianity; quadruple dual squares predict 20 vs 2128 observed. Not dual squares; non-square frequencies beyond the Wick-of-means picture. Open. Score 70 unchanged.
 
 **Loop 41 (07:38-07:43 UTC).** u = 1.2 excess localised: non-square dual frequencies of a = 1 (-0.061) and a = 3 (-0.025) at P = 397 = low dual frequencies ell <~ J^2 where the Chebyshev bias of sum_p (ell/p) lives. Derivation (bias -c sqrt P / log P from the explicit formula) is the next step. 9p. Score 70.
+
+**Loop 42 (07:42-07:45 UTC).** Bias of small-ell Legendre sums = -pi_1(sqrt P) (classical, checked); mean R(ell) = -sigma^2 (9d plateau, checked). Excess model: right sign and u-trend, amplitude 4-8x short, wrong P-dependence. Open. Score 70.
