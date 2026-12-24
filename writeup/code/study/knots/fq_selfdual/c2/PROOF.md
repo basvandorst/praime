@@ -1,0 +1,58 @@
+# Is $c_2 = 2$ for all odd $n$? Criterion, exact first moment, proof for $G \le 1$, structure for $G = 2$, and the exact obstruction (fork, 24 Dec 2026)
+
+Notation as in KNOTS 9ee and `fq_selfdual/order2/DERIVATION.md`: $n$ odd prime, $I = (q^n - q)/n$, $H_d$ = monic squarefree $g$ of degree $d$, $\#H_d = (q-1)q^{d-1}$, $S_g(n) = \sum_{\deg f = n}(f/g)$, $\Pi(n,d) = \sum_{g \in H_d}S_g^2 - I\#H_d$, $\varepsilon_d = \Pi(n,d)/(\#H_d\,I)$, $f(n;q) = \sum_j c_j q^{-j}$ (smooth part; Hecke terms are kept apart throughout). $G = (n-3)/2$ is the genus of $y^2 = g(x)$ for $g \in H_{n-1}$ (even degree $2G+2$, $L(u,\chi_g) = (1-u)P(u)$, $\deg P = 2G$). "Tate part" of a quantity exact in $q$ = its part rational in $q$ after removing all Hecke-trace terms.
+
+Scripts and logs in this folder: `criterion.py/.log`, `first_moment.py/.log`, `g1_tate.py/.log`, `g2_tate.py/.log`, `usp_mult.py/.log`.
+
+## 1. Three equivalent forms of the conjecture *(proved)*
+
+With $nS_g(n) = \operatorname{tr}^1_g - \operatorname{tr}^n_g$ where $\operatorname{tr}^k_g = \sum_j\alpha_j(g)^k = q^{k/2}\operatorname{tr}\Theta_g^k$ (explicit formula for the even family: $\sum_{e\deg f = k}\deg f\,\chi_g(f)^e = -1 - \operatorname{tr}^k_g$; for $k = n$ prime the $e = n$ term is $\sum_a\chi_g(t-a) = -1 - \operatorname{tr}^1_g$), and $X(ff') = c_{n-1} - qc_{n-3}$ the coefficient combination of $L(u,\chi_{ff'})$ with $\Pi(n,n-1) = \sum_{f \ne f'}X(ff') = I(I-1)\,\mathbb E_{\rm pairs}[X]$:
+
+$$c_2 = 2 \iff \varepsilon_{n-1}\ \text{has no } q^{-1}\ \text{term} \iff \mathbb E_{\rm pairs}[X] = -\frac3q + \frac{3}{q^2} + O(q^{-3}) \iff \mathbb E_{H_{n-1}}\big[(\operatorname{tr}\Theta^n)^2\big] = 2G + 0\cdot q^{-1} + O(q^{-2}).$$
+
+Proof of the equivalences: $(I-1)/\#H_{n-1} = (q/n)(1 + q^{-1} + q^{-2} + \dots)(1 + O(q^{1-n}))$, so with $\mathbb E[X] = x_1/q + x_2/q^2 + \dots$: $\varepsilon = \tfrac1n[x_1 + (x_1 + x_2)/q + \dots]$, $x_1 = -3$ from $\varepsilon^{(0)} = -3/n$, and $c_2 = 2 - n\varepsilon^{(1)} = 5 - x_2$. The cross terms in $(nS)^2 = (\operatorname{tr}^n)^2 - 2\operatorname{tr}^n\operatorname{tr}^1 + (\operatorname{tr}^1)^2$ are of relative order $q^{(1-n)/2} \le q^{-2}$ for $n \ge 5$, and $n^2 I = nq^n(1 - q^{1-n})$, so $\varepsilon = \mathbb E[(\operatorname{tr}\Theta^n)^2]/n - 1 + O(q^{-2})$. Checked on the closed forms (`criterion.log`): $x_2 = 3$ at $n = 3, 5, 7$, and
+$$\mathbb E_{H_{n-1}}[(\operatorname{tr}^1 - \operatorname{tr}^n)^2]/q^n = 0\ (n = 3),\quad 2 - q^{-4} + q^{-5}\ (n = 5),\quad 4 - 2q^{-2} + 2q^{-3} - q^{-6}\ (n = 7).$$
+So the question is a statement about one finite-$q$ moment of the hyperelliptic ensemble $H_{2G+2}$ at the power $n = 2G + 3$.
+
+## 2. The first moment is exact *(proved; checked)*
+
+**Theorem B.** For $n \ge 5$ an odd prime, $\sum_{g \in H_{n-1}}S_g(n) = 0$ and $\mathbb E_{H_{n-1}}[\operatorname{tr}^n_g] = -1$, i.e. $\mathbb E[\operatorname{tr}\Theta^n] = -q^{-n/2}$ exactly.
+
+*Proof.* $\sum_g\chi_g(f) = c_{n-1}(\chi_f) - qc_{n-3}(\chi_f)$ (identity (1) at $d = n-1 < 2n$). For $f$ irreducible of degree $n$ (odd), $L(u,\chi_f) = P(u)$ has degree $2g' = n-1$, top coefficient $q^{g'}$, and $p_{2g'-2} = q^{g'-2}p_2$ by the functional equation, so $\sum_g\chi_g(f) = q^{(n-1)/2}(1 - p_2(f)/q)$ with $p_2 = e_2(\alpha) = (A_1(f)^2 + A_2(f))/2$, $A_k(f) = \sum_{\theta \in \mathbb F_{q^k}}\chi_{q^k}(f(\theta)) = -\sum_j\alpha_j^k$. Writing $f(\theta') = N(\theta' - \theta_f)$ and summing over the irreducibles of degree $n$ as $\tfrac1n\sum$ over elements of degree $n$ of $\mathbb F_{q^n}$:
+$\sum_f A_1(f)^2 = \sum_{a,b}\tfrac1n\sum_{\theta\ \deg n}\chi_{q^n}((\theta-a)(\theta-b)) = qI$ (the $a \ne b$ terms vanish: $-1 - (-1)$; $a = b$ gives $(q^n - 1) - (q - 1)$), and
+$\sum_f A_2(f) = \tfrac1n\sum_{\theta' \in \mathbb F_{q^2}}[\sum_{\theta \in \mathbb F_{q^n}} - \sum_{\theta \in \mathbb F_q}]\chi_{q^{2n}}(\theta' - \theta) = qI$ ($\theta' \in \mathbb F_q$: $(q^n - 1) - (q-1)$; $\theta' \notin \mathbb F_q$: the coset $\theta' + \mathbb F_{q^n}$ gives $\sum_x\chi_{q^n}(x^2 + sx + p) = -1$ for an irreducible quadratic, minus the same $-1$ over $\mathbb F_q$). Hence $\sum_f p_2(f) = qI$ and $\sum_f\sum_g\chi_g(f) = 0$. The $m = (t-a)^n$ terms give $\sum_g\chi_g(t-a) = 0$ since $L(u,\chi_{t-a}) = 1$ and $n - 1 \ge 4$. $\square$
+Checked by enumeration (`first_moment.log`): $\sum_g S_g = 0$ at $(q,n) = (3,5), (5,5), (7,5), (3,7)$. (Consistent with Rudnick's exact first moments; the point here is the elementary route, which also gives $\mathbb E[S_g] = 0$: the column sums have mean zero exactly at $d = n-1$.)
+
+The same $\theta$-trick for the second moment leads back to $\sum_M S_M^2$ over products of minimal polynomials: the second moment is not elementary. What controls it is the Tate part of the twisted counts $\sum_{g \in H_d}\chi_\lambda(\mathrm{Frob}_g)$ for the irreducible $USp(2G)$-characters $\chi_\lambda$ occurring in $(\operatorname{tr}U^n)^2$.
+
+## 3. Support of $(\operatorname{tr}U^n)^2$ in $USp(2G)$ *(computed exactly for $G \le 4$)*
+
+`usp_mult.log` (exact Weyl integration on a grid): $(\operatorname{tr}U^n)^2 = 2G\,\chi_0 + \sum_{\lambda \ne 0}m_\lambda\chi_\lambda$ with, at $n = 2G+3$, the lowest nonzero $\lambda$ of weight $8$: $USp(4)$, $n = 7$: $\lambda = (4,4)$, $m = -2$ (nothing else with $|\lambda| \le 8$); $USp(6)$, $n = 9$: $(4,4,0)$: $-2$, $(5,4,1)$: $+2$ ($|\lambda| \le 10$); $USp(8)$, $n = 11$: nothing with $|\lambda| \le 6$. At $n = 2G+1$ the lowest is $(2,2,0,\dots)$ with $-2$; at $n = 2G+5$ nothing up to weight $10$ ($G = 3$) resp. $8$, $6$. Pattern (conjectured): the minimal nonzero $\lambda$ in $(\operatorname{tr}U^n)^2$ is $(k,k,0,\dots)$ with $k = n - 2G + 1$, multiplicity $-2$. For $USp(2)$: $(\operatorname{tr}U^5)^2 = 2\chi_0 - \chi_8 + \chi_{10}$ exactly.
+
+## 4. $G = 0, 1$: proved
+
+$G = 0$ ($n = 3$): $\Pi(3,2) = -(q^2-q)I$ exactly, $\mathbb E_{\rm pairs}[X] = -3(q-1)q/(q^3-q-3) = -3/q + 3/q^2 - \dots$; $c_2 = 2$ (the readout has the boundary term there).
+
+$G = 1$ ($n = 5$). **Theorem D.** For the cubic and quartic families, for every even $m \ge 2$, $\sum_{g}\chi_m(\mathrm{Frob}_g) = -q(q-1)\,[1 + a_{m+2}(q)]\cdot(\#H_d/(q^2(q-1)))$ with $a_k(q) = \operatorname{tr}T_q|S_k(SL_2(\mathbb Z))$; i.e. the Tate part of $\mathbb E[\chi_m(\Theta)]$ is exactly $-q^{-m/2-1}$. *Proof:* the cubic family is $q(q-1)$ copies of $\mathcal M_{1,1}$ and $e_c(\mathcal M_{1,1}, V_m) = -S[m+2] - 1$ (Eichler–Shimura / Eichler–Selberg); verified from the Birch moments $M_2..M_{14}$ for $m = 2..14$ in `g1_tate.log` ($\chi_m(\mathrm{Frob}) = \sum_k(-1)^k\binom{m-k}{k}q^ka^{m-2k}$). Hence $\mathbb E[(\operatorname{tr}\Theta^5)^2] = 2 - \mathbb E[\chi_8] + \mathbb E[\chi_{10}] = 2 + q^{-5} - q^{-6} - \tau(q)\cdot(\dots)$, no $q^{-1}, q^{-2}, q^{-3}, q^{-4}$ term, and $c_2(5) = c_3(5) = 2, 4$ follow without the closed form of Theorem 3. $\square$ (The $-q^{-4} + q^{-5}$ in section 1 at $n = 5$ is the $1/I$ normalisation and the cross terms, not the family moment.)
+
+## 5. $G = 2$ ($n = 7$): anatomy of the vanishing *(computed, from the BFvdG dictionary verified on 22 primes)*
+
+`g2_tate.log` gives the Tate part of $E_{a,b}(q) = \sum_{g \in H_5}\chi_{a,b}(\mathrm{Frob}_g)$ (quintic family; the sextic family has the same $\mathbb E[\chi_\lambda(\Theta)]$ by Result I) for all $a + b \le 14$, as exact polynomials (interpolated on 16 primes, verified on 8 held out). Findings:
+- The naive bound "$\deg_q \mathrm{Tate}(E_\lambda) \le d - 1$ for all $\lambda \ne 0$" (true for $G = 1$) **fails** for $G = 2$: 19 of 35 systems exceed it, e.g. $\mathrm{Tate}(E_{7,7}) = -q(q-1)(q^8 + 2q^5 + 2q^3 + 2q + 1)$.
+- A $q^{-1}$ Tate term in $\mathbb E[\chi_\lambda(\Theta)]$ occurs for exactly two systems: $(1,1)$: $-q^{-1} + q^{-2} - q^{-4}$ and $(2,2)$: $-q^{-1} - q^{-5}$. Its source is the product locus $\mathcal A_{1,1}$ (bielliptic curves, codimension $1$ in $\mathcal M_2$) through the trivial summand $V_0 \boxtimes V_0 \subset V_{a,a}|_{Sp_2 \times Sp_2}$; for $a = b \ge 3$ the lift/"$c_b$" Tate terms cancel it at order $q^{-1}$.
+- Neither $(1,1)$ nor $(2,2)$ lies in the support of $(\operatorname{tr}U^7)^2$ (section 3), so **no $q^{-1}$ term**: $c_2(7) = 2$ is explained. ($(1,1)$ does occur in $(nS_g)^2$ through the cross term $(\operatorname{tr}^1)^2$, with coefficient $1$ instead of $q^6$, hence at order $q^{-7}$.)
+- The $-2q^{-2}$ of $\mathbb E[(\operatorname{tr}\Theta^7)^2]$ comes entirely from $\lambda = (7,7)$ ($m = 2$, $\mathbb E[\chi_{7,7}]_{\rm Tate} = -q^{-2} + \dots$), the $+2q^{-3}$ from $(6,4)$; the recombination $\sum_\lambda c_\lambda\mathrm{Tate}(E_\lambda) = 4q^{12} - 4q^{11} - 2q^{10} + 4q^9 - 2q^8 - q^6 + q^5 + q^4 - q^3$ reproduces the smooth part of $H_7$ exactly.
+
+## 6. General $n$: what is proved, what is the obstruction
+
+**Proposition.** For $n = 2G+3$, $c_2(n) = 2$ holds if no $\lambda$ in the support of $(\operatorname{tr}U^n)^2$ (all of weight $\ge 8$ by section 3, if the pattern holds) carries a $q^{-1}$ Tate term in $\mathbb E_{H_{2G+2}}[\chi_\lambda(\Theta)]$. *(proved reduction)*
+
+**Geometric heuristic for the condition.** A $q^{-1}$ Tate term in $\mathbb E[\chi_\lambda(\Theta)]$ needs a Tate class of weight $2d - 2 + |\lambda|$ in $H^{2d-2}_c$ or $H^{2d-1}_c(H_d, V_\lambda)$; in genus $2$ it arises from a codimension-$1$ locus with reduced monodromy containing the trivial representation. For $G \ge 3$ the loci of hyperelliptic curves with an extra automorphism have codimension $\ge 2$ in $H_{2G+2}$ (an involution of $\mathbb P^1$ preserving the $2G+2$ roots: a $2 + (G+1)$-dimensional locus, codimension $G - 1$), so their contribution is $O(q^{-2})$, and the Eisenstein (boundary) Tate terms were $O(q^{-m/2-1})$ in genus $1$ and $O(q^{-2})$ in genus $2$. **Expected: no $q^{-1}$ Tate term at all for $G \ge 3$, hence $c_2 = 2$ for every odd $n$.** *(heuristic)*
+
+**Exact obstruction.** The Tate parts of $\sum_{g \in H_{2G+2}}\chi_\lambda(\mathrm{Frob}_g)$ for $|\lambda| \ge 8$, $G \ge 3$, are not available: Bergström's equivariant counts of hyperelliptic curves give them as polynomials only for $|\lambda| \le 7$, where no Hecke terms occur; beyond that the Tate part has to be separated from Siegel/elliptic Hecke traces of genus $G$. A direct test at $G = 3$ is also out of reach: $n = 9$ is composite (the readout formula changes) and $\Pi(11,10)$ needs $q \ge 7$ with $7^{10}$ moduli. What would settle it: a proof that $H^{2d-1}_c(H_d, V_\lambda)$ and $H^{2d-2}_c(H_d, V_\lambda)$ carry no Tate class of weight $2d-2+|\lambda|$ for $d \ge 8$, $|\lambda| \ge 8$ (equivalently, by duality, no class of the lowest weight in $H^1(B_d; V_\lambda)$, $H^2(B_d; V_\lambda)$ for the braid group $B_d$ with symplectic coefficients), or Bergström-type exact counts at $G = 3$ for the $\lambda$'s of section 3.
+
+## 7. Status
+
+- $c_2 = 2$: **proved** for $n = 3, 5$ (section 4, independent of the closed forms) and for $n = 7$ (closed form; mechanism in section 5); **reduced** for general $n$ to the absence of $q^{-1}$ Tate terms for $|\lambda| \ge 8$ (section 6), which is expected on geometric grounds but not proved.
+- New exact statements: Theorem B (first moment, $\mathbb E[S_g] = 0$ at $d = n-1$); the pair-mean criterion $\mathbb E_{\rm pairs}[c_{n-1} - qc_{n-3}] = -3/q + 3/q^2 + \dots$; the support lemma of section 3 ($G \le 4$ computed).
+- Correction to DERIVATION.md section 3: the claim that the modular terms enter $\varepsilon_d$ at relative order $q^{-5/2}$ is wrong; at $n = 5$, $\varepsilon_3 = \varepsilon_4$ carry $\tau(q)/(5q^6) \sim q^{-1/2}/5$ (absolute). The integer coefficients $c_j$ are those of the smooth part, as the referee addendum already states.
