@@ -1091,7 +1091,7 @@ Mirror form: $H^\Phi(\lambda) = \frac{\lambda}{2}\big[\sum_e s^eH^{\hat\Phi}(1/(
 
 **Score 90.** What earned it: an exact theorem in $\mathbb Z$ about the Legendre matrix of the primes (the two-scale relation with the 2-adic sign), checked to $10^{-13}$, whose registered consequences on fresh cells pass with power (orderings at $5$–$6$ s.e.), on top of the scale-free one-profile map (9pp) and the complete $\mathbb F_q[t]$ theory (9nn, FQ_LEGENDRE_24DEC.md). On the 0–100 scale: a principle that reconstructs the self-dual structure of the primes' Legendre matrix from two inputs, proved over $\mathbb F_q[t]$, with the $\mathbb Z$ half that the functional equation fixes derived and the other half isolated, measured and scale-free. *(theorem proved; registered 12/12 + mirror clauses pass)*
 
-### 9tt. The per-class pair profile transfers to a cell 18 times larger: registered 25 of 29, the mod-8 sign structure 6/6 (loop 142, hand-off, 19:25 UTC)
+### 9tt. The per-class pair profile transfers to a cell 18 times larger: registered 25 of 29, the mod-8 sign structure 6/6 (loop 142, hand-off, 19:13 UTC)
 
 Files: [`knots/z_psi/`](../knots/z_psi/) (`RESULT.md`, `PREDICTION.txt` registered 18:55 UTC before any test column sum, `psi_*.log/json`, `pred.json`, `verdict.log`, scripts). $\Psi_{cc'}(\lambda)$ = pair term in kernel units for the class combinations $(1,1), (5,5), (1,5)$ of $p, p' \bmod 8$, $\lambda = M/x_c = 2^{j/2}$. Training: cells $[60000, 90000)$ ($N \approx 665$ per class) and $[200000, 280000)$ ($N \approx 1600$) agree over $\lambda = 0.25..2$: $\chi^2/7 = 0.90, 0.13, 0.35$. Test: $[1.2\cdot10^6, 1.5\cdot10^6)$, $N_1 = 5295$, $N_5 = 5298$, 16-group prime bootstrap.
 
