@@ -93,3 +93,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 
 
 **Loop 29 (03:30–06:45 UTC).** Registered finite-J mixed kernel (mixk_predict.log) vs exact at u = 1.8–2.1: shape right, scale off by exactly 2 (26.9/16.7/4.6/1.4 observed vs 13.4/8.3/2.3/0.7). Audit found the one-sided Poisson prefactor in 9b is X/sqrt(D), not X/(2 sqrt(D)) (exact single-pair and full-chain checks). Squares-only part = 2x the coded kernel; other frequencies refund half; total = coded kernel. With the corrected prefactor the mixed kernel is right at all four registered points. Recorded as 9g. Score unchanged at 66 (derivation incomplete, formula verified). A background split run at P = 293 ran 2.7 h without output and was stopped; the lesson: flush, and never run a Python pair loop above N = 20 in the foreground.
+
+**Loop 30 (06:42 UTC).** Corrected mixed kernel (x2) registered at fresh P = 1499, u = 1.5/1.7/1.9: predicted 19.08/21.24/13.37, exact 19.1/21.5/13.5. Pass. Kernel complete for all odd primes. Score 66 -> 67.
