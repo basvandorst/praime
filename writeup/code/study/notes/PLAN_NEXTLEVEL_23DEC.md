@@ -101,3 +101,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 32 (06:50-06:52 UTC).** Fourth cumulant from quadruple dual squares: registered, failed by 100x (predicted -14242/-10412/-7114, exact -332/+145/-191). S_k is Gaussian; the quadruple term is cancelled by Wick products of the pair means. Recorded as 9h. Score unchanged 68. Next: 9i tail counts.
 
 **Loop 33 (06:53 UTC).** Gaussian tails with kernel variance registered at fresh P = 2477, u = 1.3/1.5: variance 0.6 %/0.2 %, E|S| 0.3 %, 2-3 sigma tails within 1-7 %. First predictive use (9i). Score 68 -> 69.
+
+**Loop 34 (07:00-07:05 UTC).** Gate rerun on the Katz-Sarnak side: Gao 2008 (0806.4830) has the dual-squares mechanism (Möbius alpha, Poisson over d, m = square, limit -Phi^(0)/2); ERR 2013 the F_q[t] match. Ours: finite-J kernel K, odd-k and mixed kernels, exact confirmations, Gaussian tails, 9d profile. Relabelled in 9j, fact 2103. Score 69 -> 67 (novelty of the mechanism withdrawn; the kernel and the predictive law stand).
