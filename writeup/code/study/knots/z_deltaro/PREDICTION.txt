@@ -1,0 +1,20 @@
+z_deltaro PREDICTION (fresh cell C = [900000, 1050000), primes p = 1 mod 4, moduli k = 1 mod 4 odd squarefree, k/xc in [0.9, 1.1])
+Registered before any Legendre symbol of a prime of cell C is computed (predict_C.log used only counts, squares and gcds).
+
+Derivation: the thinning-law departure Delta_z = E_k[S^prime] - delta_z E_k[S^(z)] (delta_z = P/J_z, S^(z) = column sum over
+integers j = 1 mod 4 in the window coprime to the primes <= z) is the thinned column mean of the SQUARES j = s^2 in the sieved
+window: (s^2/k) = 1 for gcd(k, s) = 1, so c(s^2) = (1/K) sum_k (s^2/k) = prod_{l | s} l/(l+1) (density of l | k among odd
+squarefree k is 1/(l+1)); the primes contain no squares. Prediction: Delta_z = -delta_z sum_{s odd, s^2 in window, spf(s) > z} prod_{l|s} l/(l+1)
+plus a residual that on cell A was +0.9 (z = 7) to +0.2 (z >= 29), i.e. the thinning law holds for the non-square part.
+
+Registered clauses (cell C):
+ R1  Delta_7   = -5.25 (pred); measured within 20 % or within 1.0 in absolute value.          (A: pred -6.67, meas -5.79)
+ R2  Delta_499 = -9.25 (pred); measured within 20 %.                                           (A: pred -13.32, meas -13.10)
+ R3  Delta_13, Delta_29, Delta_71, Delta_199 = -5.56, -5.48, -6.22, -7.62: 3 of 4 within 20 %.
+ R4  Rough-part shift at z = 7 (10f's Delta_ro, 7-smooth core of |j - k|): pred -5.06; measured within 20 %.
+ R5  Ladder flatness: the thinned column means WITHOUT the squares, delta_z E[S^(z) minus squares], for z = 7..499 all lie
+     within +-1.2 of the primes' E[S^prime] (A: 25.0-25.7 vs 25.88).
+ R6  The derived c(s^2) = prod l/(l+1) matches the exact c(s^2) within 0.002 for every square in the window (38 squares).
+ R7  Sign: all Delta_z negative; |Delta_z| increasing from z = 29 to 499.
+Refutation: R1 and R2 both outside 30 %, or R5 fails for more than one z.
+Thu Dec 24 10:35:33 PM UTC 2026
