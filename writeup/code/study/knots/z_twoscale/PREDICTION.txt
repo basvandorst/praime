@@ -1,0 +1,20 @@
+REGISTERED 2026-12-24 18:34:18 UTC, before any computation on the test cell [60000, 90000) in this fork.
+Context: z_mod8 (loop 138) already measured the test cell's prime-side pair terms at lam = 0.5, 1, 2, 4, 10, 20 (boot_test.log), so those
+numbers are KNOWN to me and are not blind. Blind here: (i) the hybrid dual side (two-scale Poisson theorem, e-expansion per sub-cell pair
+for a <= a_max, exact m-side for a > a_max) on the test cell; (ii) everything at lam = 0.25 on the test cell (never computed).
+Theorem (exact per pair, verified to 1e-13 on 20 pairs at M = 21161 and 42322, theorem_M*.log): for N = pp', p, p' = 1 mod 4, s = chi_N(2),
+  H(N, L) = sum_{m odd in Z} chi_N(m) Phi(m/L) = (L/(2 sqrt N)) [ sum_{e>=0} s^e O(N, 2^e L) - s O(N, L/2) ],  O(N, L') = sum_{b odd in Z} chi_N(b) Phihat(L' b/N),
+  P(N; M) = sum_{k odd sqfree >= 1} chi_N(k) Phi(k/M) = (1/2) sum_{a odd, (a,N)=1} mu(a) H(N, M/a^2).
+Training cell [30000, 60000), 6 geometric sub-cells per class (hybrid_train.log, boot2_train.log; kernel units as in 9cc, full window XCUT = 9):
+  closure |prime - hybrid|: 0.095, 0.076, 0.022 (lam 0.25); 0.043, 0.012, 0.060 (0.5); 0.005, 0.002, 0.014 (2); 0.024, 0.005, 0.002 (4) for (1,1),(5,5),(1,5).
+  pair terms at lam = 0.25: pair11 = -4.06 +- 0.76, pair55 = +0.42 +- 0.72, pair15 = +3.53 +- 1.00; D = -2.68 +- 0.53; 11-55 = -4.49 +- 1.10.
+  (lam = 0.5: +1.37 +- 1.14, -0.02 +- 1.13, -2.29 +- 0.37; lam = 2: -0.02, +0.13, +0.50 (+-0.5); lam = 4: -1.66, -1.05, +0.62 (+-0.3).)
+PREDICTIONS for the test cell [60000, 90000), classes 1 and 5 mod 8, 6 sub-cells per class, prime bootstrap 200 resamples:
+(A) Closure of the theorem on cell data (blind): |prime - hybrid| <= 0.15 at lam = 0.25, <= 0.10 at lam = 0.5, <= 0.05 at lam = 2 and 4,
+    for each of the three class combinations (12 checks). The residual is the sub-cell approximation sqrt(pp') -> sqrt(x_i x_j) only.
+(B) Mirror scale lam = 0.25 (blind), transfer from training per class combination: pair11, pair55, pair15 each within 2 combined s.e. of the
+    training values (-4.06, +0.42, +3.53).
+(C) Class ordering at lam = 0.25 (blind): pair15 > pair11 (mixed pairs above same-class (1,1)), the reverse of the ordering at lam = 0.5
+    (where pair11 > pair15 at both cells), at >= 2 s.e.; and pair11 < pair55 at >= 1 s.e. (training: -4.49 +- 1.10).
+(D) D(0.25) = (pair11 + pair55 - 2 pair15)/4 on the test cell equals the training value -2.68 +- 0.53 within 2 combined s.e., and is negative at >= 2 s.e.
+Refutation: any (A) residual above 0.5 (the theorem would be wrong as applied to cell data, or the code wrong); (C) ordering reversed at >= 2 s.e.
