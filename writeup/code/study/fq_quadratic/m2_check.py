@@ -18,7 +18,8 @@ sys.path.insert(0, D)
 from genus2_fast import chi_tab, nonresidue
 A1, A2, Q = sp.symbols('a1 a2 q')
 polys = {k: sp.Poly(sp.sympify(v), A1, A2, Q) for k, v in pickle.load(open(D + 'sp4_chars.pkl', 'rb')).items()}
-polys = {k: [(m, int(c)) for m, c in zip(P.monoms(), P.coeffs())] for k, P in polys.items() if k[0] + k[1] <= 14}
+MAXS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 14
+polys = {k: [(m, int(c)) for m, c in zip(P.monoms(), P.coeffs())] for k, P in polys.items() if k[0] + k[1] <= MAXS}
 def chi(ab, x, y, q):
     return sum(c * x**i * y**j * q**k for (i, j, k), c in polys[ab])
 E5 = json.load(open(D + 'genus2_local_E.json'))
@@ -31,9 +32,20 @@ def S(k, q):
     if k == 2: return -q - 1
     if s(k) == 0: return 0
     return int(pt['traces'][str(k)]['G1'][str(q)])
+import glob as _glob, re as _re
+L1 = {}
+for _fn in _glob.glob('/tmp/claude-1000/s/687288074341/scratchpad/dl_vdg/L1_j*_k*.json'):
+    _j, _k = map(int, _re.findall(r'j(\d+)_k(\d+)', _fn)[0])
+    try: _entries = json.load(open(_fn))
+    except Exception: continue
+    for _e in _entries:
+        if int(_e.get('dimNonLift', 0)) > 0 and _e.get('traces'):
+            d = L1.setdefault((_j, _k), {})
+            for _t in _e['traces']: d[int(_t['q'])] = d.get(int(_t['q']), 0) + int(_t['value'])
 def petersen(a, b, q, sk):
     v = -s(a + b + 4) * S(a - b + 2, q) * q**(b + 1) + s(a - b + 2) - s(a + b + 4) * q**(b + 1) - S(a + 3, q) + S(b + 2, q) + (1 if a % 2 == 0 else 0)
-    if (a - b, b + 3) == (0, 10): v -= (S(18, q) + q**8 + q**9) if sk else 0
+    if a == b and b % 2 == 1 and sk: v -= s(2 * b + 4) * (S(2 * b + 4, q) + q**(b + 1) + q**(b + 2))   # Saito-Kurokawa lifts in S[0, b+3], k = b+3 even
+    v -= L1.get((a - b, b + 3), {}).get(q, 0)                                       # genuine level-1 forms
     return v
 
 def cubic_traces(q, Q2):
@@ -105,7 +117,7 @@ if __name__ == '__main__':
                 pred = petersen(*ab, q, sk) - a11[ab]
                 res[sk].setdefault(ab, []).append((q, edata, pred, edata == pred))
         print('q = %d done; e_data(0,0) = %s (expect q^3 = %d); A11(0,0) = %s' % (q, res[0][(0, 0)][-1][1], q**3, a11[(0, 0)]), flush=True)
-    json.dump(E6, open(D + 'sextic_local_E.json', 'w'))
+    json.dump(E6, open(D + 'sextic_local_E%s.json' % ('' if MAXS == 14 else MAXS), 'w'))
     for sk in (0, 1):
         print('\n=== S[0,10] convention:', 'SK lift S[18]+L^8+L^9' if sk else 'zero', '===')
         for ab in sorted(res[sk], key=lambda t: (t[0] + t[1], t[1])):
