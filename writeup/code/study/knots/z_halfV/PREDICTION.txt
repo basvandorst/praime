@@ -1,0 +1,29 @@
+REGISTERED PREDICTION (z_halfV fork), written before any column sum of the test cell was computed. Timestamp at the end.
+
+Test cell: primes p = 1 mod 8 in [200000, 280000): N = 1597, x_c = sqrt(x1 x2) = 236643.2, (N-1)/x_c = 0.00674.
+Columns: S_n = sum_p (n/p) for all n <= NMAX = 3e7 (Legendre tables); profile V(r) over odd squarefree k, r = k/x_c,
+24 log-bins 0.02..9 (edges exp(linspace(log 0.02, log 250, 41)) as in 9oo) plus plateau bins to r = 100.
+Window Phi(x) = x^4 e^{-x^2/2} at scale M = lambda x_c; kernel units (ku): F(lambda) = sum_{k odd sqfree} Phi(k/M) (S_k^2 - P_k) / (Den W^2), W^2 = N(N-1)/x_c.
+Dual side (9ff/9oo Poisson + Moebius, narrow cell): F = K_0 + D, D = non-square dual ladder (sum over odd squarefree a <= a_max of mu(a) x non-core-1 dual terms, same formulas as z_fixedpoint/fixedpoint.py), K_0 = core-1 dual frequencies 2^e m^2 (m odd) minus the m-side odd-square mean field.
+
+DERIVED (geom.py, geom.log; depends only on N, x_c; checked against a one-pair Poisson identity to 1e-4 relative, poisson_chk.py):
+  K_0(lambda) = -2.00 ku, flat for lambda in [0.5, 100] (-2.004 .. -2.011 with a <= 13; -2.000 +- 0.003 with a <= 61).
+  Hence the determined half in window space: F_-(lambda) := (F - D)/2 = K_0/2 = -1.00 ku for every lambda (featureless),
+  and the free half F_+(lambda) := (F + D)/2 = F(lambda) + 1.00 carries every feature of the near field.
+  In r-space: V_-(r) = flat = K_0 (N-1)/x_c / 2 = -0.0068 for all r; all structure (peak at k ~ p, dip at 1.4-2.2 p, excess at 4-7 p) is in V_+.
+
+CLAUSES
+ (A) Closure on the fresh cell: |F(lambda) - D(lambda) - K_0| <= 0.30 ku at lambda = 2, 3, 4, 6 (a_max >= 13 there with NMAX = 3e7);
+     at lambda = 1 and 1.5 (a_max 9 and 11, truncated ladder) |residual| <= 0.9 ku. Refutation: any residual > 1.5 ku at lambda >= 2.
+ (B) The free half dominates: max over lambda in [0.5, 6] of |F_+(lambda)| > 1.0 ku = |F_-|, and the spread (max - min) of F_+ over that range > 2 ku,
+     while F_- is constant (-1.00) by construction of the derived K_0. Expected from the S8 cell (9oo): F_+ = -2.3 at lambda = 1, +1.0 at lambda = 2.
+ (C) Class universality at lambda = 1, two competing scalings registered:
+     H_K (kernel-unit universality, the Poisson/1/sqrt(pp') scaling): F(1) = -3.3 +- 2 s.e. (9oo value for p = 1 mod 8).
+     H_V (V(r) universal in V-units, the 9jj reading): F(1) = -3.3 x (0.0172/0.00674) = -8.4.
+     Verdict: whichever lies within 2 s.e. (prime-block bootstrap, 16 groups, 400 resamples); if both or neither, say so.
+ (D) Dip bin r in [1.395, 1.766): H_K predicts V = -0.20 x 0.00674/0.0172 = -0.078 (+- 0.02); H_V predicts V = -0.20 (+- 0.02).
+ (E) Plateau r in [20, 100]: derived (H_K) V = K_0 (N-1)/x_c = -0.0135; H_V would give -0.033.
+ (F) Feature assignment: the dip at lambda ~ 0.9 (window on r ~ 1.8), the peak at lambda ~ 0.5 and the excess at lambda ~ 2.5-3 appear in F_+ and not in F_- (automatic if (A) holds, since F_- = K_0/2 is flat); stated as the interpretation to be read off, not as a separate clause.
+
+My expectation: (A) pass (9oo closed to 0.2), (B) pass, (C)/(D)/(E): H_K, because the per-pair Poisson scaling is 1/sqrt(pp') and the 9jj cells had similar N/x_c so could not tell the two apart.
+Thu Dec 24 05:38:04 PM UTC 2026
