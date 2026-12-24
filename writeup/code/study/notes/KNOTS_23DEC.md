@@ -351,3 +351,16 @@ with $K$ as in 9b and $E \ll_\varepsilon N^2 M^{-1/2+\varepsilon} + N\,M^{-1}P^{
 *Status.* Steps 1, 3, 5 are exact or elementary; step 2 is Gao's Poisson step, audited exactly in 9g; step 4 is Gao's GRH bound applied to our weight (not re-derived line by line; the shape of $E$ is what his bounds give, the constants are not tracked). The proposition is therefore *conditional on GRH and on carrying Gao's error terms through our weight*, which I have not done in full. The exact enumerations (9b–9d, 9g, 9i: $N$ up to $429$, agreement to $10^{-3}$) are consistent with $E$ of the stated size. **What is new relative to Gao:** the exact finite-$J$ kernel in step 3 (he stops at the limit), and the resulting statement at finite conductor, which is what makes the tail counts of 9i computable. *(derived; conditional)*
 
 *Registered consequence to test next (not yet run):* the $O(1/p + 1/p')$ correction of step 3 predicts the small systematic excess of the exact over the kernel seen in 9h ($\Delta_2$ exact $53.93$ vs kernel $56.16$ at $u = 1.2$, i.e. the kernel over-predicts by $4\,\%$ at $u = 1.2$ and by $0.3\,\%$ at $u = 1.6$): with the $(j, D) = 1$ condition the pair term is multiplied by $(1 - 1/p)(1 - 1/p')$-type factors whose average over pairs is $1 - 2\sum_p p^{-3/2}/W$; at $P = 2969$ this is $\approx 1 - 0.03$. The sign and size match; the $u$-dependence (the correction should not depend on $u$) does not, so the $u = 1.2$ excess has another source (the regime (iii) of 9b, $J$ small for the smallest pairs). Left as the first check of the next session.
+
+### 9l. The $p^{-1/2}$-weighted sum (the $\log L$ proxy): registered at $P = 2477$ (loop 36, 07:02 UTC; `knots/wvar_pred.py`, `wvar_pred_P2500.log` committed as d5fca43b before `wvar_exact.py` → `wvar_exact_P2500.log`)
+
+$T_k = \sum_{p \equiv 1 (4),\ p \le P}(p/k)\,p^{-1/2}$, the prime part of $\tfrac12[\log L(\tfrac12,\chi_k) + \log L(\tfrac12,\chi_{-4k})]$ truncated at $P$. Prediction: $E_w[T_k^2] = \sum_p a_p/p - \sum_{p\ne p'}(pp')^{-1}[K(J) - \tfrac12(2/pp')K(\sqrt2J)]$, diagonal $0.69798$.
+
+| $u$ | conductors | predicted | exact | rel. diff |
+|---|---|---|---|---|
+| 0.8 | 1579 | 0.3528 | 0.3006 | $-15\,\%$ (zeros regime of 9b (iii); $E[T_k] = -0.091$) |
+| 1.0 | 7530 | 0.4633 | 0.4688 | $+1.2\,\%$ |
+| 1.2 | 35935 | 0.5741 | 0.5712 | $-0.5\,\%$ |
+| 1.4 | 171511 | 0.6404 | 0.6388 | $-0.2\,\%$ |
+
+Three of four pass; the failure at $u = 0.8$ is the known boundary (conductors below $P$, individual low zeros). The pair term is large here: at $u = 1$ it removes a third of the diagonal ($0.235$ of $0.698$), so this is not a small correction but the main structure of the variance of the $\log L$ proxy over squarefree conductors. *(registered; derived up to 9g/9k)*

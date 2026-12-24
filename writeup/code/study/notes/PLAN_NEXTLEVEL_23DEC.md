@@ -105,3 +105,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 34 (06:55-06:59 UTC).** Gate rerun on the Katz-Sarnak side: Gao 2008 (0806.4830) has the dual-squares mechanism (Möbius alpha, Poisson over d, m = square, limit -Phi^(0)/2); ERR 2013 the F_q[t] match. Ours: finite-J kernel K, odd-k and mixed kernels, exact confirmations, Gaussian tails, 9d profile. Relabelled in 9j, fact 2103. Score 69 -> 67 (novelty of the mechanism withdrawn; the kernel and the predictive law stand).
 
 **Loop 35 (07:00 UTC).** 9k: the kernel formula written as a conditional proposition with a five-step proof skeleton on Gao's lemmas (steps 1, 3, 5 exact; 2 Gao Poisson, audited; 4 Gao's GRH bound, not re-derived). Status derived/conditional. Score 67 (no change until the error terms are carried through).
+
+**Loop 36 (07:02 UTC).** p^{-1/2}-weighted variance (log-L proxy) registered at P = 2477: u = 1.0/1.2/1.4 pass (1.2 %, 0.5 %, 0.2 %), u = 0.8 fails (zeros regime). 9l. Score 67 -> 68.
