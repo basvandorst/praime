@@ -159,3 +159,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 75 (11:27-11:40 UTC).** Profile derived from Pólya's squares = Riemann's function f(2x)/(2 sqrt x), rms 0.073 on 22 points; prior art: Conrey-Farmer-Soundararajan 2000 (gated). Remainder of the kernel law reframed as the zeros content of the small moduli. Score 77.
 
 **Loop 77 (11:45 UTC).** Self-referee pass on 9v-9z: corrected the 9v remark on the shortcut (it was the direct sum that carried the spurious term), the eleven kernel values (now from kodd_check62), the withdrawn tail guess, the refuted second-small-prime hypothesis, the quadruple x-statement, and marked the G-formula as superseded. Score 77.
+
+**Loop 78 (11:50 UTC).** 9aa status page; state header updated; BDH-real-character gate: one extended search, nothing direct (Gao/ERR nearest). Score 77.
