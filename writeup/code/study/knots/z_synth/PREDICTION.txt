@@ -1,0 +1,30 @@
+z_synth registered prediction, written before any Legendre symbol of a prime of the fresh cell x_c = 650000 was computed.
+Fresh cell: x_c = 650000, moduli k odd squarefree with k/x_c in [0.95, 1.05] (both classes mod 4), primes p = 1 mod 4 in
+W_a(k) = [k(1-a/2), k(1+a/2)) for a = 0.1, 0.3, 0.5, 1.0, 2.0 and L = [0, 4k).
+
+Synthesis model (fixed on the training cell x_c = 350000):
+  S_part^prime = delta * S_part^int + b_part + thinning noise, delta = P/J (primes per sieved integer j = 1 mod 4 coprime to 105),
+  b_sm = 0, b_ro = -c P with c = 0.00165 (ONE empirical constant: the per-prime mean deficit of the rough part), F_sm = 1.04 (HL
+  enhancement of the smooth own term, local model 10c).  Smooth = 7-smooth squarefree core of |p - k|.
+  V^syn = F_sm delta own_sm^int + delta own_ro^int + delta X^int + (2 b delta E[S_ro^int] + b^2)/P + 2 b delta E[S_sm^int]/P.
+  Integer pieces: exactly computed on the fresh cell (pieces_B_int.json); P from prime counts (hl_B.json).
+
+Predicted V (class 1 | class 3):
+  a0.1: +0.673 | -0.133
+  a0.3: +0.358 | -0.153
+  a0.5: +0.244 | -0.151
+  a1.0: +0.157 | -0.105
+  a2.0: -0.174 | -0.037
+  L   : +0.117 | +0.042
+Predicted X (class 1): -0.250, -0.571, -0.765, -1.057, -1.657, -2.093.  Predicted own_sm (class 1): 1.014, 1.032, 1.038, 1.045, 1.076, 0.973.
+Training residuals (meas - syn): class 1: -0.04, -0.02, -0.04, -0.03, -0.19 (a = 2), -0.09 (L); class 3: -0.02, -0.02, -0.02, -0.02, +0.01, -0.09 (L).
+Clauses:
+ (A) 12/12 V within err = max(2 s.e. fresh, 0.15 |V_syn| + 0.03). Expected: a = 2 class 1 and the L entries may fail as on training
+     (c is not constant there); I register the count anyway. Pass threshold for 'synthesis confirmed': >= 9/12 with all a <= 1 passing.
+ (B) sign change of V_1 between a = 1 (positive) and a = 2 (negative) reproduced: pass iff measured V_1(1.0) > 0 and V_1(2.0) < 0.
+ (C) cross term X (class 1) within 20 % of the prediction at each a <= 1 (4 windows) and within 25 % at a = 2 and L.
+ (D) thinning law: regression slope of S_ro^prime on S_ro^int within [0.95, 1.10] delta for all 12 (window, class); intercept
+     b_ro/P in [-0.0022, -0.0011] for a <= 1, both classes (8 entries), class-independent (|b_1 - b_3| < 3 s.e.).
+ (E) own_sm within 6 % of F_sm delta own_sm^int for class 1 at all a (6 entries).
+Refutation of the synthesis: any a <= 1 entry of class 1 off by more than 0.10, or (D) slope outside [0.9, 1.15] delta anywhere.
+Thu Dec 24 10:50:59 PM UTC 2026
