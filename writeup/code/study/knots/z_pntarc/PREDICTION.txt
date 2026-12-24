@@ -1,0 +1,20 @@
+PREDICTION (z_pntarc): data-free remainder R of the Legendre near field (even class), amplitudes from the PNT in progressions.
+
+Model: on the Farey major arcs m = (u k + t)/v (|t| <= 200, v <= 12) the prime exponential sum W(m) = sum_{p in cell, p = 1 mod 4} e(p m/k)
+is replaced by W^PNT(m) = P * c4(u,v) * Wwin(t/(v k)), c4(u,v) = (1/#allowed a) sum_{a allowed} e(a u/v) (a coprime to v, a = 1 mod 4 if 4 | v),
+Wwin = normalised Fourier transform of the window with density 1/log x. Pair weights: the derived rule of 10h (arcs4.py). No Legendre symbol of a
+prime enters; the k-dependence is only through the pinned small symbols chi_k(q), q <= 12, and k mod v.
+
+Results so far (written before any Legendre symbol of a prime is read on cells C and D by this fork):
+  cell A [300000,400000): X^PNT vs measured X on 59808 major points (40 k): corr 0.9956, slope 1.0000, rms residual 26.0 = 0.42 sqrt(P).
+     DER^PNT(12,200) = +0.342 +- 0.014 (class 1, 300 k), +0.0098 +- 0.0032 (class 3, 300 k); 10h: DER(measured X) +0.321 +- 0.014, exact MM +0.330, direct R +0.2825.
+  cell C [800000,1000000): DER^PNT = +0.372 +- 0.014 (class 1, 250 k), +0.0051 +- 0.0032 (class 3, 250 k).  (10h recorded direct R_C = +0.3207 +- 0.0155 and -0.0118: known to us; clause C below is therefore a consistency check, not a blind test.)
+  cell D [1200000,1400000) (NO direct R known to anyone yet): DER^PNT = +0.2872 +- 0.0157 (class 1, 250 k), +0.0130 +- 0.0043 (class 3, 250 k).
+
+Clauses:
+ (C1) cell C class 1: R^PNT within 20 % of the direct R (i.e. direct R in [0.298, 0.446]); (C3) cell C class 3: |R^PNT| < 0.03 and |direct R| < 0.03.
+ (D1) cell D class 1, blind: direct R_D (all k, stride 2) lies in [DER^PNT - 0.10, DER^PNT + 0.02] = [0.187, 0.307] (the block overshoots R by 0 to 0.10, as on A and C).
+ (D2) cell D class 1: direct R_D within 20 % of DER^PNT, i.e. in [0.230, 0.345] (sharper clause).
+ (D3) cell D class 3: |direct R_D| < 0.03.
+ Refutation: R_D (class 1) outside [0.10, 0.45], or class 3 |R_D| > 0.06.
+Thu Dec 24 11:30:00 PM UTC 2026
