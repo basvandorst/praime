@@ -127,3 +127,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 45 (07:48-07:52 UTC).** Short sums measured (completeness C = 0.73 / 0.38 at P = 397 / 1997); exact non-square dual parts per a; derivation path for 1 < u <= 3/2 via the J Fhat(0) structure and the completeness function G of 9d. Next session item 1. Score 71.
 
 **Loop 46 (07:52-08:01 UTC).** G-completeness model of the excess: erratic, fails. Three excess models failed; mechanism localised, amplitude open. Score 71.
+
+**Loop 47 (08:02-08:12 UTC).** 9r: window universality. m = 6 registered at P = 1999 (pass 0.4-3.2 %), kernel evaluation fixed (Poisson, closed-form F), fresh registration at P = 2999 u = 1.6: variances 0.15 % / 1.8 %. Fixed-J pair test for both windows: 0.01 at J <= 1, 0.1 J beyond; non-square remainder mapped. Score 71 -> 72.
