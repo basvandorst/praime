@@ -65,7 +65,7 @@ def product_locus(a, b, q, m):
         if i % 2 or j % 2: continue
         ei = (q - 1) if i == 0 else (-SG02_full(i + 2, q) - NCUSP)
         ej = q if j == 0 else (-S1(j + 2, q) - 1)
-        tot += c * ei * ej
+        tot += c * ei * ej * q**((a + b - i - j) // 2)   # Tate twist: V_i (x) V_j sits in V_{a,b} with multiplier power (a+b-i-j)/2
     return tot
 
 def eis(a, b, q):

@@ -2,8 +2,7 @@
 Step 1: decompose (s_7 - s_1)^2 (a polynomial in a1, a2, q via Newton) as sum_{a+b <= 14} c_{ab}(q) Tr V_{a,b}(a1, a2, q), c_{ab} in Q[q]
         (exact linear algebra: the Tr V_{a,b} with a+b <= 14, a+b even, are a basis of the Sp(4)-invariant polynomials of degree <= 14 in the
         eigenvalues; we solve by matching coefficients of monomials a1^i a2^j q^k).
-Step 2: E_{a,b}(q) closed = q(q-1) [Eis - product + W.endo + lifts + T_{a,b}], with T_{a,b} from Result E (polynomials P_{a,b}, tau terms,
-        rule-3' ladder, plain/split endoscopy, Siegel -1).  Verified against the data for every (a,b) and every prime first.
+Step 2: E_{a,b}(q) closed = q(q-1) [Eis - product(Tate-twisted) + endo + lifts + T_{a,b}], T_{a,b} = -Siegel s[5,1] trace (a > b) or the a = b term.  Verified against the data for every (a,b) and every prime first.
 Step 3: H_7 = sum c_{ab}(q) E_{a,b}(q); printed as polynomial part + form parts; checked against the direct H_7 values (h5_fit.py machinery).
 """
 import sys, json, glob, re, pickle
@@ -19,36 +18,20 @@ polys = {k: sp.sympify(v) for k, v in pickle.load(open(D + 'sp4_chars.pkl', 'rb'
 qs = W.qs
 
 # ---- Step 2 first: closed forms and verification
-P = {(7,1): [5,-8,3], (9,1): [7,-10,3], (11,1): [9,-12,3], (13,1): [11,-14,3],
-     (8,2): [11,-9,-5,3], (10,2): [15,-11,-7,3], (12,2): [19,-13,-9,3],
-     (7,3): [13,-9,-4,-3,3], (9,3): [19,-11,-6,-5,3], (11,3): [25,-13,-8,-7,3],
-     (6,4): [9,-5,-4,-2,-1,3], (8,4): [17,-7,-6,-4,-3,3], (10,4): [25,-9,-8,-6,-5,3],
-     (7,5): [13,-7,-2,-4,-2,-1,3], (9,5): [23,-9,-4,-6,-4,-3,3],
-     (8,6): [15,-5,-4,-2,-4,-2,-1,3], (6,6): [3,-1,-1,0,-2,0,0,2], (7,7): [5,-3,1,-2,0,-2,0,0,3,1],
-     (3,1): [1,-4,3], (5,1): [3,-6,3], (4,2): [3,-5,-1,3], (6,2): [7,-7,-3,3], (3,3): [1,-3,1,0,2], (5,3): [7,-7,-2,-1,3], (4,4): [1,-1,-1,0,0,2], (5,5): [3,-3,1,-2,0,0,2]}
-TAU = {(11,1): [1,-1], (13,1): [4,-4], (12,2): [5,-4,-1], (11,3): [4,-4]}
 def SIEG(j, k, q): return sieg.get((j, k), {}).get(q, 0)
 def T_closed(a, b, q):
+    """Remainder of the twisted dictionary (24 Dec 2026, clean_twist.log): zero for a > b >= 1 apart from the genuine level-2 Siegel
+    form with character s[5,1] (coefficient -1); for a = b: -1 + c_b (L^{b+1} + L^{b+2}), c_b = 0 (b <= 2), 1 (3 <= b <= 6), 2 (b = 7)."""
     if b == 0: return 0
-    k, kp = a + b + 4, a - b + 2
-    v = sum(c * q**j for j, c in enumerate(P.get((a, b), [0])))
-    v += sum(c * q**j for j, c in enumerate(TAU.get((a, b), [0]))) * W.tnew(12, 1, q)
-    em = W.dnew(k, 1) * W.tnew(kp, 2, q) + (2 * W.dnew(k, 1) + W.dnew(k, 2)) * W.tnew(kp, 1, q)
-    split = endo_motive(a, b, q) - em
-    v += (q**(b + 1) - q) * (em + (1 - W.dnew(k, 1)) * split)
-    for r in range(1, 4):
-        w = a + b - 2 * r
-        if w < 8: continue
-        emax = min(b, r, a + 2 - w)
-        if emax > 0: v += sum(1 - q**e for e in range(1, emax + 1)) * W.tnew(w, 2, q)
-    v -= SIEG(a - b, b + 3, q)
+    v = -SIEG(a - b, b + 3, q)
+    if a == b:
+        c = 0 if b <= 2 else (2 if b == 7 else 1)
+        v += -1 + c * (q**(b + 1) + q**(b + 2))
     return v
 def E_closed(a, b, q):
     m = W.branching(a, b)
     if (a, b) == (0, 0): return q * (q - 1) * q**3
     if (a, b) == (2, 0): return q * (q - 1) * (q - 1)
-    if (a, b) == (1, 1): return q * (q - 1) * (-1 + q**2 - q**3)
-    if (a, b) == (2, 2): return q * (q - 1) * (-1 - q**4)
     return q * (q - 1) * (W.eis(a, b, q) - W.product_locus(a, b, q, m) + W.endo(a, b, q) + W.lifts(a, b, q) + T_closed(a, b, q))
 def main():
     bad = 0
