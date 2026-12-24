@@ -137,3 +137,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 51 (08:40-08:46 UTC).** Excess on the dual side: exact quadratic form, not localised in a or n (partial sums over a wander +-0.03); P-independence was coincidence; 9p model's shortfall explained. Open: rms law of the excess. Score 73.
 
 **Loops 52-54 (08:46-09:10 UTC).** 9t: within-class non-Gaussianity = mixture of Gaussians by residues of k mod small primes (class 1: 92 % of kappa4, cells Gaussian to 2 %); DeltaVar ~ -45 for every p0; exact identity via triples D' = p p' p0; saturation beyond pp' ~ 3M explained (coprimality of dual squares kills the boundary constant); corrected kernel passes same-type fixed-J' tests, mixed-type under test. Score 73 (74 if the corrected kernels assemble).
+
+**Loops 56-57 (09:20-09:35 UTC).** 9u: fourth kernel K_odd4 = K_odd(2J) - K_odd(J) (class split of same-type pairs), matched at 5 J without a constant; registered per-class variance test at P = 3989 u = 1.5 passes to 0.04 % / 0.02 % (the new term is 1.2 % of the variance). DeltaVar even part derived to 1-2 %; odd part needs the small-J' p0 correction. Fact 2108. Score 73 -> 75.
