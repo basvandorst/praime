@@ -28,7 +28,7 @@ Verdicts:
 - (B3) six registered signs of Psi15: pass 6/6.
 - (C) pooled identity: pass.
 
-Tally: 29 clauses registered, 25 pass, 4 fail (2 marginal at 2.0 s.e., 2 real: Psi11 != Psi55 at lambda 1.41, 2). Refutation clause not triggered.
+Tally: 33 clauses registered (A 21, B1 2, B2 3, B3 6, C 1), 29 pass, 4 fail (2 marginal at 2.0 s.e., 2 real: Psi11 != Psi55 at lambda 1.41, 2). Refutation clause not triggered.
 
 Reading: the per-class pair profile is universal in kernel units from x_c = 7e4 to 1.3e6 (factor 18) at the level of the combined errors, with a systematic trend in Psi11 (test more negative than training at 0.25, 0.71, 1.0, 1.41 by 1-1.5 s.e. each: 7 of 7 Psi11 pulls have |pull| >= 0.77 and 6 of 7 point the same way as the sign of Psi11 itself, i.e. the (1,1) profile grows ~15-25 % in amplitude with x_c, or the errors of the small training cell A are underestimated). The (1,5) and (5,5) columns show no trend. The class structure is strong and stable: Psi11 - Psi55 = -9.6, +9.4, -5.3, -2.9, -2.0 at lambda = 0.25, 0.5, 1, 1.41, 2 (all > 4 s.e.), i.e. the classes 1 and 5 mod 8 are not interchangeable anywhere below lambda = 2; 9qq's "pair11 = pair55 for lambda >= 1" is refuted with power here (it passed there only at ~2 s.e. errors).
 
