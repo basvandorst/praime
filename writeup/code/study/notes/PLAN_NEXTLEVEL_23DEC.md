@@ -149,3 +149,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 64 (10:35-10:45 UTC).** 9x: two-small-prime quadruple modulations predicted (24/24); the full deterministic quadruple term is only 1/3-1/10 of the fourth cumulant: the cumulant lives in four-large-prime quadruples (non-square frequencies). quad_X by cutoff running. Score 77.
 
 **Loops 65-67 (10:45-11:05 UTC).** Quadruples: kernel law holds per quadruple at fixed J; residual Q - Wick - det is a coherent sum of fluctuations; not prime-times-square frequencies; one-loop heuristic matches class-odd residuals (3 types) and class-even of 31/13 but fails type 22 even by 20x. Score 77.
+
+**Loop 68 (11:05 UTC).** Conditional Wick at cell resolution r = 0..6 diverges from the exact quadruple sums: conditional Gaussianity (mixture picture of 9t) refuted as the source of the kurtosis; one-loop agreement was coincidental. Fourth cumulant: open, characterised. Score 77.
