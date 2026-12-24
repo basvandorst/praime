@@ -129,3 +129,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 46 (07:52-08:01 UTC).** G-completeness model of the excess: erratic, fails. Three excess models failed; mechanism localised, amplitude open. Score 71.
 
 **Loop 47 (08:02-08:12 UTC).** 9r: window universality. m = 6 registered at P = 1999 (pass 0.4-3.2 %), kernel evaluation fixed (Poisson, closed-form F), fresh registration at P = 2999 u = 1.6: variances 0.15 % / 1.8 %. Fixed-J pair test for both windows: 0.01 at J <= 1, 0.1 J beyond; non-square remainder mapped. Score 71 -> 72.
+
+**Loop 48 (08:12-08:22 UTC).** Remainder at fixed J is pair noise (all within 1 s.e. of zero, three bands, 702-930 pairs); 9r's "0.1 J" withdrawn. New empirical law: per-pair spread of the non-square term is a band-independent function of J (pooled 0.31, 0.92, 2.22, 2.7; odd 0.38, 0.80, 2.47, 2.87 at J = 1, 1.5, 2, 3); two random-sign models fail. Score 72.
