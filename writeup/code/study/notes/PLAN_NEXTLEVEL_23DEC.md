@@ -153,3 +153,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 68 (11:05 UTC).** Conditional Wick at cell resolution r = 0..6 diverges from the exact quadruple sums: conditional Gaussianity (mixture picture of 9t) refuted as the source of the kurtosis; one-loop agreement was coincidental. Fourth cumulant: open, characterised. Score 77.
 
 **Loop 69 (11:10 UTC).** 9y: one proposition for all squarefree conductors (restricted kernels, inclusion-exclusion, plateau 1 - omega(D)); verified instances listed. Score 77. Running: exact dual decomposition of the quadruple sum by frequency at X = 200.
+
+**Loops 72-74 (11:12-11:30 UTC).** 9z: registered combined test at m = 6, u = 1.4, P = 4999: variances 0.05 % / 0.5 %, modulations 4/6 within 3 %, class-odd parts 17 % under in the last shell (J' > 5). The remainder identified as the incompleteness profile G(x = L/D) of real character sums, the same mechanism behind the u = 1.2 excess and the fourth cumulant; G being measured with 300 pairs per bin. Score 77.
