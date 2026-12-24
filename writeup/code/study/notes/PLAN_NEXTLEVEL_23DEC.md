@@ -115,3 +115,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 39 (07:27-07:33 UTC).** All-primes Gaussian tails registered: variance pass (0.16 %/0.08 %), tails fail at 2.5-3 sigma -> per-class diagnosis: k = 1 and 3 mod 4 have different variances. Derived the odd-character (sine-transform) kernel K_odd; per-class cross terms registered at u = 1.6: pass (variances 0.2 %/0.3 %). 9o, fact 2107. Open: within-class kurtosis +0.1..+0.3. Score 69 -> 70.
 
 **Loop 40 (07:34-07:40 UTC).** Within-class cumulants: kappa31/kappa13 (class 1) and kappa22 (class 3) carry the non-Gaussianity; quadruple dual squares predict 20 vs 2128 observed. Not dual squares; non-square frequencies beyond the Wick-of-means picture. Open. Score 70 unchanged.
+
+**Loop 41 (07:38-07:43 UTC).** u = 1.2 excess localised: non-square dual frequencies of a = 1 (-0.061) and a = 3 (-0.025) at P = 397 = low dual frequencies ell <~ J^2 where the Chebyshev bias of sum_p (ell/p) lives. Derivation (bias -c sqrt P / log P from the explicit formula) is the next step. 9p. Score 70.
