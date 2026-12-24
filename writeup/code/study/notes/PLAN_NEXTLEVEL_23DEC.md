@@ -125,3 +125,5 @@ Rules for every agent: scratch under the session scratchpad, no helper agents, n
 **Loop 44 (07:47 UTC).** 9q: proposition with a proof for u > 3/2 under GRH (steps ii-iii exact identities; GRH only in the non-square frequencies, cancellation in p only, hence 3/2). 9k's error statement withdrawn. Score 70 -> 71 (conditional theorem for u > 3/2; the data show the law to u = 1.3).
 
 **Loop 45 (07:48-07:52 UTC).** Short sums measured (completeness C = 0.73 / 0.38 at P = 397 / 1997); exact non-square dual parts per a; derivation path for 1 < u <= 3/2 via the J Fhat(0) structure and the completeness function G of 9d. Next session item 1. Score 71.
+
+**Loop 46 (07:52-08:01 UTC).** G-completeness model of the excess: erratic, fails. Three excess models failed; mechanism localised, amplitude open. Score 71.
