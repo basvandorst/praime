@@ -104,3 +104,6 @@ Local exponents: compact $3.97$ ($0.1 \to 0.05$), $3.87$ ($0.05 \to 0.03$), $4.2
 ## 6. What the manuscript should say
 
 Replace "$P_{\rm facet} \approx 16\mu^4$ computed, the ring factor $w^3$ not proved" by: "In the compact regime ($\rho_J \le 1$) $P \le C\mu^4$ is proved ([gapH93/PROOF.md]: the glue is within $C\mu$ of a torsion point of bounded order, the three points then lie in a ring of width $O(\mu)$, and three coset points in a ring of width $w$ have probability $\le C_Rw^3$ by a circumcentre argument and the Morse structure of the circumradius on the modular surface); the measured compact-regime exponent is $4.0$. The thin regime ($\ell_1 \le 0.53$) is bounded by $C\mu^3$ (Proposition B) and its measured exponent lies between $3$ and $4$; its share of facets grows from $11$ % at $\mu = 0.1$ to $23$ % at $\mu = 0.02$, so the overall small-$\mu$ law is not a pure $16\mu^4$. For $J < \infty$ only $a > 3/2$ is needed."
+
+
+*Note (main session, 22:50 UTC; referee h104):* in the level-set table the value at $\rho = 0.80$ is $34.7$, not $25.2$.

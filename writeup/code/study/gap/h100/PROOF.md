@@ -56,3 +56,6 @@ Gaussian reference: kurtosis $3 \pm 0.11$ (sd for $n = 2000$), expected maximum 
 | K$_6$ = sixth-order SC$^{\ast\ast}$; decoupling blocked by the domain size $H \times N$ against $N \times N$ | derived; decoupling form recalled |
 | Gaussian law to order six at $10^8$–$10^{10}$ | registered 9/9, computed |
 | K$_6$ itself | open |
+
+
+*Correction (main session, 22:50 UTC; consistency pass h113):* line 5 should read $\mathrm{Var} \ll \mu^2Y^{-1/1512}$ (Theorem P's exceptional fraction $\ll \delta^{-2}Y_0^{-1/1512}$); the $1/756$ has no source. Theorem E is to be read with $H = H(Y_0) \to \infty$, $H = o(T)$ (referee h102).

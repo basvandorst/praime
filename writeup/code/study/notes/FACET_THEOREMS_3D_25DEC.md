@@ -164,6 +164,7 @@ Bárány's surveys and lecture notes (local copies) state the Bárány–Larman 
 |---|---|
 | Lemma 0: $J = 1.1779 \pm 0.0010$, $C_3 = 0.4900 \pm 0.0004$ | computed (scrambled QMC, two scrambles, exact collinearity) |
 | small-$\mu$: $P_{\rm facet} \le C\mu^2$ | proved ([h78](../gap/h78/PROOF.md): Fourier confinement of the glue, one-dimensional dichotomy, sweep contradiction; refereed [h87](../gap/h87/REPORT.md): holds after one minor fix in Step 3 and three constant corrections); hence $J < \infty$ rigorously; compact regime $\le C\mu^4$ proved (Theorem R, [h93](../gap/h93/PROOF.md): ring lemma $w^3$ with the circumradius Morse point at $e^{i\pi/3}$), overall $\le C\mu^3$; the measured $16\mu^4$ is the compact law, the thin regime's share grows as $\mu \to 0$ (exponent 3–4, open) |
+| compact regime $\rho_J \le 1$: $P_{\rm facet} \le C\mu^4$ (Theorem R, ring lemma $w^3$, Morse point $e^{i\pi/3}$, $\rho_{\ast} = 0.6204$); overall $\le C\mu^4 + C'\mu^3$ | proved ([h93](../gap/h93/PROOF.md)); refereed [h104](../gap/h104/REPORT.md): holds, no fix; compact law $14\mu^4$ measured with exponent $4.00$ |
 | large-$\mu$ law $1 - P \sim \mu^{-0.83}$ | computed |
 | Lemma 1 facet criterion | proved, exact; verified $2756/5180/11348$ |
 | Lemma 2 local geometry | proved, exact for the ball; ellipses for general $K$ |

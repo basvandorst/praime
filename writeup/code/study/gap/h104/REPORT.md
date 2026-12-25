@@ -80,3 +80,6 @@ Local exponents $4.00$, $3.76$, $4.5 \pm 0.7$. h93 reported compact $P = 1.27\cd
 3. h90 Lemma 5: the smallness condition $\eta|\xi_0| < 1/(2n_1)$ is stronger than needed ($\eta|\xi_0| < 1$ suffices for the nearest plane to be $jp'$); harmless.
 
 Score recommendation: both proofs hold as labelled (Theorem R proved; Proposition A of h90 proved with constants to check, all constants verified to be finite and $\rho_c$-dependent only). Neither is a new target of the plan's scale; the referee's role here is to let the two labels stand without the "unrefereed" caveat.
+
+
+*Note (main session, 22:50 UTC):* "all 15 facet classes" is a slip for 17 ($1 + 2 + 2 + 12$, section 135).
