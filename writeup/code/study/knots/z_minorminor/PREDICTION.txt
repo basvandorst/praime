@@ -1,0 +1,37 @@
+PREDICTION, fork z_minorminor: minor-minor pair sum of the Farey expansion on a never-used cell
+Cell [3100000, 3300000), class 1 (k = 1 mod 4, odd squarefree, k/x_c in [0.9, 1.1]), 400 registered moduli in kk_fresh.npy (seed 21);
+the measurement runs on the first 320 of them (two halves of 160) if time binds, otherwise on all 400; same moduli for every quantity.
+No Legendre symbol of a prime of this cell has been computed. Inputs: P = 6722 (count of primes 1 mod 4 in the cell), the window shape,
+the arc geometry per modulus (#major points at (V,T) = (24,400) and (64,800)), the PNT-in-progressions arc amplitudes (10j), the HL Goldbach
+diagonal diag = E[C_k]/P - 2P/k = 0.0117, and G = E_k[1 - phi(k)/k] = 0.1432 for the sample (asymptotic constant 0.1547).
+
+Definitions (exact identities, checked per modulus on cells A, E, F): with chi = (./k), the Gauss expansion (s/k) = (2/sqrt k) sum_{m <= (k-1)/2} chi(m) cos(2 pi s m/k),
+M_p = the part of (p/k) carried by the major-arc frequencies m in A(V,T) (arcs m v = u k + t, v <= V, |t| <= T), N_p = (p/k) - M_p the minor part;
+mm_raw(V,T) = f[(sum_{m not in A} chi X)^2 - sum_{m not in A} X^2], f = 4/(kP), X(m) = Re sum_p e(pm/k).  Then
+  mm_raw = [E_p N_p^2 - Pi_min] + (1/P) sum_{p != p'} N_p N_p'   (single-prime net + prime-pair part),  Pi_min = f sum_{m not in A, gcd(m,k)=1} X(m)^2,
+  E_p[(p/k) M_p] = 2|A|/k + (single-prime cross sums),   E_p[M_p^2] = 2|A|/k - Delta_M,   E_p[N_p^2] = 1 - 2 E[(p/k)M] + E[M^2],
+  Pi_min = (1 + diag - G) - Pi_maj,  Pi_maj = f sum_{m in A} X(m)^2 (data-free: PNT amplitudes X = Re[P c4(u,v) What(t/(vk))]).
+Square-ratio pairs: (m, m') with m m' a perfect square (m = g a^2, m' = g b^2), both minor, summed with weight 2 f chi chi X X.
+
+Clauses (measured value on the registered moduli; 16-group prime jackknife not needed: errors are the k-sample s.e.):
+ C0  G in [0.130, 0.170].
+ (V,T) = (24,400):  2|A|/k = 0.00372, Pi_maj^PNT = 0.2726
+  C1  square-ratio pair sum in [-0.003, +0.003]  (predicted 0: the weight is +1 but the amplitudes X(g a^2), X(g b^2) are uncorrelated; REFUTES the hypothesis that these pairs carry the minor-minor sum).
+  C2  E_p[(p/k) M_p] in [0.00260, 0.00502]  (= 2|A|/k within -30 %/+35 %; derived: the n = m diagonal of the Gauss identity).
+  C3  E_p[M_p^2] in [0.00297, 0.00360]  (= 2|A|/k times 0.80-0.97; Delta_M/(2|A|/k) = 0.08-0.10 on A, E, F: empirical).
+  C4  Pi_maj in [0.2181, 0.2862]  (PNT amplitudes times 0.80-1.05 / 0.85-1.08: the measured/PNT ratios were 0.86-0.89 / 0.89-1.02 on A, E, F).
+  C5  single-prime net E[N^2] - Pi_min in [0.3490, 0.4239]  (predicted 0.3864 = 0.9959 - 0.6095; derived from C2-C4, diag_HL and G).
+  C6  prime-pair part (1/P) sum_{p != p'} N_p N_p' NEGATIVE and in [-0.42, -0.08]  (A, E, F: -0.30, -0.23, -0.12 / -0.27, -0.27, -0.21; empirical, central -0.25).
+  C7  mm_raw within max(0.088, 2 s.e.) of 0.1364  (= C5 central + C6 central).
+ (V,T) = (64,800):  2|A|/k = 0.01967, Pi_maj^PNT = 0.3356
+  C1  square-ratio pair sum in [-0.003, +0.003]  (predicted 0: the weight is +1 but the amplitudes X(g a^2), X(g b^2) are uncorrelated; REFUTES the hypothesis that these pairs carry the minor-minor sum).
+  C2  E_p[(p/k) M_p] in [0.01377, 0.02655]  (= 2|A|/k within -30 %/+35 %; derived: the n = m diagonal of the Gauss identity).
+  C3  E_p[M_p^2] in [0.01573, 0.01908]  (= 2|A|/k times 0.80-0.97; Delta_M/(2|A|/k) = 0.08-0.10 on A, E, F: empirical).
+  C4  Pi_maj in [0.2853, 0.3625]  (PNT amplitudes times 0.80-1.05 / 0.85-1.08: the measured/PNT ratios were 0.86-0.89 / 0.89-1.02 on A, E, F).
+  C5  single-prime net E[N^2] - Pi_min in [0.3990, 0.4822]  (predicted 0.4406 = 0.9784 - 0.5378; derived from C2-C4, diag_HL and G).
+  C6  prime-pair part (1/P) sum_{p != p'} N_p N_p' NEGATIVE and in [-0.42, -0.10]  (A, E, F: -0.30, -0.23, -0.12 / -0.27, -0.27, -0.21; empirical, central -0.25).
+  C7  mm_raw within max(0.090, 2 s.e.) of 0.1906  (= C5 central + C6 central).
+
+Refutation trigger: C1 fails on both sets, or C5 fails on both sets by more than 0.08, or the prime-pair part is positive on both sets.
+Not predicted (no data-free handle yet): the size of the prime-pair part beyond the band of C6; V_1, R, MM themselves (10j covers those).
+Fri Dec 25 03:24:13 AM UTC 2026
