@@ -536,3 +536,16 @@ Files: [`../gap/h17/`](../gap/h17/) (`win3.py`, `check_win3.py`, `PREDICTION.txt
 ## 43. State, 11:44 UTC
 
 Score **31** of 50 (+1 for the frontier: sections 38, 40, 41 together give a sharp map of where candidate-free counting wins and a proof that the only provable floor is class-restricted). The wall at $x^{1/3}$ now has three faces that are provably the same object: the hull's affine perimeter, Filaseta–Trifonov's divided-difference blocks, and the number of empty edges between shell points. Rung E (polylog per gap) is impossible for hull-organised algorithms and open for every other class; the next-gap window is in the regime where per-candidate methods are cheaper, so the day's candidate-free locator is a method for long intervals, not for the next gap. Next: the long-interval regime itself (our $x^{1/3}h^{1/6}$ against Polymath 4's $N^{1/2 - c}$ for $h$ up to $N^{1/2 + c}$), and the one step below $x^{1/3}$ (Li's edge factoring on the band, randomised $x^{9/28}$).
+
+## 44. Long intervals: the window law to $h = x^{1/2}$, against Polymath 4 (loops 317–318, hand-off, 11:48 UTC; registered 4/6)
+
+Files: [`../gap/h22/`](../gap/h22/) (`DERIVATION.md`, `REPORT.md`, `PREDICTION.txt` with sha `53c2b2c3…` at 11:46:27, `run.py`, `check2.py`, outputs, `results.json`).
+
+**Claim** (status: decomposition proved, section 32; per-row cost the repo's hull rule, computed; the $\theta$-law measured here, registered): *the parity of the prime count in any $(p, p + h]$ with $p \le x$, $h \le x^{1/2}$, costs $O(x^{1/3}h^{1/6}\log x)$ hull operations.* For $h = x^\theta$ the exponent is $1/3 + \theta/6 \le 5/12$. Polymath 4, Theorem 1.2: an interval in $[N, 2N]$ of length at most $N^{1/2 + c}$, odd-count decision in $O(N^{1/2 - c + o(1)})$, flat in the length. Ours is below theirs whenever $1/3 + \theta/6 < 1/2 - c$: for all $\theta \le 1/2$ when $c < 1/12$, and at their maximal length $\theta = 1/2 + c$ when $c < 1/14$ (their $c$ is of order $10^{-2}$). Below Lelechenko's flat $x^{7/15}$ for all $\theta < 4/5$. **New in one sentence: a deterministic interval-parity algorithm whose cost falls with the length.**
+
+| $x$ | $\theta = 0.1 / 0.2 / 0.3 / 0.4 / 0.5$: ops | ops$/(x^{1/3}h^{1/6})$ | fitted $\alpha$ | two full parities | window at $\theta = 1/2$ over that |
+|---|---|---|---|---|---|
+| $10^{12}$ | $2.8 / 4.6 / 7.7 / 10.3 / 14.9 \cdot 10^6$ | 178 / 182 / 192 / 164 / 149 | 0.150 | $5.0\cdot10^7$ | 0.31 |
+| $10^{14}$ | $2.1 / 3.0 / 5.3 / 7.8 / 11.6 \cdot 10^7$ | 263 / 220 / 228 / 196 / 170 | 0.136 | $4.2\cdot10^8$ | 0.29 |
+
+5 random $p$ per cell; 50 of 50 sieve checks and 14 sympy checks with 0 mismatches; 0.23 s per window of length $10^7$ at $10^{14}$. Registered: both $\alpha$ bands pass, the $10^{12}$ ratio passes, 0 mismatches passes; the $10^{14}$ ratio ($5.55$, band $[6, 11]$) and the window-over-two-full clause ($0.3$, band $[0.4, 1.2]$: the window is cheaper, not equal) fail: both constants, not exponents.
