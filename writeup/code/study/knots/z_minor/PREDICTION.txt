@@ -1,0 +1,19 @@
+z_minor: the minor-arc complement of the Farey block of the even-class near-field remainder R (class k = 1 mod 4)
+Registered before any Legendre symbol of a prime of cell F = [2000000, 2200000) was read (the only F inputs so far: P = 6868 and the window shape, used by the data-free block pnt_block.py, log pnt_F_V24.log, 40 moduli).
+
+Findings on the training cells A = [3e5, 4e5) (3000 moduli) and E = [1.6e6, 1.8e6) (1000 moduli), exact decomposition per modulus
+  R_k = (pair sum over m != m' of chi_k(m)chi_k(m')X(m)X(m') * 4/(kP)) - G_k,   G_k = (4/(kP)) sum_{gcd(m,k)>1} X(m)^2   (Parseval; checked to 1e-6 on every k)
+  (1) the exact major block MM(V,T) with measured amplitudes is T-independent (T = 50..800 agree to 0.005) and grows slowly in V: A 0.30, 0.31, 0.35, 0.36, 0.36, 0.37 at V = 12, 16, 24, 32, 48, 64; E 0.27, 0.31, 0.32, 0.37;
+  (2) R - MM(V) is negative on both cells and grows in size: A -0.055 (12), -0.105 (24), -0.125 (64); E -0.020 (12), -0.068 (24), -0.120 (64);
+  (3) G = E_k[1 - phi(k)/k] to first order = 1 - prod_{q odd prime} (1 - 1/(q(q+1))) = 0.1547 (Euler product); measured 0.159 +- 0.003 (A), 0.1555 +- 0.005 (E); per modulus corr(G_k, 1 - phi(k)/k) = 0.996;
+  (4) hence R - MM(V) = -G + c(V), with the cross term c(V) = Mm + mm_raw -> 0 as V grows: c(12) = 0.10 (A), 0.14 (E); c(24) = 0.054 (A), 0.088 (E); c(64) = 0.034 (A), 0.036 (E).
+  So the complement of 10j's block is NEGATIVE, equals -G (derived, 0.155) up to the shrinking cross term.
+
+Predictions for cell F (class 1, 800 moduli, seed 7, minor.py 2000000 2200000 800 7 F):
+ (F1) G_F in [0.140, 0.172].
+ (F2) sign: R_F - MM_F(24,400) < 0, and R_F < DER^PNT_F(24,400) = 0.303 (data-free, 40 moduli, se 0.065).
+ (F3) R_F - MM_F(64,400) in [-0.17, -0.07]  (= -G + c(64), c(64) in [0, 0.08]).
+ (F4) R_F in [0.13, 0.31]  (= DER^PNT_F - G + c(24), c(24) in [0.03, 0.11], DER se 0.065 folded in).
+ (F5) structural: among w = 4..24 the three largest increments of the Farey ladder of MM_F(24,400) are w = 4, 12, 20 (in that order of size).
+Refutation: R_F - MM_F(24,400) > +1 s.e., or G_F outside [0.13, 0.18].
+Fri Dec 25 12:50:58 AM UTC 2026
