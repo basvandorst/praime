@@ -112,7 +112,13 @@ Clauses: vertex ratio in $[1.07, 1.15]$ pass 3/3; step ratio in $[1.04, 1.14]$ p
 
 ## 7. What every prime would need
 
-The statement for every integer $Y$, hence every prime, is conditional on one variance bound (V$'_{\rm hyp}$) for the window variance of the direction sum over cells of the frequency plane (sections 86, 89): a power saving $\delta > 0$ over the trivial cluster large-sieve bound, which has no logarithm to spare. Its two halves:
+**Sharp form (Theorem E, [h100](../gap/h100/PROOF.md), refereed [h102](../gap/h102/REPORT.md); section 133).** At integer $Y$ the union bound runs over the $T^6$ integers of a dyadic block, $T = Y^{1/6}$, while a relative deviation $\delta$ is $\delta T\ln(A/z)$ standard deviations. Markov at order $2k$ with $M_{2k} \le K_{2k}T^{2k}$ leaves $\ll T^{6-2k}\ln^{-2k}(A/z)$ exceptional integers per block: the variance gives density $Y^{-1/3}$, the fourth moment at most $Y^{1/3}$ exceptional primes per block, and one sixth-moment bound
+
+$$\text{(K}_6)\qquad \mathbb E_W(V - \mathbb E_WV)^6 \le K_6\,T^6\ln^{5-\varepsilon}(A/z) \quad\text{for windows } W = [Y_0, Y_0 + \sqrt{Y_0}H] \cap \mathbb Z,\ H = H(Y_0) \to \infty,\ H = o(T),$$
+
+gives $V(Y)/\mu(Y) \to 1$ along all integers $Y$ (finitely many exceptions for each $\delta$; proved conditional on K$_6$). No continuity lemma enters, since the parameter is already discrete; the integers sample the real parameter finely ($G_v$ moves by $Y^{-1/3}$ per unit step), so unlike the integer radii of the disc there is no frozen-orbit correction (measured mean$/\mu = 1.0095, 1.0031, 1.0012$ at $10^8, 10^9, 10^{10}$). The window law of $V$ is Gaussian to order six in registered tests ($10^8$–$10^{10}$, two codes, $H = 10$–$1000$: kurtosis $2.7$–$3.1$, $M_6/\mathrm{sd}^6 = 11.5$–$16.3$ against $15$). K$_6$ is the sixth-order form of SC$^{\ast\ast}$ below (six-tuples $n_1 + n_2 + n_3 = n_4 + n_5 + n_6$ with the square-root sum within $1/H$, twisted by $e(2k_1R(\cdots))$; decoupling on the parabola fails by the factor $T/H$ in the domain), asked at full Gaussian strength where (V$'$) asks a second moment with a power of $T/H$ to spare. Same kind and hardness; the gain is the exact size of the target.
+
+The second-moment route: the statement for every integer $Y$ was first reduced (sections 86, 89) to one variance bound (V$'_{\rm hyp}$) for the window variance of the direction sum over cells of the frequency plane plus a continuity lemma: a power saving $\delta > 0$ over the trivial cluster large-sieve bound, which has no logarithm to spare. Its two halves, which are also the two-point case of K$_6$:
 
 **(SC$^{\ast\ast}$) Pure-norm cells (section 94, 100).** With smooth frequency cells the second moment is exactly a long shifted convolution
 $$\sum_c|A_c|^2 = \sum_hW(h/L)\,S(h), \qquad S(h) = \sum_{n \sim N}a_n\overline{a_{n + h}}\,e\bigl(2k_1R(\sqrt n - \sqrt{n + h})\bigr), \qquad N \sim Y^{1/3},$$
