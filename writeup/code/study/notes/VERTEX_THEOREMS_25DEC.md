@@ -263,6 +263,8 @@ where the sum runs over the Pythagorean and frozen directions with $r^{-2/3}$-we
 | Hypothesis M for $H \le t$ (roots of $x^2 \equiv -1$ in intervals $n^{1/2 + \varepsilon}$) | derived reduction; open; literature recalled, medium |
 | branch assumption for $k_2 \ge 2$ (6 % gap) | computed, unresolved |
 
+**Prior art for the hyperbola hull (added 22:27 UTC from the abstracts).** Alcántara, Blanco, Criado and Santos (arXiv 2501.19193, 2025) prove that the hull of the lattice points above $xy = n$ has between $2n^{1/3} - 2$ and $Cn^{1/3}(\log_2 n + 2)$ vertices, $C = 8.205$, and enumerate the vertices in $O(\log n)$ operations each; Balog and Bárány (arXiv 2602.06897, 2026) prove the order $N^{1/3}\log N$ by a strip argument. Neither gives the constant, a sub-band, an average over the parameter, or a general curve; Corollary 2 above ($c' = 0.692543$ per unit of $\ln(A/z)$, almost every $Y$) is the constant for that order. Li (arXiv 2609.29949, 2026) computes $D(N)$ exactly in $N^{9/28 + o(1)}$ expected time by smoothed Voronoi summation with the edge handled by factoring $N^{9/28}$ integers around $N$; his introduction states the piecewise-linear heuristic for $1/3$ that section 138 of the log makes a theorem.
+
 ## 5. What remains for every parameter: the statement (V′)
 
 **Reduction (proved).** Let $\mu(r) = C_v\Omega(K)r^{2/3}$. If $|f_0(r_0) - \mu(r_0)| > 2\varepsilon'R^{2/3}$ for some $r_0 \in [R, 2R]$, Theorem 3 makes $|f_0 - \mu| > \varepsilon'R^{2/3}$ on the whole interval $|r - r_0| \le cR^{-1/3}$, and Chebyshev on a window $[R_1, R_1 + H]$ containing it gives $cR^{-1/3} \le H(\operatorname{Var}f_0 + (\text{mean} - \mu)^2)/(\varepsilon'^2R^{4/3})$. The mean term is $o(R^{4/3})$ by Theorem 1. Hence
