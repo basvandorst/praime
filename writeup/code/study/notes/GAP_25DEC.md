@@ -482,3 +482,11 @@ Registered before the $10^{12}$ and $10^{14}$ runs: ops and query bands at both 
 ## 37. State, 11:22 UTC
 
 Score **30** of 50. Rung B is now a real locator at query exponent $1/3$ (section 36), rung C's law is registered (section 32), and the wall has moved from $x^{5/12}$ to $x^{1/3}$ with the open sub-problem stated exactly (section 34). Running: the mod-3 window count (does the dimension barrier vanish on windows), the second-level filter for the $s = 1$ term. Next: a C port of the window parity and the locator at $10^{16}$–$10^{18}$; the near-divisor sub-problem attacked with lattice-points-near-curves tools.
+
+## 38. No better coordinates: the hull cost is an affine invariant (loop 297, hand-off, 11:25 UTC; registered 4/4)
+
+Files: [`../gap/h18/`](../gap/h18/) (`REPORT.md`, `PREDICTION.txt` with sha `6e9b6465…`, `test_affine.py`, `h1h2.py`, outputs).
+
+- **Law tested** *(affine part proved; constant computed; registered on fresh $x = 3\cdot10^{11} + 777$ and $7\cdot10^{13} + 333$)*: the hull-walk cost on a convex curve is $c\int f''(a)^{1/3}\,da$, the affine perimeter; for the band $a \in (\sqrt x/K, \sqrt x]$ of the hyperbola this is $(2x)^{1/3}\ln K$. Measured ratios: ops$(K = 4)/$ops$(K = 2) = 1.94, 1.96$ (predicted 2); the $(u, v)$-shell $ab = u^2 - v^2$ costs $0.78$–$0.81$ of the band (an index-2 lattice map, flat); the odd-odd sublattice $0.61$–$0.62$ (predicted $4^{-1/3} = 0.63$); the exact parity recursion $P(W) = P_{oo}(W) + \sum_{e \ge 1}[2P_{oo}(W/2^e) + \mathrm{sqodd}(W/2^e)] + P(W/4)$ 0 failures in 300 windows.
+- **Statement**: every parametrisation of the pair set that stays a lattice-point count under a curve is an affine unimodular image of the hyperbola or a sublattice/coset split of it; the hull cost is an affine invariant, so $x^{1/3}$ is a floor for the whole class "hull walk in any lattice coordinates". A sublattice of index $m$ scales the cost by $m^{-1/3}$ but costs $m$ cosets. The only steps outside the class are arithmetic: residue rows (Theorem A, section 34) or factoring at the edges (Li 2026).
+- **Sub-problem for the next point**: whether Li's edge factoring applies to the difference of the two hyperbolas at once, so that the band drops from $x^{1/3}$ to $x^{9/28}$ with the $h$-dependence paid once (window parity in $x^{9/28}h^{1/6}$, randomised).
