@@ -74,3 +74,6 @@ For comparison, the almost-every law (Corollary G of [LT]) gives $2F(h)\,c'\,p^{
 | row bookkeeping, $\sum_{s^2 \mid n}s^{-2/3} = p^{o(1)}$ | proved |
 | Theorem D: every window costs $\le 16.41(\log_2 p + 2)p^{1/3}(3h^{1/6} + h\,p^{o(1)})$ vertices; $p^{1/3 + o(1)}$ operations with the F1 step, $p^{5/12 + o(1)}$ with unit steps | proved modulo F1 |
 | the exact law at every prime | still open (K$_6$, section 133) |
+
+
+*Referee corrections (h118, 23:00 UTC):* add the row-detection term $x^{1/4} + (1 + 2h\,p^{o(1)}\log x)\,O(x^{1/4})$ (loop $s \le x^{1/4}$, pair counts of surviving big rows as hull walks on $y = Y/r^2$, bisection); the program's unit steps give $p^{5/12 + o(1)}$, F1's step $p^{1/3 + o(1)}$ (not run by us); F1 applied to one symmetric half gives $V_{\rm band} \le 4.1\,(Y+1)^{1/3}(\log_2(Y+1) + 2) + 3$; per gap the cost is $g\cdot p^{1/3 + o(1)}$ (the '0.859 > 0.5' sentence is withdrawn).
