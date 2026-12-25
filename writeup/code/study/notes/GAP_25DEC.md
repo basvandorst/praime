@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 33** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 34** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -727,3 +727,13 @@ Files: [`../gap/h40/`](../gap/h40/) (`disc_avg.py`, `check_scipy.py`, `PREDICTIO
 | 50000 | 401 real | 3.4510 | 0.059 | 0.0030 |
 
 No drift (slope in $\ln R$: $0.0011 \pm 0.0015$); sd$\cdot R^{1/3} \approx 2.0$–$2.2$, fluctuations of order $\sqrt{f_0}$. **Weighted mean over $R \ge 5000$: $c_\infty = 3.4503 \pm 0.0016$ statistical, $\pm 0.005$ allowing for correlated neighbouring radii.** Model $2\pi\cdot0.549 = 3.449$; the independent-phase variant $3.390$ is excluded by 12 standard errors. **This is the number to set against Balog–Deshouillers' constant when their paper is read**: if the two agree, the derived constant of section 52 is confirmed against a published theorem.
+
+## 64. The derived constant matches a published theorem: Balog–Deshouillers' limit is $3.453\ldots$ (12:33 UTC)
+
+Bárány's lecture notes "Random points and lattice points in convex bodies" (April 2008, 55 pages; author copy, text saved as [`references/web/barany_lecture_notes_2008.txt`](../../../../references/web/barany_lecture_notes_2008.txt)), section 21, verbatim: "For the case $d = 2$ it is shown in [5] that $0.33\,r^{2/3} \le f_0(P_r) \le 5.55\,r^{2/3}$. (21.1) The limit, as $R \to \infty$, of the average of $r^{-2/3}f_0(P_r)$, on an interval $[R, R + H]$, is determined by Balog and Deshouillers [6], and turns out to be $3.453\ldots$, ($H$ must be large)."
+
+Ours: $2\pi\,C_v = 2\pi\cdot0.549 = 3.449$ derived from the lattice-line model (section 52, nothing fitted), and $3.4503 \pm 0.005$ measured exactly over radii from $2000$ to $50000$ (section 63). **Agreement with the published limit to $0.1$ %.** So the model's constant is confirmed against a theorem in print for the one case where a theorem exists; what is ours is the law for every $C^2$ strictly convex curve ($V = 0.549\,\Omega$, sections 52 and 56, including the hyperbola that the gap question needed), the mechanism ($P_{\rm edge} = 1 - \lambda/4$), the residual law, and the pointwise conjecture; the lecture notes state for general smooth bodies only the order (Theorem 21.1 and the remark after it). Not yet read: Balog–Deshouillers' own closed form for $3.453\ldots$, to compare with $2^{1/3}(2/\pi^2)\,I\cdot 2\pi$, $I = 2.709$ (a web fetch for their paper was blocked).
+
+## 65. State, 12:33 UTC
+
+Score **34** of 50 (+1: the derived vertex constant reproduces Balog–Deshouillers' published limit for the disc to $0.1$ %, which turns the general-curve law from a registered conjecture into one anchored on a theorem at its one proved point). Running: referee of the average theorem for the hyperbola; $\mathbb F_q[t]$ field-of-definition law.
