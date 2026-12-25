@@ -1586,3 +1586,22 @@ $$K_q(Y) = \sum_{(a, q) = 1}\sum_{p^{\prime} \equiv a}w\,e\bigl(k_1\{G\} + k_2\b
 at $q \asymp Y^{1/6}$ one term per class, the cancellation lies in the quadratic Beatty sequence $\lfloor G(p^{\prime})\rfloor \bmod q$ across a residue system. With Theorem H (h120, running) the pointwise law at every $Y$ is equivalent to $\sum_qK_q(Y) = o(Y^{1/3}\ln Y)$.
 
 **Numerics (ten $Y$ each).** $10^8$: sd$(V - \mu) = 19.4 = 0.90\,T$, sd $P = 14.4$, sd Mix $= 19.9$, $\max|\mathrm{Mix}| = 49$; $10^9$: $38.1 = 1.21\,T$, $P$ $29.1$, Mix $24.8$, max $56 = 0.0027\,Y^{1/3}\ln Y = 0.08\,Y^{0.315}$; shares $P$ $0.56$–$0.64$, Mix $0.46$–$1.06$. Per $q$: rms $\mathrm{Mix}_q/\sqrt{\rm count} = 0.17$–$0.39$, uncorrelated across $q$ (quadrature sum $25.6$ vs $24.8$). Within classes ($q = 2..40$, $Y = 10^9$): rms $|S|/\sqrt L = 0.5$–$1.5$; exponent-pair bound$/$trivial $= 0.54, 0.69, 0.89$ at $q = 2, 3, 4$ and $> 1$ from $q = 5$, as predicted. No point. Score **46**.
+
+## 157. End-to-end run: the next gap after $10^8$–$10^{16}$ from the parity law with the accelerated walk, nine for nine, no sieve and no candidate test (loops 815–820, hand-off, 23:30 UTC)
+
+Files: [`../gap/h123/NOTE.md`](../gap/h123/NOTE.md), `gaprun.py`, `check.py`, run logs, json.
+
+**Computed.** The locator computed the gap after $\mathrm{nextprime}(10^k)$ for $k = 8, \dots, 16$, all nine correct against `sympy.nextprime`: gaps $30, 2, 14, 16, 22, 14, 36, 54, 8$. What runs: $S(N) = $ rows $x \le N^{1/3}$ directly plus the band by the h121m walk, with the band count per edge $(q, -p, k)$ from height $y_0$ equal to $kq(y_0 - 1) - qpk(k - 1)/2 - k((p - 1)(q - 1)/2 + p)$ (justified by convexity: the integer hull of $xy \ge N + 1$ holds no point under the curve); $D_{\rm half}(N) = (D(N) - \lfloor\sqrt N\rfloor)/2$; the parity law of section 32 over squarefree $s$ with $D_{\rm half}$ cached across queries; windows $(x - 2, x]$ over odd $x$, parity $= [x$ prime power$] + [x - 1$ power of $2]$, the first odd flag that is not a perfect power is $p_{\rm next}$. Checks: band count against the direct sum $45/45$, $D_{\rm half}$ against plain integers $229/229$, window parity against the sympy prime-power count $300/300$.
+
+| $p$ near | gap | queries | vertices | vertices per query$/(c^{\prime}p^{1/3}\ln(A/z))$ | ops$/$vertex | seconds |
+|---|---|---|---|---|---|---|
+| $10^8$ | 30 | 15 | $25\,240$ | 1.70 | 190 | 0.2 |
+| $10^{10}$ | 14 | 7 | $75\,289$ | 1.88 | 208 | 0.4 |
+| $10^{12}$ | 22 | 11 | $617\,363$ | 1.76 | 224 | 3.9 |
+| $10^{14}$ | 36 | 18 | $5.2\cdot10^6$ | 1.68 | 239 | 41 |
+| $10^{15}$ | 54 | 27 | $1.77\cdot10^7$ | 1.65 | 247 | 153 |
+| $10^{16}$ | 8 | 4 | $7.3\cdot10^6$ | 1.99 | 255 | 48 |
+
+With cached endpoints each query costs one new full-scale walk: measured $1.65$–$1.99$ times $c^{\prime}p^{1/3}\ln(A/z)$ per query against the Corollary G prediction $F(2)V_{\rm band}/\mu = 1.83$–$1.88$. Ops per vertex $2.35\log_2p + 132$. The Theorem D bound per window is $10^5$–$10^6$ times the measured vertex count (full hull, constant $8.205$, every-prime guarantee).
+
+**Caveat (stated by the fork).** This Python run loops over all $s \le \sqrt x$ for the rows (numpy, $3\cdot10^7$ at $10^{15}$), a square-divisor test of the two window integers with exponent $1/2$ in trivial operations; it cannot certify primality, and the C locator replaces it by $T$-differences at $x^{1/4}$ (section 151). Not done here: $T$-difference rows in Python, warm start. No new theorem; the plan's stage (gap from the analytic count, no sieve, no primality test) is now demonstrated to $10^{16}$ in our own code. Score **46**.
