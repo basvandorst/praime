@@ -1,0 +1,10 @@
+gapH100 registered prediction (window distribution of the exact hull vertex count V(Y), hyperbola xy = Y, band z = Y^0.41 < a <= sqrt(Y)).
+
+Data to be generated after this file is hashed: for each Y0 in {1e8, 1e9, 1e10}, 2000 integer Y drawn uniformly (seeded) from [Y0, Y0 + 2 sqrt(Y0) H] with H = 100; V(Y) = number of vertices of the upper hull of {(a, floor(Y/a) + 1)}, computed by the h64 routine (varreal.py).
+
+Hypothesis K (sub-Gaussian window law) predicts, at each of the three scales:
+ (K1) sample kurtosis of V in [2.7, 3.3];
+ (K2) max |V - mean| / sd <= 4.5;
+ (K3) the empirical log moment generating function L(t) = ln mean exp(t (V - mean)/sd) satisfies |L(t) - t^2/2| <= 0.08 for t = 1 and |L(2) - 2| <= 0.35;
+ (K4) Var/T^2 in [0.30, 0.45] with T = Y0^(1/6) (section 99 law, no H-dependence; this is a check of the data, not of K).
+Pass rule: K holds at this size iff K1-K3 pass at all three scales. One failure of K1 or K3 at one scale: inconclusive. Any K2 failure: K fails (a heavy tail at a window of 2000 would contradict the exp(-c delta^2 T^2 ln^2) tail needed).
