@@ -623,3 +623,16 @@ Inside the model $P_{\rm edge}(\lambda) = 1 - \lambda/4$ for $\lambda \le 2$ *(p
 ## 53. State, 12:08 UTC
 
 Score **32** of 50 (+1: the vertex-count constant and the residual law derived from a lattice-line model and confirmed on fresh primes, with the circle as a cross-check). Running: $\mathbb F_q[t]$ base-changed windows (rung E's cost in the one family where the Weil conjectures should give it), the endpoint-encoding theorem for polynomial level sets.
+
+## 54. Theorem: endpoint encodings by polynomial level sets cost $p^{1/3}$ (loops 365–367, hand-off, 12:09 UTC)
+
+Files: [`../gap/h32/`](../gap/h32/) (`DERIVATION.md`, `conics.py`, `cubic.py`, outputs).
+
+**Theorem.** Let $f \in \mathbb Z[a, b]$ and $G(y) = \#\{(a, b) \in \text{band} : f(a, b) \le y\}$. If $G(p + h) - G(p) \bmod 2$ determines the window's prime-power parity for all $p, h$, then $\deg f = 2$ and the hull walk of the strip costs $\Theta(p^{1/3})$ up to logarithms.
+- (i) $\deg f \ge 3$ excluded *(proved, classical input)*: at $h = 1$ every prime power must be represented, and Erdős–Mahler gives $O(x^{2/d})$ represented integers, far below $\pi(x)$. Check: $a^3 + 2b^3$ represents 14874 integers up to $10^6$ ($1.49\,x^{2/3}$), 1.3 % of the integers in 1000 random windows of length 20 near $5\cdot10^5$.
+- (ii) $\deg f = 1$ excluded *(proved)*: a line's lattice count depends on $n$ only through $n \bmod \gcd$ and floors with fixed denominators; section 50's periodic-flat theorem and Dirichlet.
+- (iii) $\deg f = 2$ costs $\Theta(p^{1/3})$ *(proved from affine invariance)*: level sets are conics; $f = y$ is $f = 1$ scaled by $\sqrt y$; the affine perimeter scales as $\lambda^{2/3}$, so $\Omega \asymp y^{1/3}$; the hull cost equals $\Omega$ (section 38, Balog–Bárány).
+
+**Universal constant** *(computed)*: exact lattice-hull vertices per unit affine perimeter at $y = 10^6, 10^8, 10^{10}$: hyperbola band $0.548, 0.526, 0.557$; quarter circle $0.649, 0.551, 0.537$; Pell conic $a^2 - 2b^2$: $0.558, 0.540, 0.561$. About $0.55$ for every conic, the value section 52 derived ($0.549$). **The circle is not faithful**: $r_2(45) = 8 = r_2(13)$; 32 composites up to 2000 in the class $1 \bmod 4$ have $r_2 = 8$. Only the divisor-pair hyperbola is faithful, because $\#\{ab = n\} = d(n)$.
+
+**Symmetric-difference answer**: for polynomial level-set encodings, area and boundary perimeter cannot both be small; detection forces degree 2, degree 2 forces $\Omega \asymp p^{1/3}$. Not covered: non-polynomial $f$ with data-dependent denominators (section 41's model), weighted counts (the tower's $\mu(s)$ weights: the theorem bounds each conic row, not a cancelling combination), lattices depending on $p$, higher dimensions (worse).
