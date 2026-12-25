@@ -168,7 +168,7 @@ Bárány's surveys and lecture notes (local copies) state the Bárány–Larman 
 | item | status |
 |---|---|
 | Lemma 0: $J = 1.1779 \pm 0.0010$, $C_3 = 0.4900 \pm 0.0004$ | computed (scrambled QMC, two scrambles, exact collinearity) |
-| small-$\mu$: $P_{\rm facet} \le P_{\rm all\,empty}$ | proved (area argument); the exponential rate is a false heuristic; $P_{\rm facet} \approx 16\mu^4$ computed; convergence of $J$ at $0$ computed, not proved |
+| small-$\mu$: $P_{\rm facet} \le C\mu^2$ | proved ([h78](../gap/h78/PROOF.md): Fourier confinement of the glue, one-dimensional dichotomy, sweep contradiction; referee pending); hence $J < \infty$ rigorously; $P_{\rm facet} \approx 16\mu^4$ computed, the ring factor $w^3$ not proved |
 | large-$\mu$ law $1 - P \sim \mu^{-0.83}$ | computed |
 | Lemma 1 facet criterion | proved, exact; verified $2756/5180/11348$ |
 | Lemma 2 local geometry | proved, exact for the ball; ellipses for general $K$ |
