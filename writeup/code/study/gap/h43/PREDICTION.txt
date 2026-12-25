@@ -1,0 +1,14 @@
+gapH43 registration (fork). Group AGL(1, F_Q) = {x -> lam x + a}, Q = 2^r, acting on monic sextics modulo the constant
+term (the window {G + c : c in F_Q} is mapped to a window). Derived before the runs below:
+
+(1) Orbits on 3 prescribed coefficients (c1, c2, c3), rule (c1/lam, (a^2 + c1 a + c2)/lam^2, c3/lam^3):
+    2Q + 1 + gcd(3, Q - 1).   Fresh test: r = 5 (Q = 32) -> 66.   (r = 3, 4 already computed: 18, 36, both matched.)
+(2) Orbits on 5 prescribed coefficients (c1..c5), the h35 windows:
+    Q^3 + Q^2 + (Q^3 + (g3 + g5) Q + Q - 2 - g3 - g5)/(Q - 1), g3 = gcd(3, Q-1) - 1, g5 = gcd(5, Q-1) - 1.
+    Derivation: c1 != 0: lam = c1, then a acts on c2 by Artin-Schreier a^2 + a (2 classes), stabiliser {0, 1} acts on
+    (c3, c4, c5) by (c3, c4 + c3 + 1, c5 + c3 + 1), fixed iff c3 = 1: 2 (Q^3 + Q^2)/2 orbits.
+    c1 = 0: a kills c2 (a^2 bijective), stabiliser a = 0, lam acts with weights (3, 4, 5); lam^4 = 1 only for lam = 1.
+    Fresh tests: r = 2 -> 44, r = 3 -> 650, r = 4 -> 4630.
+(3) The h35 observation (ii) (C and D windows identical for all 8 zeta choices at r = 12, 18, not at r = 6) is an
+    artefact: PARI's ffgen(2^r) is not primitive at r = 4, 8, 10, 12, 16, 18 (orders 5, 85, 11, 13, 21845, 19), so
+    zeta = ffgen^((Q-1)/3) = 1 there; all 8 "choices" were zeta = 1.  Already verified above (ffgen_check.txt).
