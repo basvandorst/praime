@@ -977,3 +977,12 @@ Files: [`../gap/h59/`](../gap/h59/) (`PROOF.md`, `REPORT.md`, `primes_vs_ints.py
 ## 91. State, 16:24 UTC
 
 Score **42** of 50 (+1: Theorem P, the first statement in this plan about the cost at the primes themselves rather than at generic parameters: exact at almost every prime, with a power-saving exceptional fraction, by proved lemmas plus Brun–Titchmarsh and Huxley). Running: integer-radius deficit law; exact 3-d constant.
+
+## 92. Referee of Theorem P: publishable after routine fixes; registered test 3/3 (loops 512–515, hand-off, 16:28 UTC)
+
+Files: [`../gap/h60/`](../gap/h60/) (`REPORT.md`, `PREDICTION.txt` with sha `e2e40d1d…` at 16:26:05, `hull_test.py`, `out.json`).
+
+- **Verdict: publishable after routine fixes. No error found; no step needs a new argument** beyond the labelled routine assembly of the real theorems. Checked: the integer-$Y$ lemma (mesh, period, drift), Kusmin–Landau (the slope condition $Q \le T^2/16$, the cap for tiny $c$), Theorem L$_{\rm hyp}$ step by step, and Theorem P's bookkeeping (a bad prime makes its whole block bad at level $\delta/2 - o(1)$; Chebyshev at $\delta/4$ after centring; bad blocks $\le$ bad integers$/\Delta$; Brun–Titchmarsh with $\Delta = Y^{1/4}$; Huxley for $\theta > 7/12$; no equidistribution of primes in blocks needed; no circularity).
+- **Remark on Theorem L$_{\rm hyp}$** (not an error): the bound is purely asymptotic, does not improve as $\Delta/Y^{1/3} \to 0$, and its constants are astronomically weak (5 % relative needs $\ln Y \gtrsim 3\cdot10^{10}$); the lossy step is the large-$\lambda$ perimeter bound (truth $P_{\rm edge} \sim 8/(3\lambda^2)$). Normalisation: $V = 0.09c'Y^{1/3}\ln Y$ in the band convention, so $\varepsilon_0Y^{1/3}\ln Y$ is relative $16\varepsilon_0$.
+- **Registered test** (own monotone-chain hull at $Y_0 = 2\cdot10^9$; $\mu = 1682$): 200 random reals: mean $1685.2$, sd $22.1$; 200 primes from $Y_0$: $1676.7$, sd $22.0$; 50 consecutive integers: $1637.5$, sd $3.2$. Ratio $0.9950$ (pass), primes off 5 %: none (pass), integer-block sd ratio $0.146 < 1/3$ (pass). Caveat for section 90's table too: 200 consecutive primes span only $3.4Y^{1/3}$, two to four decorrelation lengths, so their $0.5$ % offset is block scatter; prime samples should be spread over the whole window.
+- **Routine fixes**: state L$_{\rm hyp}$ as asymptotic with an $\varepsilon_0$-dependent threshold; make the Kusmin–Landau cap explicit; write the $\delta/2 \to \delta/4$ levels; spread the prime samples.
