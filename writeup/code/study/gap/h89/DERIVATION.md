@@ -41,3 +41,11 @@ Exact model first (`deficit_model.py exact 100000 600`, 44 s, 67736 directions, 
 - Open: Hypothesis M (mixed Weyl sums over directions) for an unconditional theorem; the branch assumption for $k_2 \ge 2$ (the derived orbit form is $6$ % smaller in size than the exact model here, $-0.0188$ against $-0.0200$, the same unresolved gap as h52's $7$-$10$ %); a closed form for $\Delta$ does not exist (it depends on the resonance census of the window).
 
 Files: `DERIVATION.md`, `PREDICTION.txt`, `REGISTERED.sha256`, `deficit_model.py`, `hull_measure.py`, `hull_dirs.py` (copies of h52), `deficit_model_100000_600_exact.json`, `model_100000_600.log`, `hull_100000_600.log`, `hull_int_vs_rnd_100000_600.json` if written by the script.
+
+
+## Referee corrections (h95, 18:45 UTC)
+
+1. The axis term is -4 R^(-2/3) (the four t = 1 edges absent at integer r), not +4; near-axis edges are already in the direction set. Delta = -4 R^(-2/3) + sum over Pythagorean and frozen directions of (E_orbit - E_unif).
+2. Delta_model = -0.020027 carries a sampling sd of about 0.0016 from its 600 random reference radii (seeds: -0.0200, -0.0185, -0.0168); clause B combined se 0.0031; clause A value is noise at this level.
+3. The frozen census is 56 % of directions at |k| <= 16; the deficit sits in modes |k| <= 4 and the split is stable in the cutoff. The sentence "frozen fraction (log T)^2/T" is wrong.
+4. The Corollary of h92 needs a mode-cutoff lemma: directions frozen first at |k| > K differ from uniform by O(1/|k|) (proved); their count bound is heuristic (remainder labelled computed).
