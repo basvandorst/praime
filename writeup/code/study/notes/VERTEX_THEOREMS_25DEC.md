@@ -24,7 +24,7 @@ $$P^{(s)}(\lambda) = \int_{[0,1)^2} E\,d\varphi\,d\theta_0, \qquad P_{\rm edge}(
 - $P_{\rm edge}(\lambda) = 1 - \lambda/4$ for $0 < \lambda \le 2$ (proved), contributing $\int_0^2 \lambda^{-1/3}(1 - \lambda/4)\,d\lambda = \tfrac32 2^{2/3} - \tfrac{3}{20}2^{5/3} = 1.904881$ to $I$.
 - $P_{\rm edge}(\lambda) \le 4/\lambda$ for all $\lambda$ (proved): let $j_1$ be the first line with $W_{j_1} \ge 1$; then $j_1 - 1 + \varphi < \lambda/8$ (or $j_1 = 0$), so $W_{j_1}^2 = 8(j_1 + \varphi)/\lambda < 1 + 8/\lambda$ and $W_{j_1} - 1 < \sqrt{1 + 8/\lambda} - 1 \le 4/\lambda$ exactly, for every $\lambda > 0$; for fixed $(\varphi, s)$ the set of $\theta_0$ with two points on that line is an arc of length $W_{j_1} - 1$. (Checked: $\max (W_{j_1} - 1)/(4/\lambda) = 0.990$ on a grid; the truth is $8/(3\lambda^2)$.) In particular $\int_\Lambda^\infty \lambda^{-1/3}P_{\rm edge}\,d\lambda \ll \Lambda^{-1/3}$.
 - $P_{\rm edge}(\lambda) = \frac{8}{3\lambda^2}(1 + O(\lambda^{-1}))$ as $\lambda \to \infty$ (derived inside the reduction; checked to four digits at $\lambda = 128, 256, 512$).
-- $I = 2.7125216975 \pm 4\cdot10^{-10}$ (computed: exact-in-$s$ reduction, [h76](../gap/h76/); earlier $2.712520 \pm 10^{-5}$ by exact $\theta_0$-measure, Gauss–Legendre in $\varphi$ and $\log\lambda$, two $s$-grid resolutions agreeing to $3\cdot10^{-6}$, analytic tail beyond $512$; an independent Monte Carlo with $8\cdot10^7$ samples agrees within $1.4$ standard errors). Hence
+- $I = 2.712521697793 \pm 3\cdot10^{-10}$ (computed: closed form of $P_{\rm edge}$ for $\lambda \ge 8$ with the exact tail series $8/(3\lambda^2) + 32/(3\lambda^4) + 768/(5\lambda^6) + 73216/(21\lambda^8)$, [h81](../gap/h81/), section 114; $2.7125216975 \pm 4\cdot10^{-10}$ by the exact-in-$s$ reduction of [h76](../gap/h76/), section 112; earlier $2.712520 \pm 10^{-5}$ by exact $\theta_0$-measure, Gauss–Legendre in $\varphi$ and $\log\lambda$, two $s$-grid resolutions agreeing to $3\cdot10^{-6}$, analytic tail beyond $512$; an independent Monte Carlo with $8\cdot10^7$ samples agrees within $1.4$ standard errors). Hence
 $$C_v = \frac{2I}{\pi^2} = 0.549672, \qquad \frac{4I}{\pi} = 3.45368, \qquad c' := 2^{1/3}C_v = 0.69253 .$$
 
 $P^{(s)}(\lambda)$ is continuous in $s$ for every $s$ (its discontinuity set in $(\varphi, \theta_0)$ is a finite union of curves for each $s$, and these move continuously with $s$).
@@ -302,7 +302,9 @@ Caveat for the prime samples: $200$ consecutive primes span about $3.4Y^{1/3}$ i
 | statement | label |
 |---|---|
 | Lemma 0: union-of-arcs reduction, $1 - \lambda/4$, $P_{\rm edge} \le 4/\lambda$ | proved |
-| Lemma 0: tail $8/(3\lambda^2) + 32/(3\lambda^4)$; $I = 2.7125216975 \pm 4\cdot10^{-10}$ | derived (second term computed); computed |
+| Lemma 0: $P_{\rm edge}$ closed form for $\lambda \ge 8$, tail series to $\lambda^{-8}$; $I = 2.712521697793 \pm 3\cdot10^{-10}$ | proved (convexity lemma, h81); computed by two routes agreeing to $3\cdot10^{-10}$ |
+| Lemma 5B (inner end of the hyperbola band, no Weil) | proved, elementary ([h91](../gap/h91/LEMMA5B.md)); the two regimes overlap for every cell |
+| Section 4a: Lemmas I.1–I.2, Theorem I.3, Theorem I (integer radii of the disc) | see the table of Section 4a; non-frozen class unconditional for $H \ge R^{1/3+\varepsilon}$, registered 3/3 |
 | Lemmas 1, 2, 3, 4, 6 | proved |
 | Lemma 5 (Theorem S) | proved with the Weil–Estermann bound as cited input |
 | Theorem 1 (average, real dilations, every admissible $K$) | proved modulo routine assembly |
