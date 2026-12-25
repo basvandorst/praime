@@ -1,0 +1,17 @@
+PREDICTION rung A, loop 242 (fork gapH4). Full Hardy-Littlewood conditional gap law at level z versus the level-z product law.
+Laws (own code, hl.py): HL(z) = inclusion-exclusion over the in-between offsets admissible given p mod z#, exact singular-series
+factors for every prime l > z (primes up to 1e5, generic tail beyond); PROD(z) = product law of GAP_25DEC.md section 1;
+PW(z) = all-pairs law (every genuine 3-point and higher correlation dropped). Offsets sets larger than 20 fall back to PROD (flagged).
+Data-free predictions (predict.py, N = 6000 stand-ins = random integers coprime to 97#, gaps drawn from the level-97 product law):
+ cell 1 = [8.0e6, 8.2e6):           z=7: HL 3.0988 (se .0180)  PROD 3.0997  diff PROD-HL +0.0009 (se .0008);  z=31: HL 2.4007 (se .0185) diff -0.0000 (se .0002)
+ cell 2 = [4.0e9, 4.0e9+2e6):       z=7: HL 3.6360 (se .0180)  PROD 3.6392  diff PROD-HL +0.0032 (se .0005);  z=31: HL 2.9808 (se .0186) diff +0.0000 (se .0002)
+Pilot (training cell [4.6e6, 4.8e6), 12998 primes): predicted HL 3.051/2.342, diff +0.0007/-0.0002; measured HL 3.0267/2.3135, diff +0.0020 (se .0005)/+0.0001 (se .0002).
+Measurement: cell 1 every prime; cell 2 every 4th prime. Clauses (8 per cell, 16 in all):
+ (L z) measured HL loss within predicted +- (2 sqrt(se_pred^2 + se_meas^2) + 0.010 bits), z = 7 and 31.
+ (D z) measured diff PROD-HL within predicted +- (2 sqrt(se_pred^2 + se_meas^2) + 0.002 bits), z = 7 and 31.
+ (P z) |loss PW - loss HL| < 0.001 bits, z = 7 and 31 (the in-between correction is a pair effect; 3-point deltas negligible).
+ (S)   diff PROD-HL at z = 7 lies in (0, 0.010) bits: the dropped in-between tuple factors are worth less than 0.01 bits.
+ (R)   loss HL(7) - loss HL(31) > 0.5 bits: the HL laws at the two levels do NOT have the same loss. (The brief's level-independence
+       clause is refuted by derivation before the test: conditioning on more residues lowers the conditional entropy; the sentence of
+       gap/a1 "the dropped in-between tuple factors are exactly the gain of the higher residues" is predicted FALSE: the tuple factors
+       are worth 0.001-0.003 bits, the higher residues 0.65-0.70 bits.)
