@@ -1,0 +1,50 @@
+REPORT gapH44 (3-d facet law), clock 15:16 UTC, 25 Dec 2026. Scratch: /tmp/claude-1000/s/369893850648/scratchpad/gapH44
+
+LAW (derived, same route as 2-d): f_2(K) = C_3 * Omega_3, Omega_3 = int K_gauss^(1/4) dS, with
+C_3 = J/(2 zeta(3)), J = int_0^inf mu^(-5/2) P_facet(mu) dmu, mu = 1/(|v|^2 sqrt K).
+Steps: facet with primitive outer normal v iff the first non-empty lattice plane (spacing 1/|v|,
+covolume |v|) holds 3 non-collinear points; section at depth t is a disc of area 2 pi t/sqrt K;
+primitive-vector density 1/zeta(3); dn = K dS gives K^(1/4). Exact for the ball up to the model
+of (plane-lattice shape, inter-plane translation).
+MODEL (Haar shape, uniform translations; mc.py, 2 x 20000 samples x 46 mu, seeds 11/12):
+J = 1.1880 +- 0.0062, C_3 = 0.4942 +- 0.0026 (derive.py). Mass: 10/50/90 % of J below mu 0.22/0.67/2.76.
+
+REGISTRATION: PREDICTION.txt + sha256 at 12:58:22; registered hulls computed 12:58:29-35 (pilot r=15, 30
+at 12:53, declared in the file). Timestamps verified. Prediction: ball r=60..240 in [0.480,0.508], mean
+0.494 +- 0.008; ellipsoid (2r,r,r) 0.494 +- 0.012; failure band [0.470,0.518].
+
+RESULT: REFUTED as registered (TABLE.txt; hull3.py exact f-vectors, facets merged by exact normal):
+ ball  r   f0     f1     f2    f2/Omega
+       60  2598   5352   2756  0.4719
+       90  4926  10104   5180  0.4828
+      120  7110  14040   6932  0.4196  (outside band)
+      180 14190  28488  14300  0.4712
+      240 20694  41352  20660  0.4422  (outside band)
+ ellipsoid 120: 10164 facets, 0.4351 (outside); 180: 20076, 0.4678.
+Integer radii are atypical (sphere through many lattice points). Sweeps over r = sqrt(n) (sweep.py):
+ 400 radii, r 60-80: mean 0.4839 +- 0.0023, pointwise sd 0.046 (9 %); 80 radii at r~60: 0.476 +- 0.007;
+ 40 radii at r~120: 0.477 +- 0.008. No r-dependence visible; n mod 8 = 7 (no sphere points) same mean.
+So: the proportionality f_2 ~ Omega_3 holds (ball r 15-240, ellipsoid within the pointwise scatter),
+but the constant is 0.484 +- 0.002, 2 % (4 sigma) below the Haar model.
+
+DIAGNOSIS (pfacet_real.py, COMPARE_P.txt): empirical P_facet(mu) from real hulls (facets per primitive
+class |v|^2 = q, mu = r/q, 20 radii r 60-65) integrates to J = 1.165, C_3 = 0.4846, consistent with
+the sweep (facet identity self-consistent). The deficit sits at mu <= 0.32 (|v| 14-55): real 0.0151
+vs model 0.0221 at mu = 0.2154 (sum of bin contributions -0.053; bins 0.38-1.5 partly compensate).
+Cause tests at mu = 0.2154, q in [280,370], 20000 samples each:
+ actual plane-lattice shapes instead of Haar (shape_mc.py): 0.0211 +- 0.0010 -> shapes are NOT the cause
+   (their shortest vectors are even slightly closer to Haar than the small-q ones);
+ actual shapes + actual inter-plane translation sigma (sigma_mc.py; sigma = projection of w with v.w = 1,
+   a torsion point of order |v|^2 in the torus): 0.0165 +- 0.0009 -> explains ~80 % of the deficit.
+At mu = 1.0 (q 60-80): Haar 0.432, actual shapes 0.450, + actual sigma 0.453, real 0.393 +- 0.005: not
+explained; a mu-bin at fixed r holds few q, so arithmetic of individual q dominates there.
+Interpretation: in 2-d a lattice line has no shape and the inter-line translation is irrelevant, hence
+the 4-digit match; in 3-d the inter-plane translation is a torsion point of order q, and its
+equidistribution in q is slow, so the finite-r constant lies below the Haar limit. Whether the real
+constant tends to 0.494 as r -> infinity is OPEN (computed: no drift between r 60 and 120).
+Secondary (computed): f_0/f_2 -> 1.00, f_1/f_2 -> 2.00 at large r, i.e. mean 4.0 edges per facet;
+the model gives E[k | facet] = 3.90.
+LABELS: law f_2 = C_3 Omega_3: derived + computed (shape confirmed). C_3 = 0.4942: derived in the
+Haar model, refuted as the finite-r value (registered test failed); real average 0.484 +- 0.002 (r 60-80).
+Lesson: the 3-d analogue needs the translation step modelled exactly (sum over v of the torsion orbit),
+not a Haar average; a corrected J would be sum_q over primitive v of P(mu_v; L_v, sigma_v).
