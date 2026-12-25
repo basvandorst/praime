@@ -1,0 +1,15 @@
+Loop 295, prime powers in a window counted MOD 3, registered before any run at x = 1e12.
+Seen so far: identity checks at 1e5, 1e8, 1e9 (410 windows, 0 mismatches); ops at 1e9 (h = 20, 1000) and 1e10 (h = 20).
+
+Model (derived, see win3.py docstring): cost = hull part + scan part,
+  hull part  ~ c_D * (sum over powerful m of 1/m = 1.94) * x^(1/3) h^(2/3)   (rows a <= h/m, each two D-differences at (x/(m a))^(1/3))
+  scan part  ~ x^(1/3) * sum_{m = s^2 t^3 <= h} m^(-1/3)  ~ x^(1/3) h^(1/6) ln h   (the loop over a <= (x/m)^(1/3), not yet pruned).
+
+Predictions for the run `win3.py ops 1e12 4 11 20,1000`:
+P1. ops(1e12, h=1000) / ops(1e11, h=1000) in [2.0, 2.6]   (x^(1/3) = 2.154, slow log growth from the scan).
+P2. ops(1e12, h=1000) / ops(1e12, h=20) in [4, 11]   (pure h^(2/3) gives 13.6; the scan part dilutes at h = 20).
+P3. ops(1e12, h=1000) / (x^(1/3) h^(2/3)) in [80, 130].
+P4. 10 windows of h = 1000 at 1e12 agree with sympy (PP mod 3), 0 mismatches.
+Locator verdict predicted: mod-3 oracle on length-5 windows needs g/5 queries at ~3 c x^(1/3) each; wheel + parity needs
+0.15 g queries at ~c' x^(1/3) d^(1/6); with c/c' about 5 the mod-3 locator is 5-10 times slower per gap. Mod 3 does not beat parity.
+Fri Dec 25 11:21:19 AM UTC 2026
