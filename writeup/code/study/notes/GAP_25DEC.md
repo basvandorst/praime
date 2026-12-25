@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 23** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 24** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -305,3 +305,17 @@ Nested complete windows: cosets $rH_j$ of the $2^j$-th powers ($p = 2^a b + 1$),
 Li, *Computing the divisor summatory function in $N^{9/28+o(1)}$*, arXiv 2609.29949 (24 Sep 2026; the paper states that its core contribution is due to language models and that the authors simplified the proof; we have not verified it). Theorem 1: an unconditional randomised algorithm returns $D(N)$ exactly in expected time and space $N^{9/28+o(1)}$; the randomness is only the Lenstra–Pomerance factoring of $O(H)$ integers, $H = N^{9/28}$ the smoothing width; "if their divisor counts are supplied, the remaining computation is deterministic." Method: Voronoi summation on a smoothed count, dual length $N^{5/14}$, block phases approximated by integer polynomials of degree 4, block moments from a shared table built with Bluestein FFTs. Not addressed: other curves, $\sum\lfloor Y/r^2\rfloor$, $\#\{abm^2 \le Z\}$, primes, parity, lower bounds; "$R = 3$ cannot improve on $1/3$ by this scheme."
 
 Consequences for this note. (a) Section 4's assumption (i), "the curve is read through its hull vertices", is not the only route: the analytic route of section 8 does reach below $1/3$ for the full count, with a smoothing width $H$ and the edge handled by factoring $H$ integers, i.e. candidate by candidate on the edge. For a window of size $h \ll H$ the edge is the whole problem, which is section 8's verdict restated with a published constant. (b) For the parity tower, if $D$ costs $N^{a}$ the first sum $\sum_{m \le Z^{1/4}} D(Z/m^2)$ costs $Z^{a + (1 - 2a)/4}$: $5/12 = 0.4167$ at $a = 1/3$ and $23/56 = 0.4107$ at $a = 9/28$ *(arithmetic only; the other parts of the decomposition would need the same treatment, and the edge factoring is candidate work)*. (c) The sentence "on the lattice route the parity of $\pi$ on $(p, p + h]$ costs $p^{5/12}$ whatever $h$ is" stands for the hull route; the floor for exact counts of the full range is now open below $1/3$.
+
+## 21. The sharp form of the obstruction over $\mathbb Z$: what the parity adds beyond the residues (loops 246–247, hand-off, 10:36 UTC)
+
+Files: [`../gap/h5/`](../gap/h5/) (`DERIVATION.md`, `RESULT.md`, `ident.py`, `shell.py`, `check.py`, outputs).
+
+**Identities** *(proved; 400 random windows each, 0 failures)*. For a window $W = (p, p + h]$: the number of prime powers $PP(W) \equiv C(W) = \#\{u < v \text{ coprime}, uv \in W\} \pmod 2$; $C(W) = \sum_e \mu(e) S_e$ with $S_e = \#\{a < b : p < e^2 ab \le p + h\}$; and the split by unitary divisors $u$ of the window numbers ($\gcd(u, n/u) = 1$, $u < \sqrt n$), $u \le z$ against $u > z$:
+
+$$PP(W) \equiv R_z(p \bmod u^2 \ (u \le z),\ h) + L_z(W) \pmod 2, \qquad L_z(W) = \#\{(n, u) : n \in W,\ z < u < \sqrt n,\ u \text{ a unitary divisor of } n\}.$$
+
+$R_z$ is explicit from the residues; for a $z$-rough $n$ the contribution to $L_z$ is $2^{\omega(n) - 1} - 1$: a rough prime or prime power gives $0$, a rough semiprime $1$.
+
+**Sizes** *(derived; measured on 300 windows of length $\ln x$ after random primes, $z = x^{5/12}$)*: shell points with $a \le z$ are $5/6$ of all (measured $0.825$, $0.827$, $0.831$ at $10^8, 10^9, 10^{10}$); those with $a > z$ are about $h\ln x/12$ (31.7, 40.9, 49.2 against 27.6, 36.3, 44.1); the $z$-rough shell points are the semiprime splits of the window, about $0.337\,h/\ln x$ per window (0.36, 0.30, 0.33). Independent trial-division check at $10^8$ agrees.
+
+**Proposition.** The wheel and the lattice parity read the same residues: the wheel strikes the candidates with a factor at most $z$, the identity strikes the rows $a \le z$ of the shell. What the parity count adds beyond the wheel is $L_z \bmod 2$: about $(\ln x)^2/12$ lattice points per gap, found by a global count costing $x^{5/12}$; the decisive part is about one third of a semiprime split per gap, which a candidate test gives in polylog time. Sharp form of the obstruction: on every exact route so far, candidate-free means global, and the route pays a power of $x$ for information that is local. To break: a count of the $a > z$ shell points of one window whose cost is in their number, not in the range; a local formula for the parity of $L_z$ (Swan-type, as the discriminant gives the parity of $\omega$ in $\mathbb F_q[t]$); over $\mathbb Z$ that parity is Liouville's function, with no local formula known.

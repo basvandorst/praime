@@ -1,6 +1,6 @@
 # Master plan: the next prime gap without a sieve and without gambling (score 0–50)
 
-Written 25 Dec 2026. Scale: 50 = a procedure that outputs $p_{n+1} - p_n$ exactly and deterministically, without testing any candidate $p + 2, p + 4, \dots$ for divisibility or primality, from an analytic quantity, with cost growing like a power of $\log p$ (not a power of $p$). Score now: **23** (rung A registered 48/48 and 72/72; rung B: real parity locator verified, bisection claim corrected; rung C(i): no gain from a short window on the lattice route; rung D's claim below refuted, the zero height needed is $1.5\,x$; see [GAP_25DEC.md](GAP_25DEC.md)). Start: 5.
+Written 25 Dec 2026. Scale: 50 = a procedure that outputs $p_{n+1} - p_n$ exactly and deterministically, without testing any candidate $p + 2, p + 4, \dots$ for divisibility or primality, from an analytic quantity, with cost growing like a power of $\log p$ (not a power of $p$). Score now: **24** (rung A registered 48/48 and 72/72; rung B: real parity locator verified, bisection claim corrected; rung C(i): no gain from a short window on the lattice route; rung D's claim below refuted, the zero height needed is $1.5\,x$; see [GAP_25DEC.md](GAP_25DEC.md)). Start: 5.
 
 ## 0. What is fixed before we start
 
