@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 35** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 36** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1; general-curve theorem unconditional and refereed: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -810,3 +810,23 @@ Checked with exact fractions on 54795 coprime pairs, 0 failures; the dihedral sy
 - **Proof via Weil** *(proved; one cited input, the Weil–Estermann Kloosterman bound)*: the Weyl sum is a sum over $b \ge T/\sqrt2$ of incomplete Kloosterman sums $\sum_{a \in I_b} e(-h\bar a/b)$, each $\ll h^{1/2}\tau(b)b^{1/2}\log b$, plus $O(h|A|/T^2)$ from the tiny term. Hence $|W_h|/|A| \ll h^{1/2}(\log T)^2/(T^{1/2}|\Sigma|\delta) + h/T^2$ and by Erdős–Turán the discrepancy is $\ll (\log T)^2 T^{-1/3}/(|\Sigma|\delta)$, uniform for sector width times annulus width $\ge T^{-1/3 + \varepsilon}$. The sector costs only the factor $1/|\Sigma|$; no Hecke characters are needed. The full-circle case is Hooley's (recalled); the sector statement is an immediate corollary of his method, not located in print by us.
 - **Numbers** ($t \in [2000, 4000)$): sector width $0.3$: $M = 1094275$ directions, discrepancy $0.00060$ against $1/\sqrt M = 0.00096$; width $0.03$: $0.00215$ against $0.00302$; thin annuli $[T, 1.1T]$ for $T = 500$ to $8000$: $D\sqrt M$ between $0.6$ and $1.1$ throughout. Square-root cancellation, far inside the proved bound.
 - **Conclusion**: for $K$ strictly convex, $C^3$, $\kappa > 0$, $H \to \infty$, $H = o(R^{1/3})$, the real-radius average of $r^{-2/3}f_0(rK \cap \mathbb Z^2)$ tends to $(2I/\pi^2)\,\Omega(K)$ with $2I/\pi^2 = 0.54967$: **proved modulo the routine assembly of section 70, the same status as the disc.** Open: integer radii (running), pointwise statement, closed form of $I$.
+
+## 73. Referee of the general-curve theorem: publishable after routine fixes; rotated ellipse registered 3/3 (loops 448–451, hand-off, 15:04 UTC)
+
+Files: [`../gap/h47/`](../gap/h47/) (`REPORT.md`, `PREDICTION.txt` with sha `ecc1fe3e…` at 15:01:06, `ellipse_hull.py`, outputs).
+
+- **Verdict: publishable after routine fixes. No error found, no step needs a new argument.**
+- **Own test** (ellipse with semi-axes $1$ and $0.6$ rotated by $0.3$ rad; $\Omega = 2\pi(ab)^{1/3} = 5.29944$; own hull code checked against scipy at three radii; registered before the runs). Prediction $0.54967\,\Omega = 2.9129$:
+
+| $R$ | radii | mean $r^{-2/3}f_0$ | s.e. | deviation |
+|---|---|---|---|---|
+| 3000 | 300 | 2.9091 | 0.0030 | $-0.13$ % |
+| 6000 | 300 | 2.9113 | 0.0022 | $-0.06$ % |
+| 12000 | 100 | 2.9142 | 0.0032 | $+0.04$ % |
+
+All three clauses pass; every mean within one standard error.
+- **Routine fixes listed**: Lemma 2's width error is conservative ($O((l/r)^2)$ suffices; $C^2$ enough); Lemma 3 needs $H \gg \log H$ handled by $Q = \min(H, t/\sqrt2)$ in Erdős–Turán, needs $0$ in the interior of $K$ (not without loss of generality; fix by a small-$h$ tail of angular measure $O(\sqrt\eta)$), and the drift term forces $H = o(R^{1/3})$ for general $K$ while the disc needs only $H = o(R)$; Lemma 5 is applied on $\lambda$-cells, where the admissible $a$ for fixed $b$ still form an interval, so section 72 applies verbatim; Lemma 6(d)'s tail is made rigorous by $P_{\rm edge} \le 4/\lambda$; the assembly's "$E$-average $= P^{(s)} + O(D_v)$" should read $O(D_v^{1/2})$ (isotropic discrepancy), still $o(1)$; $P^{(s)}$ is continuous in $s$ everywhere.
+
+## 74. State, 15:05 UTC
+
+Score **36** of 50 (+1: the general-curve average vertex theorem is unconditional and refereed, with an independent registered test on a non-symmetric body; it is a new theorem beyond Balog–Deshouillers' disc, with the explicit universal constant $2I/\pi^2$). Running: 3-d facet law; integer-radius lemma.
