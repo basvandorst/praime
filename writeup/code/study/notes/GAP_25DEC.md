@@ -1173,3 +1173,25 @@ Files: [`../gap/h80/`](../gap/h80/) (`PROOF.md`, `rows.py`, `rows_out.json`, `an
 - **Lemma T3** (key): runs of distinct primes are disjoint and a run's windows partition the gap, so each pair $(s, m)$ is charged to at most one run; the prime-sum of the tail cost is at most the **integer** sum $2\sum_{s > S}\sum_{m \in I_s}(V(m) + V(m-1))$, bounded by Theorem 5.1 for $s \le Y^{\theta - 1/2}/\ln Y$, by $N^{7/18}$ up to $x^{1/4}$ (needs $\theta > 17/32$) and deterministically beyond: $\ll HY^{1/3}\ln Y\,S^{-5/3} + o(HY^{1/3})$.
 - **Lemma T4**: $S = \ln Y$, divide by $H/\ln Y$ primes, Markov; rows $s \le \ln Y$ by Theorem P at scale $Y/s^2$ with block pull-back and a union bound; gaps $\le (\ln Y)^2$ for all but $o(H/\ln Y)$ primes keep each run inside one block (a clause the $s = 1$ sentence also needed).
 - **Result**: Corollary G, vertex form, with all rows, proved modulo Theorem P's assembly and the recalled citations; manuscript proof paragraph and status row replaced. Step form stays derived.
+
+## 114. $P_{\rm edge}$ in closed form for $\lambda \ge 8$; the tail expansion exact; $I = 2.712521697793 \pm 3\cdot10^{-10}$ (loops 608–610, hand-off, 18:00 UTC)
+
+Files: [`../gap/h81/`](../gap/h81/) (`DERIVATION.md`, `pedge_exact.py`, `reduce_I.py`, `closed.py`, `series_check.py`, `pslq30.py`).
+
+- **Closed form** *(proved in the model)*: for $\lambda \ge 8$, with $m_1$ the first line with $W \ge 1$ and $\delta = m_1 + \varphi - \lambda/8$ uniform on $[0, 1)$, lines before $m_1$ hold at most one point and line $m_1$ holds one or two; a convexity lemma ($f(j) = 1 - \sqrt{W_{m_1}^2 - 8j/\lambda}$ convex in $j$) shows that the emptiness constraint for line $m_1 - 1$ implies all earlier ones. Hence
+$$P_{\rm edge}(\lambda) = \int_0^1\bigl(\sqrt{1 + 8\delta/\lambda} - 1\bigr)\bigl(1 - \sqrt{1 - 8(1 - \delta)/\lambda}\bigr)\,d\delta, \qquad \lambda \ge 8,$$
+elementary with $e = 8/\lambda$: $(\sqrt{1+e} - \sqrt{1-e})/(6e) + 5(\sqrt{1+e} + \sqrt{1-e})/12 - 1 + (e/4)\ln\frac{1 + \sqrt{1+e}}{1 + \sqrt{1-e}}$. Matches section 112's ten digits at $\lambda = 10, 100, 1000$.
+- **Expansion** *(derived)*: odd orders vanish by $\delta \leftrightarrow 1 - \delta$; $P_{\rm edge} = 8/(3\lambda^2) + 32/(3\lambda^4) + 768/(5\lambda^6) + 73216/(21\lambda^8) + O(\lambda^{-10})$: the fitted $32/3$ of section 112 is exact.
+- **Reduction of $I$**: $I = [(3/2)2^{2/3} - (3/20)2^{5/3}] + I_{[2, 8/3]} + I_{[8/3, 8]} + 8^{2/3}\sum_{n\ \rm even}c_n/(n - 2/3)$ with elementary middle integrands; $I = 2.71252169779288$ from 30-digit pieces, $2.9\cdot10^{-10}$ above section 112's quadrature value, inside its bar. $C_v = 0.549671818$, $c' = 0.692543094$, $4I/\pi = 3.453689891$.
+- **Closed form of $I$: not elementary** *(computed)*: the $\lambda^{-1/3}$ weight turns each piece into ${}_2F_1$ values at $4/3, 2, -1$ with $\Gamma(1/6)$ prefactors plus asinh integrals; PSLQ at 26 digits against 24 independent constants finds nothing below coefficient 2000. Lesson: a basis holding both $\pi\sqrt3$ and $\Gamma(1/3)\Gamma(2/3)$ only recovers the reflection formula.
+
+## 115. Referee of the row-tail proof: theorem stands; the pair count is itself a hull walk of order $x^{1/4}$ (loops 611–613, hand-off, 18:00 UTC)
+
+Files: [`../gap/h82/`](../gap/h82/) (`REPORT.md`, instrumented `winpar.c`, `rows82.py`, `area.py`).
+
+- **Wrong sentence in Lemma T1**: "the pair-count cost is not hull-walk cost". The pair count calls a function that computes $\sum Y/r^2$ by two hull walks per window (over $r \in [x^{1/4}, (2x)^{1/3}]$ and over the inverse branch), and their vertices land in the global counter: $520, 3630, 12550$ vertices per window at $10^9, 10^{12}, 10^{14}$ (exponent $0.27$–$0.28$; the $\kappa^{1/3}$ law for $y = Y/r^2$ gives $Y^{1/4}$ and $Y^{2/9}$), i.e. $6.6, 3.1, 1.9$ % of a run's vertices, share $\asymp x^{-1/12}$: $o(1)$ deterministically, absorbed in Corollary G's $o(1)$, and part of h67's "C overhead" ($0.031$ of the $0.104$ at $10^{12}$).
+- **Charging exact**: for $s > 8$ all 104 call pairs sit at $(N, N - 1)$; windows partition the gap and gaps are disjoint, so the prime-sum equals $\sum_{(s, m)}(V(m) + V(m-1))$ exactly; the factor 2 is slack.
+- **Uniformity**: only an upper bound $2c'(Y')^{1/3}\ln Y'$ is needed, uniformly over scales $Y' \ge Y^{2 - 2\theta}(\ln Y)^2$ and lengths $\ge \sqrt{Y'}\ln Y$; h59's mean error depends on $(H/\sqrt Y, Y)$ only. One sentence added.
+- **Andrews**: chord-minus-curve area over $0.198N^{7/6}$ is $0.49 \to 0.95$ at $N = 10^8$–$10^{16}$; exponent $7/18$ correct.
+- **Minor gap fixed**: $\theta'$ depended on $Y$; take a fixed $\theta'' \in (7/12, \theta)$ and cover the $m$-window of length $H/s^2$ by windows of length $(Y/s^2)^{\theta''}$.
+- Row shares reproduced: $s > 8$ gives $1.4, 2.7, 3.1$ % at $10^9, 10^{12}, 10^{14}$. **Verdict**: vertex form with all rows stands, modulo Theorem P's assembly and Andrews.
