@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 29** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 30** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -463,3 +463,22 @@ Files: [`../gap/h11/`](../gap/h11/) (`DERIVATION.md`, `RESULT.md`, `lib11.py`, `
 - **The variety** *(proved)*: $X_G = \{C = x^L + c_{L-1}x^{L-1} + \dots + c_0 : \text{coefficients } k..L-1 \text{ of } (G \bmod C) \text{ vanish}\} \subset \mathbb A^L$, cut out by $L - k$ equations of degree at most $n - L + 1$; $ND_L(G) = \#X_G(\mathbb F_q)$, and $\#X_G(\mathbb F_{q^r})$ is the near-divisor count of the base-changed window. $\dim X_G = k = \log_q h$: the window exponent is the dimension. $k = 1$: curves; $k = 2$: surfaces.
 - **Data** ($q = 2$; two independent counting routes agree on 1430 values, a third on 60): every resolved Frobenius fit has eigenvalues of exact integer weight ($|\alpha| = 1, \sqrt 2, 2$ for curves; $2, 2\sqrt 2, 4$ for surfaces); the weight-1 count (twice the genus) is $0, 2, 4$ at $n = 4, 5, 6$ for $L = 2$, far below the plane-curve bound $2, 6, 12$; at $n = 7, 8$ most classes are unresolved ($B \ge 5$–$6$, runs stopped). Surfaces show only component terms in every resolved class.
 - **Interim verdict.** The core of the window parity is the cohomology of an explicit variety of dimension $\log_q h$ in $L \le n/2$ variables. Its Betti number $B$ grows with $n$ (0, 2, 4 at fixed $L$; polynomial or exponential is open on $n \le 8$). Regardless of $B$, the known point-counting algorithms (Lauder–Wan, Harvey) cost a quantity exponential in the number of variables $L$, and the zeta function from extension counts costs $q^{rk}$ per count: the wall here is the ambient dimension $L$, not the Betti number. A small $B$ does not yield an algorithm by any known method.
+
+## 36. Rung B at exponent $1/3$: the real locator on the window parity (loops 289–290, hand-off, 11:22 UTC; registered 6/6)
+
+Files: [`../gap/h16/`](../gap/h16/) (`DERIVATION.md`, `PREDICTION.txt` with sha `e94254a3…` at 11:09:56, `locator.py`, `check.py`, outputs).
+
+**Procedure** *(proved exact)*. For consecutive 31-rough offsets $d_{i-1} < d_i$ query the parity of the prime-power count of $(p + d_{i-1}, p + d_i]$ by the squarefree-row decomposition. That window contains exactly one 31-rough integer, $p + d_i$; every other integer in it has a prime factor at most 31 and is a prime power only if it is a power of such a prime (finite set, removed exactly); perfect powers are skipped. So the parity equals $[p + d_i \text{ prime}]$: **each query is a candidate-free primality decision of one 31-rough integer by a lattice count over a window of length 2–6**, at cost about $x^{1/3}\log x$. Queries per prime $= 1/s_z$ (no parity at $p$ needed). A certified bisection over blocks of candidates cannot beat this: a block with two or more candidates and even parity cannot be certified empty, so the bisection descends to single candidates anyway (variant c, measured, loses).
+
+| $x$ | primes | wrong | queries per prime | ops per prime | full-count wheel locator, ops per prime (section 18) |
+|---|---|---|---|---|---|
+| $10^9$ | 300 | 0 | 3.13 | $2.6\cdot10^5$ | |
+| $10^{10}$ | 100 | 0 | 3.87 | $8.0\cdot10^5$ | |
+| $10^{12}$ | 150 | 0 | 4.33 | $5.4\cdot10^6$ | $1.0\cdot10^8$ (ratio 18.6) |
+| $10^{14}$ | 25 | 0 | 4.84 | $3.4\cdot10^7$ | $9.5\cdot10^8$ (ratio 27.9) |
+
+Registered before the $10^{12}$ and $10^{14}$ runs: ops and query bands at both sizes, 0 wrong, ratio at least 10: 6/6. Second check (plain integers and sympy, 282 windows over 80 primes at $10^9$ and $10^{12}$): one-rough-integer property and parity identity 0 failures, every next prime agrees with `sympy.nextprime`. Cost per prime $\approx (1/s_z)\cdot c\,x^{1/3}\log x$; local exponent $0.40$ between $10^{12}$ and $10^{14}$ including the logarithm and the growth of $1/s_z$. The Python ops are the honest comparison; the full-count reference ran in C.
+
+## 37. State, 11:22 UTC
+
+Score **30** of 50. Rung B is now a real locator at query exponent $1/3$ (section 36), rung C's law is registered (section 32), and the wall has moved from $x^{5/12}$ to $x^{1/3}$ with the open sub-problem stated exactly (section 34). Running: the mod-3 window count (does the dimension barrier vanish on windows), the second-level filter for the $s = 1$ term. Next: a C port of the window parity and the locator at $10^{16}$–$10^{18}$; the near-divisor sub-problem attacked with lattice-points-near-curves tools.
