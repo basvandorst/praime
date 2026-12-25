@@ -392,3 +392,13 @@ Files: [`../gap/h10/`](../gap/h10/) (`DERIVATION.md`, `fibres.py`, `check.py`, o
 - **Rows** *(derived; computed)*: ordered $p$-fold products have $R_p(x) \sim c_p x^{1 - 1/p}$ rows; $R_3(10^e)/10^{2e/3} = 1.30, \dots, 1.47$ for $e = 5, \dots, 10$. The $\mathbb F_q[t]$ threshold law (core only below $x^{1 - 1/p}$) and the $\mathbb Z$ row count are one statement.
 - **Cost rule** *(derived from the repo's slicing; no lower bound)*: hull cost for $p$-fold counts $x^{1 - 4/(3p)}$: $1/3$, $5/9$, $2/3$ for $p = 2, 3, 4$; cost/rows $= x^{-1/(3p)}$, so convexity saves a factor $x^{1/(3p)}$ over summing the fibres, shrinking with the dimension.
 - **Verdict.** $\mathbb Z$ has an order, $\mathbb F_q[t]$ a valuation: the hull uses the convexity of the order, the uniform fibres use the ultrametric degree; neither transfers. To break next: a structure with both faces.
+
+## 30. New exact quantity: the parity of $\pi(x; k, a)$ by lattice counts (loops 273–275, hand-off, 10:57 UTC)
+
+Files: [`../gap/h12/`](../gap/h12/) (`DERIVATION.md`, `classlib.py`, `verify.py`, `check.py`, outputs).
+
+- **The character twist is the wrong object** *(derived)*: for a real $\chi$, $2^{\omega}\chi$ has $g(p^e) = \pm 2 \equiv 2 \pmod 4$, so the twist vanishes modulo 4 and modulo 8 returns the repo's $x^{1/2}$ object. The right object is the restriction to a class.
+- **Chain** *(proved at every step)*: $V_a(x) = \#\{u < v \text{ coprime}, uv \le x, uv \equiv a\} \equiv PP(x; k, a) \pmod 2$; $V_a(x) = \sum_{(g, k) = 1}\mu(g) D_{\rm half}(x/g^2;\ a g^{-2})$; the Möbius-over-squares tower iterates with all integers coprime to $k$; the class fibre count for $u = kt + r$ is $\lfloor (Y + (k - s)u)/(ku)\rfloor$, the floor of a convex decreasing function of $t$: $k$ hull walks per count.
+- **Checks**: 0 failures in 488 comparisons ($k = 3, 4, 5, 8, 12$; $x$ up to $10^7$ against a sieve, $10^8$ for $k = 4$); second script with sympy.
+- **Cost**: implemented with the plain sum over $m$, ops$/x^{1/2} = 3.70, 3.97, 4.21$ at $10^8, 10^9, 10^{10}$; with the repo's swap for $m > Z^{1/4}$ about $k^2 x^{5/12}$ *(argument, not implemented)*. So $\pi(x; k, a) \bmod 2$ is candidate-free in $x^{1/2}$ here and $x^{5/12}$ by the repo's bookkeeping: the parities of the two legs of the Chebyshev race separately (the parity of their difference is trivial). Not searched for prior art.
+- **Consequence for the locator**: none. With the wheel the candidates carry their class, so a class parity flips exactly at the candidates of that class: one query per candidate stays.
