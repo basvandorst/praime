@@ -830,3 +830,22 @@ All three clauses pass; every mean within one standard error.
 ## 74. State, 15:05 UTC
 
 Score **36** of 50 (+1: the general-curve average vertex theorem is unconditional and refereed, with an independent registered test on a non-symmetric body; it is a new theorem beyond Balog–Deshouillers' disc, with the explicit universal constant $2I/\pi^2$). Running: 3-d facet law; integer-radius lemma.
+
+## 75. Variance of the vertex count: $r^{-1/3}$ law and Gaussian shape hold, the independence constant does not; Farey-neighbour anticorrelation derived (loops 452–456, hand-off, 15:16 UTC; registered 2/3)
+
+Files: [`../gap/h48/`](../gap/h48/) (`DERIVATION.md`, `PREDICTION.txt` with sha `07b83c7b…` at 15:05:26, `var_hull.py`, `dircov.py`, `parabola_model.py`, json outputs).
+
+- **Independence constant** *(derived)*: $J = \int\lambda^{-1/3}P(1 - P)\,d\lambda = 0.948000$, $C_{\rm var} = 2J/\pi^2 = 0.19210$.
+- **Registered table** (400 real $r \in [R, 1.01R]$; ratio $= \mathrm{Var}(f_0)/(C_{\rm var}\Omega r^{2/3})$):
+
+| body | $R$ | mean $r^{-2/3}f_0$ (pred.) | ratio | skew | kurtosis |
+|---|---|---|---|---|---|
+| disc | 2000 / 8000 / 32000 | 3.447 / 3.447 / 3.456 (3.454) | 2.68 / 3.00 / 3.55 | 0.2 / 0.1 / 0.2 | 3.1 / 2.6 / 3.0 |
+| rotated ellipse | 2000 / 8000 / 32000 | 2.913 / 2.913 / 2.915 (2.913) | 0.70 / 0.68 / 0.71 | $-0.2$ / 0.0 / $-0.1$ | 2.9 / 2.9 / 3.4 |
+
+Clause 1 (ratio in $[0.7, 1.3]$) **fails** for the disc and is borderline for the ellipse; clause 2 (relative sd exponent in $[-0.38, -0.28]$) passes ($-0.283$, $-0.331$); clause 3 (Gaussian shape) passes. So $\mathrm{sd}/f_0 \propto r^{-1/3}$ with Gaussian fluctuations, but the directions are not independent.
+- **Correlation structure** *(computed, exact indicators, $\lambda \le 16$, $R = 8000$)*: for the ellipse all off-diagonal covariance sits in Farey pairs $|\det(v, w)| = 1$ (mean correlation $-0.203$) and $2$ ($-0.055$); beyond, zero. The disc adds: identical indicators on each dihedral orbit (factor 8), same-norm far pairs with correlation $+0.23$ (shared phase $\{r\sqrt n\}$), and a diffuse negative far field: arithmetic of $\sqrt n$, disc-specific.
+- **Local parabola model** *(derived, no free parameter)*: in the basis $(v, u)$ with $\det = 1$ the configuration is the integer points under one parabola with parameters $(\lambda, s, \varphi, \theta_0)$, and every direction $kv + ju$ is or is not an upper-hull edge of this one set; it reproduces $1 - \lambda/4$ and gives the Farey correlation ($+0.05$ at $\lambda = 0.5$, $-0.22$ at $2.6$, $-0.09$ at $8$). Mechanism: after a two-point first line the next edge must reach one line deeper and two steps along. Variance factor $F = 0.34 \pm 0.01$, so
+$$\mathrm{Var}_r f_0 \approx |\Gamma_K|\,F\,C_{\rm var}\,\Omega\,r^{2/3},$$
+$|\Gamma_K|$ the lattice-symmetry orbit size (8 for the disc, 2 for a centred ellipse, 1 generic). Ellipse ratios $0.35, 0.34, 0.36$ against $F = 0.34$: match; disc drifts upward (far field not local).
+- **Pointwise conjecture**: $f_0(rK) = C_v\Omega r^{2/3}(1 + o(1))$ for every single real $r$, Gaussian fluctuations of relative size $\sqrt{|\Gamma|FC_{\rm var}/\Omega}\,r^{-1/3}/C_v$. Route: Chebyshev plus a variance bound; local terms are the finite parabola computation; far pairs need the $r$-averaged second moment of the Weyl sums, a small-gap count of support values $|g(v) - g(w)| < 1/H$. For generic $K$ the far field is observed zero; for the disc $g(v) = \sqrt n$ has repeated and arithmetically related values: **the disc is the hard case, the generic body the easy one.**

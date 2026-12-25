@@ -1,0 +1,12 @@
+gapH48 registered prediction (fork, loops 452-456). Written BEFORE any hull run.
+Model: f_0(rK) = sum_v E_v, no correlation between directions:
+  Var_r(f_0) ~ C_var * Omega(K) * r^(2/3),  C_var = (2/pi^2) int lambda^(-1/3) P_edge (1 - P_edge) dlambda = 0.19210
+  (from h42's exact P_edge table; I reproduced as 2.712520; C_v = 0.54967; C_var/C_v = 0.3495, sqrt = 0.5912).
+  Hence sd(f_0)/f_0 ~ 0.5912 r^(-1/3).
+Statistic: V_hat = Var_r( r^(-2/3) f_0 ) * mean(r)^(4/3) over 400 random real r uniform in [R, 1.01 R], seeds fixed (disc 11, ellipse 12).
+Bodies: disc (Omega = 2 pi), ellipse a = 1, b = 0.6 rotated 0.3 rad (Omega = 2 pi (0.6)^(1/3) = 5.29944), code from h47.
+Clauses:
+ C1: ratio V_hat / (C_var Omega R^(2/3)) in [0.7, 1.3] for both bodies at R = 8000 and R = 32000.
+ C2: fitted exponent of relative sd vs R across 2000, 8000, 32000 in [-0.38, -0.28] for each body (prediction -1/3).
+ C3 (shape, weaker): standardised skewness in [-0.3, 0.3] and kurtosis in [2.5, 3.5] at R = 32000 (both bodies).
+Means are re-checked against 0.54967 Omega r^(2/3) (not a clause; already established in h47/sections 66, 73).
