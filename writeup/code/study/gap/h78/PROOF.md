@@ -146,3 +146,15 @@ So the ring event scales like $w^3$ (one shape condition, two translation condit
 Readings. (i) The Fourier confinement (2.1) is visible directly: in every one of the 4101 facets the perpendicular glue coordinate satisfies $\|\langle\xi, g\rangle\| \le 1/J$ (and $\le 0.5/J$ at $\mu \le 0.05$), with the dual vector of the shortest direction playing the role of $\xi$; its median is $0.12/J$ at every $\mu$, i.e. a $1/J \sim \mu$ law, the first factor of the Theorem. (ii) The parallel coordinate is *not* small: $\gamma/\ell_1$ is spread over $[0, 1/2]$ (median $0.1$–$0.2$, 90 % quantile $0.39$). This is exactly what Lemma 5 allows: $\gamma$ near a torsion point $a\ell_1/k$ of bounded order $k$, not near $0$; the share with $|g| < 0.1$ ($k^* = 1$) grows from 28 % to 88 % as $\mu$ falls, so the order-one torsion dominates asymptotically while higher orders are still common at $\mu = 0.1$. (iii) $P_{\rm facet}$: $\ln(9.8\cdot 10^{-5}/1.33\cdot 10^{-5})/\ln(0.05/0.03) = 3.9$, consistent with section 106's $16\mu^4$ ($16\cdot 0.03^4 = 1.3\cdot 10^{-5}$ ✓). (iv) The smallest $\ell_1$ among facets was $0.17$ at $\mu = 0.03$ ($\rho_J$ up to about $2.9$), so the thin regime of Section 3 does occur in the samples, at a few per cent.
 
 **(c) The strip bound of the brief** ($0.40 < 1/2$) was not needed: the sweep contradiction in Lemma 6 runs through (a)–(c) with the explicit chain $r' \ge 0.983\rho_J \ge 0.6099$, $|\xi_0| < 0.82$, $h > 1.22$, $4\rho_J^2\sqrt{1-\kappa^2} \le 0.73 < 1$.
+
+
+## Referee corrections (h87, 18:23 UTC)
+
+The proof holds after one minor fix and three constant corrections (see `../h87/REPORT.md` for the replacement texts):
+
+1. Lemma 4: add "c_f < 2S because f(P_1) = 1 <= c_f + S with c_f <= pi r_1^2 = 0.152 gives S >= 0.85".
+2. Lemma 6: kappa = 1 - 1e-3 - 0.01/0.6204 = 0.98288 (text 0.9830); h >= 1.2196 (text > 1.22); the chain survives: 4 sqrt(1 - kappa^2) = 0.737 < 1, same-side lines <= 0.0172 apart < h.
+3. Step 3 (thin regime): Lemma T was applied with M_1' = floor(M_3/8), which is 0 for 10 sqrt(mu) < ell_1 < 22.45 sqrt(mu), so (3.3) was unjustified there. Fix: the m = 1 constraint alone gives ||gamma|| <= a' + b' = 49.5 mu/ell_1, hence Pr_gamma <= 99 mu/ell_1^2 <= 256 mu/ell_1^2 whenever ell_1^2 > 63 mu. Lemma T is not needed in Step 3; Prop. B's constant becomes 4.7e5 mu^3.
+4. Step 2: c_0^2 - c_1^2 <= 63 mu (with d_1 <= 0.09/rho_J as in Step 3; text 70 mu), Pr_theta0 <= 33 mu/rho_J^2; Step 1: rho_{J-m}, rho''_m >= 0.656 rho_J (text 0.69); Lemma 7: root ell_1 <= 0.519 (0.53 valid); eps_sigma = 6.30 mu/rho_J holds.
+
+Referee numerics (fresh seeds): P_facet = 1.45e-3, 1.07e-4, 1.34e-5, 2.1e-6 at mu = 0.1, 0.05, 0.03, 0.02; in all 1700 facets the minimum over dual xi with |xi| <= 3 of ||<xi, g>|| J is <= 0.30, median 0.05-0.07 (a 1/J law), against a control median growing like J.
