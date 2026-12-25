@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 38** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1; general-curve theorem unconditional and refereed: +1; almost-all-r theorem with the disc: +1; Theorem L and the reduction to (V): +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 39** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1; general-curve theorem unconditional and refereed: +1; almost-all-r theorem with the disc: +1; Theorem L and the reduction to (V): +1; 3-d facet law exact and registered: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -896,3 +896,17 @@ Files: [`../gap/h51/`](../gap/h51/) (`DERIVATION.md`, `REPORT.md`, `osc.py`, `le
 ## 81. State, 15:45 UTC
 
 Score **38** of 50 (+1: the geometric half of the pointwise problem is a proved theorem with a tight deterministic bound, and the whole pointwise vertex theorem is reduced to a single sharply posed variance statement one logarithm beyond the large sieve). Running: exact 3-d constant; integer-radius deficit law.
+
+## 82. Three dimensions, exact per direction: the finite-$r$ law registered 3/3 at $r = 1000$; the Haar limit supported at one sigma (loops 462–467, hand-off, 15:50 UTC)
+
+Files: [`../gap/h50/`](../gap/h50/) (`DERIVATION.md`, `REPORT.md`, `PREDICTION.txt` with sha `c3deb845…` at 15:33:44, `facets.c`, `hull3.py`, `haar_ref.py`, run scripts and logs).
+
+- **Exact criterion** *(proved, verified 3/3)*: a facet with primitive normal $v$ exists iff the first non-empty lattice plane holds three non-collinear points; the per-direction sum equals the Qhull facet count exactly: $2756, 5180, 11348$ at $r = 60, 90, 150$ (plus $0.0003$).
+- **Which phase matters**: fixing the torsion phases and randomising only the depth phase gives $0.515$, 6 % above the real average; the 10 % radius-to-radius scatter of $f_2$ at $r \sim 70$ is carried by the torsion phases, correlated through $r$.
+- **Finite-$r$ model** (exact $L_v$, $\sigma_v$; torsion phase uniform mod $|v|^2$; depth uniform): $f_2/\Omega_3 = 0.4802, 0.4830, 0.4862, 0.4891, 0.4901$ at $r = 70, 120, 240, 1000, 3000$. **Shell averages at fixed $\mu$** ($T = 20, 40, 80, 160$) agree with Haar at $\mu = 0.5, 1, 2$ throughout; at $\mu = 0.2$ the deficit is 7 % at $T = 20$, 2 % at $40$, gone by $80$: the pair (shape, torsion translation) equidistributes over shells, and the finite-$r$ deficit of $C_3$ comes from normals $|v| \lesssim 30$.
+- **Corrected law**: $f_2(rB) = C_3(r)\,\Omega_3$ with $C_3(r) = a - br^{-\beta}$, $a = 0.4911 \pm 0.0014$, $\beta = 0.64 \pm 0.27$ ($a = 0.4920 \pm 0.0006$ with $\beta = 1/2$ fixed). Haar $0.4942 \pm 0.0026$ is consistent at about one sigma: **the limit equals the Haar value is supported, not proved**; the missing input is the equidistribution of (shape, torsion translation) over shells, the 3-d analogue of Hypothesis S.
+- **Registered test** (120 random real radii in $[1000, 1200]$, exact counts): mean $0.4894 \pm 0.0008$, per-radius sd 1.9 %; all three clauses pass (in band; below Haar at 5.8 sigma; exactness at $r = 150$); the model's $0.4891$ is at 0.4 sigma. A cap on $|v|^2$ missed 0.11 % of facets; corrected mean $0.4899$, conclusions unchanged.
+
+## 83. State, 15:51 UTC
+
+Score **39** of 50 (+1: the 3-d facet law is now an exact per-direction identity with a registered finite-size law at $r = 1000$, and the equidistribution needed for the limit is identified and measured; a new asymptotic law in three dimensions where only the order was known). Running: integer-radius deficit law; (V) via cluster large sieve and Weil.
