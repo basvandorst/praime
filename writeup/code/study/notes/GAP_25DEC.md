@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 22** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 23** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -268,3 +268,22 @@ Files: [`../gap/g1/`](../gap/g1/) (`RESULT.md`, `lib.py`, `verify.py`, `timing.p
 ## 17. State, 10:07 UTC
 
 Score **22** of 50 (unchanged). Not reviewed: an adversarial review of sections 1–2 was launched and stopped by a safeguard before it ran; rung A rests on the registered tests and the second scripts of the forks. Not done: sections 8 (beyond the pilot) and lead (ii) of section 13, both stopped by the safeguard. Open: counts modulo $m \ge 3$ below $x^{1/2}$; an algebraic order for the locator in $\mathbb F_p[t]$; the full reading of arXiv 2605.12504 and MathOverflow 313999 for section 7.
+
+## 18. Rung B, second part: the parity locator with a residue wheel (main session, 10:24 UTC)
+
+Files: [`../gap/b/loc_adm.py`](../gap/b/loc_adm.py) (oracle simulation), [`../gap/b/real_adm.py`](../gap/b/real_adm.py), [`../gap/b/real_adm_output.txt`](../gap/b/real_adm_output.txt).
+
+The parity locator of section 3 queried every odd candidate. The residues of $p$ alone (one number, $p \bmod z\#$) mark every offset $d$ with $\gcd(p + d, z\#) > 1$ as composite, so parity queries are needed only at the admissible offsets. *(proved)*: the mean number of queries per prime over a range equals $g_{\rm mean}\prod_{l \le z}(1 - 1/l)$ exactly, because the total over consecutive gaps telescopes to the number of $z$-rough integers in the range. For $z$ growing this is $1/s_z = u\,\omega(u)$ with the $s_z$ of section 2: the information budget and the query count are the same function.
+
+Oracle simulation (all outputs correct, $18259$ primes above $10^9$, $13525$ above $10^{12}$), mean queries per prime:
+
+| $z$ | 2 | 7 | 31 |
+|---|---|---|---|
+| $10^9$ | 10.38 | 4.74 | 3.17 |
+| $10^{12}$ | 13.80 | 6.31 | 4.22 |
+
+Real locator with the lattice engine and $z = 31$, checked against `sympy.nextprime`: $10^{12}$, 150 primes, 0 wrong, 5.33 queries per prime (one of them the parity at $p$ itself), 0.33 s per prime (was 15.3 queries and 0.85 s); $10^{14}$, 25 primes, 0 wrong, 5.84 queries, 3.2 s per prime (was 16.4 and 7.0 s).
+
+Honesty: at fixed $z = 31$ the wheel reads only $p \bmod 31\#$, the same datum as rung A; with $z$ growing it becomes a partial sieve of the window. The candidate-free part is the parity. Cost law and registered test of the query count: in progress (loops 235–237).
+
+Prior art for rung B (second gate, snippets only; [`../gap/gate/GATE2.md`](../gap/gate/GATE2.md)): hull walk Sladkey 2012 (arXiv 1206.3369); $N^{1/3}\log N$ vertices of the hyperbola in print (Balog–Bárány 2026, arXiv 2602.06897); parity below the square root: Polymath 4, Lelechenko, and an unpublished algorithm of Lifchitz cited at OEIS A219097 (page not reachable from here). Not found: the $5/12$ tower without a $\mu$ table, the general curvature cost rule, the mod-$m$ oracle law and the one-query-per-candidate bound. arXiv 2605.12504 read: entropy lower bounds for gaps in dyadic intervals, no conditioning on residues.
