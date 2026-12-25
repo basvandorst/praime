@@ -1038,3 +1038,20 @@ Files: [`../gap/h65/REPORT.md`](../gap/h65/REPORT.md).
 
 - **Local references**: Balog–Deshouillers appears only in Bárány's three surveys: "the limit of the average of $r^{-2/3}f_0(P_r)$ on $[R, R + H]$ is determined by Balog and Deshouillers and turns out to be $3.453\ldots$ ($H$ must be large)" and "$H$ slowly goes to infinity with $R$". Reference: Balog, Deshouillers, *On some convex lattice polytopes*, Number Theory in Progress vol. 2 (Zakopane 1997), 591–606, de Gruyter 1999. No local text gives their method, a closed form, or whether radii are integer or real.
 - **Labels**: (A) disc constant: new explicit formula for a known limit, value matching all quoted digits; whether their average is over integer or real radii is unknown to us, and section 79's integer-radius deficit means that if their average is over integers with $H$ slowly growing, our data do not reproduce the limit in that regime, so their average is presumably real, $N$-type, or in the unfreezing regime $H \gg R$: **read the paper before claiming more.** (B) general $K$ with universal constant: nothing recalled beyond orders (Bárány–Larman 1998; Theorem 21.1 of the notes); Bárány's affine-perimeter work concerns lattice polygons inside $K$ (the $0.881$ constant), a different object: new unless the unread paper treats general curves. (C) 3-d facet constant: orders only recalled: new. (D) EMSS applications recalled: Frobenius numbers, orthogonal lattice shapes; nothing on integer hulls: new use. (E) pointwise disc: only the 1991 bounds recalled; almost-all theorem new, every $r$ open. (F) hyperbola hull and primes: nothing recalled: new. Every "not recalled" is absence of recall, not evidence of absence.
+
+## 99. Sections 94 and 97 reconciled: the only non-cancelling off-diagonal part is the exact same-$n$ resonance; window variance $\asymp T^2$ with no $H$-dependence (loops 534–538, hand-off, 16:44 UTC; registered 3/4)
+
+Files: [`../gap/h64/`](../gap/h64/) (`REPORT.md`, `PREDICTION.txt` with sha `707e1584…` at 16:41:10, `pairs.py`, `varreal.py`, json, logs).
+
+- **Resolution**: section 97's $B = +57$ was same-$n$ pairs $56.3$ plus $n \ne n'$ pairs $0.66$; section 94's "diagonal" already contained the same-$n$ pairs. The $n \ne n'$ near-resonant part is $0.3$ % of the diagonal averaged over $R$ ($3.5$ % at worst at one $R$): full cancellation. At $H = 60 > T$ there are no $n \ne n'$ pairs at all (pure-norm frequencies are spaced $\sim 1/T$), so the theorem's regime $H = o(T)$ is where the pairs live.
+- **Same-$n$ part**: $137$–$155$ % of the diagonal (my registered guess of $\le 30$ % failed); it is $\sum_n|\sum_{qp' = n}c_v|^2 - \sum|c_v|^2$, a bounded multiple of the diagonal since the band divisor count has bounded mean; it sits inside the truth $\mathrm{Var} \asymp T^2$ and is harmless for (V), which needs $o(T^3/H)$. The window variance of the pure Fourier component equals diagonal plus same-$n$ to $0.1$–$0.9$ % in all four runs.
+- **Window variance of the exact hull count** ($Y$ uniform in $[Y_0, Y_0 + 2\sqrt{Y_0}H]$; 300 hulls each):
+
+| $Y_0$ | $T$ | $\mathrm{Var}$ at $H = 20/60/200$ | $\mathrm{Var}/T^2$ |
+|---|---|---|---|
+| $10^9$ | 31.6 | 338 / 369 / 340 | 0.34 / 0.37 / 0.34 |
+| $4\cdot10^9$ | 39.8 | 618 / 607 / 620 | 0.39 / 0.38 / 0.39 |
+| $1.6\cdot10^{10}$ | 50.2 | 896 / – / 1006 | 0.36 / – / 0.40 |
+
+Exponents: $\mathrm{Var} \sim T^{2.2 \pm 0.3}$, $H$-exponent $0.00 \pm 0.05$. The (V) threshold $(T/H)D$ is $3241, 1080, 324$ at $10^9$: the truth is far below it for $H \le 60$ and reaches it only when $H \gtrsim T$, outside the theorem's regime.
+- **Verdict**: no evidence against pure-norm (V$'$) at finite size; section 97's "pure part is hard" numerics read as "same-$n$ pairs are large", which is already in the truth constant.
