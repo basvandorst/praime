@@ -1,0 +1,18 @@
+gapH120 registered predictions (loop 797), written before any run of hullmodel.py / voronoi_check.py.
+
+Setting: hyperbola hull of {(a, floor(Y/a)+1) : Y^0.41 < a <= sqrt(Y)} (h100 convention), exact vertex count V(Y).
+Model: every primitive direction v = (q, p'), q <= p' < Y^0.18 q, n = q p' <= n_max(Lambda = 40); depth phase
+phi_v = {-2 sqrt(n (Y+1))}; F_v = exact indicator "first non-empty lattice line in direction v holds >= 2 points of
+xy >= Y+1"; f_v(phi) = theta-average of the model indicator at (lambda_v, s_v); fbar_lambda(phi) = s-average of f;
+P_v = int f_v, Pbar = int fbar.  Decomposition V_model = sum P_v + P_pure + Mix, P_pure = P_smooth + P_arith.
+20 integer Y per scale, Y uniform in [Y0, Y0 + 200 sqrt(Y0)], Y0 = 1e8, 1e9, seed 120.
+
+Predictions:
+ H1  V_model(Y) + tail estimate agrees with V(Y) within 5 for every Y (the model indicator is the exact edge test).
+ H2  corr(P_pure, V - sum P_v) >= 0.5 at both scales; P_pure carries 30-70 % of the variance of V - sum P_v.
+ H3  rms(P_arith) <= 0.5 rms(P_smooth) at both scales (the s-dependence of f lives at lambda > 2.5, where the
+     depth-phase variance is small: h101 rf_model.json).
+ H4  |P_pure| / Y^(1/3) ln Y <= 0.05 at every Y; |P_pure| / Y^0.315 mean between 0.05 and 0.6 at both scales
+     (true size is T = Y^(1/6) times a constant; the exponent 0.315 is only an upper bound).
+ H5  Voronoi identification at Y = 1e6, 1e7, L = Y^(1/3): ratio Delta_phi(Y) / [-sqrt2 Y^(-1/4) L sum_n d(n) n^(-1/4)
+     exp(-pi n/N) cos(4 pi sqrt(nY) - pi/4)] = 1 within 0.01 at 10 random Y per scale (N = Y / L^2).
