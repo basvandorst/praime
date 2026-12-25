@@ -93,7 +93,7 @@ Dividing, the exceptional fraction is $8\beta(1 + o(1)) = 128\delta^{-2}\mathrm{
 
 ## 6. Corollary G: the exact cost of the locator
 
-**Corollary G (vertex form proved modulo the routine assembly of Theorem P; step form likewise by Theorem B3 of [h84](../gap/h84/PROOF.md), referee pending; sections 104, 109, 119).** For almost all primes $p$ in the sense of Theorem P, the locator of section 2 at level $z = 31$ visits
+**Corollary G (vertex form proved modulo the routine assembly of Theorem P; step form likewise by Theorem B3 of [h84](../gap/h84/PROOF.md), refereed [h88](../gap/h88/REPORT.md); sections 104, 109, 119).** For almost all primes $p$ in the sense of Theorem P, the locator of section 2 at level $z = 31$ visits
 $$(1 + o(1))\,2F_p\,c'\,p^{1/3}\ln(A/z)\,Q(p) \quad\text{hull vertices and}\quad (1 + o(1))\,2F_p\,B_{\rm model}(p)\,Q(p) \to 2F_p\,c'_B\,p^{1/3}\ln(A/z)\,Q(p) \quad\text{hull steps},$$
 with $F_p$ the run's mean row factor (Theorem 2.2), $Q(p)$ its query count (Theorem 2.1), $c' = 0.69253$, $c'_B = 2.899766$. The program's operation count is $4.9$ to $5.0$ inside-or-steeper tests per step times an implementation factor ($1.07$ at $10^9$ rising to $1.18$ at $10^{16}$, see below). In operations this reads $2 \times 2.189h^{1/6} \times 4.9 \times 2.90 \times 0.87 \approx 54\,h^{1/6}p^{1/3}\ln(A/z)$ per query at $10^{12}$–$10^{16}$, i.e. $200$–$280\,h^{1/6}p^{1/3}$ with $\ln(A/z) = 3.7$–$5.2$ in the program's band at $10^{12}$–$10^{16}$ (the measured $2.0\cdot10^6$ operations per query at $10^{12}$ against $2.3$–$2.7\cdot10^6$ from the chain).
 
@@ -149,7 +149,7 @@ Within the lattice model the law is also sharp: among lattice prime detectors mo
 | Theorem 5.1, integers | proved modulo routine assembly |
 | Theorem P | proved modulo routine assembly; refereed; registered 3/3 |
 | Corollary G, vertex form, all rows | proved modulo the same assembly (rows $s \le \ln Y$: Theorem P + union bound; $s > \ln Y$: integer sum, Theorem 5.1, Andrews, Markov) |
-| Corollary G, step form | proved modulo Theorem P's assembly ([h84](../gap/h84/PROOF.md), Theorem B3; referee pending); registered 15/21, failures = implementation factor; finite-size factor $= 1 - (1.905 - 2.656(2/\sqrt N)^{1/6})/\ln(A/z)$ |
+| Corollary G, step form, all rows | proved modulo Theorem P's assembly ([h84](../gap/h84/PROOF.md), Theorem B3, refereed [h88](../gap/h88/REPORT.md): holds with Lemma B4, $B(N) \ll N^{4/9}$ deterministic, for every $\theta > 7/12$); registered 15/21, failures = implementation factor; finite-size factor $= 1 - (1.905 - 2.656(2/\sqrt N)^{1/6})/(c'_B\ln(A/z))$ ($0.813, 0.849, 0.868, 0.883$ at $10^9$–$10^{16}$ against measured $0.80, 0.86, 0.87, 0.89$) |
 | (V$'_{\rm hyp}$) = SC$^{\ast\ast}$ + $M_R^{\rm hyp}$ | open; data satisfy it with $\delta \to 1$ |
 | Floor $x^{1/3}$ in the hull class | proved within the hull-walk class of section 38 of the log, given [VT] |
 | Sharpness among lattice detectors | proved within the sliced-hull model |

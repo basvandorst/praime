@@ -94,3 +94,13 @@ Share of steps on edges with lattice length $k > K$ (exact hulls): $K = 10$: $0.
 | finite-size law $-\kappa_B N^{1/3} + 2.656(2/\sqrt N)^{1/6}N^{1/3}$, $\kappa_B = 1.905$, $\kappa_V = -0.029$ | derived (form), computed (constants) |
 
 Files: `ebar.py` (exact $\bar E$, $P_{\rm edge}$; checks), `ib_check.py` ($I_B$ by mpmath), `model.py` + `model_out.json` (direction-exact model $10^9$–$10^{20}$), `kappa.py` (finite-size constants), `hull.py` + `hull_small.log`, `hull_big.log` (exact hulls $10^{10}$–$10^{16}$ with edge statistics).
+
+
+## Referee corrections (h88, 18:26 UTC; replacement texts in ../h88/REPORT.md)
+
+1. Corollary (row tail, step form): the trivial B << N^(2/3) covers the intermediate rows only for theta > 9/14. Add Lemma B4: deterministic B(N) << N^(4/9) (per dyadic x-block: distinct slopes a/q, at most qN/X^2 + 1 edges per denominator, Lemma B2's k <= 2(2X)^(3/2) N^(-1/2)/q, Andrews' V << N^(7/18) caps the edge count; B_X << X^(1/2) N^(7/36) + X^(3/2) N^(-1/2) ln N <= N^(4/9)). Then every theta > 1/2 + 1/17 works.
+2. Section 3 formula: the finite-size factor is 1 - (kappa_B - 2.656 (2/sqrt N)^(1/6))/(c'_B ln(A/z)) (c'_B was missing): 0.813, 0.849, 0.868, 0.883 at 1e9, 1e12, 1e14, 1e16.
+3. Theorem B3: the statement proves delta + o(1); the computed delta_N = kappa_B/ln(A/z) + O(N^(-1/12)) is a remark, not part of the theorem.
+4. Inherited from the vertex manuscript's Corollary 2 (V and B alike): Lemma 5's Weil step is trivial-regime for x << Y^(4/9); fix by reciprocity with modulus q (see VERTEX_THEOREMS_25DEC.md, Corollary 2 note).
+5. Lemma B1 sharper: j* <= lambda/8 + 1, (N - 1)^+ <= 1 + 4 lambda^(-1/2) (0 violations in 1e5 samples, max ratio 0.693).
+6. D_B - C_H lambda^(-1/2) -> 1/6 (regularised sum of phi(q) = zeta(-1)/zeta(0)), not 0; harmless.
