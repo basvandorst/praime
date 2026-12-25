@@ -101,7 +101,7 @@ Classical: Polymath 4's identity $2^{\omega(n)} = \sum_{d^2 \mid n}\mu(d)\tau(n/
 2. **A floor outside the hull class**: a model that forbids division by individual window numbers and in which $x^{1/3}$, or any power of $x$, is provable; the CRT collapse shows query models are too weak [41].
 3. **Li's edge factoring on the window band**: the conditional $x^{9/28}h^{5/28}$ needs Li 2026 read and implemented; whether the difference of two hyperbolas can be paid once is open (block transforms cannot) [45, 38].
 4. **The squarefree-testing pin**: a polylogarithmic exact shell count for arbitrary windows of length 1 would give $d(n)$ and settle squarefree testing; the converse direction is unexplored [23].
-5. **$\mathbb F_q[t]$**: evaluate $F_L(c)$ for one class without visiting the window, equivalently count $X_G(\mathbb F_q)$ below $q^L$ [27, 35]; the growth of the Betti number with $n$ beyond $n = 8$ [35].
+5. $\mathbb F_q[t]$ **(function field)**: evaluate $F_L(c)$ for one class without visiting the window, equivalently count $X_G(\mathbb F_q)$ below $q^L$ [27, 35]; the growth of the Betti number with $n$ beyond $n = 8$ [35].
 6. **Long intervals**: the law above $\theta = 1/2$ is extrapolated, not measured; the comparison with Lelechenko for $\theta < 4/5$ rests on that extrapolation [44].
 7. **Rung A**: an adversarial review with its own code; the hit-rate deficit of $0.002$–$0.004$ at $10^9$ [1, 17].
 
