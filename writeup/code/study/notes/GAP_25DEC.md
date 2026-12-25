@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 18** of 50 (rung A complete: 12; rung B partly: +4; rungs C(i) and D first pass: +2). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 19** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -144,3 +144,49 @@ Fitted exponents of $T$ (pooled): $x^{0.963}$, $g^{0.035}$, $g_2^{-0.38}$. The o
 ## 6. State after rungs A–D, first pass
 
 Score **18** of 50. Every exact candidate-free route we have costs a power of $p$ per query, and both ways to exploit the shortness of the window meet the same wall: the change is local ($O(h\ln p)$ lattice vertices; resolution $x/h$ in frequency) but locating it costs the global walk. The two walls are twins (divisor side, zero side); the next target is the analytic form of the fractional-part sum $\sum_a(\{p/a\} - \{(p + h)/a\})$ and its dual zero sum, with cost as a function of $h$.
+
+## 7. Prior-art gate for sections 1–5 (weak gate: 14 searches, summaries only; one paper read)
+
+Details and URLs: [`../gap/gate/GATE.md`](../gap/gate/GATE.md). None of the four statements was found in print as stated.
+
+- **$R(z) = h(s)/s$**: not found. Ingredients classical (Buchstab density of rough numbers, entropy of a geometric law, Cramér's $\log_2(e\ln x)$). To read in full: arXiv 2605.12504 (entropy bounds for gaps). Our part: the budget curve, its endpoint at $\sqrt x$, the registered test.
+- **The $1/l^3$ law**: partly. That the consecutive-prime bias comes from Hardy–Littlewood tuples at small moduli is Lemke Oliver–Soundararajan (arXiv 1603.03720). Our part: the conditional-information law and its test at $z = 3$.
+- **Count-oracle proposition**: partly. In print: parity bisection finds a prime, not the next one (Tao–Croot–Helfgott, arXiv 1009.3956); binary search on the exact count. Not found: the mod-$m$ statement with $D(m)$ and the parity lower bound (elementary, probably folklore). To read: MathOverflow 313999.
+- **Height $1.5\,x$**: partly. The width/height trade-off is classical (Lagarias–Odlyzko, Galway, Platt, Büthe). Not found: the constants $1.5\,x$ and $5.9\,x/g_2$ and the dependence on the following gap. One paper claims the opposite, arXiv 2506.22634 ($\pi(x)$ by rounding from about 1200 zeros for $x$ of $10^8$ digits): read on 25 Dec 2026 in its HTML version (partly cut off); its truncation constant is not determined, its kernel acts at width of order $x$, and no value of $\pi(x)$ is checked. It does not contradict section 5: a kernel of width $w$ counts the primes within $w$ of the edge fractionally, and our measurement at $x \le 2\cdot10^5$ needs $T \approx 1.5\,x$.
+
+## 8. Divisor side, analytic form: pilot only (loop 202; the fork was stopped by a safeguard after the pilot)
+
+Files: [`../gap/c2/`](../gap/c2/) (`lib.py`, `pilot.py`, `pilot_log1.txt`, json). Truncated Voronoi sum for $\sum_{p < n \le p + h} d(n)$ with Gaussian edges of width $w$; $N$ = number of terms needed for an error below $1/2$, 20 windows per row *(computed; not registered, no second script)*:
+
+| $x$ | $w$ | median $N/x$ at $h = 2$ | $h = 10$ | $h = 100$ |
+|---|---|---|---|---|
+| $10^4$ | 0.15 | 1.77 | 1.68 | 1.79 |
+| $10^4$ | 0.20 | 0.77 | 0.94 | 1.11 |
+| $10^5$ | 0.20 | 1.54 | 1.56 | 1.36 |
+
+At $w = 0.25$ the count is no longer exact in 15 of 60 windows. So the analytic divisor route needs about $x$ terms whatever $h$ is: the same time-bandwidth wall as the zeros, and worse than the hull's $x^{1/3}$. Open (not derived): whether the hull walk is already the exact reciprocity (B-process) for the block sums $\sum_a \lfloor p/a\rfloor$.
+
+## 9. Rung C(iii): the $\mathbb F_q[t]$ laboratory (loops 206–207, hand-off, 09:09 UTC)
+
+Files: [`../gap/c3/`](../gap/c3/) (`DERIVATION.md`, `lib.py`, `verify.py`, `locator.py`, `h2.py`, `h3.py`, `check.py`, outputs).
+
+**Exact count of irreducibles in a short interval without enumeration** *(proved; classical in substance: Hayes)*. A monic $f$ of degree $d$ has the class $c(f) = t^d f(1/t) \bmod t^{m+1}$ in a group $G_m$ of order $q^m$, $m = n - k$; the class is multiplicative and the interval $I(g, k) = \{f : \deg(f - g) < k\}$ is one class. In the group algebra $n A_n = \sum_j \Psi_j \ast A_{n-j}$ with $A_d$ written down directly; the irreducible counts follow by removing prime powers. Against enumeration: $q = 2$ ($n \le 12$) 12258 intervals, $q = 3$ ($n \le 8$) 8184, $q = 5$ ($n \le 6$) 2525, 0 failures; independent bitmask check 584 intervals, 0 mismatches.
+
+**Cost** *(derived)*: one count costs $q^m \cdot \mathrm{poly}(n) = (x/h)\,\mathrm{poly}(n)$ with $x = q^n$, $h = q^k$: the wall of section 5, exact here.
+
+**Locator** ($q = 2$, bisection on exact counts, all outputs correct):
+
+| $n$ | 8 | 10 | 12 | 14 |
+|---|---|---|---|---|
+| queries per irreducible | 4.83 | 5.88 | 6.15 | 6.67 |
+| cost $/ x$ | 2.13 | 2.30 | 2.34 | 2.43 |
+
+$41$–$47\,\%$ of the cost is the final count at $h = 1$.
+
+**Hypotheses.** Digit-by-digit refinement cheaper than a fresh count: no, a step costs $(1 - 1/q)$ of a fresh count *(derived)*. Swan: $\mu(f) = (-1)^n\chi_2(\mathrm{disc} f)$ checked on 1089 polynomials ($q = 3$), so the interval sum of $\mu$ costs $h\,\mathrm{poly}(n)$: $\mu$ is local in $\mathbb F_q[t]$, but it gives the parity of the number of prime factors, not the prime count, and $\mathbb Z$ has no discriminant analogue. Variance at $m = 2$: exactly $(1 - 1/q)$ times the Keating–Rudnick value for $q = 2, 3, 5, 7$ *(computed)*.
+
+**Obstacle and what to break.** A window of size $h$ is one class of a group of order $x/h$ and the count sums over all $x/h$ characters. Assumptions: the count is read character by character; the L-polynomials are unrelated. To break next: count one class directly, as the elements of $\mathbb F_{q^n}$ with the first $m$ elementary symmetric functions prescribed; for $m = 1$ this is the trace count, closed form, $\mathrm{poly}(n)$; closed forms for two and three prescribed coefficients are reported in the literature (not checked here). The question is the cost law in $m$.
+
+## 10. State, 09:12 UTC
+
+Score **19** of 50. Four independent routes (hull walk, zeros, Voronoi, characters of $\mathbb F_q[t]$) give the same law: an exact count of a window of size $h$ at $x$ costs at least $\min(x^{c}, x/h)$ with $c \ge 5/12$, and the window's shortness is never used. Open leads: prescribed coefficients in $\mathbb F_{q^n}$ (cost in $m$); the exact-reciprocity question of section 8; a lower bound in a stated model.
