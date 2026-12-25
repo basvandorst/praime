@@ -1,0 +1,41 @@
+# gapH28: flat encodings of the window (rung E inside the hull model)
+
+Question (section 47 of GAP_25DEC.md): the cost of a convex lattice-count encoding is its affine perimeter, bounded below by $p^{1/3}$ (Blaschke, Balog–Bárány) for every convex curve of area $\sim p$. The only way below $p^{1/3}$ inside the lattice-count model is a *flat* encoding: lattice points in polytopes, affine perimeter zero, counted in polylog time (Euclid floor sums, Barvinok). Can a polylog-size family of polytopes encode primality of the window numbers?
+
+## (1) Floor sums (classical; refuted as an encoding)
+
+$\sum_{k \le m}\lfloor (ak + c)/b\rfloor$ is a lattice count in a trapezoid, polylog by the Euclid recursion. Its arithmetic content is $\gcd(a, b)$ and the continued fraction of $a/b$ (Dedekind reciprocity is the Euclid step). A single $\lfloor n/a\rfloor$ knows $n \bmod a$; a sum over $a$ of $\lfloor n/a\rfloor$ with $a$ in an arithmetic progression is $\lfloor n/(a_0 + jd)\rfloor$, a hyperbola in $j$: curved. Flatness is per modulus.
+
+## (2) Dedekind-sum moments (computed; the expected conclusion holds with a qualification)
+
+Second moment $M(k) = \sum_{(h,k) = 1} s(h,k)^2$, exact rationals for $k \le 60$ (`moment.py`, `fit.py`): $144k^2M(k)$ is an integer for every $k$ tried (8, 72, 288, 800, 1944, 3600, 7296, 10368, 21096, 24208, 44640, ...), but it is **not** a polynomial in $k$ on primes (a degree-4 interpolation through $k = 3, 5, 7, 11, 13$ fails at 17, 19, 23, 29, 31, 37), and $144 k^2 M(11) = 2^3\cdot 3^2\cdot 293$, $144k^2M(13) = 2^5\cdot3^2\cdot5\cdot31$: no divisor-type closed form. Reason (recalled): $s(h,k) \propto \sum_{\chi\ \mathrm{odd}}\chi(h)L(1,\chi)^2$, so $M(k)$ is the fourth moment of $L(1,\chi)$ over odd characters, which has no elementary exact form; its main term is Zhang's (1996):
+
+$$M(k) = \frac{5}{144}\,k\,\varphi(k)\prod_{p^\alpha \,\|\, k}\frac{(1 + 1/p)^2 - p^{-3\alpha - 1}}{1 + 1/p} + O\bigl(k\,e^{4\ln k/\ln\ln k}\bigr).$$
+
+Check by exact reciprocity (`zhang.py`, `zhang_out.txt`): ratio $M/\text{main}$ = 0.941, 0.952, 0.951 at the primes 1009, 1013, 1021; 0.967 at 2003; 0.974 at $2021 = 43\cdot47$; 0.825 at $2^{10}$, 0.836 at $2^{11}$. The error, normalised by $k^{3/2}$, falls slowly (−0.065 at 1009, −0.052 at 2003), consistent with $k^{1 + o(1)}$.
+
+Conclusion (derived from the above): the main term carries $\prod_{p \mid k}(1 + 1/p)$, i.e. $\sigma$-type divisor information, and the prime/balanced-semiprime main terms differ by about $\frac{5}{144}\cdot 2k^{3/2}$, so asymptotically the moment separates them; **but at $k \approx 2000$ the error term (−4634 at 2003, −3721 at 2021) is of the same size as that difference (2374)**, so the separation is not yet usable there. In any case evaluating $M(k)$ sums over $\varphi(k)$ values of $h$ (cost $k$) or over $\varphi(k)/2$ characters: per-candidate and linear. No fast evaluation of $M(k)$ is known; one would compute a divisor-type function of $k$ (for a semiprime, $\sigma(k)$ with $k$ gives the factorisation), so a polylog evaluation of the main term alone would be a factoring algorithm. Refuted as a route; the structural statement stands.
+
+## (3) Polytopes of small description (theorem, proved; and the open gap)
+
+**Theorem (periodic flat model).** Let $d$ be fixed and let $P_n \subset \mathbb R^d$ be a family of rational polytopes whose facet inequalities $\langle u_i, x\rangle \le \lfloor (a_i n + b_i)/c_i\rfloor$ (or $\le a_i n + b_i$) have $u_i, a_i, b_i, c_i$ independent of $n$ (polylog many facets, any fixed sizes). Then $N(n) = \#(P_n \cap \mathbb Z^d)$ is a function of $n$ and of $n \bmod M$, $M = \mathrm{lcm}(c_i)$, which on each class $n \equiv r \pmod M$ is a polynomial in $n$ (Ehrhart–Macdonald: the count is a quasi-polynomial in the dilation data; here the facet offsets are affine in $n$ on each class). If $N(n) \in \{0, 1\}$ for all $n$ in a class, that polynomial is constant on infinitely many points, hence constant. Therefore any 0/1-valued count of this kind is a function of $n \bmod M$ alone, and by Dirichlet every coprime class modulo $M$ contains both primes and composites: **no such family decides primality**. The same holds for the window: the parity of the prime count in $(p, p + h]$ is not a function of $p \bmod M$ (shift the window by multiples of $M$ and use Dirichlet in each class). Proof complete.
+
+Status of the hypothesis: the restriction is that denominators $c_i$ are *fixed*. If the description may contain numbers computed from $n$ (e.g. $c = \lfloor\sqrt n\rfloor$, or $c = n$ itself), then $\lfloor (an + b)/c\rfloor$ knows $n \bmod c$ for a modulus depending on $n$: polylog many such floors are polylog divisibility tests, and with $c = n$ one has arithmetic modulo $n$: this is the straight-line model with floor, where AKS runs in polylog and no lower bound is provable (section 41, Mansour–Schieber–Tiwari). So **the flat model splits**: fixed denominators (periodic): primality impossible, proved; data-dependent denominators: equals general arithmetic circuits, no bound.
+
+**Theorem (direct curved encodings).** A region whose lattice points are exactly the pairs $(a, b)$ with $ab$ in a prescribed set $S \subset (p, p + h]$, or those with $ab \le y$ for $y$ in the window, has a boundary that separates $\{ab \le p\}$ from $\{ab > p + h\}$ in the band; its convex hull polygon has at least as many vertices as the lattice hull of $\{ab \le p\}$ there, which is $\Theta(p^{1/3})$ (Balog–Bárány 1991; measured constant 0.52–0.56 of $(2p)^{1/3}\ln(A/z)$ in section 47). A hull walk or facet enumeration therefore costs $\Omega(p^{1/3 - o(1)})$. Combined with the periodic flat theorem: **inside the lattice-count model, every encoding is either periodic (cannot decide primality), direct-curved (costs $p^{1/3}$ by Balog–Bárány), or has data-dependent denominators (general circuits, no bound).**
+
+**The open gap, stated exactly.** An indirect curved encoding: a region in some lattice whose point count correlates with the window's prime count without separating the divisor pairs. Blaschke bounds its affine perimeter by $(8\pi^2\,\text{Area})^{1/3}$ only from above; a *lower* bound needs the area to be $\gtrsim p$, and nothing forces that for an indirect encoding. No indirect encoding is known (section 47 lists divisor pairs, two squares, roots of unity, all direct in the relevant sense and all with $\Omega \gtrsim p^{1/3}$).
+
+## (4) Reciprocity (classical; cited)
+
+Dedekind reciprocity is the Euclid step; "$p \bmod a$ for a block of $a$" by a shared continued fraction is exact on blocks of length $2.3\,x^{1/6}$ (section 40), hence $x^{1/3}$ blocks. Nothing new.
+
+## (5) Own attempt: a flat encoding via a lattice of changing shape
+
+Idea: fix the region (a square of side $\sqrt{h}$) and let the *lattice* depend on $p$: points $(a, b)$ with $ab \equiv -p \pmod q$ for a fixed $q$ form a union of $q$ cosets of $q\mathbb Z^2$; counting them in a square is flat (polylog per coset) and knows $\#\{(a, b) : ab \equiv -p\ (q)\}$, which is $q\,\sigma$-like in $q$ only, not in $p$: it encodes $p \bmod q$ only (periodic model, theorem above). Changing the lattice with $p$ through $\lfloor p/q\rfloor$-type data gives the hyperbola back. Refuted by the theorem; recorded as the natural first try.
+
+## Verdict
+
+Rung E inside the hull model is closed in two of three branches with proofs (periodic flat: impossible; direct curved: $p^{1/3}$), and the third branch (indirect encodings, or data-dependent denominators) is the general computational question where no lower bound exists. The Dedekind-sum moment is a concrete instance of a flat-looking object whose arithmetic content ($\sigma$-type, via the fourth moment of $L(1,\chi)$) is real but costs $k$ to read.
+
+Classical: Euclid floor sums, Dedekind reciprocity, Ehrhart–Macdonald quasi-polynomials, Barvinok, Dirichlet, Balog–Bárány, Blaschke, Zhang's second-moment asymptotic, the $s(h,k)$–$L(1,\chi)$ relation. Ours: the integrality observation $144k^2M(k) \in \mathbb Z$ and the failure of a polynomial law on primes (computed), the numerical check of Zhang's term with the prime/semiprime comparison at $k \approx 2000$, the periodic-flat theorem and the three-branch closure statement with the gap named.
