@@ -1,0 +1,18 @@
+gapH67 Corollary G: exact cost of the next-gap locator (winpar.c, variant b, z = 31), registered before the runs at 1e12, 1e14, 1e16.
+Cost measure: hull quantities per D_half call (one half-hyperbola hull of (x, N//x), x in [2*icbrt(2N)+1, sqrt N]):
+  V(N) = hull vertices (law c' N^(1/3) ln(A/z), c' = 0.69253; direction-exact model V_model(N) in model_*.log),
+  B(N) = boundary lattice points = sum of lattice lengths of the hull edges = primitive steps of the hull walk
+         (law B = c'_B N^(1/3) ln(A/z), c'_B = 2^(1/3) * 2 I_B/pi^2, I_B = 11.356 (MC, two seeds 11.3524/11.3599);
+          direction-exact model B_model(N), which carries a finite-size deficit ~N^(-1/12) from the small-lambda cutoff).
+The C walk overcounts both by an implementation overhead measured against exact Python hulls at N = 1e9, 1e10, 1e11:
+  EVERT/V = 1.112, 1.109, 1.110 (take 1.11);  ESEG/B = 1.073, 1.096, 1.098 (take 1.09).
+Samples: 200 start points uniform in [X, X + X^0.6] at X = 1e12, 1e14, 1e16 (seeds 12, 14, 16), the locator finds nextprime(p0).
+Ratios use calls with N >= 1e8; 's = 1 calls' are those with N > X/2 (endpoint hulls at scale p).
+C1: mean over calls of EVERT / V_model(N) in [1.07, 1.15] at each X.
+C2: mean over calls of ESEG / B_model(N) in [1.04, 1.14] at each X.
+C3: Theorem L block constancy: per start, (max - min)/mean of EVERT/V_model over its s = 1 calls: mean over starts <= 1.5 % and max <= 3 %, at 1e14 and 1e16.
+C4: fraction of starts whose mean s = 1 ratio EVERT/(1.11 V_model) is off 1 by more than 5 %: 0 at 1e14 and 1e16 (<= 2 % at 1e12).
+C5: total cost: sum over all calls of ESEG divided by sum of 1.09 B_model(N) in [0.96, 1.04] at each X.
+C6: queries per unit gap in [0.14, 0.165] at each X (wheel density 0.1529).
+C7: wall-time exponent between 1e12 and 1e16 in [0.33, 0.42]; ops exponent likewise.
+Model tables: model_40_100.log, model_101_135.log, model_136_150.log, model_151_162.log (sha256 below).

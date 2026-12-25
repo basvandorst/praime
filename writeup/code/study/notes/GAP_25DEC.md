@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 43** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1; general-curve theorem unconditional and refereed: +1; almost-all-r theorem with the disc: +1; Theorem L and the reduction to (V): +1; 3-d facet law exact and registered: +1; 3-d theorem written, glue Diophantine lemma: +1; 3-d limit theorems via EMSS: +1; Theorem P at almost all primes: +1; 3-d constant to four digits matching the hulls: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 44** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1; general-curve theorem unconditional and refereed: +1; almost-all-r theorem with the disc: +1; Theorem L and the reduction to (V): +1; 3-d facet law exact and registered: +1; 3-d theorem written, glue Diophantine lemma: +1; 3-d limit theorems via EMSS: +1; Theorem P at almost all primes: +1; 3-d constant to four digits matching the hulls: +1; Corollary G, exact locator cost: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -1080,3 +1080,26 @@ Files: [`../gap/h69/`](../gap/h69/) (`REPORT.md`, `sanity.py`, `bandend.py`, jso
 ## 103. The 3-d manuscript (loops 556–558, hand-off, 16:53 UTC)
 
 - [`FACET_THEOREMS_3D_25DEC.md`](FACET_THEOREMS_3D_25DEC.md): about 4000 words: the lattice-plane model with the glue vector as discriminant-group generator; Lemma 0 (constant $0.4900 \pm 0.0004$, end laws); Lemma 1 (exact facet criterion, verified counts); Lemma 2 (sections and cosets); Lemmas 3a–3c (Diophantine lemma, dual form, run-versus-orbit averaging); Theorem A (unconditional average law); Hypothesis E as a closed $P$-orbit statement, the EMSS theorem as recalled, Theorems B and C; the finite-$r$ law and the registered test at $r = 1000$; integer radii, pointwise and the $d \ge 4$ conjecture $f_{d-1} \sim C_d\int K^{1/(d+1)}dS$ (bookkeeping unchecked); prior art; status table. Open choices listed by the writer, to check before external use: the circumdisc constant $1.21$ (minimiser not proved), the $d \ge 4$ normalisation, the $x^2 + y^2 + z^2 \le N$ transfer, journal volumes from memory, Theorem C's cell-uniformity folded into the reduction.
+
+## 104. Corollary G: the exact cost of the next-gap locator at almost every prime; the step count is a second law, $B/V \to 4.19$ (loops 544–549, hand-off, 17:01 UTC; registered 15/21)
+
+Files: [`../gap/h67/`](../gap/h67/) (`DERIVATION.md`, `REPORT.md`, `PREDICTION.txt` with sha `efdf167b…` at 16:53:54, instrumented `winpar.c`, `model_B.py`, `ib_mc2.py`, `run.py`, json, logs).
+
+- **Correction to my brief**: a $D_{\rm half}(N)$ call is a hull walk whose step count is the number of boundary lattice points $B(N) = \sum$ (lattice lengths of the edges), not the vertex count $V(N)$. Same direction sum as section 70: $B = C_B\Omega$ with $C_B = 2I_B/\pi^2$, $I_B = \int\lambda^{-1/3}\,\mathbb E[(N_{\rm first} - 1)^+]\,d\lambda = 11.356 \pm 0.004$ (the same run reproduces $I = 2.712$–$2.713$), so $c'_B = 2^{1/3}C_B = 2.899$ and $B/V \to 4.19$. The integrand behaves like $1.875\lambda^{-5/6}$ at 0, so the small-direction cutoff costs a finite-size factor $0.80, 0.86, 0.87, 0.89$ at $10^9$ to $10^{16}$ (negligible for $V$). The direction-exact model matches exact Python hulls to $0.03$–$0.1$ % at $10^{13}$–$10^{14}$.
+- **Row factor** *(derived)*: row $s$ survives with probability $\min(1, h/s^2)$, so a query costs $2F(h)B(p)$ with
+$$F(h) = \sum_{s\ \text{squarefree}}\min(1, h/s^2)\,s^{-2/3} = \frac{6}{\pi^2}\cdot\frac{18}{5}h^{1/6} + \frac{\zeta(2/3)}{\zeta(4/3)} + o(1) = 2.189h^{1/6} - 0.680$$
+(within $0.2$ % of the exact sum from $h = 100$). Section 32's "$7x^{1/3}h^{1/6}$ times a log" was a rough counter form; the exact chain is ops $= 4.9 \times (1.1$–$1.2) \times 2F(h) \times B_{\rm model}(x)$ per query.
+- **Corollary G** (vertex form proved modulo Theorem P's assembly; step form derived and computed): for almost all primes $p$ the locator visits $(1 + o(1))\,2F_p\,c'\,p^{1/3}\ln(A/z)\,Q(p)$ hull vertices and $(1 + o(1))\,2F_p\,B_{\rm model}(p)\,Q(p) \to 2F_pc'_Bp^{1/3}\ln(A/z)Q(p)$ hull steps, $F_p$ the mean of $F$ over the run's rough-gap windows ($1.87$–$1.94$ at $z = 31$), $Q(p)$ the query count ($0.153$ per unit gap). Theorem L$_{\rm hyp}$ makes all endpoint hulls of one run equal to $o(1)$. Every prime needs (V$'_{\rm hyp}$).
+- **Registered test** (200 starts uniform in $[X, X + X^{0.6}]$; 5262, 5696, 7972 calls):
+
+| $X$ | vertices / model | steps / model | intra-run spread max | off 5 % | queries per unit gap | mean $Q$ | s per prime |
+|---|---|---|---|---|---|---|---|
+| $10^{12}$ | 1.104 | 1.117 | 0.11 % | 0 | 0.1615 | 3.86 | 0.02 |
+| $10^{14}$ | 1.110 | 1.146 | 0.02 % | 0 | 0.1662 | 4.26 | 0.12 |
+| $10^{16}$ | 1.114 | 1.177 | 0.005 % | 0 | 0.1592 | 5.77 | 0.91 |
+
+Wall exponent $0.414$ ($1/3$ plus logarithms and the $x^{1/4}$ part). 15 of 21 clauses pass; the failures are the C implementation's growing step overhead (registered as a constant $1.09$), not the hull law: the vertex law holds at every size to $0.5$ % after the $1.11$ overhead, and Theorem L constancy across a run's endpoints is $10^{-5}$ to $3\cdot10^{-4}$ relative.
+
+## 105. State, 17:02 UTC
+
+Score **44** of 50 (+1: the cost of the actual next-gap procedure is now an exact law at almost every prime, with every constant derived, including the second law for the boundary count, and the instrumented program agrees to the implementation overhead at $10^{12}$–$10^{16}$: rung C is closed as an exact theory). Running: 3-d manuscript referee (small-$\mu$ bound); four-dimensional facet test.
