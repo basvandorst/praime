@@ -549,3 +549,5 @@ Files: [`../gap/h22/`](../gap/h22/) (`DERIVATION.md`, `REPORT.md`, `PREDICTION.t
 | $10^{14}$ | $2.1 / 3.0 / 5.3 / 7.8 / 11.6 \cdot 10^7$ | 263 / 220 / 228 / 196 / 170 | 0.136 | $4.2\cdot10^8$ | 0.29 |
 
 5 random $p$ per cell; 50 of 50 sieve checks and 14 sympy checks with 0 mismatches; 0.23 s per window of length $10^7$ at $10^{14}$. Registered: both $\alpha$ bands pass, the $10^{12}$ ratio passes, 0 mismatches passes; the $10^{14}$ ratio ($5.55$, band $[6, 11]$) and the window-over-two-full clause ($0.3$, band $[0.4, 1.2]$: the window is cheaper, not equal) fail: both constants, not exponents.
+
+*Gate for section 44 (11:50 UTC): the prior-art agent on "interval parity whose cost falls with the length" was stopped by a safeguard before it searched anything (the same class of block as sections 8 and 13). The novelty claim of section 44 therefore rests on the main session's reading of Polymath 4 (addendum after section 33) and on gates 1–4 of the morning (Lelechenko, Sladkey, Li, Balog–Bárány); it is not gate-checked against the Polymath 4 wiki and blog threads. Status: "not found by us", not "not in print".*
