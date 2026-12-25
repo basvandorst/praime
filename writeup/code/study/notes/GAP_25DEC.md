@@ -711,3 +711,19 @@ Files: [`../gap/h36/`](../gap/h36/) (`DERIVATION.md`, `PREDICTION.txt` with sha 
 ## 62. State, 12:26 UTC
 
 Score **33** of 50. The vertex law now has an average theorem in outline for the hyperbola (Riemann-sum mechanism, Weil bound for the shifts) and a pointwise conjecture with the exact obstruction named (a mixed Kloosterman–smooth sum). Running: $\mathbb F_q[t]$ field-of-definition law; synthesis addendum.
+
+## 63. The disc average: $3.4503 \pm 0.005$, no drift from $R = 2000$ to $50000$ (loops 411–412, hand-off, 12:30 UTC; registered 5/5)
+
+Files: [`../gap/h40/`](../gap/h40/) (`disc_avg.py`, `check_scipy.py`, `PREDICTION.txt` with sha `2596095d…` at 12:28:22, results, `REPORT.md`). Exact integer arithmetic; a first version undercounted non-integer radii by 2 and was caught by the scipy check (now 5 of 5 agree).
+
+| $R$ | radii | mean of $r^{-2/3}f_0(P_r)$ | sd | se |
+|---|---|---|---|---|
+| 2000 | 801 real | 3.4456 | 0.140 | 0.0049 |
+| 5000 | 801 real | 3.4513 | 0.117 | 0.0041 |
+| 10000 | 801 real | 3.4493 | 0.097 | 0.0034 |
+| 10000 | 201 integer | 3.4376 | 0.100 | 0.0070 |
+| 10000 | 801 with $r^2$ integer | 3.4488 | 0.093 | 0.0033 |
+| 20000 | 801 real | 3.4499 | 0.079 | 0.0028 |
+| 50000 | 401 real | 3.4510 | 0.059 | 0.0030 |
+
+No drift (slope in $\ln R$: $0.0011 \pm 0.0015$); sd$\cdot R^{1/3} \approx 2.0$–$2.2$, fluctuations of order $\sqrt{f_0}$. **Weighted mean over $R \ge 5000$: $c_\infty = 3.4503 \pm 0.0016$ statistical, $\pm 0.005$ allowing for correlated neighbouring radii.** Model $2\pi\cdot0.549 = 3.449$; the independent-phase variant $3.390$ is excluded by 12 standard errors. **This is the number to set against Balog–Deshouillers' constant when their paper is read**: if the two agree, the derived constant of section 52 is confirmed against a published theorem.
