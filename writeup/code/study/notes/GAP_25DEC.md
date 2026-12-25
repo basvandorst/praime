@@ -225,6 +225,6 @@ Clauses on the configurations run all pass; not run (linear program too slow): $
 
 **The door** *(proved in $\mathbb F_q[t]$)*. The query model is not a true lower bound: for degrees below $m$ the class functions are explicit, which fixes every L-polynomial with no query at all; the cost is computational (the convolution). A method below $x/h$ must produce the window's high-frequency content from the small primes through relations between the characters or zeros; over $\mathbb Z$ that is the Riemann–Siegel route, which stands behind the $x^{1/2}$ of the analytic method.
 
-## 13. State, 09:35 UTC
+## 13. State, 09:33 UTC
 
 Score **21** of 50. Rung A complete; rung B: locator real, oracle proposition; rungs C and D: five routes give $\min(x^c, x/h)$, with positivity $x/\ln x$; rung E: the obstruction is stated, and it is computational, not informational: all the information is in the primes below $x^{m/n}$ (in $\mathbb F_q[t]$: degrees below $m$), and the cost is the transport of that information to the window. Next: (i) relations across the family of L-functions (the $u$-space of section 11); (ii) the Riemann–Siegel side: the cost of the band-limited zero sum for one window without the zeros; (iii) counts modulo $m \ge 3$ below $x^{1/2}$ (the three-dimensional hull of the parity project), since a mod-6 oracle needs only 6 queries.
