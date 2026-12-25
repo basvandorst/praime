@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 25** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 26** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -365,3 +365,19 @@ Files: [`../gap/h8/`](../gap/h8/) (`DERIVATION.md`, `lib8.py`, `ident.py`, `core
 - **Depth-1 core** *(computed; conic law proved)*: degrees $(1, 1, 1)$: the affine points of a conic in the plane $r + s + t = e_1$; $q \equiv 1 \bmod 3$: $q - 1$ on $q(q - 1)$ classes and $2q - 1$ on $q$ classes; $q \equiv 2 \bmod 3$: $q + 1$ and $1$; verified $q = 5, 7, 11, 13, 17$. Degrees $(j, j, j)$, $j = 2, 3, 4$: two or three values, deviations $-h/q^k$ and $(q - 1)h/q^k$, frequencies $(q - 1) : 1$. Polynomial in $q$.
 - **Depth 2** *(computed)*: $q = 5$, $j = 2$, $m = 4$: 17 distinct values, deviations of size about $\sqrt h$ to $4\sqrt h$, not multiples of powers of $q$: eigenvalue content, as for pairs.
 - **Verdict.** Mod 2 and mod 3 have the same structure in $\mathbb F_q[t]$: explicit uniform part, a core below a threshold, a quadric count at depth 1 in $\mathrm{poly}(n)$, eigenvalue content from depth 2, cost $\min(h, q^m)$ on the general routes. The $\mathbb Z$ barrier ($x^{5/12}$ against $x^{5/9}$) has no counterpart: it belongs to the geometric method (dimension of the convex region), not to the arithmetic; the arithmetic shadow of the extra dimension is the wider core, $x^{2/3}$ in place of $x^{1/2}$.
+
+## 27. $\mathbb F_q[t]$: $F_L(c)$ in closed form; the core is self-dual and the route closes on the window itself (loops 261–262, hand-off, 10:50 UTC)
+
+Files: [`../gap/h9/`](../gap/h9/) (`DERIVATION.md`, `closed.py`, `factor_route.py`, `check.py`, outputs).
+
+**Closed form** *(proved for $n \ge 2L$; 11406 + 16 checks, 0 mismatches)*: $F_L(c) = q^{L-k}\,[ND_L(c) - ND_{L-1}(c)]$ with $ND_j(c) = \#\{C \text{ monic of degree } j : \deg(G_c \bmod C) < k\}$, $G_c$ the class element with zero low part. Proof: a sequence satisfying $C$ is $\ell(x^i \bmod C)$ for a functional $\ell$ on $\mathbb F_q[x]/(C)$ (Massey); the $k$ leading zeros leave a space of dimension $L - k$; $\lambda\cdot c + \mathrm{nxt} = \ell(G_c \bmod C)$, so the character sum is $q^{L-k}[\deg(G_c \bmod C) < k]$; exact complexity by Möbius on the divisor lattice (the Möbius sums over monic polynomials of degree $d$ are $1, -q, 0, 0, \dots$).
+
+**Remainder bound** $r = k$ exactly, for every $(n, m, L)$: $ND_j$ is the near-divisor form of the pair count itself (section 22). The partial-sum theorem of section 24 read backwards: the Fourier transform of the complexity-$L$ class at $c$ is the same near-divisor count. Self-duality is complete: no descent, no smaller remainder anywhere.
+
+**Factoring route** *(computed, 16 rows, $q = 2, 3$, $n = 10$–$14$)*: $ND_L(c) = \sum_{\deg R < k}\#\{\text{degree-}L \text{ divisors of } G_c - R\}$: $h$ factorisations, and the $G_c - R$ are exactly the elements of the window. Cost $\min(h, q^L, q^m)\,\mathrm{poly}(n)$.
+
+**Verdict.** $F_L(c)$ can be evaluated without visiting the complexity class, but only by visiting the window: the route is the window sieve written as a divisor count. $\mathbb Z$ translation: $\#\{a : N \bmod a < h\} = \sum_{R < h} d(N - R)$, the factorisation of the $h$ integers of the window (section 23). To break: a joint count of $\#\{(C, R) : \deg C = L,\ \deg R < k,\ C \mid G_c - R\}$ with cost in $\log h$, in a setting with no order and no hull.
+
+## 28. State, 10:50 UTC
+
+Score **26** of 50. The $\mathbb F_q[t]$ theory of the window parity is now closed in the sense that every object in it (pair count, near-divisor count, class transform, complexity sums $F_L$) has been identified with every other, with proofs and checks, and each costs $\min(h, q^L, q^m)$: a complete self-dual picture with no leak. With section 21's sharp form over $\mathbb Z$ and section 26's verdict that the dimension barrier is geometric, the day's map is: **two shortcuts exist, convexity (order, $\mathbb Z$) and ultrametricity (valuation, $\mathbb F_q[t]$), each worth a power of the universe, neither worth a power of the window.** Running: the tuple-correction law (rung A), the $\mathbb Z$ twin of the uniform-fibre split. Not done because of safeguards: sections 8, 13(ii), and the adversarial review of rung A.
