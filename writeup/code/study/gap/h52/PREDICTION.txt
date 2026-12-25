@@ -1,0 +1,30 @@
+gapH52 registered predictions: the integer-radius deficit of the disc's vertex mean (loops 473-477)
+Written before any hull computation at R = 5000, 10000, 40000 and before the N-average hull run.
+Calibration (already in the record, h46): hull Delta(20000, H=6000) = -0.0234 +- 0.0013; the derived
+model below gives -0.0204 at (20000, 6000) (its exact-phase twin gives -0.0228).
+
+Setting. Delta(R, H) := mean_{r = R..R+H-1} f0(r)/r^(2/3)  -  mean over H random real radii r = sqrt(S)/4,
+S uniform integer in [16 R^2, 16 (R+H)^2), of f0(r)/r^(2/3)  (hull_measure.py, exact hulls, seed 1).
+
+Derivation (deficit_model.py). Lattice-line model, exact for the disc (6/6 radii checked, h46: 0 mismatches).
+At integer r a direction v = (p', -q), n = |v|^2, N = q p'^{-1} mod n, is FROZEN iff for some (k1, k2),
+|k| <= 16, A = k1 n + k2 N has (A^2 + k2^2)/n = j^2 a perfect square (a lattice vector of integer length j
+at height k2); then for every integer r:  k1 phi + k2 (theta + s phi) + c(r) = 0 mod 1,
+c(r) = sign(A) r (j - sqrt(j^2 - k2^2/n)), with phi = {r t} known.  So theta is determined by phi
+(branch uniform for k2 >= 2); the integer-radius edge probability of v is the average of the exact
+indicator along this orbit; Pythagorean directions (t integer): phi = 0, theta on the grid (1/t) Z;
+the four t = 1 axis edges are absent at integer radii (-4 edges).  Non-frozen directions: unbiased.
+Reference: the model's own random-real-radius average per direction (actual phases, seed 7).
+
+P1  Delta(5000, 3000)  = -0.0321  (pass if measured in [-0.0401, -0.0241], i.e. +-25 %)
+P2  Delta(10000, 3000) = -0.0175  (pass if in [-0.0219, -0.0131])
+P3  Delta(40000, 2000) = -0.0186  (pass if in [-0.0233, -0.0139])
+P4  Class split (model edge counts by direction class, hull units): Pythagorean class POSITIVE
+    (+0.0107, +0.0118, +0.0057 at the three R), resonant (integer-length) class NEGATIVE and larger
+    (-0.0312, -0.0214, -0.0209), t = 1 axis term -4 r^(-2/3) (-0.0116, -0.0079, -0.0034).
+    Pass if the hull-independent class split, recomputed with the exact model at the measured radii,
+    has these signs and the resonant class is the largest term at every R.
+P5  N-parametrisation (x^2 + y^2 <= N, N integer in [4e8, 4e8 + 1000)): no deficit:
+    mean f0 / N^(1/3) within 2 se of 3.4537 (se expected ~0.0023).
+Non-monotonicity in R is predicted: the frozen set depends on H (a resonance stays frozen while
+H << 2 j n / k2^2), so Delta(10000, 3000) is smaller in size than Delta(40000, 2000).
