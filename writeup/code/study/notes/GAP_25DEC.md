@@ -300,7 +300,7 @@ Nested complete windows: cosets $rH_j$ of the $2^j$-th powers ($p = 2^a b + 1$),
 
 **Reading.** Every candidate-free query is a complete sum on a curve whose genus is universe/window; the last query of a locator has genus about $p$. To break: a trace oracle whose cost does not grow with the genus (the trace is a sum of $p/h$ Jacobi sums: the wall as a count of Jacobi sums), or higher-dimensional families with bounded Betti numbers (section 14, with $(2/q)^{n-1}$ against it).
 
-## 20. Prior art that changes section 4: the hull is not a floor (read 10:35 UTC)
+## 20. Prior art that changes section 4: the hull is not a floor (read 10:32 UTC)
 
 Li, *Computing the divisor summatory function in $N^{9/28+o(1)}$*, arXiv 2609.29949 (24 Sep 2026; the paper states that its core contribution is due to language models and that the authors simplified the proof; we have not verified it). Theorem 1: an unconditional randomised algorithm returns $D(N)$ exactly in expected time and space $N^{9/28+o(1)}$; the randomness is only the Lenstra–Pomerance factoring of $O(H)$ integers, $H = N^{9/28}$ the smoothing width; "if their divisor counts are supplied, the remaining computation is deterministic." Method: Voronoi summation on a smoothed count, dual length $N^{5/14}$, block phases approximated by integer polynomials of degree 4, block moments from a shared table built with Bluestein FFTs. Not addressed: other curves, $\sum\lfloor Y/r^2\rfloor$, $\#\{abm^2 \le Z\}$, primes, parity, lower bounds; "$R = 3$ cannot improve on $1/3$ by this scheme."
 
