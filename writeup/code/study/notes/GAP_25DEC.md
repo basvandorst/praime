@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 34** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 35** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -756,3 +756,18 @@ Files: [`../gap/h35/`](../gap/h35/) (`DERIVATION.md`, `REPORT.md`, `PREDICTION.t
 - **Crossover**: $d = 1$: $r > 10$–$12$ (passed). $d = 2$: $r > 24$ with a $2^{24}$ precomputation, not reached. $d = 3$: $r > 36$. Generic $d = r$: never; section 27 stands. **The cheap family is the windows whose affine orbit meets a small subfield: measure zero.**
 - **Dictionary**: $PP(2^r, 2^r + 100]$ for $r = 2, \dots, 60$ has Berlekamp–Massey profile $1, 1, 2, 2, \dots, 30$ (no bounded-order recurrence) and mean $100/(r\ln 2) \to 0$: no $\mathbb Z$-side field of definition exists.
 - **Observation outside scope** (unexplained): at $r = 12$ and $18$ two $d = 2$ windows give identical $(N, PP)$ for $\zeta$ of order 3 and of order 7 (all 8 choices), but not at $r = 6$.
+
+## 68. The constant exactly: $I = 2.712520 \pm 0.000010$, $4I/\pi = 3.4537$, Balog–Deshouillers' digits (loops 422–426, hand-off, 12:49 UTC)
+
+Files: [`../gap/h42/`](../gap/h42/) (`DERIVATION.md`, `pedge_exact.py`, `tail.py`, `mc_check.py`, logs and json).
+
+- **Exact reduction** *(proved)*: with $d_m = \|\theta_0 + ms\|$, line $m$ is non-empty iff $d_m < W_m/2$ and holds at least two points iff $1 - d_m < W_m/2$, $W_m = 2\sqrt{2(m + \varphi)/\lambda}$. A line with $W_m < 1$ gives an arc $A_m$ of $\theta_0$ (length $W_m$) where it is non-empty; a line with $1 \le W_m < 2$ an arc $B_m$ (length $W_m - 1$) where it has two points; $W_m \ge 2$ always has two. With $m_1$ the first line of width at least 1, $P(\text{edge} \mid \lambda, \varphi, s)$ is the measure of $B_{m_1}$ minus the union of the $A_m$, $m < m_1$: a finite union-of-arcs computation (checked against a brute-force grid to $4.6\cdot10^{-5}$).
+- **Closed pieces**: $P_{\rm edge} = 1 - \lambda/4$ on $[0, 2]$, contributing $\frac32 2^{2/3} - \frac{3}{20}2^{5/3} = 1.904881$ to $I$; one blocking arc on $(2, 8]$; nested unions beyond. **Tail law** *(derived, checked to four digits)*: $P_{\rm edge} \sim 8/(3\lambda^2)$ (measured $P\lambda^2 = 2.667$ at $\lambda = 128, 256, 512$, exponent $-1.9992$).
+- **Numbers**: $I = 2.712520 \pm 0.000010$ (two $s$-grid resolutions agree to $3\cdot10^{-6}$; tail beyond 512 added analytically), $C_v = 2I/\pi^2 = 0.549672$, $c' = 2^{1/3}C_v = 0.69253$, and
+$$\frac{4I}{\pi} = 3.45368.$$
+**This agrees with the Balog–Deshouillers disc limit as quoted by Bárány, "$3.453\ldots$", in every digit quoted.** The earlier $3.449$ (sections 52 and 64) came from the Monte Carlo $I = 2.709$ truncated at $\lambda = 400$ without the tail. Section 63's exact disc average $3.4503 \pm 0.005$ sits $0.1$ % below, inside its error. Independent Monte Carlo ($8\cdot10^7$ importance samples, new code): $I(\le 512) = 2.7096 \pm 0.0018$, $1.4$ standard errors below the quadrature; two-point-edge fraction $0.5836$.
+- No closed form found for $I$ (mpmath identify returns nothing); the octave parts decay by $2^{4/3}$ as the tail law predicts.
+
+## 69. State, 12:50 UTC
+
+Score **35** of 50 (+1: the derived constant now reproduces the published Balog–Deshouillers limit to all quoted digits, from an explicit formula $C_v = \frac{2}{\pi^2}\int_0^\infty\lambda^{-1/3}P_{\rm edge}(\lambda)\,d\lambda$ with $P_{\rm edge}$ an exact union-of-arcs measure; so the universal law $V = 0.5497\,\Omega$ for every $C^2$ strictly convex curve is anchored to four digits at its proved point). Running: the written proof for general curves; the affine symmetry of $\mathbb F_q[t]$ windows.
