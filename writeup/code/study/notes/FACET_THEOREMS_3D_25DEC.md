@@ -144,7 +144,7 @@ $$\frac{f_2}{\Omega_3} = 0.4802,\ 0.4830,\ 0.4862,\ 0.4891,\ 0.4901 \quad\text{a
 
 ## 7. What is not covered
 
-**Integer radii.** For integer $r$ the depth phase $\varphi = 1 - \{r|v|\}$ and the torsion phase $m_0 = \lfloor r|v|\rfloor \bmod n$ are both functions of $r\sqrt n \bmod n$: the pair is a Kronecker point, as for the disc in the plane (section 79 of the log), and directions with $|v|$ an integer (Pythagorean quadruples) freeze. Nothing above covers integer radii; the real-radius average is the theorem. For the parametrisation $x^2 + y^2 + z^2 \le N$ with integer $N$ the step moves $G$ by $|v|/(2r) \ll 1$ and the real-average argument transfers, as in the plane.
+**Integer radii.** For integer $r$ the depth phase $\varphi = 1 - \{r|v|\}$ and the torsion phase $m_0 = \lfloor r|v|\rfloor \bmod n$ are both functions of $r\sqrt n \bmod n$: the pair is a Kronecker point, as for the disc in the plane (section 79 of the log), and directions with $|v|$ an integer (Pythagorean quadruples) freeze. Nothing above covers integer radii; the real-radius average is the theorem. For the parametrisation $x^2 + y^2 + z^2 \le N$ with integer $N$ the step moves $G$ by $|v|/(2r) \ll 1$ and the real-average argument transfers for fixed $\mu$, as in the plane.
 
 **Pointwise.** For a single $r$ the facet count fluctuates by $1.9$ % at $r \sim 1000$ (Section 6); a pointwise theorem $f_2(rB) \sim 4\pi C_3r^{3/2}$ would need the variance over the window to be $o(R^3)$ with a rate, the three-dimensional analogue of the plane's statement (V); nothing is proved about it here.
 
