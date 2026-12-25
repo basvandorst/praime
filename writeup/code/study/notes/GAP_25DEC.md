@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 21** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 22** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -228,3 +228,27 @@ Clauses on the configurations run all pass; not run (linear program too slow): $
 ## 13. State, 09:33 UTC
 
 Score **21** of 50. Rung A complete; rung B: locator real, oracle proposition; rungs C and D: five routes give $\min(x^c, x/h)$, with positivity $x/\ln x$; rung E: the obstruction is stated, and it is computational, not informational: all the information is in the primes below $x^{m/n}$ (in $\mathbb F_q[t]$: degrees below $m$), and the cost is the transport of that information to the window. Next: (i) relations across the family of L-functions (the $u$-space of section 11); (ii) the Riemann–Siegel side: the cost of the band-limited zero sum for one window without the zeros; (iii) counts modulo $m \ge 3$ below $x^{1/2}$ (the three-dimensional hull of the parity project), since a mod-6 oracle needs only 6 queries.
+
+## 14. $\mathbb F_q[t]$: relations across the family (loops 222–224, hand-off, 09:38 UTC)
+
+Files: [`../gap/f2/`](../gap/f2/) (`DERIVATION.md`, `lib.py`, `verify.py`, `eig.py`, `hook.py`, `hook4.py`, `check.py`, outputs).
+
+- **Reformulation** *(proved)*: the set $V_c$ of elements of $\mathbb F_{q^n}$ in the class $c$ is the twist by the $n$-cycle of the power-sum variety $W_c$, and $W_c/S_n = \mathbb A^{n-m}$. For squarefree $f$ *(classical)*: $[f \text{ irreducible}] = \frac1n\det(1 - \mathrm{Frob} \mid \mathrm{std}) = \frac1n\sum_i (-1)^i\,\mathrm{tr}(\mathrm{Frob} \mid \wedge^i\mathrm{std})$; only the $n$ hook representations enter. Roots computed from fields of degree below $m$ reproduce 5334 class counts, 0 failures.
+- **Degree direction: no collapse** *(computed)*. Distinct Frobenius eigenvalues in the family against those one class sees (minimum / median):
+
+| $q, m$ | curves | distinct eigenvalues | one class sees |
+|---|---|---|---|
+| 5, 3 | 125 | 32 | 28 / 32 |
+| 7, 3 | 343 | 86 | 86 / 86 |
+| 5, 4 | 625 | 264 | 254 / 264 |
+| 7, 4 | 2401 | 512 | 506 / 512 |
+
+- **Base-field direction** (window $\{g + s : s \in \mathbb F_q\}$): $n = 3$: $3\,\mathrm{irr} = q + \sum_s \chi_2(\mathrm{disc}(g + s)) - (\text{triple roots})$, closed form, 218 windows exact; $n = 4$: the count comes from an elliptic curve and a curve of genus at most 2, 411 windows, 0 failures *(proved for these $n$; checked)*. General $n$, $p > n$ *(derived, Grothendieck–Ogg–Shafarevich)*: at most $(n - 2)2^{n-1}$ eigenvalues, independent of $q$, against $q^{n-1}(n - 2)$ in the family.
+- **Cost law** *(heuristic, not implemented)*: for fixed $n$ and large $p$ a window of size $h = p$ could be counted in about $p^{1/2}2^{O(n)}$, below $h$. For fixed $q$ and large $n$ (the regime that mirrors $\mathbb Z$) $2^n$ exceeds the window: no gain for the locator. The fit of the zeta function of $V_c$ from point counts was not done.
+- **Obstacle**: seeing an $n$-cycle needs all wedge powers of the standard representation. To break next: $\det(1 - \mathrm{Frob} \mid \mathrm{std})$ as one object instead of $2^{n-1}$ traces; per polynomial that object is $x^q \bmod f$, the analogue of $a^{p-1} \bmod p$: the candidate test.
+
+Not done: lead (ii) of section 13 (contour form of the zero sum, the link between Riemann–Siegel and the lattice route); the fork was stopped by a safeguard before it ran.
+
+## 15. State, 09:39 UTC
+
+Score **22** of 50. Summary of the wall after six routes: an exact count of a window of size $h$ at $x$ costs $\min(x^c, x/h)$ up to logarithms; positivity gives $x/\ln x$; in $\mathbb F_q[t]$ the only regime below $h$ is the base-field direction with $n$ fixed. The determinant identity of section 14 says where counting and testing meet: the count of a window is the sum over the window of one determinant per candidate, and every route that avoids the candidates expands that determinant into exponentially many traces. Open leads: (a) counts modulo $m \ge 3$ below $x^{1/2}$ (three-dimensional hull, [`../parity/RESEARCH.md`](../parity/RESEARCH.md) section on the dimension barrier); (b) lead (ii) of section 13; (c) the base-field direction made into an implemented algorithm for $n \le 6$.
