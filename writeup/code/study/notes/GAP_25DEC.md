@@ -1154,7 +1154,7 @@ Files: [`../gap/h79/`](../gap/h79/) (`REPORT.md`, `check_thm1.py`, `check_next.p
 - **Fixed**: the square term $\sum_d\mu(d)\lfloor\sqrt Y/d\rfloor = 1$ cancels exactly (there is no "handled separately in the code"); $\ln(A/z)$ in the program band is $3.7$–$5.2$, not $8$–$9$, so the operations chain is $200$–$280\,h^{1/6}p^{1/3}$ (also fixed in h67's derivation); the $F(h)$ asymptotic is off by $4.0, 0.4, 0.1$ % at $h = 6.5, 100, 1000$ (exact $2.221441, 4.019925, 6.246774$), not "0.2 % from 100".
 - **Label downgraded**: Corollary G's vertex form is proved modulo assembly for the rows $s \le S$, any fixed $S$ (with the pull-back sentence now written: blocks $\Delta' = (Y_0/s^2)^{1/4}$ pull back to $s^2\Delta'$ consecutive integers, same Brun–Titchmarsh bound). The tail $s > S$ was argued by a mean statement (Theorem 2.2), which is not an almost-every-prime statement; at a given prime the surviving rows are the square divisors of the window's integers. The needed route (deterministic $V, B \ll N^{1/3}\ln N$ for every hull, Brun–Titchmarsh count of square divisors $s^2 \le H^{1-\varepsilon}$, trivial count beyond, Markov) is stated as open in the manuscript.
 
-## 112. The plane constant to ten digits: $I = 2.7125216975 \pm 4\cdot10^{-10}$; tail law $8/(3\lambda^2) + 32/(3\lambda^4)$; no closed form found (loops 582–585, hand-off, 17:50 UTC)
+## 112. The plane constant to ten digits: $I = 2.7125216975 \pm 4\cdot10^{-10}$; tail law $8/(3\lambda^2) + 32/(3\lambda^4)$; no closed form found (loops 582–585, hand-off, 17:48 UTC)
 
 Files: [`../gap/h76/`](../gap/h76/) (`DERIVATION.md`, `exact_s.py`, `integrate.py`, `tail_fit.py`, `pslq.py`, json, logs).
 

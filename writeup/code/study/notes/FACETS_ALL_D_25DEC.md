@@ -122,7 +122,7 @@ $$a > \frac{3d+1}{d+1} - 1 = \frac{2d}{d+1}: \qquad a > \tfrac43\ (d = 2),\quad 
 
 | $d$ | exponent | $\Omega_d(B)$ | $C_d$ | $J_d$ | status |
 |---|---|---|---|---|---|
-| $2$ | $2/3$ | $2\pi$ | $2I/\pi^2 = 0.54967$ | $I/2 = 1.356260 \pm 0.000005$ | $I = 2.712520 \pm 0.000010$ computed (exact union of arcs, Gauss–Legendre); theorem unconditional (Hypothesis S proved); refereed; disc constant $4I/\pi = 3.45368 =$ Balog–Deshouillers' $3.453\ldots$ |
+| $2$ | $2/3$ | $2\pi$ | $2I/\pi^2 = 0.54967$ | $I/2 = 1.3562608488 \pm 2\cdot10^{-10}$ | $I = 2.712520 \pm 0.000010$ computed (exact union of arcs, Gauss–Legendre); theorem unconditional (Hypothesis S proved); refereed; disc constant $4I/\pi = 3.45368 =$ Balog–Deshouillers' $3.453\ldots$ |
 | $3$ | $3/2$ | $4\pi$ | $J/(2\zeta(3)) = 0.4900 \pm 0.0004$ | $1.1779 \pm 0.0010$ | computed (scrambled QMC); Theorem $A_3$ registered $3/3$ at $r \sim 1000$ ($0.4894 \pm 0.0008$, cap-corrected $0.4899$); $B_3$, $C_3$ modulo EMSS; $J_3$ head computed |
 | $4$ | $12/5$ | $2\pi^2$ | $C_4(r) = 0.728, 0.544, 0.668, 0.655, 0.652, 0.675$ at $R = 12, 18, 27, 40, 60, 90$ (random real $r \in [R, 1.1R]$, sd $0.21 \to 0.004$) | $J_4(r) = 2.70581\,C_4(r)$: $1.76$–$1.83$ from $R = 27$ | computed, finite $r$; flat from $R = 27$, rising slowly as in $d = 3$ ($0.480 \to 0.490$); no Haar model on $Y_4$ built, limit $C_4$ not claimed; near-integer radii atypical (registered exponent and stability clauses failed, section 107) |
 | $\ge 5$ | $d(d-1)/(d+1)$ | $|S^{d-1}|$ | — | — | nothing computed |
