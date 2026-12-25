@@ -490,3 +490,20 @@ Files: [`../gap/h18/`](../gap/h18/) (`REPORT.md`, `PREDICTION.txt` with sha `6e9
 - **Law tested** *(affine part proved; constant computed; registered on fresh $x = 3\cdot10^{11} + 777$ and $7\cdot10^{13} + 333$)*: the hull-walk cost on a convex curve is $c\int f''(a)^{1/3}\,da$, the affine perimeter; for the band $a \in (\sqrt x/K, \sqrt x]$ of the hyperbola this is $(2x)^{1/3}\ln K$. Measured ratios: ops$(K = 4)/$ops$(K = 2) = 1.94, 1.96$ (predicted 2); the $(u, v)$-shell $ab = u^2 - v^2$ costs $0.78$–$0.81$ of the band (an index-2 lattice map, flat); the odd-odd sublattice $0.61$–$0.62$ (predicted $4^{-1/3} = 0.63$); the exact parity recursion $P(W) = P_{oo}(W) + \sum_{e \ge 1}[2P_{oo}(W/2^e) + \mathrm{sqodd}(W/2^e)] + P(W/4)$ 0 failures in 300 windows.
 - **Statement**: every parametrisation of the pair set that stays a lattice-point count under a curve is an affine unimodular image of the hyperbola or a sublattice/coset split of it; the hull cost is an affine invariant, so $x^{1/3}$ is a floor for the whole class "hull walk in any lattice coordinates". A sublattice of index $m$ scales the cost by $m^{-1/3}$ but costs $m$ cosets. The only steps outside the class are arithmetic: residue rows (Theorem A, section 34) or factoring at the edges (Li 2026).
 - **Sub-problem for the next point**: whether Li's edge factoring applies to the difference of the two hyperbolas at once, so that the band drops from $x^{1/3}$ to $x^{9/28}$ with the $h$-dependence paid once (window parity in $x^{9/28}h^{1/6}$, randomised).
+
+## 39. The locator in C, to $10^{20}$ (loops 301–302, hand-off, 11:37 UTC; registered 5/6)
+
+Files: [`../gap/h19/`](../gap/h19/) (`winpar.c` = `parity.c` plus modes `win p h` and `next p [z]`; `compare.py`, `validate.py`, `PREDICTION.txt` with sha `fcc14d8b…` at 11:27:08, logs). C against Python against a direct sympy count: 220 windows, 0 mismatches.
+
+| $x_0$ | primes | wrong | mean gap | queries per prime | queries per unit gap | ops per prime | s per prime |
+|---|---|---|---|---|---|---|---|
+| $10^{10}$ | 200 | 0 | 24.4 | 3.73 | 0.153 | $1.3\cdot10^6$ | 0.009 |
+| $10^{12}$ | 200 | 0 | 28.4 | 4.32 | 0.152 | $9.0\cdot10^6$ | 0.024 |
+| $10^{14}$ | 200 | 0 | 34.8 | 5.35 | 0.154 | $6.4\cdot10^7$ | 0.21 |
+| $10^{16}$ | 50 | 0 | 42.8 | 6.66 | 0.156 | $4.5\cdot10^8$ | 1.4 |
+| $10^{18}$ | 20 | 0 | 45.5 | 6.85 | 0.151 | $2.6\cdot10^9$ | 5.8 |
+| $10^{20}$ | 5 | 0 | 52.4 | 7.80 | 0.149 | $1.6\cdot10^{10}$ | 35 |
+
+Queries per unit gap equal the wheel density $\prod_{l \le 31}(1 - 1/l) = 0.1529$ at every scale (the telescoping law of section 18, now to $10^{20}$). Ops per query grow as $100^{0.366}$ from $10^{18}$ to $10^{20}$ (ideal $1/3$ plus logarithms; the full-parity oracle would give $100^{5/12} = 6.8$). Registered: 0 wrong at $10^{16}$, $10^{18}$, $10^{20}$ and the ops bands at all three pass; the absolute queries-per-prime clause fails (6.66 and 6.85 against $5.7$ and $6.1 \pm 0.6$) because the samples' mean gaps run 10–16 % above $\ln x$ and the queries follow the gap; the per-unit-gap form holds but was not the registered one. 5/6.
+
+**A sieve-free, candidate-free next prime at $10^{20}$: 7.8 lattice-count queries, 35 s on one core.** Scale confirmation of rung C's locator; the cost per prime is still $x^{0.37-0.43}$, so no new rung.
