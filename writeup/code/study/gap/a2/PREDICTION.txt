@@ -1,0 +1,36 @@
+PREDICTION gapA2 (rung A part 2, loops 190-193). Fresh cells: A = [6.0e6, 6.2e6), B = [2.0e9, 2.002e9).
+Training/pilot cell: [4.2e6, 4.4e6) only. Predictions are data-free: theory_f6e6.log, theory_f2e9.log,
+fake_f6e6.json, fake_f2e9.json (199-rough integers of the cell thinned at s_199; seeds fixed).
+Verdict script: verdict.py (hash below), reads real_<tag>.json produced by run.py <cell> real.
+
+C1  H(g) plug-in: A 4.224, B 4.710, band +-0.03.
+C2  model log-loss L_z = mean -log2[s_z (1-s_z)^(K_z-1)] with the closed-form s_z equals R(z) = h(s_z)/s_z
+    within +-0.03 bits at each of 12 levels:
+    A: z=2 4.3118, 3 3.6751, 5 3.3125, 7 3.0550, 13 2.7530, 31 2.3425, 97 1.8720, 199 1.5750,
+       499 1.2144, 517 1.2018, 997 0.8502, 1214 0.7220
+    B: z=2 4.7938, 3 4.1723, 5 3.8221, 7 3.5755, 13 3.2892, 31 2.9066, 97 2.4829, 199 2.2087,
+       499 1.9144, 997 1.7090, 5254 1.2150, 16898 0.7313
+    (endpoint z = sqrt: L = 0 exactly, proved, not counted). Explained bits H(g) - L_z follow.
+C3  estimator has power: previous-gap excess over K_2 (no residues) equals the fake prediction within
+    3*sqrt(null_sd^2 + fake_sd^2) + 5 %:  A: gprev_mod30 0.333, Kprev_4 0.098, gprev_min20 0.234;
+    B: 0.310, 0.069, 0.179.
+C4  remnant beyond z = 3 (HL triple factor of l >= 5; first-order formula 0.011 bits): excess of gprev_mod30
+    and gprev_min20 over K_3 within 3*sqrt(null_sd^2 + fake_sd^2) of the fakes (A: 0.023, 0.016;
+    B: 0.0142, 0.0100); at B also each > 3 null sd above zero.
+C5  SHARP CLAIM: beyond the residues to z = 7 and to z = 31 no feature adds information at the noise of the
+    cell: for gprev_mod30, gprev_size4, Kprev_4, gprev_min20, legsum_4, leg_sum20 (20 Legendre symbols,
+    k = first 20 odd squarefree integers above the cell), zeroD_4, zeroD_8 (explicit-formula density from 50
+    zeros) and, at A only, zero50_quad: |excess - fake mean| <= 3*sqrt(null_sd^2 + fake_sd^2).
+    Fake means are within +-0.004 (A) and +-0.0004 (B) of zero; null sd about 0.001-0.004 (A), 0.0003-0.0008 (B).
+    Derived sizes, below this noise: previous gap 0.0018 / 0.00012 bits (z = 7 / 31), symbols 0, zeros 1e-5 / 4e-8.
+    zero01_quad (both cells) and zero50_quad (B) are constant over the cell and not counted.
+Count: 36 clauses per cell, 72 in all. With 3-sd bands about 0.2 chance failures expected among C5.
+a74168c305587a9ac98d24571af62df465cf6a9c12e004bcdd04b2a5ca111d90  DERIVATION.md
+e4fe2e7b8da9909ae283ea02892b8663176d20480c0901c8ae55eff5664222e0  verdict.py
+1970aa6f8b119b97241c15889fe18137bacbb1568cd438af0ef6d85782a82fa8  run.py
+447129b82801b4aaf62871fca354d07d913eab3cc18a8d5748515fc599091be2  lib.py
+ee2f7a11f1792c98b8128985b570cb2fb5aed9d9be85a683fe17891bfe380764  theory.py
+fdbf5cd17b7c9c4fd381cd2ec609145f20d680e20cf9765747d55639255d6721  fake_f6e6.json
+e13c81f38c05eb884b15f5a4f580cbafbc6206a8e105925a2455d65e2cd28a5a  fake_f2e9.json
+fb1809b0226ac6dc54466c601affc0add29ecd93793bd0eea2b3d022fe2a4a9c  theory_f6e6.log
+f452246d2cbfb42eabf8a003ff44144a22997521ab5ce78a74bb17b2708d3d4f  theory_f2e9.log
