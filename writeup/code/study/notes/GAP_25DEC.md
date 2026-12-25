@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 19** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 21** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -190,3 +190,41 @@ $41$–$47\,\%$ of the cost is the final count at $h = 1$.
 ## 10. State, 09:12 UTC
 
 Score **19** of 50. Four independent routes (hull walk, zeros, Voronoi, characters of $\mathbb F_q[t]$) give the same law: an exact count of a window of size $h$ at $x$ costs at least $\min(x^{c}, x/h)$ with $c \ge 5/12$, and the window's shortness is never used. Open leads: prescribed coefficients in $\mathbb F_{q^n}$ (cost in $m$); the exact-reciprocity question of section 8; a lower bound in a stated model.
+
+## 11. $\mathbb F_q[t]$: the direct count with prescribed coefficients (loops 210–211, hand-off, 09:14 UTC)
+
+Files: [`../gap/e1/`](../gap/e1/) (`DERIVATION.md`, `lib.py`, `verify.py`, `exp.py`, `special.py`, `check.py`, outputs).
+
+- **Identification** *(proved for characteristic $> m$)*: in power-sum coordinates $G_m = \mathbb F_q^m$, the Hayes characters are $\psi(u \cdot p(f))$, and $L(\chi_u)$ is the L-function of the Artin–Schreier curve $y^p - y = u(x)$, of degree at most $m - 1$. Counting the elements of $\mathbb F_{q^n}$ with the first $m$ coefficients prescribed is the sum over the same $q^m$ characters; the one gain is that the $q^m$ L-polynomials do not depend on $n$.
+- **Closed forms** *(classical: Carlitz, Kuz'min, Yucas–Mullen; derived again and checked)*: $m = 1$: $F_n = q^{n-1}$; $m = 2$, $q = 2$: $F_n = 2^{n-2} + \mathrm{Re}(i^{-j} S_n)/2$ with $j = c_1 + 2c_2$, $S_n = -(-1 - i)^n$; $m = 2$, $q$ odd: a quadratic-form count. 565 class counts against enumeration ($q = 2, 3, 5, 7$), 0 failures.
+- **Symmetry orbits** *(computed)*: distinct sequences $S_n(u)$ among the $q^m$ characters: $q = 5$: 2, 8, 25, 125 for $m = 1, \dots, 4$; $q = 7$: 2, 10, 49, 297. About $q^{m-1}$.
+- **Long-interval proposition** *(derived)*: the irreducibles of degree $n$ in an interval of size $x/q^m$ cost $q^m\,\mathrm{poly}(m, n)$ after a one-time table. For the locator $m = n - O(\log n)$ and this is $x/h$ again.
+- **Special centres** ($q = 2$, $t^n + g$): no shortcut; counts within or slightly below those of 20 random centres ($n = 32$, $k = 15$: 966 against 1008–1059), apart from the zeros forced by Swan's parity.
+- **To break next**: the assumption that the L-polynomials of the family $u$ are unrelated; a relation over the $u$-space (family zeta function, monodromy) is what a collapse of the $u$-sum would need.
+
+## 12. The dual side: how much positivity replaces frequencies (loops 214–216, hand-off; registered, 4 of 7 configurations run)
+
+Files: [`../gap/e2/`](../gap/e2/) (`DERIVATION.md`, `RESULT.md`, `PREDICTION.txt` with sha `43aa0714…` at 09:14:02, `e2lib.py`, `run.py`, `run2.py`, `cyc.py`, `check.py`, outputs).
+
+- **No prior** *(proved, linear algebra)*: all $N = x/h$ Fourier coefficients of the class function are needed.
+- **Dual certificate** *(proved, LP duality)*: with $F \ge 0$, an empty class $c$ is certified from a set $Q$ of characters iff some real $p \in \mathrm{span}(Q)$ has $p \ge 0$, $p = 0$ on all non-empty classes, $p(c) > 0$. For generic $Q$ this needs $|Q| \ge P + 1$, $P$ the number of non-empty classes.
+- **On the circle** *(classical: Carathéodory–Fejér)*: low-pass data $|j| \le J$ certify an empty point iff $J \ge P$. In zero units: $T \ge 2\pi x/\ln x$.
+
+Registered experiment, $\mathbb F_2[t]$, random $Q$, linear program with $F \ge 0$; $f^{\ast}$ = share of the coefficients at which the window count is pinned, $\rho$ = share of non-empty classes:
+
+| $(n, m)$ | $h$ | $\rho$ | $f^{\ast}$ | $f^{\ast}/\rho$ |
+|---|---|---|---|---|
+| (10, 10) | 1 | 0.105 | 0.30 | 2.9 |
+| (11, 10) | 2 | 0.184 | 0.40 | 2.2 |
+| (11, 9) | 4 | 0.367 | 0.60 | 1.6 |
+| (11, 8) | 8 | 0.617 | 0.80 | 1.3 |
+
+Clauses on the configurations run all pass; not run (linear program too slow): $(13, 11)$, $(13, 10)$, $(11, 11)$. Deviations from the registration: Weil box dropped for $N \ge 512$; bisection on the grid; one clause tested on $(11, 8)$ instead of $(11, 9)$. Integer toy (windows of 128 integers at $10^6$, $10^6 + 1000$, $10^9$): threshold $J^{\ast} = P$ exactly (8, 12, 9); with the support restricted to 7-rough integers it drops by 1 to 3.
+
+**Result.** Positivity lowers the number of frequencies from $x/h$ to about the number of primes in the range: a factor of order $\ln x$, never a power of $x$, and the read-out is non-linear and needs exact data ($T \approx 2\pi x/\ln x$ against $1.5\,x$ for the linear read-out of section 5).
+
+**The door** *(proved in $\mathbb F_q[t]$)*. The query model is not a true lower bound: for degrees below $m$ the class functions are explicit, which fixes every L-polynomial with no query at all; the cost is computational (the convolution). A method below $x/h$ must produce the window's high-frequency content from the small primes through relations between the characters or zeros; over $\mathbb Z$ that is the Riemann–Siegel route, which stands behind the $x^{1/2}$ of the analytic method.
+
+## 13. State, 09:35 UTC
+
+Score **21** of 50. Rung A complete; rung B: locator real, oracle proposition; rungs C and D: five routes give $\min(x^c, x/h)$, with positivity $x/\ln x$; rung E: the obstruction is stated, and it is computational, not informational: all the information is in the primes below $x^{m/n}$ (in $\mathbb F_q[t]$: degrees below $m$), and the cost is the transport of that information to the window. Next: (i) relations across the family of L-functions (the $u$-space of section 11); (ii) the Riemann–Siegel side: the cost of the band-limited zero sum for one window without the zeros; (iii) counts modulo $m \ge 3$ below $x^{1/2}$ (the three-dimensional hull of the parity project), since a mod-6 oracle needs only 6 queries.

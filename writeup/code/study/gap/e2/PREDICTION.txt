@@ -1,0 +1,17 @@
+PREDICTION rung E dual (loop 214), Model A experiment, F_2[t]. Seen before registration: only config (n=11, m=8) at three fractions (t0.py).
+Setup: F = Psi_n by class of G_m (N = 2^m classes, window h = 2^k, k = n - m), rho = fraction of classes with F > 0.
+Data: Fourier coefficients of F on a random conjugation-closed set Q of characters containing the trivial one, f = |Q|/N.
+LP: min/max F(c) s.t. F >= 0, coefficients on Q fixed, |Re|,|Im| of the others <= (m-1) 2^(n/2) (Weil box).
+Trial success: all 6 targets (3 empty classes, 3 non-empty) have (max - min) < n (prime count pinned to less than 1). 3 random Q per f.
+f* = smallest f on the grid {.05,.1,.15,.2,.25,.3,.4,.5,.6,.7,.8,.9,1} with >= 2 of 3 trials successful.
+Configs: (n,m) = (11,10),(11,9),(11,8),(13,11),(13,10),(10,10),(11,11).
+Clauses:
+ C1 (generic dimension count, derived): f* >= rho - 0.05 in every config (7 clauses).
+ C2 (Donoho-Tanner-type, heuristic): f* <= min(1, 3.5 rho) in every config (7 clauses).
+ C3: at fixed n = 11, f* non-decreasing in k: f*(11,11) <= f*(11,10) <= f*(11,9) <= f*(11,8) (1 clause).
+ C4: configs with rho >= 0.5 have f* >= 0.8 (window h >= 8: no saving) (1 clause per such config; expected (11,8),(13,10)).
+ C5: dropping the Weil box moves f* by at most one grid step, tested on (11,9) (1 clause).
+ C6: with Q = the characters of the quotient G_(m-1) (f = 1/2: the coarse counts), an empty target class is certified
+     if and only if its coarse class is empty, tested on (11,9), 20 empty targets (1 clause).
+Meaning if it holds: positivity saves at most the factor rho ~ h/n (prime density): frequencies needed ~ (x/h) * min(1, c h/n) = c x / n,
+i.e. about the number of primes in the whole range, whatever the window.
