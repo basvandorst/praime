@@ -113,3 +113,5 @@ Pooled slope between the bins at $0.036$ and $0.11$: **$3.62 > 8/5$** (pass). Lo
 | $J_4 < \infty$ | open: needs the thin regime with $a > 8/5$ |
 | small-$\nu$ exponent in the finite-$r$ model $> 8/5$ | computed, registered, pass ($3.62$) |
 
+
+The per-direction data files pd40/60/90.json (17 MB) are not in the repo; they can be regenerated with perdir.py (about 10 minutes) and sit in the scratch folder gapH90 of 25 Dec 2026.
