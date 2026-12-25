@@ -787,7 +787,7 @@ The proof in `PROOF.md` runs through six lemmas; each one checked on the discs $
 
 Status table: disc at real radii **proved** modulo routine assembly; general $C^3$ curves **conditional on Hypothesis S**; integer radii (Balog–Deshouillers' setting) not covered, but the agreement $3.45368$ against "$3.453\ldots$" says the two limits coincide. Ours: the phase structure $s_v = N_v/t^2$ with $N_v^2 \equiv -1$, Lemma 4 and its use, the deterministic tails, the reduction of the general-curve constant to Hypothesis S. Classical: Lemma 1, Möbius, Erdős–Turán, Hooley, the perimeter bound (Andrews, Balog–Bárány).
 
-## 71. State, 12:53 UTC
+## 70a. State, 12:53 UTC
 
 Score **35** of 50 (unchanged: the written proof is the deliverable section 66 asked for, and it reproduces a published disc limit rather than beating one; the general-curve theorem waits on Hypothesis S). Next: (i) Hypothesis S itself, the sector version of Hooley's theorem; (ii) the integer-radius average for the disc, which needs $\{r\sqrt n\}$ over integers jointly with $\lfloor r\sqrt n\rfloor N \bmod n$; (iii) back to the gap: the hyperbola's end lemmas (one-sided band) are the only piece separating the hyperbola average theorem from the same standard.
 
