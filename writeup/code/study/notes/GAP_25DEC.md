@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 32** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 33** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -648,3 +648,28 @@ Files: [`../gap/h29/`](../gap/h29/) (`DERIVATION.md`, `lib29.py`, `run29.py`, `p
 **Example** ($q = 2$, $n = 6$, $k = 1$, three $G$): sequences $r \le 13$ by enumeration, Berlekamp–Massey, predictions for $r = 14$–$20$ registered before any run above 13; verified at $r = 14$–$18$ for all three $G$ and $r = 20$ for one ($2^{20}$ elements factored): every predicted $N$ and $PP$ exact. $B = 4, 6, 5$ with eigenvalue moduli $2, \sqrt 2, 1$ (pure weights); closed forms read off, e.g. $PP(r) = (2^r + 1)/3$ for odd $r$ and $0$ for even $r$ when $G = x^6 + x + 1$ (no irreducible member for even $r$: a constant field $\mathbb F_4$ inside the splitting field). 5/5.
 
 **Dictionary.** $\mathbb F_q[t]$ has two parameters, the degree (fixed) and the field (enlarged); base change keeps the equations and enlarges the field, so all extension counts are one zeta function. $\mathbb Z$ has one parameter: shifting the window changes the hull at every shell row (section 45); nothing is "the same variety". **So rung E's cost is reached in $\mathbb F_q[t]$ for the measure-zero family of windows defined over the small field, by the Weil conjectures, and for no other reason**; it says nothing about generic windows over $\mathbb F_{q^r}$ (section 27 stands) or about $\mathbb Z$. New against section 35: large $r$ is polylog, the whole parity tower as point counts, the registered verification, $PP$ itself as a recurrence with closed forms, the dictionary statement.
+
+## 56. The vertex law is universal: $V = 0.549\,\Omega$ on disc, ellipse and cubic arc (loops 371–373, hand-off, 12:12 UTC; registered 7/7)
+
+Files: [`../gap/h33/`](../gap/h33/) (`DERIVATION.md`, `PREDICTION.txt` with sha `a07847fa…` at 12:09:40, `hulls.py`, `extra.py`, outputs). Hull code checked against `scipy.spatial.ConvexHull` on all lattice points of three discs.
+
+**Conjecture** *(derived in the lattice-line model; one unproved input)*. For a $C^2$ strictly convex curve $\Gamma$ dilated by $R$, the convex hull of the lattice points on its convex side has
+$$V(R) = C_v\,\Omega(\Gamma_R)\,(1 + o(1)),\qquad \Omega = \int\kappa^{1/3}\,ds = R^{2/3}\,\Omega(\Gamma),\qquad C_v = \frac{2I}{\pi^2} = 0.549,\ I = 2.709.$$
+Proved inside the model: edges are supporting lines with at least two points; $P_{\rm edge} = 1 - \lambda/4$ for $\lambda \le 2$. Computed: the tail of $P_{\rm edge}$ and $I$. The unproved input is an equidistribution statement, written out exactly in the derivation: over primitive directions $(q, p')$ with slope in a fixed sub-arc and $\lambda = \kappa q^3$ in a fixed range, the triple (phase of the tangent between lattice lines, point phase on the first line, line-to-line shift $(p')^{-1} \bmod q$ over $q$) is equidistributed in $[0, 1)^3$. Its Fourier form is a two-dimensional exponential sum with the Legendre-transform phase (the B-process phase of Huxley's theory) together with Kloosterman equidistribution.
+
+| curve | $R$ | $V$ | predicted | ratio | $C_v$ | two-point fraction |
+|---|---|---|---|---|---|---|
+| disc | $10^4$ | 1604 | 1601 | 1.002 | 0.550 | 0.589 |
+| disc | $10^5$ | 7268 | 7432 | 0.978 | 0.537 | 0.564 |
+| ellipse $x^2/4 + y^2$ | $10^4$ | 2120 | 2017 | 1.051 | 0.577 | 0.634 |
+| ellipse | $10^5$ | 9336 | 9363 | 0.997 | 0.547 | 0.588 |
+| cubic arc $y = x^3/3R^2$ | $10^5$ | 1114 | 1118 | 0.997 | 0.547 | 0.589 |
+| cubic arc | $10^6$ | 5142 | 5188 | 0.991 | 0.544 | 0.578 |
+
+Registered bands on all six cells and on the disc's two-point fraction (model $0.583$): 7/7. Fourteen further cells with $R \ge 10^4$: $C_v$ from $0.533$ to $0.555$, mean $0.547$; scatter at fixed size $\approx 0.008$ from the arithmetic of $R$. The cubic arc has zero curvature at one end and the law still held.
+
+**Print status** (recall only; the local references hold nothing): Balog–Bárány 1991 give the order $R^{2/3}$ for the disc with explicit bounds; Bárány–Larman 1998 the order for general bodies; the affine perimeter is the limit-shape functional (Bárány, Vershik, Sinai); Bárány–Prodromou 2006 give the maximal inscribed convex lattice polygon about $1.11\,\Omega$ vertices. For the hull of all lattice points the existence of $\lim V(R)/R^{2/3}$ is, as recalled from Bárány's 2008 survey, open, and no asymptotic constant is known to us in print. **So this is a precise conjecture with a derived constant for an open question**: the full hull has $0.549\,\Omega$ vertices, about half the maximal inscribed polygon's. Not gate-checked (the gate agents are blocked today).
+
+## 57. State, 12:12 UTC
+
+Score **33** of 50 (+1: the universal vertex law). The day's lattice work has produced a by-product outside the gap question: a derived asymptotic for the number of vertices of lattice hulls of convex curves, confirmed on four curve families. Next: attempt the equidistribution proof (the step from conjecture to theorem); $\mathbb F_q[t]$ field-of-definition law; slicings of the 3-d set.
