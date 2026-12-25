@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 26** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 29** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -413,3 +413,35 @@ Files: [`../gap/h14/`](../gap/h14/) (`DERIVATION.md`, `rec.py`, `tests_s.py`, `w
 - **What remains**: $S_{oo} \bmod 2$ at every level, a floor sum of a convex function over odd $a$: a hull object, $x^{1/3}$; the recursion costs $\approx 2.7\,x^{1/3}$, same exponent, worse constant. Dedekind reciprocity does not apply to $\sum_a\lfloor x/a\rfloor$; the hull is the only reciprocity found.
 - **Structure tests** ($x \le 10^6$): $D \bmod 4$ equidistributed to $0.002$; no correlation ($|\rho| \le 0.003$) with $N \bmod 2$, $x \bmod 8$, $d(x) \bmod 4$; autocorrelation $+0.705$ at lag 1 from the local step: $S$ flips at $x + 1$ iff $d(x + 1) \equiv 2 \pmod 4$ (non-square) or $\equiv 3$ (square); $d(n) \equiv 2 \pmod 4$ iff $n = q^e m^2$, $q \nmid m$, $e \equiv 1 \pmod 4$ (density $0.147$).
 - **Consequence** *(proved; 300 windows, 0 failures)*: the $m = 1$ term of the window parity equals the parity of the number of window integers of the form $q^e m^2$ with $e \equiv 1 \pmod 4$ (primes: $e = 1$, $m = 1$): a local restatement, which without the candidates still needs $D(p + h) - D(p) \bmod 4$. The $x^{1/3}h^{1/6}$ law of the running fork is unchanged.
+
+## 32. Rung C reached: the window parity costs $x^{1/3}h^{1/6}$, not $x^{5/12}$ (loops 277–279, hand-off, 11:04 UTC; registered 5/5)
+
+Files: [`../gap/h13/`](../gap/h13/) (`DERIVATION.md`, `PREDICTION.txt` with sha `8f04f330…` at 10:58:33, before any run at $10^{14}$; `winpar.py`, `check2.py`, outputs).
+
+**Decomposition** *(proved; 150 windows by direct enumeration, 0 mismatches)*. From $V(x) = \sum_k \mu(k) D_{\rm half}(x/k^2)$ read modulo 2:
+
+$$PP(p, p + h] \equiv \sum_{s \text{ squarefree}}\Bigl[D_{\rm half}\bigl(\lfloor (p + h)/s^2\rfloor\bigr) - D_{\rm half}\bigl(\lfloor p/s^2\rfloor\bigr)\Bigr] = \#\{(s, a, b) : s \text{ squarefree},\ a < b,\ s^2 ab \in W\} \pmod 2.$$
+
+A row $s$ contributes only if a multiple of $s^2$ lies in the window: all $s \le \sqrt h$, and about $h/s^2$ of the larger $s$ (about $\sqrt h$ in total). Each surviving row is a hull difference at scale $x/s^2$; the rows above $x^{1/4}$ are counted together by a $T$-difference (hull on $m = Y/s^2$, cost $x^{1/4}$) and located by bisection when nonzero.
+
+**Cost law** *(derived; constants heuristic)*: ops $\approx 2\sum_{s \le \sqrt h}(x/s^2)^{1/3} + 2\sum_{s > \sqrt h}(h/s^2)(x/s^2)^{1/3} \approx 7\,x^{1/3}h^{1/6}$ times the hull's logarithm, against two full parities at $x^{5/12}$. The first $h$-dependent law: $\alpha = 1/6$; for $h \sim \ln x$ the exponent of a next-gap query drops from $5/12$ to $1/3$. Section 4 missed it because it looked only at the two-dimensional hull ($s = 1$, where there is no gain); the gain sits in the square coordinate of the tower, where $\mathbb Z$ has both faces at once: an exact zero part (all but $\sqrt h$ rows) and hull counts on the survivors.
+
+**Measured** (same operation counter as the repo's `parity.py`):
+
+| $x$ | $h$ | window ops | two full parities | ratio |
+|---|---|---|---|---|
+| $10^9$ | 20 | 97k | 778k | 8.0 |
+| $10^{10}$ | 20 | 254k | 2.47M | 9.7 |
+| $10^{11}$ | 20 | 609k | 7.6M | 12.5 |
+| $10^{12}$ | 20 / 100 / 1000 / 10000 | 1.48M / 2.13M / 3.08M / 4.30M | $\approx 24$M | $\approx 16$ |
+| $10^{14}$ | 20 / 1000 / 10000 | 9.08M / 18.2M / 25.4M | $\approx 199$M | 21.9 |
+
+ops$/(x^{1/3}h^{1/6})$ from 59 to 124 between $10^9$ and $10^{14}$ (the logarithm); local $x$-exponent $0.394$ at $h = 20$; $h$-exponent $0.165$ at $10^{14}$ (predicted $1/6$).
+
+**Registered** (clauses fixed before the $10^{14}$ run): ops at $h = 20$ in $[7.75, 9.3]$M (9.08M); at $h = 1000$ in $[16.2, 19.4]$M (18.2M); $h$-exponent in $[0.12, 0.22]$ ($0.165$); 0 mismatches against sympy on 200 windows at $10^9$, 200 at $10^{10}$, 20 at $10^{14}$ (plus 160 before registration); ratio in $[18, 30]$ ($21.9$). 5/5.
+
+**Status.** Computed and registered, with the decomposition proved; the cost law is derived from the repo's cost rule (itself measured, not proved). Prior art (gate 4): Polymath 4 and Lelechenko give interval parities at costs that do not fall with the length; a cost falling with the length was not found in print. This is the plan's rung C statement with $\alpha = 1/6 < 1$, but with a power of $x$ still present: the next-gap query costs $x^{1/3}(\ln x)^{1/6}$.
+
+## 33. State, 11:04 UTC
+
+Score **29** of 50. Rung C's target form is reached in the computed sense (section 32); the parity of a window of length $h$ costs $x^{1/3}h^{1/6}$, and the next-prime locator's query exponent is $1/3$. Next: build the real locator on the window parity and measure it (rung B closes at a lower exponent); re-examine whether the $s = 1$ term, the only one left at the full $x^{1/3}$, admits the same treatment one level down (it is the window divisor sum modulo 4, section 31); prior-art reading of the Polymath 4 proof of Theorem 1.2 in full (does its $\mu$-sum vanish for $d^2$ above the length?). Not done because of safeguards: sections 8, 13(ii), and the adversarial review of rung A.
