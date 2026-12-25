@@ -1,4 +1,4 @@
-# Accelerated hull walk: O(log Y) operations per vertex, measured (main session, 25 Dec 2026, 23:15 UTC)
+# Accelerated hull walk: O(log Y) operations per vertex, measured (fork h121, hand-off, 25 Dec 2026, 23:15 UTC; recorded by the fork itself, reviewed by the main session)
 
 Object: the lower convex hull of b+(x) = (x, floor(Y/x) + 1) over the band z < x <= A, A = isqrt(Y), z = floor(Y^(1/3)),
 the chain the locator walks (Theorem D, GAP_25DEC.md sections 149-151).  Code: `accel_walk.py`.
