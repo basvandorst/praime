@@ -1,6 +1,6 @@
-# The next prime gap: rung A (statistical floor) and first part of rung B (count locator), 25 Dec 2026
+# The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 16** of 50 (rung A complete: 12; rung B partly: +4). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 18** of 50 (rung A complete: 12; rung B partly: +4; rungs C(i) and D first pass: +2). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -102,3 +102,45 @@ Local exponent of the cost per query: $0.49$ ($10^9 \to 10^{12}$), $0.47$ ($10^{
 **Where this leaves rung B.** Costs per query in the repo: $\pi \bmod 2$ in $x^{5/12}$, $\pi \bmod 4$ in about $x^{1/2}$, $\pi \bmod 3$ in $x^{5/9}$; exact $\pi$ in $x^{2/3}$ (combinatorial) or $x^{1/2 + \epsilon}$ (analytic). The gap entropy is under 5 bits, and a mod-6 oracle already needs only about 6 queries; the cost sits entirely in one query. The obstacle is therefore one statement: a count of primes in $(p, p + h]$ modulo $m \ge 3$, or exact, cheaper than at $p^{1/2}$. Assumptions to break next: (i) the queries are differences $\pi(y) - \pi(p)$ of two full counts (rung C: the thin shell); (ii) the counts are lattice counts (rung D: zeros).
 
 To run: compile `parity.c` (`gcc -O2 -o parity parity.c -lm`) next to `real.py`, then `python3 real.py 1e12 150`.
+
+## 4. Rung C(i): the thin shell on the lattice route (loops 194–195, hand-off, 08:59 UTC)
+
+Files: [`../gap/c1/`](../gap/c1/) (`RESULT.md`, `ident.py`, `hulldiff.py`, outputs).
+
+**Window identity** *(proved; brute force 0 failures in 60 random windows; engine 0 of 40 windows near $10^9$–$10^{10}$)*:
+
+$$V(p + h) - V(p) = \sum_{p < n \le p + h} 2^{\omega(n) - 1} \equiv \#\{\text{prime powers in } (p, p + h]\} \pmod 2, \qquad D(p + h) - D(p) = \sum_{p < n \le p + h} d(n).$$
+
+Computing the right side directly is finding the divisors of the $h$ window numbers: the sieve.
+
+**The change is local** *(computed)*. From $p$ to $p + 2$ the hull of the hyperbola loses 21 of 1464 vertices at $10^8$, 49 of 8227 at $10^{10}$, 23 of 43016 at $10^{12}$. At $10^{12}$ the share of the hull that differs is $0.19\,\%$ ($h = 10$), $2.6\,\%$ ($h = 100$), $98\,\%$ ($h = 10^4$). The vertices that disappear are the lattice points of the shell $p < ab \le p + h$; in the zone $a > \max(2h, p^{1/3})$ every shell point is a hull vertex of $p$ (8/8, 41/41, 536/536 at $10^{12}$ for $h = 2, 10, 100$). For $h = 1$ *(proved)*: $d(p + 1)$ equals the number of hull vertices of $p$ on the hyperbola $xy = p + 1$.
+
+**Verdict** *(derived and computed; no lower bound proved)*. The window changes only $O(h\ln p)$ vertices among about $p^{1/3}\ln p$, but nothing marks them before the walk reaches them. On this route the parity of $\pi$ on $(p, p + h]$ costs $p^{5/12}$ whatever $h$ is. Assumptions: (i) the curve is read through its hull vertices in order; (ii) the vertices with $\{p/a\}$ within $h/a$ of 1 cannot be found without visiting or factoring. To break next: (ii), by an analytic expression for the fractional-part sum (Voronoi, exponential sums), whose cost could depend on $h$.
+
+## 5. Rung D: the zeros; the plan's claim refuted (loops 198–199, hand-off, registered 5/6)
+
+Files: [`../gap/d1/`](../gap/d1/) (`DERIVATION.md`, `PREDICTION.txt` with sha `baea69f7…` at 09:02:50, `lib.py`, `meas.py`, `fit.py`, `verdict.py`, `check.py`, `verdict.txt`, `check.txt`, `r_*.json`).
+
+**Refuted**: "the window count from zeros up to $T \gg h\log^2 p$". The truncation error carries no factor $h$.
+
+**Law** *(derived; Weil explicit formula with a Gaussian kernel of width $w$ in $x$)*. The truncated zero sum sees the primes at resolution $w = \kappa x/T$, $\kappa \approx 2.5$.
+
+- Certificate (every odd candidate up to $p_{n+1} + 2$ decided within $1/2$): $w < \sqrt{2/\ln 2} = 1.70$, so $T \approx 1.5\,x$, independent of the gap; about $0.24\,x\ln x$ zeros.
+- Location only (first peak rounds to $p_{n+1}$, no certificate): $T \approx 5.9\,x/g_2$ with $g_2$ the gap after $p_{n+1}$.
+
+**Measured** (50 primes each; zeros up to height 74000):
+
+| $x$ | certificate, median $T/x$ | location, median $T/x$ | location, median $T g_2/x$ |
+|---|---|---|---|
+| $10^3$ | 1.68 | 1.1 | 5.82 |
+| $10^4$ | 1.66 | 0.77 | 5.93 |
+| $4\cdot10^4$ (registered) | 1.64 | 0.59 | 5.88 |
+| $10^5$ | none below $T_{\max}$ | 36/50 located | 5.90 |
+
+Fitted exponents of $T$ (pooled): $x^{0.963}$, $g^{0.035}$, $g_2^{-0.38}$. The one failed clause: at $2\cdot10^5$ a prime with $g_2 = 2$ was located although the clause said all located have $g_2 \ge 12$. `check.py` (sympy, direct prime sums): $T/x$ between $1.49$ and $1.58$.
+
+**Corrected rung D.** Given the zeros to height $1.5\,x$, the next gap after $p \sim x$ is certified, at cost $x^{1 + o(1)}$: worse than the parity engine and than Lagarias–Odlyzko ($x^{1/2 + \epsilon}$). Obstacle: resolution $w$ costs frequency $x/w$ (time-bandwidth). Assumptions: zeros summed one by one; a single-bump kernel; one L-function. To break next: the band-limited zero sum evaluated without the individual zeros, or a wide kernel with count queries at the edges.
+
+## 6. State after rungs A–D, first pass
+
+Score **18** of 50. Every exact candidate-free route we have costs a power of $p$ per query, and both ways to exploit the shortness of the window meet the same wall: the change is local ($O(h\ln p)$ lattice vertices; resolution $x/h$ in frequency) but locating it costs the global walk. The two walls are twins (divisor side, zero side); the next target is the analytic form of the fractional-part sum $\sum_a(\{p/a\} - \{(p + h)/a\})$ and its dual zero sum, with cost as a function of $h$.
