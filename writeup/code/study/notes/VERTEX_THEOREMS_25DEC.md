@@ -6,7 +6,7 @@ Labels. *Proved*: complete here. *Proved modulo routine assembly*: every lemma i
 
 ## 0. Setting, the lattice-line model, and the constant
 
-**Standing hypotheses.** $K \subset \mathbb R^2$ is compact and strictly convex, $\partial K$ is of class $C^3$ with curvature $\kappa \in [\kappa_{\min}, \kappa_{\max}] \subset (0, \infty)$, and $0 \in \operatorname{int} K$. ($C^2$ suffices for everything below by uniform continuity of $\kappa$; $C^3$ gives explicit error terms.) For real $r > 0$ put $P_r = \operatorname{conv}(rK \cap \mathbb Z^2)$ and let $f_0(r)$ be its number of vertices, which equals its number of edges. The affine perimeter is
+**Standing hypotheses.** $K \subset \mathbb R^2$ is compact and strictly convex, $\partial K$ is of class $C^3$ with curvature $\kappa \in [\kappa_{\min}, \kappa_{\max}] \subset (0, \infty)$, and $0 \in \operatorname{int} K$. ($C^2$ suffices for Theorems 1 and 2 by uniform continuity of $\kappa$; $C^3$ gives explicit error terms and is needed for Theorem 3 with general $K$, whose lattice-remainder input $o(r^{2/3})$ comes from a third-derivative test.) For real $r > 0$ put $P_r = \operatorname{conv}(rK \cap \mathbb Z^2)$ and let $f_0(r)$ be its number of vertices, which equals its number of edges. The affine perimeter is
 $$\Omega(K) = \int_{\partial K} \kappa^{1/3}\,ds .$$
 
 **Directions.** For a primitive $v = (p', -q) \in \mathbb Z^2$ write $t = |v|$, $n = t^2 = p'^2 + q^2$, $w = (q, p')$ (so $\langle v, w\rangle = 0$, $|w| = t$), and fix $e \in \mathbb Z^2$ with $\langle e, v\rangle = 1$. The lattice lines with normal $v$ are $L_m = \{x : \langle x, v\rangle = m\}$, $m \in \mathbb Z$, at spacing $1/t$, and $L_m \cap \mathbb Z^2 = \{me + kw : k \in \mathbb Z\}$ with spacing $t$ along the line. Let $h(v) = \max_{x \in K}\langle x, v\rangle$ (support function, $1$-homogeneous), $x_v$ the support point, $\kappa_v$ the curvature there, and $N_v = \langle e, w\rangle$. Lagrange's identity $N_v^2 + 1 = |e|^2 t^2$ gives
@@ -22,7 +22,7 @@ $$P^{(s)}(\lambda) = \int_{[0,1)^2} E\,d\varphi\,d\theta_0, \qquad P_{\rm edge}(
 **Lemma 0 (the constant; proved reduction, computed value).** With $d_j = \|\theta_j\|$ the distance to the nearest integer, line $j$ is non-empty iff $d_j < W_j/2$ and holds at least two points iff $1 - d_j < W_j/2$. Hence, with $j_1 = j_1(\lambda, \varphi)$ the first $j$ with $W_j \ge 1$ (i.e. $j + \varphi \ge \lambda/8$), $P(\text{edge}\mid\lambda, \varphi, s)$ is the circle measure of the arc $B_{j_1}$ (length $W_{j_1} - 1$, centre $-j_1 s + 1/2$; the whole circle if $W_{j_1} \ge 2$) minus the union of the arcs $A_j$, $j < j_1$ (length $W_j$, centre $-js$): a finite union-of-arcs computation. Consequences:
 
 - $P_{\rm edge}(\lambda) = 1 - \lambda/4$ for $0 < \lambda \le 2$ (proved), contributing $\int_0^2 \lambda^{-1/3}(1 - \lambda/4)\,d\lambda = \tfrac32 2^{2/3} - \tfrac{3}{20}2^{5/3} = 1.904881$ to $I$.
-- $P_{\rm edge}(\lambda) \le 4/\lambda$ for all $\lambda$ (proved): the first line with $W_j \ge 1$ has $W_j \le 1 + 4/\lambda$ up to the next-order term in $1/\lambda$, since $W_{j+1} - W_j \le \sqrt{2/(\lambda(j + \varphi))} \le 4/\lambda$ for $j + \varphi \ge \lambda/8$, and for fixed $(\varphi, s)$ the set of $\theta_0$ with two points on that line is an arc of length $W_j - 1$. In particular $\int_\Lambda^\infty \lambda^{-1/3}P_{\rm edge}\,d\lambda \ll \Lambda^{-1/3}$.
+- $P_{\rm edge}(\lambda) \le 4/\lambda$ for all $\lambda$ (proved): let $j_1$ be the first line with $W_{j_1} \ge 1$; then $j_1 - 1 + \varphi < \lambda/8$ (or $j_1 = 0$), so $W_{j_1}^2 = 8(j_1 + \varphi)/\lambda < 1 + 8/\lambda$ and $W_{j_1} - 1 < \sqrt{1 + 8/\lambda} - 1 \le 4/\lambda$ exactly, for every $\lambda > 0$; for fixed $(\varphi, s)$ the set of $\theta_0$ with two points on that line is an arc of length $W_{j_1} - 1$. (Checked: $\max (W_{j_1} - 1)/(4/\lambda) = 0.990$ on a grid; the truth is $8/(3\lambda^2)$.) In particular $\int_\Lambda^\infty \lambda^{-1/3}P_{\rm edge}\,d\lambda \ll \Lambda^{-1/3}$.
 - $P_{\rm edge}(\lambda) = \frac{8}{3\lambda^2}(1 + O(\lambda^{-1}))$ as $\lambda \to \infty$ (derived inside the reduction; checked to four digits at $\lambda = 128, 256, 512$).
 - $I = 2.712520 \pm 0.000010$ (computed: exact $\theta_0$-measure, Gauss–Legendre in $\varphi$ and $\log\lambda$, two $s$-grid resolutions agreeing to $3\cdot10^{-6}$, analytic tail beyond $512$; an independent Monte Carlo with $8\cdot10^7$ samples agrees within $1.4$ standard errors). Hence
 $$C_v = \frac{2I}{\pi^2} = 0.549672, \qquad \frac{4I}{\pi} = 3.45368, \qquad c' := 2^{1/3}C_v = 0.69253 .$$
@@ -39,7 +39,7 @@ For the disc of radius $1$ the condition $H = o(R^{1/3})$ may be weakened to $H 
 
 **Corollary 2 (hyperbola arc).** For the arc $\{xy = Y,\ x \in [z, A]\}$ with $z = Y^{0.41}$, $A = \sqrt Y$ (the band convention of [`../gap/h57/`](../gap/h57/) and [`../gap/h59/`](../gap/h59/)), $\kappa^{1/3}ds = (2Y/x^3)^{1/3}dx$ up to the band-end terms, so $\Omega = (2Y)^{1/3}\ln(A/z)$, and with $r^{2/3}$ replaced by the dilation parameter $Y^{1/3}$ the law reads
 $$V(Y) \sim c'\,Y^{1/3}\ln(A/z) = 0.09\,c'\,Y^{1/3}\ln Y, \qquad c' = 2^{1/3}C_v = 0.69253 .$$
-The arc has band ends; their contribution is $O(Y^{1/3})$ against the main term $Y^{1/3}\ln Y$, hence $o(1)$ relatively, and the proof below goes through with the arc in place of the closed curve (sections 61, 66, 89).
+The arc has band ends; the lattice-line count gives $O(1)$ edges per end (measured $3 \pm 1$ at a split of the band, [`../gap/h69/`](../gap/h69/)), in any case $O(Y^{1/3})$ against the main term $Y^{1/3}\ln Y$, hence $o(1)$ relatively, and the proof below goes through with the arc in place of the closed curve (sections 61, 66, 89).
 
 ### Lemma 1 (edge criterion; proved, exact)
 
@@ -156,7 +156,7 @@ $$|f_0(r + \Delta) - f_0(r)| \le 5\varepsilon R^{2/3}.$$
 
 *Step 6 (count).* With $\eta = \sqrt{\varepsilon/2}$, $M = 4\pi/\varepsilon$, $U_0 = \eta R^{1/3}$, $U = MR^{1/3}$: lost normals with $t < U_0$ are at most $\pi U_0^2 = (\pi/2)\varepsilon R^{2/3}$; with $t > U$ at most $\operatorname{per}(P)/U \le \varepsilon R^{2/3}$ (Lemma 6(b)); with $U_0 \le t \le U$, Steps 3–5 give at most $2\alpha U^2 + 1 \le 3(4\pi)^3\varepsilon^{-3}$ per new vertex, total $\le 12(4\pi)^4c\varepsilon^{-3}R^{2/3} + o(R^{2/3}) = \varepsilon R^{2/3} + o(R^{2/3})$. Gained edges $\le 2|N| \le \varepsilon R^{2/3}$. $\square$
 
-For general $K$ the same proof runs with $d_u \le \kappa_{\max}t^2/(2r) + 1/t$ and $\alpha \le C\sqrt{(\Delta + d_u)/r}$, given the lattice remainder $o(r^{2/3})$ for $K$.
+For general $K$ the same proof runs with $d_u \le \kappa_{\max}t^2/(2r) + 1/t$ and $\alpha \le C\sqrt{(\Delta + d_u)/r}$, given the lattice remainder $o(r^{2/3})$ for $K$: van der Corput's 1920 second-derivative method gives only $O(r^{2/3})$ for $C^2$ boundaries with $\kappa > 0$; the $o(r^{2/3})$ needs a higher-derivative test and hence $C^3$ (classical van der Corput method; Huxley's $131/208$ needs more regularity).
 
 **Theorem 3′ (Theorem L for the hyperbola arc; proved, elementary).** Let $S(Y) = \{(a, \lfloor Y/a\rfloor + 1) : a \in (z, A]\}$, $z = Y^{0.41}$, $A = \sqrt Y$, $P(Y)$ its lower convex hull and $V(Y)$ the number of vertices. For every $\varepsilon_0 \in (0, 1)$ there are $\eta, \Lambda, M_0$ and $Y_0$, depending on $\varepsilon_0$ only, such that for all $Y \ge Y_0$ and all $0 < \Delta \le Y^{1/3}/\max_{m \le 2Y}d(m)$,
 $$|V(Y + \Delta) - V(Y)| \le \varepsilon_0\,Y^{1/3}\ln Y .$$
@@ -218,7 +218,7 @@ The trivial bound $\sum_c|A_c|^2 \le (T/H)\sum|\hat F|^2 \asymp (T/H)D$ is exact
 
 | test | prediction | measured | files |
 |---|---|---|---|
-| hyperbola, random real $Y$ in $[X, 2X)$, $X = 10^8, 10^9, 10^{10}$: $c'$ estimate from $V/(Y^{1/3}\ln(A/z))$ | approach $0.6925$ from above at rate $\sim Y^{-0.077}\log Y$; per-direction $P^{(s)}$ sum $0.694$, $0.693$ | $0.6967 \pm 0.0007$, $0.6939 \pm 0.0006$, $0.6917 \pm 0.0006$; prime vs composite $Y$ differ by $\le 0.0003$ | [`../gap/h39/`](../gap/h39/) (section 66) |
+| hyperbola, random real $Y$ in $[X, 2X)$, $X = 10^8, 10^9, 10^{10}$: $c'$ estimate from $V/(Y^{1/3}\ln(A/z))$ | approach $0.6925$ from above at rate $\sim Y^{-0.077}\log Y$; per-direction $P^{(s)}$ sum $0.694$, $0.693$ | $0.6967 \pm 0.0007$, $0.6939 \pm 0.0006$, $0.6917 \pm 0.0006$ | [`../gap/h39/`](../gap/h39/) (section 66) |
 | rotated ellipse $a = 1$, $b = 0.6$, angle $0.3$; $R = 3000, 6000, 12000$ with $300, 300, 100$ radii; $\Omega = 2\pi(ab)^{1/3} = 5.29944$ | $C_v\Omega = 2.9129$, within $1.5$ % | $2.9091 \pm 0.0030$, $2.9113 \pm 0.0022$, $2.9142 \pm 0.0032$ | [`../gap/h47/`](../gap/h47/) (section 73) |
 | disc, $6000$ random real radii at $R = 20000$ | $4I/\pi = 3.45368$ | $3.45383 \pm 0.00093$ | [`../gap/h46/`](../gap/h46/) (section 79) |
 | disc, $6000$ integer radii at $R = 20000$ | (not covered by Theorem 1) | $3.43047 \pm 0.00091$: a real deficit, section 93 | [`../gap/h46/`](../gap/h46/), [`../gap/h52/`](../gap/h52/) |
