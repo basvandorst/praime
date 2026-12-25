@@ -1,6 +1,6 @@
 # The next prime gap: rungs A–D, first pass, 25 Dec 2026
 
-Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 39** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1; general-curve theorem unconditional and refereed: +1; almost-all-r theorem with the disc: +1; Theorem L and the reduction to (V): +1; 3-d facet law exact and registered: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
+Plan: [PLAN_GAP_25DEC.md](PLAN_GAP_25DEC.md). Score **5 → 40** of 50 (rung A complete: 12; rung B partly: +4; rungs C and D first pass: +3; obstruction stated, rung E dual: +2; base-field direction: +1; residue wheel: +1; sharp obstruction: +1; core theory in F_q[t]: +2; window parity x^(1/3) h^(1/6): +3; real locator at 1/3: +1; frontier map: +1; vertex constant derived: +1; universal vertex law: +1; constant matches Balog–Deshouillers: +1; exact constant to four digits: +1; general-curve theorem unconditional and refereed: +1; almost-all-r theorem with the disc: +1; Theorem L and the reduction to (V): +1; 3-d facet law exact and registered: +1; 3-d theorem written, glue Diophantine lemma: +1). Loops 186–193 (forks, hand-off) and the main session. Clock labels from `date`, UTC.
 
 ## 1. Rung A1: the gap law given the residues, no fitted constant (registered 48/48)
 
@@ -910,3 +910,21 @@ Files: [`../gap/h50/`](../gap/h50/) (`DERIVATION.md`, `REPORT.md`, `PREDICTION.t
 ## 83. State, 15:51 UTC
 
 Score **39** of 50 (+1: the 3-d facet law is now an exact per-direction identity with a registered finite-size law at $r = 1000$, and the equidistribution needed for the limit is identified and measured; a new asymptotic law in three dimensions where only the order was known). Running: integer-radius deficit law; (V) via cluster large sieve and Weil.
+
+## 84. The 3-d average facet theorem written out: glue-vector Diophantine lemma, unconditional finite-$r$ law, Hypothesis E for the limit (loops 484–488, hand-off, 16:00 UTC)
+
+Files: [`../gap/h54/`](../gap/h54/) (`PROOF3D.md`, `dioph_check.py`, `run_vs_orbit.py`, outputs).
+
+- **Diophantine lemma** *(proved, exact)*: for primitive $v$, $n = |v|^2$, $\sigma_v = w - v/n$ with $\langle w, v\rangle = 1$, and $1 \le k < n$ with $n \nmid k^2$:
+$$\operatorname{dist}(k\sigma_v, L_v)^2 = \min\{|y|^2 : y \in \mathbb Z^3,\ \langle y, v\rangle = k\} - k^2/n \ \ge\ 1 - \{k^2/n\} \ \ge\ 1/n.$$
+Behind it is the discriminant form $|\xi|^2 \equiv -k^2/n \pmod 1$ on $L_v^{\ast}/L_v$, the analogue of $N^2 \equiv -1 \pmod{t^2}$ in two dimensions. Checked on 1 107 924 pairs: 0 violations, bound attained. Dual form: characters $\xi \in L_v^{\ast}\setminus L_v$ with $|\xi|^2 \le 1/2$ have $\|\langle\xi, \sigma_v\rangle\| \ge 1/(\sqrt2|v|)$ (55 918 checked, 0 violations).
+- **Lemma 3c** *(proved, mollification in outline)*: the run average over $m_0 \in [\lfloor R|v|\rfloor, +H|v|)$ of a torus test function equals its full-orbit average over $L_v^{\ast}/L_v$ with error $\ll H^{-1/2}(1 + n^{1/8}/\ell_1(v)^{1/2})$; **correction to my brief**: the orbit average is not the Lebesgue integral on the torus (characters in $L_v$ are constant along the orbit), and for skew $v$ the orbit is a line; run-versus-orbit is what the proof needs, and the direction mean of $n^{1/4}/\ell_1$ is $O(1)$. Numerics: $|{\rm run} - {\rm orbit}|$ decays like $1/H$ on six directions including two skew ones.
+- **Theorem A** *(unconditional, proved modulo routine assembly)*: for $H \to \infty$, $H = o(R)$,
+$$\frac1H\int_R^{R+H} f_2(rB)\,dr = \sum_v P_v(R/|v|^2) + o(R^{3/2}),$$
+$P_v$ the per-direction orbit-and-depth average: the finite-$r$ law **is** section 82's model (registered 3/3 at $r \sim 1000$). Deterministic tails: facets with $|v| \ge U$ number $\le 8\pi r^2/U$.
+- **Hypothesis E** (exact): for bounded continuous $\Phi$ on $\mathrm{ASL}(2, \mathbb Z)\backslash\mathrm{ASL}(2, \mathbb R)$ and a fixed direction cell, the average of $\Phi([L_v', \sigma_v'])$ over primitive $v$ with $|v| \in [T, (1 + \eta)T)$ tends to the Haar integral. In print (recalled): Aka–Einsiedler–Shapira, *Integer points on spheres and their orthogonal lattices* (shapes) and *…and their orthogonal grids* (the grid is exactly $[L_v', \sigma_v']$), for fixed $n$ under congruence and split-prime conditions or GRH: E for fixed $n$ is probably their theorem under their conditions; the shell version is weaker and may be unconditional by averaging, not checked. Section 82's shell data converge to Haar by $T = 80$.
+- **Theorem B** (ball: limit $4\pi C_3$, $C_3 = J/(2\zeta(3)) = 0.4942 \pm 0.0026$) and **Theorem C** (general smooth strictly convex $K$: $C_3\int K^{1/4}dS$ via $\mathrm{SL}(2)$-invariance of Haar) are conditional on E. Integer radii are not covered (Kronecker point, as in section 79).
+
+## 85. State, 16:01 UTC
+
+Score **40** of 50 (+1: the 3-d theorem is written with its own exact Diophantine lemma, an unconditional average law equal to the registered model, and the limit reduced to one named equidistribution statement that the Aka–Einsiedler–Shapira grid theorem probably supplies for fixed $n$). Running: integer-radius deficit law; (V).
