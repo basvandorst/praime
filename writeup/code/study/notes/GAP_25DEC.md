@@ -252,3 +252,19 @@ Not done: lead (ii) of section 13 (contour form of the zero sum, the link betwee
 ## 15. State, 09:39 UTC
 
 Score **22** of 50. Summary of the wall after six routes: an exact count of a window of size $h$ at $x$ costs $\min(x^c, x/h)$ up to logarithms; positivity gives $x/\ln x$; in $\mathbb F_q[t]$ the only regime below $h$ is the base-field direction with $n$ fixed. The determinant identity of section 14 says where counting and testing meet: the count of a window is the sum over the window of one determinant per candidate, and every route that avoids the candidates expands that determinant into exponentially many traces. Open leads: (a) counts modulo $m \ge 3$ below $x^{1/2}$ (three-dimensional hull, [`../parity/RESEARCH.md`](../parity/RESEARCH.md) section on the dimension barrier); (b) lead (ii) of section 13; (c) the base-field direction made into an implemented algorithm for $n \le 6$.
+
+## 16. $\mathbb F_p[t]$, base-field windows as an algorithm (loops 226–228, hand-off, 10:06 UTC)
+
+Files: [`../gap/g1/`](../gap/g1/) (`RESULT.md`, `lib.py`, `verify.py`, `timing.py`, `big.py`, `subwin.py`, `check.py`, outputs). Window $\{g + s : s \in \mathbb F_p\}$, $\chi$ the quadratic character, $D(s) = \mathrm{disc}(g + s)$, $r_s$ the number of roots.
+
+- **$n = 3$** *(proved; closed form, $O(\log p)$)*. Depress $g$ to $x^3 + Px + Q$. For $P \ne 0$, with $z = 1 + \chi(-3P)$ and $N_{12} = (p - z + \chi(-3))/2$: the number of irreducibles is $(p - z - \chi(-3))/2 - (p - N_{12} - 2z)/3$. For $P = 0$: $2(p - 1)/3$ if $p \equiv 1 \pmod 3$, else $0$.
+- **$n = 4$** *(identity proved; checked)*. On unramified $s$: $4\,[\mathrm{irr}] = (2 - r_s)(1 - \chi(D(s)))$; the count needs $\sum_s \chi(D(s))$ ($D$ cubic: an elliptic curve) and $\sum_a \chi(E(a))$ with $E$ a sextic (genus 2). The genus-2 count below $p$ is not implemented (the whole $n = 4$ count uses an $O(p)$ sum for that part).
+- **Checks**: against enumeration for $p \le 10^4$: 400 ($n = 3$), 300 (half window), 400 ($n = 4$), 300 mixed, 0 failures; full enumeration at $p = 1000003$ agrees for $n = 3$ and $n = 4$; second script: 456 windows and 1245 polynomials, 0 failures.
+- **Timing**: $n = 3$ at $p = 10^6$ under 1 ms (enumeration 2.6 s), at $p \approx 10^{60}$ 0.6 ms, at $10^{200}$ 23 ms; $n = 4$ elliptic part at $10^{18}$ 0.13 s.
+- **Sub-windows** *(derived and computed)*: an interval $s \in [0, S)$ needs the incomplete sum of $\chi(D(s))$; by Fourier completion a constant share of all $p$ frequencies is needed (median 0.66, 0.74, 0.62 at $p = 10^4, 10^5, 10^6$), each a Kloosterman sum. Cost about $\min(S, p)$. So the complete window is counted in $O(\log p)$ for $n = 3$, but the next irreducible inside it is not found below order $h$.
+- **$\mathbb Z$-analogue**: "$n$ fixed, $p$ large" corresponds to polynomials or number fields reduced modulo $p$ (Chebotarev-type counts over a complete residue system), not to the next prime after $p$.
+- **Verdict**: the gain exists only for complete algebraic families; an interval breaks completeness and brings back $x/h$. Assumption to break next: that the window must be an interval; a locator whose order is algebraic (nested images of polynomial maps) instead of lexicographic.
+
+## 17. State, 10:07 UTC
+
+Score **22** of 50 (unchanged). Not reviewed: an adversarial review of sections 1–2 was launched and stopped by a safeguard before it ran; rung A rests on the registered tests and the second scripts of the forks. Not done: sections 8 (beyond the pilot) and lead (ii) of section 13, both stopped by the safeguard. Open: counts modulo $m \ge 3$ below $x^{1/2}$; an algebraic order for the locator in $\mathbb F_p[t]$; the full reading of arXiv 2605.12504 and MathOverflow 313999 for section 7.
