@@ -1103,3 +1103,11 @@ Wall exponent $0.414$ ($1/3$ plus logarithms and the $x^{1/4}$ part). 15 of 21 c
 ## 105. State, 17:02 UTC
 
 Score **44** of 50 (+1: the cost of the actual next-gap procedure is now an exact law at almost every prime, with every constant derived, including the second law for the boundary count, and the instrumented program agrees to the implementation overhead at $10^{12}$–$10^{16}$: rung C is closed as an exact theory). Running: 3-d manuscript referee (small-$\mu$ bound); four-dimensional facet test.
+
+## 106. Referee of the 3-d manuscript: the small-$\mu$ exponential bound was a false heuristic; $P_{\rm facet} \approx 16\mu^4$; $d \ge 4$ formula corrected (loops 565–568, hand-off, 17:05 UTC)
+
+Files: [`../gap/h72/`](../gap/h72/) (`REPORT.md`, `smallmu.py`, json).
+
+- **Small-$\mu$**: proved only $P_{\rm facet} \le P_{\rm all\,empty}$ (first non-empty section has area $\ge 2\pi/(3\sqrt3) = 1.209$, by the disc-inscribed-triangle bound, which also corrects the manuscript's "circumdisc" wording). The rate $\exp(-0.117/\mu)$ was the Poisson heuristic for $P_{\rm all\,empty}$ and is **false**: measured $0.0285$ at $\mu = 0.02$ against $0.0030$, because thin lattices are stacks of lines with power-law empty probability (exponent $1.4$). $P_{\rm facet}$ itself: $\approx 16\mu^4$ on $[0.02, 0.2]$ ($2.5\cdot10^{-6}$ at $0.02$), and every small-$\mu$ facet has its glue vector within angle $O(\mu)$ of the shortest lattice vector: a frozen-direction resonance. **The convergence of $J$ at $0$ is computed, not proved** (needs $O(\mu^{3/2 + \varepsilon})$; head below $0.02$ is $3.5\cdot10^{-4}$). Manuscript fixed accordingly (section 0 and the status table).
+- **$d \ge 4$** *(derived)*: the right parameter is $\mu_d = r^{(d-1)/2}|v|^{-(d+1)/2}$, $J_d = \int\mu_d^{-(3d+1)/(d+1)}P\,d\mu_d$, $C_d = 2J_d/((d + 1)\zeta(d))$; the manuscript's exponents agreed with these only at $d = 3$: corrected. The $r$-exponent $d(d-1)/(d+1)$ and the integrand $K^{1/(d+1)}dS$ were right.
+- Integer-$N$ transfer correct for fixed $\mu$; journal volumes recalled, to check before submission. Nothing found against Lemma 5, the assembly, the EMSS reduction or $C_3 = 0.4900$.
