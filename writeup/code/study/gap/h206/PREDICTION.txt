@@ -1,0 +1,41 @@
+h206 (idea 3: Gallagher-Sobolev in the real variable Y), registered before any run.
+Time stamp: REGISTERED.sha256 of this file. Clock: 13:32 UTC, 26 Dec 2026.
+
+OBJECTS. Band block B = (X, 2X] at Y0; real variable Y in (Y0, Y0 + H].
+  alpha_x(Y) = {Y/x}, beta'_x(Y) = {Y/x^2}, gamma_x(Y) = Y/x^3,
+  h_gamma(beta) = min_{1<=k<=W} (k^2 gamma + ||k beta||), W = ceil(3*1.1447*gamma^(-1/3)),
+  a_x = 1 - h_{gamma_x}(beta'_x), ind_x = 1[alpha_x >= a_x],
+  Vmod(Y) = sum_{x in B} ind_x, S(Y) = Vmod(Y) - sum_{x in B} 0.692543 gamma_x^(1/3),
+  Ctilt(Y) = sum_{x in B} psi(Y/x - a_x).
+  Admissible window of the increment lemma (section 247): H_delta = 0.346 delta Y^(1/3); H_1 = 160.60 at Y0 = 1e8,
+  345.99 at Y0 = 1e9. mu_block = 0.4801 Y^(1/3) = 222.81 (1e8), 480.03 (1e9).
+RUNS. Y0 = 1e8, blocks X = 5000 (top block, eta = 0.129) and X = 3600 (eta = 1/9); Y0 = 1e9, X = 15811 (top block).
+  Fine grid of step H/4000 over one window (crossings, TV); coarse grid of step <= 0.25 over 10 windows (mean vs sup).
+
+P1 (the crossing identity, the heart of the verdict). In the real variable the indicator ind_x changes only when
+   alpha_x wraps (rate 1/x) or when a_x moves past alpha_x. A wrap of alpha_x in (Y0, Y0+H] happens exactly when
+   some multiple of x lies in (Y0, Y0+H]. Prediction: the measured number of wraps over the block equals
+   sum_{Y0 < m <= Y0+H} d_B(m) EXACTLY (d_B = divisors of m inside B), zero mismatch on all three runs;
+   and the number of ind-crossings equals 2*(wraps) up to at most 4 (window ends, a-motion).
+P2 (size). wraps / (H ln 2) in [0.75, 1.3] on each run (H ln 2 = 111.3 at 1e8/X=5000, 239.8 at 1e9),
+   and the crossings in [0.8, 1.3] * 2 H ln 2. Hence TV(Vmod) over H_1 in [0.8, 1.3] * 222.6/480 = [0.8,1.3] * mu_block:
+   at the admissible window the Sobolev derivative term is of the order of mu_block itself.
+P3 (a-motion). The number of ind-crossings NOT matched by a wrap of alpha is <= 5 per window on each run
+   (beta' moves by H/x^2 <= 6.5e-6 and the slope of h in beta' is <= K_0 <= 25, so a_x moves by <= 2e-4).
+P4 (the real variable adds nothing). sup over the real window of |S| exceeds max over the INTEGER points of the
+   same window by at most 1.5 vertices; and (1/H) int |S| over the window is within a factor 3 of sup |S|
+   (no power of Y is gained by passing to the mean); the lag-H autocorrelation of S over the coarse run is >= 0.5,
+   matching rho = 0.75 of section 247.
+P5 (the decisive constant, identity to be verified numerically). x/K_0(x) = Y^(1/3)/1.1447 = 0.8736 Y^(1/3)
+   for every x in the band (K_0 = 1.1447 x Y^(-1/3)), so the window length at which the window average starts to
+   truncate the harmonics of the vertex indicator below K_0 is 0.8736 Y^(1/3) = 405.5 (1e8), while the admissible
+   window at delta = 1 is 160.6: ratio 2.525 +- 0.05 on each run, independent of the block.
+P6 (Ctilt). The smooth part of the variation of Ctilt integrates to H * sum_{x in B} 1/x = H ln 2 within 3 %,
+   equal to the jump part, so TV(Ctilt) / mu_block in [0.8, 1.3] at delta = 1.
+
+VERDICT RULE. Idea 3 is DISPROVED AS AN ESCAPE if P1 holds (the Sobolev derivative term is the band-divisor sum of
+the window, i.e. idea 1's object identically, not merely on average) and P2/P4 hold (at the admissible window the
+mean is not a weaker object). It is PROVED AS AN IMPROVEMENT only if the measured TV is o(H ln 2), i.e. if the
+continuous route has fewer crossings than the arithmetic count (predicted: it does not, by P1).
+Pre-registered expectation: P1-P6 all hold; verdict = disproved as an escape, with the factor 2.525 of P5 named as
+the quantity to break.

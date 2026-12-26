@@ -1,0 +1,35 @@
+h205 (idea 2: large values / high moments for the narrow sum), registered before any run.
+Time stamp: REGISTERED.sha256. Objects: Y = 1e8, blocks X = 5000 (eta = 0.128) and X = 3600 (eta = 1/9),
+S(Y) = the narrow part of the tilted sum as in gap/h204/window.py (reused unmodified);
+frequency system of Theorem N: nu(n,j,k) = 2 sqrt(n + j/k), k_1 < k <= K_0, (j,k) = 1, 0 <= j < k,
+n in the block's range of floor(Y/x^2); U = sqrt(Y), resolution eps = 1/U, N = number of narrow passages.
+E_s(eps) = #{ordered 2s-tuples of frequencies with |nu_1 + ... + nu_s - nu_{s+1} - ... - nu_{2s}| <= eps}.
+
+P1 (spacing). For both blocks: the frequency spread Lambda = max nu - min nu lies in [2, 5]; the minimal gap
+    of the distinct frequencies is within a factor 3 of 1/(2 K_0^2 sqrt(L_max)); the mean gap is Lambda/N
+    within a factor 2; the number of distinct narrow frequencies per Y lies in [140, 210] for X = 5000.
+P2 (the decisive scaling). For the true Farey frequency set the excess near-energy E_3(eps) - E_3(0) is
+    proportional to eps: a log-log fit of (E_3(eps) - E_3(0)) against eps over eps = 1e-7 ... 1e-3 has
+    slope 1.00 +- 0.10, and the measured excess agrees within a factor 2 with the random prediction
+    2 eps N^6 / (3 Lambda) (triple sums uniformly spread over 3 Lambda). Same for E_2 with N^4, 2 Lambda.
+P3 (off-diagonal dominance at the needed resolution). At eps = 1e-4 (= Y^(-1/2) at Y = 1e8) the ratio
+    E_3(eps) / (6 N^3) is at least 5 for the true set (and the same within a factor 2 for a random control
+    set with the same N and the same spread).
+P4 (exact coincidences). E_3(0) (taken as |.| < 1e-12) lies in [6 N^3, 12 N^3]: the diagonal 3! N^3 plus
+    a bounded number of genuine rational coincidences; it is NOT a positive power of N above 6 N^3.
+P5 (moments of S over 3e4 consecutive Y, both blocks). Gaussian to 20 %: kurtosis in [2.7, 3.4],
+    m6/sigma^6 in [11, 20] (Gaussian 15), m8/sigma^8 in [70, 160] (Gaussian 105); sigma^2/N in [0.05, 0.5].
+P6 (Lemma 3 clustering). High values are not isolated: the mean run length of {|S| > sigma} over consecutive
+    Y is at least 10, and the lag-1 autocorrelation of S is at least 0.9.
+
+Verdict rule for idea 2. Idea 2 closes 48 only if a provable moment of order 2s >= 6 is available.
+We predict: (i) the counting (triangle-inequality) route, the only route that tolerates the Y-dependent
+weights, needs E_s(1/U) << N^s and therefore N^s <= U Lambda, i.e. s <= 3/2 at the top block
+(Lambda = O(1), U = Y^(1/2), N = Y^(1/3)); (ii) P2/P3 confirm the excess is real and random-like, so no
+rigidity of the Farey square roots rescues s = 2 or s = 3; (iii) the algebraic floor agrees: a nonzero
+2s-fold sum of these frequencies is >= K_0^(-2s) = Y^(-s/3) at best (exact for s = 1 by rationalising
+a difference of two square roots), which is below the resolution Y^(-1/2) as soon as s >= 2.
+So we predict the verdict "blocked at s = 2 with deficit Y^(s/3 - 1/2), i.e. Y^(1/2) at the sixth moment",
+with the second moment (Chebyshev, diagonal large sieve) short of the Lemma 3 target by exactly N = Y^(1/3).
+If instead P2/P3 fail (true excess much smaller than random), idea 2 becomes the concrete open lemma
+"E_3(Y^(-1/2)) << N^3 for the Theorem N frequencies", which would close 48 on the top third.
