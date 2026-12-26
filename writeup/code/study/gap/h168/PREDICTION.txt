@@ -1,0 +1,24 @@
+gapH168 (loops 1047-1052): Q at every Y. Registered before any fresh run (04:48 UTC, 26 Dec 2026).
+
+Setting: Q_full = V - mu_law - R - (1 - c') with the per-direction response R of h144/h150 (tables lambda <= 40 built at the
+sub-window base point), windows [Y_i, Y_i + 2 sqrt(Y_i) H], H = 100, T = Y^(1/6), ell = 0.09 ln Y.
+
+Loop 1048 (dyadic6.py): eight sub-windows Y_i = 1e8 * 2^(i/8), i = 0..7, 250 random Y each (2000 Y over the dyadic block).
+P1  The pooled sixth moment of Q_full (per-window means removed) satisfies m6/sd^6 in [14, 20] and kurtosis in [2.8, 3.6]:
+    the K_6 of Q over a dyadic block is Gaussian-like, no heavier than in one window (h150: 15.8 at 1e8).
+P2  Var Q_full / (T^2 ell) per sub-window lies within 15 % of 0.0343 (h150 value at 1e8) for all eight windows.
+P3  max |Q_full - mean| / sd over the 2000 samples <= 4.0 (Gaussian expectation for 2000 draws: 3.5); the count above 3 sd
+    is in [2, 10] (Gaussian: 5.4).
+P4  Pooling WITHOUT removing per-window means changes sd by < 3 % (the finite-band offset 0.59 is the same in every window).
+Loop 1049 (same script at 1e9): four sub-windows Y_i = 1e9 * 2^(i/4), 150 random Y each; P1-P3 with the h150 value 0.0359
+    and the Gaussian expectation 3.2 for 600 draws (max <= 3.8).
+
+Loop 1050 (fourierL1.py): truncated Fourier L1 norms of Phi(alpha, beta'; gamma) at R = 10, 30, 100 (gamma = 4/R^2) on a
+2048^2 grid: S_0(N) = sum_{0 < |r| <= N} |Phi^(r, 0)| and S_1(N) = sum_{|r|, |r'| <= N, r' != 0} |Phi^(r, r')|, N = 16 .. 512.
+P5  S_0(N) grows like (1/pi) ln N + const for N > 2/rho (slope of S_0 against ln N in [0.25, 0.40] between N = 128 and 512).
+P6  S_1(N) grows like a power N^a with a in [0.35, 0.65] between N = 64 and 512 at R = 30 and 100 (curved boundary:
+    the Fourier L1 norm of the indicator diverges like N^(1/2)); at R = 10 the same exponent range.
+P7  The ratio S_1(N)/S_0(N) at N = 512 exceeds 3 at all three R: the r' != 0 part dominates the L1 norm although it carries
+    only ~27 % of the L2 mass (h152).
+
+Loop 1047 and 1051-1052 are derivations (per-x form, K_6 reduction theorem, diophantine form), no data.
