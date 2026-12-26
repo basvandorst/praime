@@ -1,6 +1,6 @@
 # The vertices of the integer hull under a hyperbola: the exact constant at every $N$ on part of the range, and a reduction of the rest to one exponential sum
 
-**Abstract.** Let $V(N)$ be the number of vertices of the lower convex hull of the lattice points $(x, \lfloor N/x\rfloor + 1)$, $N^{1/3} < x \le N^{1/2}$. It is known that $V(N)$ has order $N^{1/3}\log N$, and that $V(N) \sim c'N^{1/3}\ln(N^{1/6})$ for almost every $N$ with an explicit constant $c' = 0.692543\ldots$. We prove that on the blocks $X < x \le 2X$ with $X = N^{1/3 + \eta}$, $0 \le \eta < 1/27$, the asymptotic with the exact constant holds at *every* integer $N$, with a power saving, modulo two classical inputs: the exponent pair $(1/6, 2/3)$ and Vaaler's trigonometric approximation. The proof rests on an exact closed form for the local vertex condition, $\{N/x\} \ge 1 - \min_{k \ge 1}(k^2N/x^3 + \|kN/x^2\|)$, which turns the vertex event into a bounded-depth union of triangles indexed by primitive Farey points. For the remaining blocks we prove an exact reduction: the deviation of the block count from its deterministic main term equals, up to an error $O(N^{1/3 - \delta(\eta) + \varepsilon})$ at every $N$, a single explicit exponential sum over Farey points of denominator $k \le 1.14\,XN^{-1/3}$ with phases $2m\sqrt{N(nk + j)/k}$ and additive-character weights. The asymptotic with the exact constant at every $N$ on the top of the range is equivalent to this sum being $o(N^{1/3})$. The sum lies in a regime where the phase derivative exceeds the length of the sum at every order, and we explain why no method of the van der Corput, exponent-pair, Kloosterman, large-sieve or lattice-point families applies to it. Numerically the sum shows square-root cancellation at every $N$ tested.
+**Abstract.** Let $V(N)$ be the number of vertices of the lower convex hull of the lattice points $(x, \lfloor N/x\rfloor + 1)$, $N^{1/3} < x \le N^{1/2}$. The full integer hull of $\{xy \ge N\}$ is known to have order $N^{1/3}\log N$ vertices (Balog and Bárány, 2026); in a companion manuscript [ref] we showed $V(N) \sim c'N^{1/3}\ln(N^{1/6})$ for almost every $N$ with an explicit constant $c' = 0.692543\ldots$. We prove that on the blocks $X < x \le 2X$ with $X = N^{1/3 + \eta}$, $0 \le \eta < 1/27$, the asymptotic with the exact constant holds at *every* integer $N$, with a power saving, modulo two classical inputs: the exponent pair $(1/6, 2/3)$ and Vaaler's trigonometric approximation. The proof rests on an exact closed form for the local vertex condition, $\{N/x\} \ge 1 - \min_{k \ge 1}(k^2N/x^3 + \|kN/x^2\|)$, which turns the vertex event into a bounded-depth union of triangles indexed by primitive Farey points. For the remaining blocks we prove a reduction, modulo Huxley's lattice-point theorem and, on the top block, one computed lemma: the deviation of the block count from its deterministic main term equals, up to an error $O(N^{1/3 - \delta(\eta) + \varepsilon})$ at every $N$, an explicit sum over Farey cell passages of denominator $k \le 1.14\,XN^{-1/3}$, whose Fourier form (written out with its error for $X > N^{5/12}$) is a single exponential sum with phases $2m\sqrt{N(nk + j)/k}$ and additive-character weights. The asymptotic with the exact constant at every $N$ on the top of the range is equivalent to this sum being $o(N^{1/3})$. The sum lies in a regime where the phase derivative exceeds the length of the sum at every order, and we explain why no method of the van der Corput, exponent-pair, Kloosterman, large-sieve or lattice-point families applies to it. Numerically the sum shows square-root cancellation at every $N$ tested.
 
 ## 1. Introduction
 
@@ -14,7 +14,7 @@ one point per abscissa: $b^+(x) = (x, \lfloor N/x\rfloor + 1)$. These are the lo
 
 The integer hull of $\{xy \ge N\}$ has been studied recently. Alcántara, Blanco, Criado and Santos (arXiv 2501.19193, 2025) prove that it has between $2N^{1/3} - 2$ and $CN^{1/3}(\log_2N + 2)$ vertices, $C = 8.205$, and find the next vertex in $O(\log N)$ operations; Balog and Bárány (arXiv 2602.06897, 2026) prove that the number of vertices is of order $N^{1/3}\log N$. Both are order-of-magnitude statements at every $N$. For the disc, Balog and Deshouillers determined the vertex count on average over the radius, with a constant $I = 2.712521697793\ldots$ given by an explicit integral.
 
-For the hyperbola, an asymptotic with a constant was known at almost every $N$ only. Writing $\gamma_x = N/x^3$, the *vertex law* states
+For the hyperbola, an asymptotic with a constant is available at almost every $N$ only, from the companion manuscript [ref]. Writing $\gamma_x = N/x^3$, the *vertex law* proved there states
 
 $$V(N) = \mu(N)\,(1 + o(1)),\qquad \mu(N) = c'N^{1/3}\ln(A/z),\qquad c' = \frac{2^{4/3}I}{\pi^2} = 0.692543094\ldots,$$
 
@@ -38,9 +38,9 @@ so the constant $c'$ has an elementary integral representation.
 
 $$\sum_{X < x \le 2X}L_x(N) = \sum_{X < x \le 2X}\rho(\gamma_x)\,\bigl(1 + O(N^{-\delta'})\bigr),\qquad \delta' = \frac1{45} - \frac{3\eta}5 - \varepsilon,$$
 
-with the implied constant depending on $\varepsilon$ only. The proof uses two recalled inputs: the exponent pair $(1/6, 2/3)$ with its derivative conditions, and Vaaler's majorant and minorant.
+with the implied constant depending on $\varepsilon$ only. The proof uses two recalled inputs: the exponent pair $(1/6, 2/3)$ with its derivative conditions, and Vaaler's majorant and minorant; for $\eta \ge 0.019$ it also uses the divisor-tie description of the exceptional set (Section 3.5, derived), see Lemma 2.2.
 
-Since $\rho(\gamma_x)/(c'\gamma_x^{1/3}) \to 1$ uniformly on the block when $\eta > 0$, this is the asymptotic $c'N^{1/3}\ln 2$ with the exact constant, at every $N$, with no exceptional set, on $N^{1/3 + \varepsilon} < x \le N^{1/3 + 1/27}$: a share $6/27 = 22.2$ % of $\mu(N)$. With Bourgain's exponent pair $(13/84, 55/84)$ the range is $\eta < 8/189$, with Huxley's $(32/205, 269/410)$ it is $0.0417$, and for a general pair $(k, l)$ it is $\eta < (1 - k - l)/(3(1 - k + l))$; under the exponent-pair conjecture $(\varepsilon, 1/2 + \varepsilon)$ the range is $\eta < 1/9$, i.e. $X \le N^{4/9 - \varepsilon}$, two thirds of the band. At the bottom block ($\eta = 0$) the error is $O(N^{1/3 - 1/21 + \varepsilon})$ and the main term $\sum_{z < x \le 2z}\rho(\gamma_x)$ is the block's deterministic finite-size value, $1.24$–$1.26$ times $c'N^{1/3}\ln 2$ at $N = 10^9$–$10^{10}$.
+Since $\rho(\gamma_x)/(c'\gamma_x^{1/3}) \to 1$ uniformly on the block when $\eta > 0$, this is the asymptotic $c'N^{1/3}\ln 2$ with the exact constant, at every $N$, with no exceptional set, on $N^{1/3 + \varepsilon} < x \le N^{1/3 + 1/27}$: a share $6/27 = 22.2$ % of $\mu(N)$. With Bourgain's exponent pair $(13/84, 55/84)$ the range is $\eta < 8/189$, with Huxley's $(32/205, 269/410)$ it is $0.0417$, and for a general pair $(k, l)$ it is $\eta < (1 - k - l)/(3(1 - k + l))$; under the exponent-pair conjecture $(\varepsilon, 1/2 + \varepsilon)$ the range is $\eta < 1/9$, i.e. $X \le N^{4/9 - \varepsilon}$, two thirds of the band. At the bottom block ($\eta = 0$) the Farey route gives the relative error $O(N^{-1/45 + \varepsilon})$, and the discrepancy route with $O(1)$ linear pieces (Remark 4.6) gives $O(N^{1/3 - 1/21 + \varepsilon})$; the main term $\sum_{z < x \le 2z}\rho(\gamma_x)$ is the block's deterministic finite-size value, $1.24$–$1.26$ times $c'N^{1/3}\ln 2$ at $N = 10^9$–$10^{10}$.
 
 The second result is a reduction for the rest of the band. Let $\psi(u) = u - \lfloor u\rfloor - 1/2$ and $e(t) = \exp(2\pi it)$.
 
@@ -48,23 +48,23 @@ The second result is a reduction for the rest of the band. Let $\psi(u) = u - \l
 
 $$\sum_{X < x \le 2X}L_x(N) - \sum_{X < x \le 2X}\rho(\gamma_x) = -\,C_{\rm nar}(N; X) + E(N; X),\qquad |E| \ll N^{1/3 - \min(0.0184,\ \eta/4) + \varepsilon},$$
 
-where $C_{\rm nar}$ is the *narrow-passage sum* of Definition 7.1, an explicit sum of $\asymp N^{1/3}$ bounded terms. The error bound uses Huxley's lattice-point theorem (2003; the exponent $131/416$) and, on the top block only, a computed lemma on the running mean of the Farey envelope (Lemma E, Section 6.4).
+where $C_{\rm nar}$ is the *narrow-passage sum* of Definition 7.1, an explicit sum of $\asymp N^{1/3}$ bounded terms. The error bound uses Huxley's lattice-point theorem (2003; the exponent $131/416$), the divisor-tie description of the exceptional set (Section 3.5, derived), and, on the top block only, a computed lemma on the running mean of the Farey envelope (Lemma E, Section 6.4).
 
 **Theorem N (open).** For every integer $N$ and every block with $X = N^{1/3 + \eta}$, $\eta > 0$,
 
 $$C_{\rm nar}(N; X) = \sum_{m \ne 0}\frac{-1}{2\pi im}\sum_{k_1 < k \le K_0}\ \sum_{\substack{j \bmod k\\ (j, k) = 1}}\ \sum_nw_{m,k}(j; n)\,e\Bigl(2m\sqrt{N(nk + j)/k}\Bigr) = o\bigl(N^{1/3}\bigr),$$
 
-with $k_1 = 0.44\,\gamma^{-1/6}$, $K_0 = 1.14\,\gamma^{-1/3}$, and geometric weights $w_{m,k}(j; n) = \sum_{x \in I}e(-mjx/k)$ over explicit sets $I$ of $\approx 0.88\,\gamma^{-2/3}/k$ consecutive integers.
+with $k_1 = 0.44\,\gamma^{-1/6}$, $K_0 = 1.14\,\gamma^{-1/3}$, and geometric weights $w_{m,k}(j; n) = \sum_{x \in I}e(-mjx/k)$ over explicit sets $I$ of $\approx 0.88\,\gamma^{-2/3}/k$ integers, each a union of at most three runs (Section 6.1).
 
 By Theorem R, the asymptotic with the exact constant at every $N$ on a block with $\eta > 1/27$ is equivalent to Theorem N on that block, modulo the inputs of Theorem R. Theorem N uniformly over the band, together with Theorem K, would give $V(N) = \mu(N)(1 + o(1))$ at every integer $N$.
 
 ### 1.3 What is new
 
-The exact closed form of the vertex condition (Theorem 3.2) and the integral for $c'$ are elementary and, as far as we have searched, not in print. The Farey route of Section 4 is a new assembly: the complement of the vertex event is an exact union of at most three untilted triangles indexed by primitive Farey points, so that the exponential sums are paid once, through an $L^1$ norm, instead of twice through a square root as in the discrepancy approach. The three-term identity of Section 5 is elementary; what it achieves is to isolate, in $C_{\rm nar}$, the one piece of the single-$N$ fluctuation for which no bound exists, after proving that the other pieces are small on their own. The object left over is new in kind: its phases $2m\sqrt{N(nk + j)/k}$ lie in what we call the random regime, where the derivative of the phase exceeds the length of the sum at every order; it is the $n$-side of a Voronoi-type series sampled at Farey points, at a single argument. We know no result in print on sums of this type.
+The exact closed form of the vertex condition (Theorem 3.2) and the integral for $c'$ are elementary; we have not found them in print, but we have not searched for them systematically. The Farey route of Section 4 is a new assembly: the complement of the vertex event is an exact union of at most three untilted triangles indexed by primitive Farey points, so that the exponential sums are paid once, through an $L^1$ norm, instead of twice through a square root as in the discrepancy approach. The three-term identity of Section 5 is elementary; what it achieves is to isolate, in $C_{\rm nar}$, the one piece of the single-$N$ fluctuation for which no bound exists, after proving that the other pieces are small on their own. The object left over is new in kind: its phases $2m\sqrt{N(nk + j)/k}$ lie in what we call the random regime, where the derivative of the phase exceeds the length of the sum at every order; it is the $n$-side of a Voronoi-type series sampled at Farey points, at a single argument. We know no result in print on sums of this type.
 
 ### 1.4 Labels
 
-Every statement carries one of the labels *proved* (complete here), *proved modulo (named input)* (complete given a named classical theorem or a named computed lemma), *derived* (a valid argument from a statement whose own status is weaker, such as a measured law), *computed* (a number from a script listed in Appendix B), *registered* (predicted in a hashed file before the data were seen), or *open*. All numerical statements were reproduced by at least two independent codes unless said otherwise.
+Every statement carries one of the labels *proved* (complete here), *proved modulo (named input)* (complete given a named classical theorem or a named computed lemma), *derived* (a valid argument from a statement whose own status is weaker, such as a measured law), *computed* (a number from a script listed in Appendix B), *registered* (predicted in a hashed file before the data were seen), or *open*. Where a numerical statement was reproduced by a second independent code this is said; the others rest on one code.
 
 ## 2. Setting and locality
 
@@ -98,9 +98,9 @@ Then $L_x(N) = \Phi(\alpha_x, \beta'_x; \gamma_x)$ for all $x$ in the block outs
 
 $$|E_X(N)| \ll \frac{X^3}N + WXN^{-\delta(\eta) + \varepsilon},$$
 
-$\delta(\eta) = \tfrac1{21} + \tfrac{4\eta}7$ the discrepancy saving of Section 4.6; relative to the block mean $\asymp N^{1/3}$ this is $N^{5\eta/2 - \delta(\eta) + \varepsilon} + N^{3\eta - 1/3}$, negligible in the range of Theorem K.
+$\delta(\eta) = \tfrac1{21} + \tfrac{4\eta}7$ the discrepancy saving of Section 4.6; relative to the block mean $\asymp N^{1/3}$ this is $N^{5\eta/2 - \delta(\eta) + \varepsilon} + N^{3\eta - 1/3}$. The first term is below the saving $N^{-\delta'}$ of Theorem K only for $\eta < 0.019$ and below $1$ only for $\eta < 14/567 = 0.0247$. On the rest of the Farey range, and on every block of Theorem R, the exceptional set is controlled by the divisor-tie statement of Section 3.5, which is derived and checked numerically but not proved; Theorem K for $0.019 \le \eta < 1/27$ and Theorem R are stated modulo that statement as well.
 
-The exceptional set consists of the $x$ at which a height error $\ll X^{1/2}N^{-1/2}$ at some $x + k$ changes a floor, which requires $\{N/(x + k)\}$ within that distance of an integer; for one integer $N$ this is counted by the one-dimensional discrepancy of $\{N/x'\}$ over the block, not by a probability. In exact integer arithmetic the mismatch rate between $L_x$ and $\Phi$ is at most $4\cdot10^{-3}$ per $x$ on blocks at $N = 10^8$, $10^9$ with $X^2/N$ from $0.001$ to $0.9$, and does not grow with $X^2/N$. The exact form of the exceptional set is given in Section 3.5: it consists of divisor ties.
+The exceptional set consists of the $x$ at which a height error $\ll X^{1/2}N^{-1/2}$ at some $x + k$ changes a floor, which requires $\{N/(x + k)\}$ within that distance of an integer; for one integer $N$ this is counted by the one-dimensional discrepancy of $\{N/x'\}$ over the block, not by a probability. In exact integer arithmetic the mismatch rate between $L_x$ and $\Phi$ is at most $4\cdot10^{-3}$ per $x$ on blocks at $N = 10^8$, $10^9$ with $X^2/N$ from $0.001$ to $0.9$, and does not grow with $X^2/N$. Section 3.5 identifies the exceptional set, for the window $K_0$ of Lemma 3.4, with divisor ties (derived and checked; not proved).
 
 $\Phi$ is well defined on the torus $(\alpha, \beta') \in (\mathbb R/\mathbb Z)^2$: $\alpha \to \alpha + 1$ shifts all heights by $1$ and $\beta' \to \beta' + 1$ shifts the height at $k$ by $-k$, both affine.
 
@@ -142,7 +142,7 @@ Theorem 3.2 makes $a$ one minus a minimum of finitely many continuous piecewise-
 
 **Corollary 3.3 (the deciding offset; proved).** On a linear piece of $a$, $a(\beta') = 1 - k_0^2\gamma - \|k_0\beta'\|$ for the minimising $k_0 =: |k^{\ast}|$, so $|a'| = |k^{\ast}|$ there, and $\gamma k^{\ast 2} \le 1 - a(\beta')$ for every $\beta'$.
 
-The earlier guess $|k^{\ast}| \le \gamma^{-1/3} + 1$ is false ($|k^{\ast}| = 30$ at $R = 300$, where $\gamma^{-1/3} = 28.2$; $69$ at $R = 1000$, where $\gamma^{-1/3} = 63.0$). The right statement is:
+The natural guess $|k^{\ast}| \le \gamma^{-1/3} + 1$ is false ($|k^{\ast}| = 30$ at $R = 300$, where $\gamma^{-1/3} = 28.2$; $69$ at $R = 1000$, where $\gamma^{-1/3} = 63.0$). The right statement is:
 
 ### 3.3 Lemma D
 
@@ -158,11 +158,11 @@ The sharp constant is $\sup|k^{\ast}|^3\gamma = 4/3$ (computed over all rational
 
 ### 3.4 The density and the constant
 
-**Proposition 3.5 (proved in the model; the identification with $c'$ proved modulo horocycle equidistribution).** Under $(\alpha, \beta')$ uniform on $[0, 1)^2$ and fixed $\gamma$,
+**Proposition 3.5 (proved in the model; the identification with $c'$ proved modulo horocycle equidistribution and the assembly of the almost-every law in the companion manuscript [ref]).** Under $(\alpha, \beta')$ uniform on $[0, 1)^2$ and fixed $\gamma$,
 
 $$\mathbb E\,\Phi(\cdot, \cdot; \gamma) = \rho_W(\gamma) = \int_0^1\min_{1 \le k \le W}\bigl(k^2\gamma + \|k\beta\|\bigr)\,d\beta,\qquad \lim_{\gamma \to 0}\gamma^{-1/3}\rho_W(\gamma) = c' = \frac{2^{4/3}I}{\pi^2}.$$
 
-The first equality is Theorem 3.2 integrated over $\beta$. For the limit: the minimiser is a convergent denominator of $\beta$, and $\gamma^{-1/3}m(\beta)$ is a continuous bounded function of the lattice $\Lambda$ scaled by $\gamma^{1/3}$ on the modular surface; equidistribution of expanding closed horocycles (Sarnak, Zagier; recalled) gives the limit as an integral over the surface, which the right-edge decomposition of $\rho$ identifies with the Balog–Deshouillers constant. Numerically $\gamma^{-1/3}\rho = 0.692555, 0.692537$ at $\gamma = 10^{-6}, 10^{-7}$ and $0.6925437$ at $10^{-8}$, against $c' = 0.6925431$; the inclusion–exclusion quadrature of Section 4.3 gives $0.6925481$ and a Haar Monte Carlo $0.69244 \pm 0.00022$.
+The first equality is Theorem 3.2 integrated over $\beta$. For the limit: the minimiser is a convergent denominator of $\beta$, and $\gamma^{-1/3}m(\beta)$ is a continuous bounded function of the lattice $\Lambda$ scaled by $\gamma^{1/3}$ on the modular surface; equidistribution of expanding closed horocycles (Sarnak, Zagier; recalled) gives the limit as an integral over the surface, which the right-edge decomposition of $\rho$ identifies with the Balog–Deshouillers constant. Numerically $\gamma^{-1/3}\rho = 0.692555, 0.692537$ at $\gamma = 10^{-6}, 10^{-7}$ and $0.6925437$ at $10^{-8}$, against $c' = 0.6925431$; an inclusion–exclusion quadrature over the Farey structure of $m$ gives $0.6925481$ and a Haar Monte Carlo $0.69244 \pm 0.00022$.
 
 ### 3.5 Divisor ties
 
@@ -248,7 +248,7 @@ A more direct assembly bounds $|\sum_x\Phi - X\rho|$ through the two-dimensional
 
 $$\Bigl|\sum_x\Phi - X\rho\Bigr| \le 2X\sqrt{\mathrm{Var}(a)\,D},\qquad \mathrm{Var}(a) = \mathbb E_{\beta'}|k^{\ast}| \le K_0 .$$
 
-The $\gamma$-variation across the block is handled by $N^{\varepsilon'}$ sub-blocks with the Lipschitz bound $|\partial_\gamma a| \le 1.31\,\gamma^{-2/3}$ of Lemma 3.4 (which moves the boundary by at most $5.7\,\rho/m'$ over a sub-block of relative length $1/m'$). This gives Theorem K for $\eta < 1/51$ with $\delta' = \tfrac1{42} - \tfrac{17\eta}{14} - \varepsilon$ (and $\eta < 2/135$, $\delta' = \tfrac1{42} - \tfrac{45\eta}{28} - \varepsilon$, with the cruder bounds $\mathrm{Var}(a) \le W$, $|\Delta a| \le W^2\Delta\gamma$ and $N^{\eta + \varepsilon'}$ sub-blocks); its main term is $X\rho(\gamma)$ with $\rho$ identified through the vertex law in affine-invariant form. The two savings cross at $\eta = 1/387$: below it the discrepancy route is sharper. A Koksma–Hlawka bound does not apply here: $\Phi$ is the indicator of a region with a tilted boundary, which has infinite Hardy–Krause variation. Under the exponent-pair conjecture the discrepancy route stops at $X = N^{2/5}$ (it pays a power of $R$ for the boundary); the Farey route at $N^{4/9}$.
+The $\gamma$-variation across the block is handled by $N^{\varepsilon'}$ sub-blocks with the Lipschitz bound $|\partial_\gamma a| \le 1.31\,\gamma^{-2/3}$ of Lemma 3.4 (which moves the boundary by at most $5.7\,\rho/m'$ over a sub-block of relative length $1/m'$). This gives Theorem K for $\eta < 1/51$ with $\delta' = \tfrac1{42} - \tfrac{17\eta}{14} - \varepsilon$ (and $\eta < 2/135$, $\delta' = \tfrac1{42} - \tfrac{45\eta}{28} - \varepsilon$, with the cruder bounds $\mathrm{Var}(a) \le W$, $|\Delta a| \le W^2\Delta\gamma$ and $N^{\eta + \varepsilon'}$ sub-blocks); its main term is $X\rho(\gamma)$ with $\rho$ the exact integral of Proposition 3.5. The two savings cross at $\eta = 1/387$: below it the discrepancy route is sharper. A second assembly treats each linear piece of $a$ separately (on a piece of slope $k$ the region is axis-parallel in the coordinates $(\alpha - k\beta', \beta')$) and pays the number $P$ of pieces instead of $\sqrt{\mathrm{Var}(a)}$: with the shifted Weyl sums $\sum_xe(hN/x + (h' - hk)N/x^2)$, which obey the same bound, it gives the error $PXN^{-\delta(\eta) + \varepsilon}$; at the bottom block $P = O(1)$ and the error is $O(N^{1/3 - 1/21 + \varepsilon})$, while for $\eta > 0$ the count $P \asymp \gamma^{-2/3}$ makes it no better than Bound A. A Koksma–Hlawka bound does not apply here: $\Phi$ is the indicator of a region with a tilted boundary, which has infinite Hardy–Krause variation. Under the exponent-pair conjecture the discrepancy route stops at $X = N^{2/5}$ (it pays a power of $R$ for the boundary); the Farey route at $N^{4/9}$.
 
 ### 4.7 The obstruction at $4/9$
 
@@ -287,7 +287,7 @@ $$\sum_xL_x - \sum_x\rho(\gamma_x) = \underbrace{\sum_x\bigl[h_{\gamma_x}(\beta'
 
 **Proposition 5.1 (proved modulo Huxley's theorem).** For every integer $N$ and every block $X \le \sqrt N$, $\sum_{X < x \le 2X}\psi(N/x) \ll N^{131/416 + \varepsilon}$.
 
-Huxley (*Exponential sums and lattice points III*, Proc. London Math. Soc. (3) 87 (2003), 591–609) bounds $\sum_{M < m \le M_2 \le 2M}\psi(TF(m/M))$ for $F$ in a class defined by bounds and non-vanishing of the first derivatives, uniformly over the class, with $TM = N$ here; it is exactly the one sawtooth sum per block with unit weights that (5.1) produces. The 1993 exponent $23/73$ of papers I–II gives the same conclusion with saving $0.01826$ in place of $0.01843$. No exponent pair does this: a pair $(k, l)$ applied to the Fourier expansion of $\psi(N/x)$ needs $k + 3l < 2$ to beat $N^{1/3}$ on the top block, and $(1/6, 2/3)$ gives only $N^{5/14}$.
+Huxley (*Exponential sums and lattice points III*, Proc. London Math. Soc. (3) 87 (2003), 591–609) bounds $\sum_{M < m \le M_2 \le 2M}\psi(TF(m/M))$ for $F$ in a class defined by bounds and non-vanishing of the first derivatives, uniformly over the class, with $TM = N$ here; we use it as a bound for one sawtooth sum per block with unit weights, which is how (5.1) produces it, and the divisor-problem exponent $23/73$ of papers I–II suffices for every statement below. The 1993 exponent $23/73$ of papers I–II gives the same conclusion with saving $0.01826$ in place of $0.01843$. No exponent pair does this: a pair $(k, l)$ applied to the Fourier expansion of $\psi(N/x)$ needs $k + 3l < 2$ to beat $N^{1/3}$ on the top block, and $(1/6, 2/3)$ gives only $N^{5/14}$.
 
 ## 6. The tilted part: Farey cell passages
 
@@ -295,7 +295,7 @@ Huxley (*Exponential sums and lattice points III*, Proc. London Math. Soc. (3) 8
 
 **Definition 6.1.** For $x$ in a block let $k = k_x$ be the minimiser of $k^2\gamma_x + \|k\beta'_x\|$ (ties have measure zero), $j = \mathrm{round}(k\beta'_x) \bmod k$, and $n = \mathrm{round}(N/x^2 - j/k)$. The *passage* $(k, n, j)$ is the set $I_{k,n,j}$ of all $x$ in the block with this label; its *level* is $L = n + j/k$, its *crossing* $x_\ast = \sqrt{N/L}$, and $\gamma_\ast = N/x_\ast^3$. The *passage sum* is $B_{k,n,j} = \sum_{x \in I_{k,n,j}}\psi(N/x - a_x)$, so that $C_{\rm tilt} = \sum B_{k,n,j}$ exactly.
 
-A passage is the set of $x$ at which $\{N/x^2\}$ lies in the Farey cell of $j/k$ at level $K_0$, of half-width $(T_0 - k^2\gamma)/k$; since $d(N/x^2)/dx = -2\gamma$, it has half-length $\approx 0.44\,\gamma^{-2/3}/k$ in $x$ and $|I| \approx 0.88\,\gamma^{-2/3}/k$ points. Passage sets are unions of at most three runs ($5$–$10$ % of labels occur in two or three disjoint runs, because a larger $k'$ can win on a short sub-run). The number of passages per block is $\sum_{k \le K_0}\varphi(k)$ per sweep of $N/x^2$ through a unit interval times $\tfrac34N/X^2$ sweeps, i.e. $(3/\pi^2)K_0^2\cdot\tfrac34N/X^2 = 0.30\,N^{1/3}$ asymptotically, independent of $X$; measured $0.31$–$0.45\,N^{1/3}$ at $N = 10^{10}$–$10^{12}$ (the constant is not yet reached, the order is).
+A passage is the set of $x$ at which $\{N/x^2\}$ lies in the Farey cell of $j/k$ at level $K_0$, of half-width at most $(T_0 - k^2\gamma)/k$ (the set where $k$ beats every other denominator is narrower than the base of the triangle $E_{k,j}$); since $d(N/x^2)/dx = -2\gamma$, its half-length in $x$ is at most $0.66\,\gamma^{-2/3}/k$ and is $\approx 0.44\,\gamma^{-2/3}/k$ in practice (computed), so $|I| \approx 0.88\,\gamma^{-2/3}/k$ points. Passage sets are unions of at most three runs ($5$–$10$ % of labels occur in two or three disjoint runs, because a larger $k'$ can win on a short sub-run). The number of passages per block is $\sum_{k \le K_0}\varphi(k)$ per sweep of $N/x^2$ through a unit interval times $\tfrac34N/X^2$ sweeps, i.e. $(3/\pi^2)K_0^2\cdot\tfrac34N/X^2 = 0.30\,N^{1/3}$ asymptotically, independent of $X$; measured $0.31$–$0.45\,N^{1/3}$ at $N = 10^{10}$–$10^{12}$ (the constant is not yet reached, the order is).
 
 ### 6.2 The local law with the Voronoi phase
 
@@ -327,7 +327,7 @@ $$\Bigl|\sum_{k \le k_1}\sum_{n, j}B_{k,n,j}\Bigr| \le 0.26\,N^{5/12}X^{-1/4} + 
 
 at $X = N^{1/3 + \eta}$: $o(N^{1/3})$ on the whole band above the bottom, by the trivial bound, with no cancellation.
 
-For $k > k_1$ the passage is shorter than the Fresnel zone, for $k > 0.82K_0$ shorter than $k$ (the residue classes are not populated), and the passage sum is a short sum of $\psi$ along the rotation $j/k$, of root-mean-square $\approx 1$ (measured $0.5$–$1.6$): the *narrow* passages. They number $\asymp 0.3$–$0.45\,N^{1/3}$, and each is bounded only by the discrepancy of the rotation $j/k$ over $|I|$ terms, on average $\asymp\ln^2k$, so the trivial bound on their total is $\asymp 0.3\,N^{1/3}\ln^2K_0$, of the order of the block mean $0.48\,N^{1/3}$ and above it for large $N$. Measured: $\sum|B|$ over narrow passages is $0.29$–$0.76$ of the block mean at $N = 10^{10}$–$10^{12}$, while the net narrow sums are $-43$, $-2.5$, $-52.9$, $-17.4$ over $955$–$2900$ passages: square-root size at every $N$ tested. An earlier claim that the trivial bound over Fresnel bumps gives $o(\mu)$ on the whole band was refuted by registered tests: the $k = 1$ cell carries $0.16$–$0.50$ of the tilted part and the cells $k = 2, \dots, 6$ are as large.
+For $k > k_1$ the passage is shorter than the Fresnel zone, for $k > 0.82K_0$ shorter than $k$ (the residue classes are not populated), and the passage sum is a short sum of $\psi$ along the rotation $j/k$, of root-mean-square $\approx 1$ (measured $0.5$–$1.6$): the *narrow* passages. They number $\asymp 0.3$–$0.45\,N^{1/3}$, and each is bounded only by the discrepancy of the rotation $j/k$ over $|I|$ terms, on average $\asymp\ln^2k$, so the trivial bound on their total is $\asymp 0.3\,N^{1/3}\ln^2K_0$, of the order of the block mean $0.48\,N^{1/3}$ and above it for large $N$. Measured: $\sum|B|$ over narrow passages is $0.29$–$0.76$ of the block mean at $N = 10^{10}$–$10^{12}$, while the net narrow sums are $-43$, $-2.5$, $-52.9$, $-17.4$ over $955$–$2900$ passages: square-root size at every $N$ tested. The trivial bound over the Fresnel bumps does not give $o(\mu)$ on the whole band: in registered tests the $k = 1$ cell carries $0.16$–$0.50$ of the tilted part and the cells $k = 2, \dots, 6$ are as large.
 
 ### 6.4 The smooth-cell piece: Theorem S
 
@@ -351,11 +351,11 @@ From (5.1), $\sum_xL_x - \sum_x\rho(\gamma_x) = S + \sum_x\psi(N/x) - C_{\rm res
 
 **Definition 7.1.** $C_{\rm nar}(N; X) = \sum_{k_1 < k \le K_0}\sum_{n, j}B_{k,n,j}$, the exact sum of the exact narrow passage sums of the block.
 
-Theorem 6.4 bounds $S$, Proposition 5.1 the marginal part, Proposition 6.3 $C_{\rm res}$; adding the divisor ties of Section 3.5 gives
+Theorem 6.4 bounds $S$, Proposition 5.1 the marginal part, Proposition 6.3 $C_{\rm res}$; adding the divisor ties of Section 3.5 (derived), which replace the exceptional set of Lemma 2.2 on these blocks, gives
 
 $$|E| \ll N^{131/416 + \varepsilon} + 0.26\,N^{5/12}X^{-1/4} + 1.0\Bigl(\tfrac34\tfrac N{X^2} + 6\Bigr) + 1.6K_0 + 3T_0 + 0.06\,N^{1/2}X^{-1/2} + d(N),$$
 
-i.e. $|E| \ll N^{1/3 - \min(0.0184, \eta/4) + \varepsilon}$ on $X = N^{1/3 + \eta}$ (Huxley's saving binds for $\eta \ge 0.074$, the resolved bound below). This proves Theorem R. $\square$
+i.e. $|E| \ll N^{1/3 - \min(0.0184, \eta/4) + \varepsilon}$ on $X = N^{1/3 + \eta}$ (Huxley's saving binds for $\eta \ge 0.074$, the resolved bound below). This proves Theorem R, modulo Huxley's theorem, Section 3.5 and, on the top block, Lemma E. $\square$
 
 | piece | bound at every $N$ | saving over $N^{1/3}$ | label |
 |---|---|---|---|
@@ -411,7 +411,7 @@ The tilted part has the Fourier expansion $\sum_h\sum_xe(hN/x)\,\Phi_h(\{N/x^2\}
 
 $$\Phi_h(\beta') = \frac{e(h\,a(\beta')) - 1}{2\pi ih},\qquad |\Phi_h| = \frac{|\sin(\pi h\delta)|}{\pi h} \le \delta(\beta') = 1 - a(\beta') \le \frac{1.43}{K_0}\ \text{pointwise}$$
 
-(measured $\max\delta\cdot K_0 = 1.428$, mean $0.79$), while the $R$-Fourier series of $\Phi_h$ has $\ell^1$ norm $0.277$ at $\gamma = 10^{-6}$ ($0.329$ at $10^{-4}$), flat in $h$ up to $h \approx K_0/2$ and decaying like $(K_0/h)^{0.8}$ beyond ($0.245, 0.186, 0.141, 0.114$ at $h = 64, 114, 200, 300$, $\gamma = 10^{-6}$, $K_0 = 114.5$; FFT on $2^{22}$ points, converged to four digits, two codes). The triangle inequality over $R$ therefore loses the factor $\|\hat\Phi_h\|_{\ell^1}/\|\Phi_h\|_\infty = 0.28/(1.43/K_0) = 0.2K_0$: the amplitude is small but rough, structured at the scale $1/K_0^2$ of the Farey cells. The $h$-direction loses nothing ($\sum_Rw(h, R) = \Phi_h(0)$ has modulus $\gamma$). The box total $\sum_{h \le N}\sum_R|w(h, R)|$ is $0.67K_0$ at $\varepsilon = 0.25$ and $1.13K_0$ at $\varepsilon = 0.10$, the same at both $\gamma$, confirming $\|w\|_1 \asymp K_0$ with a constant $3$–$4$ times below $2.4K_0\ln(1/\varepsilon)$. A restriction to the small-$R$ window $R^2 \le h/\gamma$ does not help: its share of the per-$h$ mass is $0.29, 0.42, 0.59, 0.72, 0.77, 0.74, 0.67$ at $h = 1, 3, 10, 30, 64, 114, 200$, and the sawtooth-normalised cost $h\sum_{R^2 \le h/\gamma}|w(h, R)|$ climbs to $0.19K_0$ at $h \approx K_0$–$2K_0$. (Computed under a registered prediction, which failed in the direction stated; the figures here are the refereed ones.)
+(measured $\max\delta\cdot K_0 = 1.428$, mean $0.79$), while the $R$-Fourier series of $\Phi_h$ has $\ell^1$ norm $0.277$ at $\gamma = 10^{-6}$ ($0.329$ at $10^{-4}$), flat in $h$ up to $h \approx K_0/2$ and decaying like $(K_0/h)^{0.8}$ beyond ($0.245, 0.186, 0.141, 0.114$ at $h = 64, 114, 200, 300$, $\gamma = 10^{-6}$, $K_0 = 114.5$; FFT on $2^{22}$ points, converged to four digits, two codes). The triangle inequality over $R$ therefore loses the factor $\|\hat\Phi_h\|_{\ell^1}/\|\Phi_h\|_\infty = 0.28/(1.43/K_0) = 0.2K_0$: the amplitude is small but rough, structured at the scale $1/K_0^2$ of the Farey cells. The $h$-direction loses nothing ($\sum_Rw(h, R) = \Phi_h(0)$ has modulus $\gamma$). The box total $\sum_{h \le N}\sum_R|w(h, R)|$ is $0.67K_0$ at $\varepsilon = 0.25$, the same at both $\gamma$, confirming $\|w\|_1 \asymp K_0$ with a constant five times below $2.4K_0\ln(1/\varepsilon)$. A restriction to the small-$R$ window $R^2 \le h/\gamma$ does not help: its share of the per-$h$ mass is $0.29, 0.42, 0.59, 0.72, 0.77, 0.74, 0.67$ at $h = 1, 3, 10, 30, 64, 114, 200$, and the sawtooth-normalised cost $h\sum_{R^2 \le h/\gamma}|w(h, R)|$ climbs to $0.19K_0$ at $h \approx K_0$–$2K_0$. (Computed under a registered prediction, which failed in the direction stated; the figures are those after the correction of a normalisation error at $R = 0$ in the first run.)
 
 *Elementary form.* The trivial bound per harmonic is $X\max|\Phi_h| = 1.25N^{1/3}$, and the requirement is $\varepsilon N^{1/3}$ in total over $h \le K_0$: a saving of $K_0/\varepsilon = 1.14XN^{-1/3}/\varepsilon$ per harmonic, i.e. a saving exponent $\eta/(1/3 + \eta)$ of $X$ ($1/3$ at the top), for amplitudes $G(\{N/x^2\})$ with $G$ bounded and arbitrary at scale $1/K_0^2$. The fibres $\{x : \{N/x^2\} \in \text{cell}\}$ are unions of intervals of length $K_0/3$ on which $hN/x \bmod 1$ is an arithmetic progression of step $hL$, whose centres carry the phases $e(h\sqrt{N(n + c)})$. At the top of the band (one interval per fibre) the tilted part is
 
@@ -454,7 +454,7 @@ The per-$k$ sums over $j$ have square-root size (random-regime prediction: held)
 | symbol | value | definition | status |
 |---|---|---|---|
 | $I$ | $2.712521697793$ | Balog–Deshouillers integral | literature |
-| $c'$ | $0.692543094$ | $2^{4/3}I/\pi^2$; $\lim\gamma^{-1/3}\rho(\gamma)$ | proved modulo horocycle equidistribution; five decimals numerically |
+| $c'$ | $0.692543094$ | $2^{4/3}I/\pi^2$; $\lim\gamma^{-1/3}\rho(\gamma)$ | proved modulo horocycle equidistribution and the companion's assembly; five decimals numerically |
 | $K_0$ | $(3/2)^{1/3}\gamma^{-1/3} = 1.1447\,\gamma^{-1/3} = 1.1447\,XN^{-1/3}$ | bound on the deciding offset | proved (Minkowski) |
 | $T_0$ | $(3/2)^{2/3}\gamma^{1/3} = 1.3104\,\gamma^{1/3}$ | bound on $1 - a$ | proved |
 | $K_0T_0$ | $3/2$ | supremum in Lemma 4.3 | proved |
@@ -463,7 +463,7 @@ The per-$k$ sums over $j$ have square-root size (random-regime prediction: held)
 | $\rho K_0$ | $0.79$ | mean of $\delta\cdot K_0$ | computed |
 | $\max\delta\cdot K_0$ | $1.43$ | | computed |
 | singles, pairs, triples, union | $0.637288$, $0.019750$, $0.000293$, $0.617831$ | measures of Section 4.2 in units $\gamma^{1/3}$ | computed (two codes); singles limit exact |
-| $\|C_2\|_2^2$ | $0.02151\,\gamma^{1/3}$ | pairs $+ 6$ triples | computed |
+| $\lVert C_2\rVert_2^2$ | $0.02151\,\gamma^{1/3}$ | pairs $+ 6$ triples | computed |
 | $\mathrm{rms}\,F$, $\max\lvert F\rvert$ | $0.17449$, $0.416$ | Fresnel bump $F(c) = \int\psi(c + u^2)\,du$ | exact; computed |
 | $k_1$ | $0.44\,\gamma^{-1/6}$ | resolution threshold | derived |
 | $\lvert I\rvert$ | $0.88\,\gamma^{-2/3}/k$ | passage length | derived |
@@ -471,8 +471,8 @@ The per-$k$ sums over $j$ have square-root size (random-regime prediction: held)
 | $\mu_{\rm block}$ | $c'N^{1/3}\ln 2 = 0.48\,N^{1/3}$ | block mean | |
 | $c_A, c_{A'}$ | $0.25$ | Lemma E | computed |
 | $J_\gamma$ | $\le 1.22/\gamma$ (asymptotic), $2/\gamma$; measured $0.87$–$0.89/\gamma$ | total slope jump of $h_\gamma$ | proved; computed |
-| $\|\hat\Phi_h\|_{\ell^1}$ | $0.277$ ($\gamma = 10^{-6}$), $0.329$ ($10^{-4}$) | per-harmonic Fourier mass | computed |
-| wall ratio | $0.2K_0$ | $\|\hat\Phi_h\|_{\ell^1}/\|\Phi_h\|_\infty$ | computed |
+| $\lVert\hat\Phi_h\rVert_{\ell^1}$ | $0.277$ ($\gamma = 10^{-6}$), $0.329$ ($10^{-4}$) | per-harmonic Fourier mass | computed |
+| wall ratio | $0.2K_0$ | $\lVert\hat\Phi_h\rVert_{\ell^1}/\lVert\Phi_h\rVert_\infty$ | computed |
 | $\delta(\eta)$ | $\tfrac1{21} + \tfrac{4\eta}7$ | discrepancy saving, pair $(1/6, 2/3)$ | proved modulo the pair |
 | Theorem K saving | $\tfrac1{45} - \tfrac{3\eta}5$ (Farey), $\tfrac1{42} - \tfrac{17\eta}{14}$ (discrepancy, $\eta < 1/51$) | | |
 | Huxley exponent | $131/416$ (2003); $23/73$ (1993) | marginal part | literature |
