@@ -1,0 +1,33 @@
+h230 (point 49: the ladder's cost accounting, redone from scratch). Registered before any run.
+Setup: object = sum_{x<=sqrt Y} floor(Y/x) over the band; cut z = Y^zeta (direct evaluation below);
+degree-d Taylor piece at x_0 defined by error < 1/M at its far end, i.e.
+  ell(x_0) = (x_0^(d+2)/(M Y))^(1/(d+1))   [since the Taylor remainder is ~ Y t^(d+1)/x_0^(d+2)];
+per-piece cost = M harmonics + (output size: the points needing exact correction) + location.
+Two correction sets, BOTH of order ell/M: (A) near-integer points of P at tolerance 1/M, (B) the
+floor-mismatch set of 272 (error straddles an integer). Write M = ell^mu, minimal mu = 1-c.
+
+P1 (closed form, symbolic + grid optimiser). With per-piece cost ell^c the block contribution exponent
+   at x = Y^theta is E(theta) = theta - (1-c) lambda, lambda = (theta(d+2)-1)/(d+1+mu); dE/dtheta > 0 for
+   every c > 0, so the profile is TOP-dominated, the cut z is non-binding, and
+       total exponent = (2 - c + c d) / (2 (d + 2 - c)).
+   At c = 1/2 this is (d+3)/(2(2d+3)) = 2/5, 5/14, 1/3, 7/22, 4/13, 3/10, 5/17, 11/38 for d = 1..8,
+   confirming 272's dominant-scale estimate. An independent grid optimiser over (theta, zeta) agrees
+   to < 1e-8 (h227's standard).
+P2 (the requirement, corrected a FOURTH time). Beating Y^(1/3) needs
+       c < c**(d) = 2(d-1)/(3d-1) = 0, 2/5, 1/2, 6/11, 4/7, ... -> 2/3,
+   not 272's (2d-1)/(3d) (which was derived for error-<1 pieces). Against the output-size floor c >= 1/2:
+   d=2 is IMPOSSIBLE (needs c < 0.4), d=3 is an exact knife-edge (1/2 against 1/2), d=4 is the first
+   feasible degree with slack 6/11 - 1/2 = 1/22 = 0.0455 in the exponent.
+P3 (empirical, mismatch law; the new ingredient of this accounting).
+   (a) At error < 1 the floor-mismatch fraction is 1/(d+2): 0.2500 (d=2), 0.2000 (d=3), 0.1667 (d=4),
+       each within 10 % on >= 2000 sampled t, reproducing 272 independently.
+   (b) At error < 1/M the mismatch COUNT is ell/(M(d+2)) within 25 % for M = 4, 16, 64 (d = 2, 3).
+P4 (piece length). The self-consistent top-of-band length at c = 1/2 is ell = Y^(d/(2d+3)) with
+   M = ell^(1/2): constructed pieces agree with that within a factor 2 at Y = 1e10, 1e12, 1e14.
+P5 (measured total). Counting harmonics + corrections + direct part with location assumed FREE, the
+   measured cost exponent over Y = 1e8..1e16 is within 0.02 of (d+3)/(2(2d+3)) for d = 2 and d = 3.
+P6 (the decisive negative; registered as the expected outcome). No rung beats Y^(1/3) with primitives
+   we have: d >= 4 needs (i) a polylog exponential-sum primitive for degree >= 4 (Hiary is degree 2;
+   nothing beyond is verified here) and (ii) location at ell^(<= 6/11), while 272 proved both complete
+   locators cost >= ell. Therefore NO assembly is attempted and no point is claimed.
+HELD OUT: d = 4 of P3(a) and Y = 1e16 of P5 are computed last, after the rest is written.
