@@ -15,7 +15,7 @@ $$\sum_{X < x \le 2X}L_x(Y) \;=\; \sum_{X < x \le 2X}\rho(\gamma_x)\,\bigl(1 + O
 with an implied constant depending on $\varepsilon$ only, in each of the two ranges:
 
 - *(refereed range; inputs h134, h142)* $0 \le \eta < 2/135 = 1/67.5$, with $\delta' = \tfrac1{42} - \tfrac{45\eta}{28} - \varepsilon$;
-- *(extended range; with Lemma D of h139, unrefereed)* $0 \le \eta < 7/357 = 1/51$, with $\delta' = \tfrac1{42} - \tfrac{17\eta}{14} - \varepsilon$.
+- *(extended range; with Lemma D of h139, refereed [h147](../gap/h147/REPORT.md))* $0 \le \eta < 7/357 = 1/51$, with $\delta' = \tfrac1{42} - \tfrac{17\eta}{14} - \varepsilon$.
 
 Since $\rho(\gamma_x)/(c'\gamma_x^{1/3}) \to 1$ uniformly on the block when $\eta > 0$, this is the exact constant $c'$ of the vertex law at every $Y$, with no exceptional set, on the band segment $Y^{1/3 + \varepsilon} < x \le Y^{1/3 + 2/135}$ (refereed) or $x \le Y^{1/3 + 1/51}$ (extended). With Bourgain's exponent pair in place of $(1/6, 2/3)$ the ranges are $1/58.8$ and $1/44$.
 
@@ -89,7 +89,7 @@ $$\mathrm{Var}(a) = \int_0^1\lvert a'(\beta')\rvert\,d\beta' = \mathbb E_{\beta'
 $$\lvert a(\beta'; \gamma + \Delta\gamma) - a(\beta'; \gamma)\rvert \le W^2\lvert\Delta\gamma\rvert .$$
 This is the only bound on the $\gamma$-sensitivity that uses refereed inputs alone. Since $W^2\gamma = (3/\sqrt\gamma + 3)^2\gamma \to 9$, a relative change $\Delta\gamma/\gamma$ moves the boundary by up to $9\,\Delta\gamma/\gamma$ in $\alpha$, which must be compared with the region's width $\rho(\gamma) \asymp \gamma^{1/3}$: see Section 6.
 
-### 4.2 The exact formula (Theorem 1; proved, unrefereed) and the deciding offset (Corollary 2)
+### 4.2 The exact formula (Theorem 1; proved, refereed h147) and the deciding offset (Corollary 2)
 
 **Theorem 1** ([h139](../gap/h139/PROOF.md), Section 2). Let $m_W(\beta') = \min_{1 \le k \le W}\bigl(k^2\gamma + \|k\beta'\|\bigr)$. Then for every $\beta'$ and every $\gamma > 0$,
 $$a(\beta') = 1 - m_W(\beta'),\qquad\text{i.e. the vertex set in } \alpha \text{ is } [\,1 - m_W(\beta'),\ 1).$$
@@ -107,13 +107,13 @@ using $k n_j - j n_k = k(j\beta' - w_j) - j(k\beta' - w_k) = j w_k - k w_j$. An 
 
 Lemma I and Lemma C are immediate from Theorem 1: $a$ is one minus a minimum of finitely many continuous piecewise-linear functions of $\beta'$ with slopes $\pm k$. In $\gamma$, $a$ is one minus a minimum of linear functions, hence concave and piecewise linear with slope $-k^{\ast 2}$.
 
-**Corollary 2** (h139, Section 3; proved, unrefereed). On a linear piece of $a$, $a(\beta') = 1 - k_0^2\gamma - \|k_0\beta'\|$ for the minimising $k_0$, so $\lvert k^{\ast}\rvert = k_0$: the deciding offset is the minimiser of $k^2\gamma + \|k\beta'\|$ (at a tie, the smallest). Consequently, for every $\beta'$,
+**Corollary 2** (h139, Section 3; proved, refereed h147). On a linear piece of $a$, $a(\beta') = 1 - k_0^2\gamma - \|k_0\beta'\|$ for the minimising $k_0$, so $\lvert k^{\ast}\rvert = k_0$: the deciding offset is the minimiser of $k^2\gamma + \|k\beta'\|$ (at a tie, the smallest). Consequently, for every $\beta'$,
 $$\gamma\,k^{\ast 2} \le m_W(\beta') = 1 - a(\beta') .$$
 Check: $\lvert k^{\ast}\rvert = k_0$ on all $32\,000$ sections of `verify_formula.py`; $\max_{\beta'}\gamma k^{\ast 2}/(1 - a) = 0.9992, 0.9991, 0.9981$ at $R = 30, 100, 300$ (`ratio.py`).
 
 *A refuted conjecture.* The first version of this manuscript conjectured $\lvert k^{\ast}\rvert \le \gamma^{-1/3} + 1$ (its open item 1). h139 refutes it: at $R = 300$ ($\gamma^{-1/3} = 28.2$) the exact scan gives $\lvert k^{\ast}\rvert = 30$ at $\beta' = 7/30$ (the $29$ of Section 8's table was read from grid slopes), and at $R = 1000$ ($\gamma^{-1/3} = 63.0$) $\lvert k^{\ast}\rvert = 69$ at $\beta' = 2/69$. The right statement is a bound on $\lvert k^{\ast}\rvert^3\gamma$:
 
-### 4.3 Lemma D (proved by Minkowski's theorem; unrefereed)
+### 4.3 Lemma D (proved by Minkowski's theorem; refereed [h147](../gap/h147/REPORT.md), constant $3/2$ confirmed)
 
 **Lemma D** (h139, Section 4). For every $\beta'$ and every $\gamma \in (0, 1/2)$ with $W \ge (3/2)^{1/3}\gamma^{-1/3}$ (true in the application, $W = 1.5R + 3 = 3\gamma^{-1/2} + 3$):
 $$1 - a(\beta') = m_W(\beta') \le (3/2)^{2/3}\gamma^{1/3} = 1.3104\,\gamma^{1/3},\qquad \lvert k^{\ast}\rvert \le \sqrt{m_W/\gamma} \le (3/2)^{1/3}\gamma^{-1/3} = 1.1447\,\gamma^{-1/3},$$
@@ -135,7 +135,7 @@ three one-dimensional sawtooth functions of smooth phases ([h134](../gap/h134/RE
 
 *Why.* A horizontal shift $u$ of the lattice relative to the parabola changes $\beta$ by $2\gamma u$, so $\beta'$ uniform is $u$ uniform over a parabola segment of length $1/(2\gamma) \gg R$, and $\alpha$ uniform is the vertical shift; the configuration $\lfloor\alpha - k\beta' + k^2\gamma\rfloor$ is therefore the real-parameter model of the vertex manuscript at curvature parameter $\gamma$. Its hull-vertex density equals the vertex law's density $c'Y^{1/3}/x = c'\gamma^{1/3}$ as $\gamma \to 0$ by the law's affine invariance (section 38 of the log, registered $4/4$; the general-curve form of Theorem 3.1 of the locator note, proved modulo routine assembly). Label: proved modulo the vertex law. Remark (h142, item 5): at fixed $x$ with $Y$ varying, $(\{Y/x\}, \{Y/x^2\})$ runs along $x$ parallel lines of slope $1/x$ with $\beta'$-spacing $1/x$, uniform at the resolution $1/W \gg 1/x$ at which $\Phi$ depends on $\beta'$; this is why the real-parameter vertex law and the uniform-$(\alpha, \beta')$ model have the same mean.
 
-*Closed form (h139, Section 5(c); proved in the model, unrefereed).* By Theorem 1 the vertex set at fixed $\beta'$ has length $m_W(\beta')$, so
+*Closed form (h139, Section 5(c); proved in the model, refereed h147: $\gamma^{-1/3}\rho = 0.6925437$ at $\gamma = 10^{-8}$).* By Theorem 1 the vertex set at fixed $\beta'$ has length $m_W(\beta')$, so
 $$\rho_W(\gamma) = \int_0^1\min_{1 \le k \le W}\bigl(k^2\gamma + \|k\beta\|\bigr)\,d\beta,\qquad c' = \lim_{\gamma \to 0}\gamma^{-1/3}\int_0^1\min_{k \ge 1}\bigl(k^2\gamma + \|k\beta\|\bigr)\,d\beta .$$
 `h139/rho_formula.py`: $\gamma^{-1/3}\rho = 0.69409, 0.69242, 0.69233, 0.69257, 0.692555, 0.692537$ at $\gamma = 10^{-2}, \dots, 10^{-7}$ (grid integration, error about $10^{-5}$ at the last two), against $c' = 0.692543$. The identity of this integral with $2^{4/3}I/\pi^2$, $I$ the Balog–Deshouillers constant, is a separate task (h145).
 
@@ -268,7 +268,7 @@ Alcántara, Blanco, Criado and Santos (arXiv 2501.19193, 2025; read against the 
 | Lemma I (vertex set in $\alpha$ is $[a(\beta'), 1)$) | proved (h134, h135 independently; corollary of Theorem 1); $1140$ sections, $0$ violations |
 | Lemma C ($a$ continuous, piecewise linear, $a' = k^{\ast}$; $\mathrm{Var}(a) = \mathbb E\lvert k^{\ast}\rvert \le W$) | proved, refereed; $0$ jumps measured, integer slopes |
 | $\gamma$-sensitivity: $\lvert\Delta a\rvert \le W^2\Delta\gamma$ | proved, refereed (h142); measured $\asymp\gamma^{-2/3}\Delta\gamma$, $50$–$100$ times smaller |
-| Theorem 1: $a = 1 - \min_{k \le W}(k^2\gamma + \|k\beta'\|)$ | proved (h139), unrefereed; exact to $10^{-14}$ on $32\,000$ sections |
+| Theorem 1: $a = 1 - \min_{k \le W}(k^2\gamma + \|k\beta'\|)$ | proved (h139), refereed [h147](../gap/h147/REPORT.md); exact to $10^{-14}$ on $32\,000$ sections |
 | Corollary 2: $\lvert k^{\ast}\rvert = $ the minimiser; $\gamma k^{\ast 2} \le 1 - a$ | proved (h139), unrefereed; $0$ mismatches |
 | Lemma D: $1 - a \le 1.3104\,\gamma^{1/3}$; $\lvert k^{\ast}\rvert \le 1.1447\,\gamma^{-1/3}$; $\lvert\partial_\gamma a\rvert \le 1.3104\,\gamma^{-2/3}$ | proved by Minkowski (h139), unrefereed; sharp constant $4/3$ computed |
 | conjecture $\lvert k^{\ast}\rvert \le \gamma^{-1/3} + 1$ of the first version | refuted ($30 > 29.2$ at $R = 300$; $69 > 64$ at $R = 1000$) |
@@ -297,3 +297,5 @@ Alcántara, Blanco, Criado and Santos (arXiv 2501.19193, 2025; read against the 
 5. *Independence of the pair.* Both ranges depend on the exponent pair; a range bounded below independently of any pair would need the discrepancy of $(\{Y/x\}, \{Y/x^2\})$ at the bottom of the band from a different source. No such source is known to us.
 6. *The $\gamma$-variation.* With refereed inputs the Lipschitz constant $W^2$ of $a$ in $\gamma$ costs the range $1/61.5 \to 1/67.5$; Lemma D gives the constant $1.31\,\gamma^{-2/3}$ (measured within a factor $1.5$) and restores $1/61.5$ and, with the same lemma in $\beta'$, $1/51$. This item closes with item 1.
 7. *The constant $c'$ as an elementary integral.* Whether $\lim\gamma^{-1/3}\int_0^1\min_k(k^2\gamma + \|k\beta\|)\,d\beta$ equals $2^{4/3}I/\pi^2$ exactly, by lattice equidistribution of the Farey structure, is the task of h145; numerically they agree to $10^{-5}$.
+
+*Addendum (03:36 UTC).* Section 177's results (Theorem 1, Corollary 2, Lemma D with constant $3/2$, convexity in $\gamma$, the $\rho$ integral) were refereed by [h147](../gap/h147/REPORT.md) with independent code and hold without fixes; the extended range $\eta < 1/51$ therefore rests on refereed inputs only (h134, h142, h147), modulo the exponent pair $(1/6, 2/3)$ and the vertex law in affine-invariant form. Remaining 'unrefereed' labels in this file refer to h129, h135 and h138 steps that h142 or h147 did not cover.
