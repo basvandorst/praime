@@ -1,0 +1,48 @@
+h226 (derive N_frag and ell_frag; settle the asymptotic claim of section 267), registered before any run.
+Time stamp: REGISTERED.sha256. Clock: 23:07 UTC 26 Dec 2026.
+
+OBJECTS. Block x in (X, 2X], X = isqrt(Y)//2; gamma_x = Y/x^3, beta'_x = (Y mod x^2)/x^2,
+b_x = min_{k>=1}(k^2 gamma_x + ||k beta'_x||), a_x = 1 - b_x, narrow iff k_x > 0.44 gamma_x^(-1/6).
+Runs = maximal x-contiguous narrow stretches; fragment iff n_pass = 1 (= ell < gamma^(-1/2), section 267).
+gamma_0 = Y/(X+1)^3 (block foot), K_0 = 1.1447 gamma_0^(-1/3). Reference minimiser h213/core.minim,
+second implementation h224/mine.minim_mine. Random Y on a 20 % window, SEs quoted.
+
+THE DERIVATION I AM TESTING (details in NOTE.md, written before the runs).
+(D1) beta' sweeps the circle exactly 3 times across the block: int_X^2X 2Y x^-3 dx = 3Y/(4X^2) = 3.
+(D2) Generic b_x = gamma^(1/3) F(Lambda) with F of order 1 (section 257), so k_x ~ gamma^(-1/3).
+(D3) Resolved (k_x <= k_1 = 0.44 gamma^(-1/6)) iff beta' is within ~gamma^(1/3)/k of j/k with k <= k_1.
+(D4) Bulk runs are the gaps between the #F(k_1) ~ (3/pi^2) k_1^2 resolved cells per sweep:
+     N_bulk = c_B gamma_0^(-1/3), c_B ~ 3*(3/pi^2)*0.44^2/1 = 0.18 by the crude count.
+(D5) Fragments are narrow islands in the transition layer |delta| ~ gamma^(1/3)/k around each resolved
+     cell, one Farey cell wide: ell_frag = c_l gamma_0^(-1/3) and N_frag = c_N gamma_0^(-1/2),
+     because sum_{k<=k_1} phi(k)/k ~ (6/pi^2) k_1 and k_1 ~ gamma^(-1/6).
+(D6) Hence mass_frag ~ N_frag sqrt(ell_frag) ~ gamma^(-2/3) ~ mu  and
+     mass_bulk ~ N_bulk sqrt(n_pass) ~ gamma^(-1/3) gamma^(-1/6) = gamma^(-1/2) ~ mu Y^(-1/12).
+
+CONSTANTS CALIBRATED ON h224's 1e12 ROW ONLY (N_frag = 171.3, ell_frag = 22.4, N_bulk = 14.9;
+gamma_0^(-1/2) = 353.55, gamma_0^(-1/3) = 50.00): c_N = 0.484, c_l = 0.448, c_B = 0.298.
+
+P1 (fragment count exponent). N_frag/gamma_0^(-1/2) is FLAT over Y = 1e7..1e13: every scale within
+   +-12 % of 0.484, and the fitted exponent of N_frag in Y lies in [0.235, 0.265] (derived 1/4),
+   i.e. section 267's fitted 0.277 is above my interval and is pre-asymptotic.
+P2 (fragment length exponent). ell_frag/gamma_0^(-1/3) is FLAT: every scale within +-12 % of 0.448,
+   fitted exponent of ell_frag in [0.150, 0.185] (derived 1/6 = 0.1667), so 267's 0.19 is at my edge.
+P3 (the mechanism's signature). kbar_frag/K_0 lies in [0.95, 1.15] at every scale and is flat to +-8 %
+   (a fragment is one Farey cell of near-maximal denominator); kbar_frag/kbar_bulk in [1.7, 2.4].
+P4 (bulk count). N_bulk/gamma_0^(-1/3) in [0.20, 0.42] at every scale (integer jumps of #F(k_1) allowed);
+   ell_bulk exponent in [0.28, 0.38] (derived 1/3).
+P5 (THE ASYMPTOTIC CLAIM, the decisive one). The fragment share mass_frag/mu does NOT keep rising like
+   Y^0.0566: the local slope over 1e11..1e13 is at least 0.010 BELOW the global 1e7..1e12 slope 0.0566,
+   and the total sum|B_run|/mu at the held-out 1e13 is <= 0.102 (vs 0.108 by 267's extrapolation).
+   Derived limit: mass_frag/mu -> const, mass_bulk/mu ~ Y^(-1/12), so sum|B_run| = Theta(mu).
+P6 (bulk share). The local slope of mass_bulk/mu over 1e11..1e13 is more negative than -0.058
+   (derived -1/12 = -0.0833).
+P7 (fragment law, item 3). In the lattice model B = sum_{h<ell} psi(c + h j/k + gamma h^2), ell = 0.36 k,
+   averaged over c and over j coprime to k: E|B| = c_f sqrt(ell) with c_f in [0.28, 0.38] (h224's 0.33),
+   and E[B^2] exceeds the diagonal ell/12 by a factor in [1.5, 2.5] (positive off-diagonal).
+P8 (implementation). The two minimisers agree with zero narrow-set differences at 1e8 and 1e10.
+
+VERDICT RULE. The derivation stands if P1, P2, P3 hold (the two exponents are 1/4 and 1/6, the fits of
+267 being pre-asymptotic) and P5 holds (the share saturates). If P1/P2 fail with the normalised ratios
+drifting at the fitted 0.277/0.19, my transition-layer count is wrong and I say so, and the asymptotic
+statement stays as 267 wrote it, with the Y^0.055 rise bounded only by the passage bound 0.19 ln K_0.

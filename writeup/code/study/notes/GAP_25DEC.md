@@ -2486,6 +2486,8 @@ verified in sympy for $d = 1,2,3,5$ against $c = 0, \tfrac12, \tfrac34, \tfrac9{
 
 ## 267. Section 264's run law $\ell^{1/3}$ is **two populations, each obeying the random-walk law $\ell^{1/2}$** — the population boundary is four coincident cuts, the flat $0.0933$ is a crossover of a power against a logarithm, and the run decomposition supplies **no** asymptotic saving (h224, registered $22{:}47$ UTC, held-out addendum $22{:}57$ UTC, [`../gap/h224/NOTE.md`](../gap/h224/NOTE.md), `crux.py`, `pops.py`, `split.py`, `mine.py`, `heldout.py`, `laws.py`, npz/json)
 
+> **Corrected by section 269 (h226):** the degradation claim is wrong. The total run share has exponent $-0.0045 \pm 0.0073$ over seven scales, with the held-out $10^{13}$ at $0.09379$ against this section’s extrapolated $0.108$: $\sum|B_{\rm run}| = \Theta(\mu)$, **no asymptotic saving and no degradation**. The $Y^{+0.055}$ was the fragment term alone, the bulk falling at a compensating rate. The fitted $N_{\rm frag} \propto Y^{0.277}$ and $\ell_{\rm frag} \propto Y^{0.19}$ are pre-asymptotic, capped by $O(Y^{1/4})$ and $\Theta(Y^{1/6})$ ($\rho = \ell/k < 1$ for every fragment: $0$ of $238$ and $0$ of $984$). This section’s “independent signs” is also refuted: the per-fragment correlation is $6B_2(\{\beta’\})$ with no free parameter.
+
 **The crux, and both readings of it are wrong (computed, two implementations).** Runs split on $n_{\rm pass} = 1$ into *fragments* and *bulk*, with almost no runs between $\ell \approx 30$ and $\ell \approx 400$. A fragment **is** one passage, so 264's normalisations $|B|/\sqrt{Q_{\rm in}} = |B|/A_{\rm in} = 1.000$ are tautologies there, not measurements; in the bulk $|B|/\sqrt{Q_{\rm in}}$ is *flat* at $0.67$–$0.71$. Within each population the exponent is $1/2$: $p_{\rm single} = 0.602, 0.601, 0.542, 0.545, 0.510, \mathbf{0.485 \pm 0.009}$ and $p_{\rm multi} = 0.466, 0.544, 0.487, 0.527, 0.486, \mathbf{0.529 \pm 0.045}$ at $10^7$–$10^{12}$, so **$1/3$ is excluded by $17\sigma$ (fragments) and $4$–$6\sigma$ (bulk)**, while the pooled fit reproduces 264's $0.309$–$0.322$. **The $\ell^{1/3}$ law is the chord between a cloud at $(\ell \approx 10, |B| \approx 1)$ and one at $(\ell \approx 10^4, |B| \approx 10)$**: there is no sub-random-walk cancellation anywhere (264's reading), and nothing is inherited from passage masses in the half where a run has no passages to inherit from (the alternative reading). An independent minimiser (chunked 2-D `argmin`, $n = Y//x^2$ unrounded) matches `h213/core.minim` with $\max|\Delta a| = 0$ and **zero** $k$, narrow and indicator differences at $10^8$ and $10^{10}$, and reproduces h221's $\sum|B_{\rm run}|/\mu = 0.09207$ against $0.0924$ and frag/bulk $0.897$ against $0.895$.
 
 **The population boundary is four cuts at once (computed, three digits).** The mass share with $\gamma\ell^2 < 1$ *equals* the single-passage mass share at every scale ($0.473 = 0.473$, $0.532 = 0.532$, $0.590 = 0.590$ at $10^{10}, 10^{11}, 10^{12}$), and 264's "shorter than one cell" shares $0.299, 0.332, 0.414, 0.473, 0.532$ reproduce as $0.295, 0.330, 0.413, 0.472, 0.532$. Periods per passage: $\ell/\bar k = 0.35, 0.37, 0.36$ for fragments against $2.88, 2.99, 2.95$ for bulk passages — an independent reproduction of section 258's "$2.5$–$3.0$ periods". So for a run, $`n_{\rm pass} = 1 \iff \ell < \gamma^{-1/2} \iff \gamma\ell^2 < 1 \iff \text{no complete period}`$. **Mechanism:** a fragment holds $0.36$ of a period, no Raabe collapse is available, and the sawtooths behave as independent signs, $|B_{\rm run}| \approx 0.33\sqrt\ell$ (independence heuristic, supported by the exponent and a sign-flip null); the bulk composes exactly, $|B_{\rm run}| = 0.68\sqrt{Q_{\rm in}}$ with $n_{\rm pass} \propto \ell^{0.785}$, per-passage mass $O(1)$ (rms $B_{\rm pass} = 0.995$) rising as $\ell^{0.32}$ through $\mathrm{d}\log\bar k/\mathrm{d}\log\ell = +0.14$ and 258's $|B_{\rm pass}| \propto k/j_{\min}$, giving $\ell^{0.53}$ against the measured $0.529 \pm 0.045$. The directive's Fresnel route is dead where it matters ($\gamma\ell^2 < 1$ on exactly the fragment population), and my registered mechanism "passage length $\propto k \propto \ell^{1/3}$" is **refuted**: pooled the slope is $-0.09$ to $-0.12$ with correlation $-0.70$ to $-0.78$ (fragments pair large $k$ with small $\ell$), and inside the bulk it is $+0.14$, not $1/3$.
@@ -2507,3 +2509,76 @@ verified in sympy for $d = 1,2,3,5$ against $c = 0, \tfrac12, \tfrac34, \tfrac9{
 **Provenance, honestly.** `locate2.py` implements the enumerator (convergent records, Ostrowski greedy, Slater walk with gaps $\{Q_{k-1},Q_k,Q_{k-1}+Q_k\}$) and against integer brute force on nine real ladder pieces returns a superset missing $0$–$10$ % of the true points ($0$ misses on $3$ of $9$), at $\mathrm{ops}/N$ falling $1.01\to0.29$. The greedy can stall at a local minimum above the window while a solution exists; a complete first-solution step needs the minimum-of-$(ai+b)\bmod m$ recursion, not shipped rather than shipped half-right. **So $c=1/2$ rests on the verified sub-piece count plus the established polylog linear primitive, not on a running locator** (marked derived, not executed), and the registered exactness prediction **P3 fails**; h223's end-to-end exactness at $M=4\sqrt N$ is unaffected, resting on its own scan-based locator. Two earlier bugs recorded in the note: a convergent recursion admitting the zero-length step $Q=0$ (an infinite loop), and a gap set omitting $Q_{k-1}$. Registered scoring: P1 holds and is the finding; P2 holds exactly; P3 fails; P4 holds in substance with a logarithm I did not predict (raw exponent $0.369$ outside my band); P5 holds.
 
 **What would close it.** The rung needs the near-integer points of a length-$\ell$ quadratic piece in $\ell^{1/4-\varepsilon}$. The structure the sub-piece method discards is that the slopes of consecutive sub-pieces form an arithmetic progression of common difference $2A\ell'$, so their continued fractions nearly agree and the $\ell/\ell'$ linear problems are a **batch** of near-identical ones: a batch three-distance decision over $m$ such slopes in $o(m)$ polylog is idea 33 of [`IDEAS_50_26DEC.md`](IDEAS_50_26DEC.md) one level down, and it must buy a factor $\ell^{1/4}$. Score stays **47**.
+
+## 269. The fragment population of section 267 **derived**: two bounded ratios cap both exponents, so the run bound is $\Theta(\mu)$ — no asymptotic saving and no degradation — and the "independent signs" heuristic is replaced by the sawtooth autocorrelation at the fragment's own $\beta'$ (h226, registered $23{:}07$ UTC, held-out $10^{13}$, [`../gap/h226/NOTE.md`](../gap/h226/NOTE.md), `frag.py`, `analyse.py`, `model.py`, `check.py`, `split_beta.py`, json)
+
+**The geometry (derived, written before the runs).** $\mathrm{d}\beta'/\mathrm{d}x = -2Y/x^3$ gives
+$\int_X^{2X}2Yx^{-3}\mathrm{d}x = 3Y/(4X^2) = 3$: **$\beta'$ sweeps the circle exactly three times across
+the block at every $Y$** (proved; measured $3.00$ at all seven scales). A column is resolved
+($k_x \le k_1 = 0.44\gamma^{-1/6}$) iff $\beta'$ lies within $\asymp\gamma^{1/3}/k$ of a fraction $j/k$
+with $k \le k_1$, so **bulk runs are the gaps between the resolved cells**:
+$N_{\rm bulk} = \int_X^{2X}2\gamma_x\sum_{k\le k_1(x)}\phi(k)\,\mathrm{d}x$, an integral with no free
+power, which tracks the integer jumps of $\#F(k_1)$ as $k_1$ crosses $1, 2, 3, \dots$ inside the block.
+Measured $N_{\rm bulk}/$this $= 1.302, 1.264, 1.198, 1.222, 1.135, 1.199, 1.159$ at $10^7$–$10^{13}$,
+**flat at $1.20$ (slope $-0.0079 \pm 0.0023$)** where the pure power $\gamma_0^{-1/3}$ drifts at
+$-0.0380 \pm 0.0180$. **Fragments are narrow islands in the transition layer** $|\delta|\asymp\gamma^{1/3}/k$
+where the small-$k$ cost crosses the generic $\gamma^{1/3}F(\Lambda)$ and $F$'s $O(1)$ fluctuation makes
+the winner alternate, each island one Farey cell wide: $\ell_{\rm frag}\asymp\gamma^{-1/3}\asymp K_0$ and
+$N_{\rm frag}\asymp\gamma^{-1/3}k_1\asymp\gamma^{-1/2}$. The sharpest confirmation is
+$\bar k_{\rm frag}/K_0 = 1.026$–$1.068$, flat to $\pm 2$ % over seven scales with exponent
+$+0.1677 \pm 0.0015$ against $1/6$ — a fragment *is* one cell of near-maximal denominator.
+
+**Both of 267's fitted exponents are pre-asymptotic, and each is capped by a bounded ratio.** Write
+$\ell_{\rm frag} = \rho\,\bar k_{\rm frag}$ and $N_{\rm frag}\ell_{\rm frag} = \theta\cdot(\text{layer
+columns})$. **$\rho < 1$ holds for every single fragment** — $0$ of $238$ at $10^{10}$ and $0$ of $984$ at
+$10^{12}$ have $\rho \ge 1$, $\max\rho = 0.892, 0.930$ — because a fragment is by definition a run with no
+complete period, so $\ell_{\rm frag} \le \bar k_{\rm frag} = \Theta(Y^{1/6})$ and **the exponent of
+$\ell_{\rm frag}$ is at most $1/6$**: 267's $0.19$ cannot persist (measured $0.1853 \pm 0.0025$ overall,
+$0.1747$ top three, $0.1758$ last step, the excess being $\rho$ rising $0.290 \to 0.374$ with increments
+collapsing to $+0.0037$). And $\theta \le 1$ trivially, rising $0.135 \to 0.253$, so
+$N_{\rm frag}\ell_{\rm frag} = O(\gamma^{-5/6})$ and **$N_{\rm frag} = O(Y^{1/4})$** against 267's fitted
+$0.277$ (measured $0.2761 \pm 0.0111$ overall, $0.2419$ at the last step). Honest caveat: $\theta$ rising
+at $+0.05$/decade reaches $1$ only near $Y \approx 10^{25}$, so over the measured range 267's description
+is the right one and the cap is asymptotic.
+
+**The asymptotic claim, decided at a held-out scale (the registered P5).** Both shares are shares of one
+sum and $\sum|B_{\rm run}| \le \sum|B_{\rm pass}| = 0.19\mu\ln K_0$, so the rise cannot be a power
+forever. Measured: the **total** share $\sum|B_{\rm run}|/\mu$ has exponent $-0.0045 \pm 0.0073$ over
+seven scales — statistically flat ($0.1053, 0.0882, 0.0974, 0.0941, 0.0909, 0.0941, 0.0938$) — and the
+held-out $10^{13}$ value is $\mathbf{0.09379}$ against $0.108$ from 267's $Y^{+0.055}$ extrapolation,
+while the fragment share's local slope decays monotonically $+0.0537 \to +0.0453$ (top three)
+$\to +0.0267$ (last step). Hence
+
+$$\sum|B_{\rm run}| \;=\; \Theta(\mu):$$
+
+**the run decomposition supplies no asymptotic saving (267's conclusion stands) and no asymptotic
+degradation (267's rate $Y^{+0.055}$ does not)** — that was the fragment term alone, and the bulk term
+falls at a compensating rate (measured $-0.0467$ to $-0.0550$ against the derived $-1/12$; my P6, which
+asked for the steeper derived decay, **fails**). Asymptotically the bulk share dies and the total tends
+to the fragment constant, currently $0.060$.
+
+**The fragment law: 267's "independent signs" refuted, and the true law has no free parameter.** The
+per-column rms of $\psi$ inside a fragment is $0.2890$ and $0.2885$ — exactly $1/\sqrt{12}$ — so
+independence would give $c_f = \sqrt{2/\pi}/\sqrt{12} = 0.2303$, and the lattice model
+$\sum_{h<\ell}\psi(c+hj/k+\gamma h^2)$ returns $c_f = 0.158$–$0.220$ over $k = 27$–$84$. The measured
+$c_f$ is $0.353$ and $0.361$, i.e. $1.53$–$1.57$ times independence, with lag-1 autocorrelation $+0.315$
+and $+0.110$. **The correlation is the sawtooth autocorrelation $6B_2(\{\beta'\})$ at the fragment's own
+$\beta'$**, which is beside the resolved fraction $j_0/k_0$ of its transition layer, since the argument
+steps by $\theta \equiv -\beta'$ (section 258): predicted $+1, -1/2, -1/3$ beside $0/1, 1/2, 1/3$ against
+measured $+0.775/+0.893$, $-0.530/-0.493$, $-0.299$ at $10^{10}/10^{12}$, with class constants
+$c_f = 0.412/0.550$, $0.247/0.287$, $0.206$. So the fragment mass is carried by the **coherent** $0/1$
+class, where the sawtooths add rather than cancel — there is no internal cancellation in a fragment to
+find, and 267's drift of $p_{\rm single}$ from $0.602$ to $0.485$ is the mixture tilting away from that
+class as $k_1$ admits more.
+
+**Where this leaves 48.** The narrow sum is carried by $\Theta(Y^{1/4})$ fragments of length
+$\Theta(Y^{1/6})$, with an exactly known coherence constant per class and a total of absolute values
+$\Theta(\mu)$ with no logarithm left to remove, so the elementary side is cancellation **between** the
+fragment sums, which section 264's $R_{\rm run} = 1.10 \pm 0.03$ puts at the random-sign null — the wall
+of sections 248 and 259 one level down. What is new and usable: the fragments are now classified by the
+fraction $j_0/k_0$ they sit beside, each class with its own exact coherence, so the between-fragment sum
+is a sum over $\asymp k_1^2 \asymp Y^{1/6}$ classes of structured blocks and not one population. Cheapest
+next test: whether the *signed* class sums cancel against each other at a fixed $Y$ — the coherent $0/1$
+class ($64$ % of fragments at $10^{10}$, $40$ % at $10^{12}$) against the anticoherent $1/2$ and $1/3$
+classes. Owed: the constant $1.20$, the limits of $\rho$ and $\theta$, and the full $c_f(\beta')$ from
+$E[B^2] = \frac{\ell}{12}(1+2\sum_{d\ge1}(1-d/\ell)6B_2(\{d\beta'\}))$. Score **47**.
