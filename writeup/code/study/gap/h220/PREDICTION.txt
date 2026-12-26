@@ -1,0 +1,43 @@
+h220 (the between-band cancellation of section 262, and the run decomposition of the trivial bound).
+Registered before any run.  Time stamp: REGISTERED.sha256.
+
+OBJECTS.  Reference minimiser: gap/h213/core.py (= h210 safe.py criterion), block x in (X, 2X],
+X = isqrt(Y)//2, narrow cut k > 0.44 gamma^(-1/6).  psi_x = ((alpha_x - a_x) mod 1) - 1/2.
+Passage = maximal run of consecutive narrow x with equal (k, n, j); B_pass = sum of psi over it.
+RUN (h219's "block") = maximal run of consecutive narrow x, ignoring (k, n, j); B_run = sum of psi.
+Bands = k-bands with edges k<10, 10-19, 20-29, 30-49, 50+ (h219's K_EDGES), passages by their own k,
+runs by (i) the k of their first passage and (ii) their mass-weighted mean k.
+S_band = sum of B over the band, Q_band = sum of B^2, S_global = sum over all narrow passages = C_nar.
+R = rms_Y(S)/sqrt(mean_Y Q) (= 1 exactly under the random-sign null).
+K_0 at the block foot = 1.1447 (Y/(X+1)^3)^(-1/3); mu taken both as E[V'] and as c' ln2 Y^(1/3)
+with c' ln2 = 0.4800343 (checked in the main session).
+SAMPLING: random Y on a 20 % window [Y, 1.2Y], scale-free quantities divided by Y^(1/3) before
+pooling (the detrend), sample spacing >> correlation length L = c' Y^(1/3) so draws are independent
+(stated and checked, not assumed); SEs from the sample, permutation/sign-flip nulls to validate.
+
+P1 (item 1: runs vs passages).  sum|B_run|/mu is smaller than sum|B_pass|/mu by a factor in
+    [1.3, 1.7] (h219's merge restoration 1.4-1.6), at all three scales 1e8, 1e10, 1e11.  The run
+    decomposition therefore buys a CONSTANT, not the logarithm: (sum|B_run|/mu)/ln K_0 is constant
+    across the three scales to +-10 %, with value in [0.10, 0.16].
+P2 (sign of the off-diagonal).  The mass-carrying bands are sub-null (R = 0.62-0.79 on 45-62 % of
+    the mass, section 262) while R_global = 0.96-1.00, so the summed off-diagonal
+    E[S_global^2] - sum_band E[S_band^2] is POSITIVE and is 10-60 % of E[S_global^2].
+    (Falsifiable and important: if it is negative, "cancellation BETWEEN bands" is literal and the
+    parent's reading of 262 is right against mine.)
+P3 (shape of the correlation matrix).  No pair of bands is strongly anti-correlated: |corr| <= 0.25
+    for every pair over random Y, no pair near -1, and the largest single pair carries <= 50 % of
+    the total off-diagonal (i.e. spread, not a pairwise near-identity).
+P4 (THE CRUX: structural or statistical).  Statistical.  The ratio sum_band|S_band| / |S_global|
+    over random Y has median in [1.5, 3.5] and a heavy upper tail (max/median >= 5 over >= 300 Y),
+    while sum_band|S_band| / rms(S_global) is well behaved (99th percentile within a factor 2 of the
+    median, median in [1.3, 3.0]).  So the tail of the ratio comes from |S_global| ~ 0, not from the
+    numerator, and there is NO Y-independent bound of the form sum|S_band| <= C |S_global|.
+P5 (consistency with 262).  R_band reproduces h219 within 2 sigma on the same bands at 1e10 and
+    1e11: k30-49 sub-null in [0.62, 0.78], k<10 super-null in [1.05, 1.25].
+P6 (runs restore the null).  R computed on RUNS is within 0.08 of 1 in every band carrying >= 10 %
+    of the mass at 1e11.
+
+VERDICT RULE.  Item 1 reads "a constant, not the logarithm" if P1 holds; "removes the logarithm"
+only if (sum|B_run|/mu)/ln K_0 falls by more than 25 % per decade of Y.  Items 2-4 read
+"statistical" if P4 holds, "structural" only if some Y-independent bound survives at every sampled Y
+(ratio bounded, no tail).  If P2's sign is negative the section says so in its first line.
