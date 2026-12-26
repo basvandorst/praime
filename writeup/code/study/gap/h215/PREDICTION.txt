@@ -1,0 +1,42 @@
+h215 (item A: derive sum|B_theta| = 0.189 mu ln K_0; item B: the Raabe-collapsed phase).
+Registered before any run.  Reference minimiser: h210/safe.py == h213/core.py (window.py's cap is defective).
+Protocol of section 256: random Y, detrend in Y^(1/3) where a variance is quoted, error bars with
+n_eff = n (independent Y) and no sampling grid commensurate with the periods x.
+
+DEFINITIONS (as in h213/core.py).  Block (X, 2X]; gamma_x = Y/x^3; alpha_x = (Y mod x)/x;
+beta'_x = (Y mod x^2)/x^2; b_x = min_k (k^2 gamma_x + ||k beta'_x||), a_x = 1 - b_x, k_x the minimiser;
+narrow: k_x > k_1 = 0.44 gamma_x^(-1/6).  A passage theta = a maximal run of consecutive narrow x with
+equal (k, n, j); B_theta = sum_{x in I_theta} psi(alpha_x - a_x); P = #passages; mu = #{alpha_x >= a_x}.
+K_0(x) = 1.1447 gamma_x^(-1/3) = 1.1447 x / Y^(1/3) (so K_0 = 1.1447 Y^(1/6) at the band top,
+and "K_0 at the block foot" of 256 is 1.1447 X / Y^(1/3)); q_theta = |I_theta| / k_theta.
+
+THE DERIVATION I AM TESTING.  Within a passage, alpha_x = {x beta'_x} exactly (253 item 4) with
+beta'_x = n + j/k + eps_x, so the sawtooth runs over an arithmetic progression of step j/k with a slow
+drift, and Raabe's distribution relation (255 item 6, residual 1.5e-9) collapses each complete period:
+B_theta = q_theta psi(k_theta c_0) + tail.  Since E|psi| = 1/4 for an equidistributed argument,
+  sum_theta |B_theta| ~ (1/4) sum_theta |I_theta| / k_theta = (1/4) sum_{x narrow} 1/k_x .
+So the logarithm of 256 is NOT about harmonics at all: it is the harmonic mean of the MINIMISER over the
+narrow range, and the three-factor law is  sum|B|/mu = (1/4) (N_nar/mu) <1/k>  with <1/k> over narrow columns.
+
+P1 (the mass identity, the core claim).  At (Y,X) = (1e8, 5000) and (1e10, 41975), >= 200 random Y each:
+    sum_theta|B_theta| / [(1/4) sum_theta |I_theta|/k_theta] = 1.00 +- 0.20, and per-passage
+    corr(|B_theta|, q_theta) >= 0.5.
+P2 (the 1/4).  mean(|B_theta|/q_theta) = 0.25 +- 0.05, and flat in q within 20 % over q >= 2.
+P3 (the k-distribution).  The density of k_x over narrow columns is flat (uniform) within a factor 1.5 on
+    the middle half of (k_1, K_0]; consequently <1/k> (K_0 - k_1) / ln(K_0/k_1) = 1.0 +- 0.3.
+P4 (which logarithm).  The three-factor law reproduces the measured sum|B|/mu at every scale 1e6..1e11
+    to +- 5 %, all three factors measured independently.  Discrimination: the implied logarithm
+    <1/k> * K_0 is closer to ln K_0 than to ln(K_0/k_1).  I predict ln K_0 wins (the minimiser density
+    rises toward small k, so the narrow cut does not remove the logarithm); if ln(K_0/k_1) wins instead,
+    256's law is an artefact of the narrow range over this window and the true growth is (1/12) ln Y.
+P5 (the constant 0.189).  (1/4)(N_nar/mu)<1/k>/ln K_0(foot) = 0.189 +- 0.015 at 1e8, and DRIFTS by more
+    than 5 % between 1e6 and 1e11 -- i.e. 256's single constant is scale-dependent at the 5-10 % level.
+P6 (item B, if reached).  Carrying Proposition 4.2's correction q(x) through the Raabe collapse multiplies
+    the collapsed term by a factor that is constant to O(k gamma^(1/3)) over one period; since
+    k gamma^(1/3) <= 1.1447 at k = K_0, the correction does NOT vanish in the collapse and the 4.4 of 255
+    is the price of the phase's curvature across the passage, not of the collapse.  Prediction: the
+    collapsed one-parameter sum with q(x) carried through reproduces C_nar with rms ratio in [0.8, 1.25]
+    and correlation >= 0.9 (against 255's 4.4 and 0.393 with q dropped).
+VERDICT RULE.  Item A counts as derived if P1 and P2 hold and the three-factor law of P4 holds to +- 5 %,
+even if P3/P4's discrimination goes against my guess: the mechanism is then established and the
+logarithm's identity is read off the measured k-distribution.

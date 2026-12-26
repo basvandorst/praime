@@ -1,0 +1,53 @@
+h214 (idea 7: effective equidistribution on the modular surface), registered before any measurement run.
+Disclosure: one implementation-validation run was made first (Y = 1e8 top octave, agreement with h210 safe.py
+to 3.3e-15, zero indicator differences, V' = 206, sum b = 222.852, mu/Y^(1/3) = 0.4801). Nothing else was seen.
+
+Objects. Top octave x in (floor(sqrt Y)/2, floor(sqrt Y)], exact integer fractional parts:
+alpha_x = (Y mod x)/x, beta'_x = (Y mod x^2)/x^2, gamma_x = Y/x^3,
+b_x = min_{k>=1}(k^2 gamma_x + ||k beta'_x||), ind_x = 1[alpha_x >= 1 - b_x], mu = sum_x b_x,
+y := gamma^(1/3) = Y^(1/3)/x = 1.1447/K_0(x) (the horocycle height), s := beta' (the horocycle parameter),
+w := (1 - alpha)/gamma^(1/3) (the rescaled fine coordinate, so the vertex event is w <= F, F = b/gamma^(1/3)).
+
+P1 (the coordinate identity is trivial, not just numerical). alpha_x = {x beta'_x} holds EXACTLY as an
+    integer identity (x | x^2, so Y mod x^2 = Y mod x modulo x). Prediction: max |alpha - {x beta'}| over the
+    octave is pure float error, <= 1e-11 at 1e8 and <= 1e-9 at 1e10, and the integer forms agree bit for bit.
+P2 (orbit shape: a closed horocycle covered O(1) times, not a generic orbit). Over the top octave beta'
+    sweeps monotonically through Y/x^2 from 4 down to 1, i.e. 3 full turns of the circle, in steps
+    2 gamma_x + O(gamma/x). Predictions: the number of downward wraps of beta' over the octave is 3 at both
+    Y = 1e8 and 1e10; the per-step increment |d beta'| lies in [1.8e-4, 1.7e-3] at 1e8 (ratio max/min = 8.0
+    +- 0.5 = 2^3); the star discrepancy D* of (beta'_x) against Lebesgue is <= 0.01 at 1e8 and <= 0.002 at
+    1e10 (a monotone 3-fold sweep of X points), i.e. the HOROCYCLE PARAMETER is equidistributed to
+    O(1/X) = O(Y^(-1/2)) with no Diophantine input of any kind.
+P3 (the main term is already exact; the whole of 48 is the discrete-sampling defect). Over >= 150 random Y
+    per decade at 1e8 and 1e10: mean(V' - mu)/sd(V' - mu) is within 3 of 0 (no systematic bias), and
+    v = Var(V')/mu = 0.162 +- 0.012 at 1e8 (253: 0.1604 +- 0.0011; 256 detrended: 0.1572 +- 0.0019),
+    so sd(V')/mu = sqrt(v/mu) = (0.027 +- 0.002) at 1e8 and (0.0124 +- 0.001) at 1e10, i.e. 0.40 mu^(-1/2),
+    scaling as Y^(-1/6) (ratio of the two sd/mu within 10 % of 10^(-1/3) = 0.4642).
+P4 (regularity is cheap in the RESCALED coordinate, a constant and not a power). Replacing the indicator
+    1[w <= F] by a trapezoid of width delta in w (i.e. width delta*gamma^(1/3) in alpha) changes the count by
+    |V'_delta - V'|/mu <= 0.75 delta for delta = 0.1, 0.25, 0.5, with no factor K_0: the Sobolev norm of the
+    smoothed test function on the affine-lattice space is O(delta^(-k)) with delta an absolute constant,
+    not O(K_0^k). (So the indicator's jump is NOT the obstruction.)
+P5 (the rate needed is far below any power). The measured relative deviation |V' - mu|/mu at a single Y is
+    0.027 (1e8) and 0.0124 (1e10), i.e. ~0.40 Y^(-1/6); Sarnak's closed-horocycle rate y^(1/2-eps) with
+    y = 1.1447/K_0 ~ Y^(-1/6) is Y^(-1/12) = 0.0215 (1e8) and 0.0046 (1e10). Prediction: TRUTH IS SMALLER
+    THAN THE SARNAK RATE at 1e8 (0.027 vs 0.0215 is within a factor 1.3 -- the two are comparable at 1e8 and
+    the truth is smaller by a growing factor at 1e10: measured/Sarnak falls from 1.2 +- 0.3 to 2.7 +- 0.7).
+    Since 256 needs only a saving of omega(log K_0), i.e. relative o(1), ANY fixed power rate would close 48.
+P6 (where the discreteness bites). The x-sum is not a Riemann sum for the horocycle average: per step the
+    horocycle parameter moves 2 gamma = 2 y^3 while the fine coordinate w moves O(1/y) (alpha_{x+1} - alpha_x
+    = -{Y/x(x+1)} ~ -beta'). Prediction: the number of columns per resolution cell of the horocycle
+    (an s-interval of length y) is 1/(2y^2) = Y^(1/3)/2 within 20 % (232 at 1e8, 1077 at 1e10), while within
+    one such cell the w-values fill the range [0, 1/y] with star discrepancy >= 0.05 (unstructured), so the
+    sum over a cell is NOT a smooth function of the cell's horocycle point.
+
+Verdict rule. Idea 7 closes 48 only if an effective theorem applies to the DISCRETE sum over integer x at a
+FIXED Y. Predicted verdict: the idea's own stated killer (a Diophantine condition on Y) is WRONG -- by P2 the
+orbit piece is a closed horocycle covered 3 times, which is canonical and needs no Diophantine hypothesis, and
+Sarnak's rate is more than enough by P5; and by P4 the indicator's regularity is cheap. The route is instead
+blocked at P6: the homogeneous-space framing reproduces the main term mu = sum_x b_x exactly (P3) and leaves
+the error term as the narrow sum S of sections 234-255 untouched, because the fine coordinate's increment is
+the arithmetic map x -> {Y/x}, not a unipotent translation. So: BLOCKED, with the obstruction relocated from
+"Diophantine genericity" to "discrete sampling of the fine coordinate", and the main term certified free.
+If instead P2 fails (the sweep is not a closed horocycle) or P3 fails (mu is not the horocycle main term),
+the framing is wrong and idea 7 is disproved outright.
