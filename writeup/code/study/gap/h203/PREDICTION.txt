@@ -1,0 +1,27 @@
+h203 (idea 1, increment lemma), registered before any run. Clock: see REGISTERED.sha256.
+
+Objects. V(Y) = vertices of the lower hull of (x, floor(Y/x)+1), z < x <= A, band fixed within a run
+(z = round(Y0^(1/3)), A = isqrt(Y0)); V_top(Y) = vertices with x > X_top = Y0^(4/9) (the top third, eta > 1/9);
+d_band(m) = number of divisors of m in (z, A]; d_top(m) = divisors in (X_top, A].
+
+Part 1 (proof). I expect to prove the ONE-SIDED increment lemma from h130's Lemma 2 (a raise destroys no
+other vertex): V(Y+1) >= V(Y) - d_band(Y+1) and V_top(Y+1) >= V_top(Y) - d_top(Y+1), for every Y. The
+two-sided bound |V(Y+1)-V(Y)| <= 2 d_band(Y+1) needs N_x <= 3 (new vertices per raise), which I do not expect
+to prove; I will test it.
+P1. In every run and every Y: V(Y+1) - V(Y) >= -d_band(Y+1) and V_top(Y+1) - V_top(Y) >= -d_top(Y+1) (zero violations).
+P2. max over all hits of N_x (new vertices created by one raise) is <= 3 in the runs at 1e6..1e9 and in the
+    exhaustive sweep 1e4 <= Y < 1e5; I give 25 % that the sweep finds N_x = 4 or more.
+P3. A raise of x outside the top block changes V_top by at most 1 (|change| <= 1), and only when x is within
+    one hull edge of X_top.
+
+Part 2 (does the short-window mean suffice?). The lemma admits windows of length H* = delta*mu/(2*dbar), dbar =
+mean band divisors per integer ~ ln(A/z): H* ~ 0.35 delta Y^(1/3). Statistic rho(H) = Var(window mean of V)/Var(V)
+over all windows of length H in a run of n consecutive Y (n = 3000 at 1e8, 2000 at 1e9), same for V_top.
+P4. rho(H) at H = Y^0.30 (251 at 1e8, 501 at 1e9) lies in [0.30, 0.70]; at H = Y^0.25 (100, 178) in [0.60, 0.95].
+P5. rho_top(H) at H = Y^0.30 lies in [0.30, 0.75]; the top third carries 25-45 % of Var(V).
+P6. At the admissible length H = 0.35 Y^(1/3) (162 at 1e8, 350 at 1e9), rho >= 0.30: the window average gains
+    less than a factor 2 in sd, i.e. the short-window L1 statement is of the same order as the pointwise one.
+P7. The L1 window mean: mean over windows of (window mean of |V - Vbar|) / (global mean of |V - Vbar|) >= 0.55
+    at H = Y^0.30 (no averaging to zero inside the admissible window).
+Consequence I will write (derived, not a test): with the lemma, a dyadic 2s-th moment bound with an absolute
+constant gives a bounded ratio for s = 2 and a power saving for s = 3 (section 204 needed s = 3 and s = 4).
