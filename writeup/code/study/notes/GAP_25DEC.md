@@ -2107,3 +2107,7 @@ Done tonight: Theorem K at $1/27$ refereed with Lemma L (inputs: the pair $(1/6,
 ## 221. Seventh consistency pass (sections 209–220, the three notes, the manuscript): eight contradictions (209–210 and 213 now marked superseded or refuted; the narrow-passage count $0.30$ asymptotic Farey count against $0.43$–$0.45$ measured labels; "narrow sum $= Q$" withdrawn; 217's reason for neglecting $k \le K_0^{3/4}$ corrected, the resolved passages are covered by 215's bound), two stale labels, two arithmetic fixes (resolved-bound constant $0.26$ with $\max|F| = 0.42$; Theorem S saving $Y^{-\min(2\eta, 1/3 - \eta)}$, worst $Y^{-1/6}$ at the top), five synthesis additions; all $20$ applied; links resolve (loops 1122–1125, hand-off, 08:26 UTC)
 
 [`../gap/h183/CONSISTENCY7.md`](../gap/h183/CONSISTENCY7.md). Score **47**.
+
+## 222. THEOREM_N_26DEC.md: the reduction manuscript (Theorem R: $\sum L_x - \sum\rho(\gamma_x) = -C_{\rm nar} + E$ at every $Y$ on every band block, $|E| \ll Y^{1/3 - \min(0.0184, \eta/4, 2\eta, 1/3 - \eta) + \varepsilon}$ with the three error pieces labelled; Theorem N open; Theorem S; status table; open items; prior art marked recall), $6761$ words, all links resolve (loops 1126–1130, hand-off, 08:27 UTC)
+
+[`THEOREM_N_26DEC.md`](THEOREM_N_26DEC.md). Remark 4.3 flags that the Fourier form's truncation error is written only for $\eta > 1/12$, so Theorem R takes $C_{\rm nar}$ as the exact narrow sum. Score **47**.
