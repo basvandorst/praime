@@ -1,0 +1,53 @@
+h221 (the run-level law: the elementary side of 48), registered before any run.
+Time stamp: REGISTERED.sha256.  Clock at writing: 2026-12-26 22:28 UTC.
+
+OBJECTS.  Block x in (X, 2X], X = isqrt(Y)//2; gamma = Y/x^3; beta' = {Y/x^2}; alpha = {Y/x};
+b_x = min_{k>=1}(k^2 gamma + ||k beta'||), a_x = 1 - b_x, psi_x = psi(alpha_x - a_x);
+narrow: minimiser k > 0.44 gamma^(-1/6).  Passage = maximal x-contiguous stretch with (k,n,j) fixed;
+RUN = maximal x-contiguous stretch of narrow columns.  B = sum of psi over the stretch.
+mu = V' = #{x: alpha_x >= a_x}.  Scales 1e7..1e11, random Y in a 20 % window, reference minimiser
+h213/core.minim (= h210/safe.py to 7.1e-15), headline numbers re-done with an independent brute force.
+
+P1 (structure of a run; my derivation, to be refuted or confirmed).  Non-narrow columns are those
+    where some k <= k_1 = 0.44 gamma^(-1/6) has ||k beta'|| < ~gamma^(1/3); since beta' drifts by
+    exactly 2 gamma per column, such columns come in CLUSTERS of length ~ gamma^(-2/3)/k, and the
+    number of clusters is ~ X gamma^(2/3) k_1^2 / k_1^2 = 0.19 X gamma^(2/3) ~ 2 Y^(1/6).
+    Predictions: (a) the non-narrow columns are clustered, mean cluster length >= 10 at every scale;
+    (b) N_run ~ Y^p with p in [0.14, 0.22] (the derivation gives 1/6 = 0.167);
+    (c) N_narrow/X in [0.6, 0.9] at every scale.
+P2 (the flatness of 0.0933 is forced).  Sum|B_run|/mu flat means N_run * (mass per run) ~ mu ~ Y^(1/3).
+    With P1(b) this forces mass per run ~ Y^q, q = 1/3 - p in [0.11, 0.19], i.e. NOT a pure ln K_0
+    law: mass per run / ln K_0 must then rise by >= 25 % over 1e8-1e11.  Prediction: the fitted
+    p and q satisfy p + q = 0.333 +- 0.02, and at least one of "mass per run ~ const * ln K_0"
+    (h220's reading) and P1(b) is wrong.  I predict P1(b) survives and the ln K_0 reading fails.
+P3 (a): between runs there is NO cancellation beyond the random-sign null.  R_run =
+    rms_Y(C_nar)/sqrt(E_Y sum_run B_run^2) = 1 within [0.85, 1.15] at every scale, with a
+    sign-flip permutation null in [0.95, 1.05].  The small ratio Sum|B_run|/rms(C_nar) = 1.8-4.1
+    (below sqrt(N_run)) is then NOT cancellation but heavy tails: predict the top 3 runs by |B|
+    carry >= 50 % of Sum|B_run|, and l1/l2 of the B_run vector <= 0.6 sqrt(N_run).
+P3 (b): inside a run there IS cancellation below the passage-level random walk.
+    R_in = |B_run| / sqrt(sum_{pass in run} B_pass^2), aggregated as sqrt(E B_run^2 / E sum B_pass^2),
+    lies in [0.4, 0.8] at every scale (h219's adjacent-pair mechanism, one level up).
+    Against the raw column count: |B_run| / (0.289 sqrt(ell)) in [0.15, 0.45], flat across scales.
+P3 (c): the mass is PARTLY a boundary term, not wholly.  Cutting each run at a uniformly random
+    interior point into B_left + B_right = B_run: corr(B_left, B_right) in [-0.5, -0.1]
+    (0 = bulk random walk, -1 = pure boundary term), and E|B_half|/E|B_run| in [0.6, 1.1]
+    (0.71 = bulk, >= 1 = boundary).  Prediction: boundary structure explains part but not all,
+    so the telescoping hope of item 4 of the directive FAILS, and the honest statement is a
+    partial-boundary law.
+P4 (the run law itself).  No single power of the run length fits: |B_run| against ell has a fitted
+    exponent in [0.2, 0.5] with residual scatter >= 50 %, and the best single predictor among
+    {ell, sqrt(ell), n_pass, max k in run, sum over passages of k/j_min, endpoint |psi| values}
+    is sqrt(sum_pass B_pass^2) (i.e. P3(b)'s denominator), explaining >= 60 % of the variance of
+    log|B_run| while the endpoint values explain <= 25 %.
+P5 (what 48 needs, stated in advance).  Even if P3(b) holds at 0.4-0.8 and P3(c) at -0.5..-0.1,
+    both are CONSTANTS, not unbounded savings; so the prediction is that this fork does not close
+    48 and the honest outcome is a run law with an explicit constant plus a named open object.
+    I predict the open object is the long runs: the top few runs by length, where |B_run| is
+    largest, are exactly where no elementary law applies.
+
+VERDICT RULE.  The run law counts as "found" only if a formula in run data predicts E|B_run| to
+within 15 % at an unseen scale (1e11 held out from the fit, as 258 did).  Any claim of a boundary
+law requires corr(B_left,B_right) <= -0.7 at two scales; any claim of inside-run cancellation
+beyond the null requires R_in <= 0.8 with its bootstrap bar excluding 1.  Flatness of Sum|B_run|/mu
+is taken as reproduced only if an independent implementation agrees within 3 % at one scale.
