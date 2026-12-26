@@ -1,0 +1,51 @@
+h228: do the SIGNED fragment sums cancel between the beta'-classes at a fixed Y?
+Registered before any run.  Time stamp: REGISTERED.sha256.
+
+OBJECTS.  Block x in (X, 2X], X = isqrt(Y)//2, random Y on a 20 % window above Yc.
+Narrow set k > 0.44 gamma^(-1/6); maximal contiguous runs; FRAGMENT = run with npass == 1
+(section 267's four coincident cuts).  For a fragment of length ell starting at column x0:
+  B = sum_{h<ell} psi(c + h theta),  theta = -beta' mod 1,  beta' = (Y mod x^2)/x^2  (section 258).
+CLASS = nearest j0/k0 with k0 <= 3, i.e. the nearest of {0, 1, 1/2, 1/3, 2/3} to beta',
+labelled '0/1', '1/2', '1/3' (h226's split_beta.py convention, reused unchanged).
+Robustness variant: k0 <= 5 (classes '0/1','1/2','1/3','1/4','1/5','2/5').
+S_c(Y) = sum of B over the fragments of class c;  S_tot(Y) = sum_c S_c(Y).
+
+DERIVATION, registered as the prediction of item 3 (done on paper before any run):
+  E_c[B] = 0 termwise, so EVERY class has a mean-zero signed sum: between-class cancellation
+  cannot be a mean effect, only a covariance effect.
+  E_c[B^2] = (ell/12)[1 + 2 sum_{d=1}^{ell-1} (1 - d/ell) 6B_2({d theta})].
+  For fixed integer d >= 1 and theta uniform, {d theta} is uniform and int_0^1 B_2 = 0, hence
+      E_theta E_c[B^2] = ell/12  EXACTLY, for every ell.
+  So the independent-signs value is the exact theta-average, not an approximation: the coherent
+  (+1) and anticoherent (-1/2, -1/3, ...) classes compensate identically in SECOND MOMENT.
+  This is a parameter-free identity, but it fixes the VARIANCE (the diagonal) and does not force
+  cancellation of the signed sums at a fixed Y.  Prediction: this is what the data show.
+
+P1 (partition and labelling, the 262/263 trap).  max_Y |sum_c S_c - S_tot| < 1e-9 at every Y.
+    Class labels from beta' at the fragment start and from its mass-weighted mean beta' disagree
+    on < 5 % of fragments, and every metric below moves by < 10 % between the two labellings.
+P2 (between-class covariance: NULL predicted).  Over >= 100 random Y at 1e10 and >= 60 at 1e12:
+    max |corr(S_c, S_c')| <= 0.25 over class pairs, and the off-diagonal share
+    (Var(S_tot) - sum_c Var(S_c)) / sum_c Var(S_c) lies in [-0.15, +0.15].
+    (Section 263's between-band version gave max |corr| 0.035-0.239 and off-diagonal +-2-9 %.)
+P3 (the fixed-Y crux).  Z^2 = S_tot^2 / sum_c S_c^2 has mean in [0.85, 1.15] (no systematic
+    between-class cancellation), and the 263-style ratio sum_c |S_c| / |S_tot| has median in
+    [1.2, 2.5] with p99 >= 10 and max >= 30 - a heavy tail driven by |S_tot| ~ 0, so NO
+    Y-independent bound exists and section 259's objection applies unchanged.
+P4 (permutation-label null).  Shuffling the class labels among the fragments of the same Y
+    (keeping the B values and the class sizes) changes the median of sum_c |S_c|/|S_tot| by
+    < 15 % and max |corr| by < 0.10: the ratio is a counting effect, not class structure.
+P5 (the identity, tested in the data).  Raw sum B^2 / sum (ell/12) >= 1.6 at both scales
+    (population biased toward the coherent class: h226's c_f/indep = 1.53-1.57), predicted
+    range [1.6, 3.2]; and REWEIGHTING the fragments to a uniform {theta} (equal-width theta bins,
+    each bin given weight 1/n_bin) brings it to 1 within +-20 %.  Per class the ratio orders
+    0/1 > 1/2 > 1/3, with 0/1 >= 2 and 1/3 <= 1.
+P6 (HELD OUT at 1e13, registered before that run).  At Y = 1e13: Z^2 in [0.85, 1.15];
+    max |corr| <= 0.25; the class ordering of P5 holds; raw sum B^2/sum(ell/12) in [1.6, 3.2].
+
+VERDICT RULE.  "Structural" only if the off-diagonal share is <= -0.25 (real anti-correlation)
+AND Z^2 is bounded away from 1 below AND sum_c|S_c|/|S_tot| has a bounded p99 - all three with
+the permuted-label null failing to reproduce them.  "Statistical" if the cancellation appears
+only in the mean square or only with a heavy tail.  "Null" if there is no cancellation at all.
+We predict NULL for the between-class signed sums, with the new content being that the null of
+sections 248/259/264 is FORCED by int_0^1 B_2 = 0 rather than coincidental.
