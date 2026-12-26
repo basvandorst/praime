@@ -1,0 +1,48 @@
+h225 (point 49: sublinear near-integer location, and what sublinear actually buys).
+Registered before any run. Time stamp: REGISTERED.sha256. Date: 26 Dec 2026, ~23:00 UTC.
+
+SETUP. Band x in [z, sqrt(Y)]; degree-d piece length ell_d(x) = (x^(d+2)/Y)^(1/(d+1));
+piece-count density dx/ell(x); per-piece primitive cost ell(x)^c. Ladder piece at x_0 gives
+P(t) = C + B t + A t^2 with A = Y/x_0^3, B = -Y/x_0^2, C = Y/x_0, t = x - x_0, N = ell_2(x_0).
+Location problem: all t < N with ||P(t)|| < 1/M.
+
+P1 (THE DECISIVE CLAIM - a correction to Theorem L of section 266). h223's theory.py evaluates
+    ell at x ~ z only ("# ell_d at x ~ z") and charges every piece the cost of the SHORTEST piece.
+    Correctly summed, total = int_z^sqrt(Y) ell(x)^(c-1) dx + z = Y^((1-c)/(d+1)) int x^(-a) dx + z
+    with a = (d+2)(1-c)/(d+1). Hence:
+      (i) a > 1, i.e. c < 1/(d+2): bottom-dominated, balance gives z = Y^(1/(d+2)) - Theorem L is
+          right exactly in this regime;
+      (ii) a < 1, i.e. c > 1/(d+2): TOP-dominated, total = Y^(1/2 - d(1-c)/(2(d+1))), independent of z,
+          no balance. At d = 2: exponent 1/3 at c = 1/2, 5/12 at c = 3/4, -> 1/2 as c -> 1.
+    PREDICTION: a numeric sum over the band reproduces exponent 1/3 +- 0.02 at (d,c) = (2,1/2) and
+    1/4 +- 0.02 at (2,0); the threshold is c = 1/(d+2), not c = 1. So "sublinear" is NOT enough:
+    the d = 2 rung needs c < 1/4.
+
+P2 (attack (ii), the sub-piece method). Over a sub-piece of length ell' the quadratic part moves by
+    A ell'^2, so the problem is linear to tolerance 1/M when ell' = (A M)^(-1/2) = (x^3/(Y M))^(1/2).
+    Per-piece location cost = (ell/ell') polylog = ell (A M)^(1/2) polylog. With cost(M) = M + ell/M
+    + ell (A M)^(1/2), at the top x = sqrt(Y), d = 2: ell = Y^(1/3), ell sqrt(A) = Y^(1/12), the three
+    terms are equal at M = Y^(1/6) and the per-piece cost is ell^(1/2) = Y^(1/6).
+    PREDICTION: measured per-piece location-operation exponent in ell is 0.50 +- 0.10, i.e. c = 1/2:
+    attack (ii) SURVIVES as an algorithm and beats scanning (c = 1), but by P1 it lands the whole
+    band at Y^(1/3), equal to the d = 1 ladder. Rung does not close.
+
+P3 (exactness of the located set). With tolerance widened to 1/M + A ell'^2 (<= 2/M), the sub-piece
+    method returns a SUPERSET of the brute-force near-integer set on every real ladder piece tested
+    (zero misses in all trials, at Y = 1e8 and 1e10, 6 pieces each), and the superset is at most 3x
+    the true set. Predict zero misses, overshoot factor <= 3.
+
+P4 (end to end). Assembling Faulhaber + M harmonics + exact correction at the located points
+    reproduces the true floor sum exactly on every tested piece at M = 4 sqrt(N) (h223's finding,
+    reused unchanged), and the TOTAL operation count over a band block, measured at
+    Y = 1e8, 1e10, 1e12, fits an exponent 0.333 +- 0.03 - not 0.25.
+
+P5 (what would close it). Since the slopes of consecutive sub-pieces form an AP with common
+    difference 2 A ell' (their continued fractions therefore nearly agree), the open question is a
+    BATCH three-distance decision over ell/ell' nearly-equal slopes - idea 33 of IDEAS_50_26DEC.md,
+    one level down. Predict: no batch method is found here; stated as the next object, not solved.
+
+VERDICT RULE. The rung closes, and is worth a point for 49, only if the measured total exponent for
+the d = 2 assembled algorithm is below 1/3 - 0.01. We predict it is exactly 1/3: attack (ii) is a
+genuine per-piece improvement (c = 1 -> c = 1/2) that does NOT move the band total, because the
+ladder's gain needs c < 1/(d+2) = 1/4. No point.

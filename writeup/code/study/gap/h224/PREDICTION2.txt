@@ -1,0 +1,37 @@
+h224 addendum: held-out predictions for Y = 1e12, registered BEFORE the 1e12 run and before any
+independent re-implementation is run.  Clock: 22:57 UTC 26 Dec 2026.  Extends PREDICTION.txt
+(hash in REGISTERED.sha256); everything below is predicted from the 1e7-1e11 fits only.
+
+WHAT THE FIRST ROUND FOUND (training scales 1e7-1e11, h221's data):
+  Runs are two populations.  "single" = npass == 1 (the run is one passage), "multi" = npass > 1.
+  The npass==1 cut reproduces 264's "shorter than one cell" mass shares to four digits.
+  Within EACH population |B_run| ~ ell^(1/2), not ell^(1/3): p_single = 0.602, 0.601, 0.542, 0.545,
+  0.510 (+-0.010 at 1e11) and p_multi = 0.466, 0.544, 0.487, 0.527, 0.486 (+-0.035).  264's pooled
+  1/3 is the chord between a cloud at (ell ~ 10, B ~ 1) and one at (ell ~ 1e4, B ~ 10).
+  sum|B_run|/mu splits as frag + bulk = 0.03093+0.07393, 0.03177+0.06424, 0.03787+0.05375,
+  0.04339+0.04847, 0.04923+0.04334 at 1e7-1e11, with fitted exponents in Y: tot -0.0097 +- 0.0094,
+  frag +0.0566 +- 0.0088, bulk -0.0578 +- 0.0045.  frag/bulk = 0.418, 0.495, 0.704, 0.895, 1.136.
+
+HELD-OUT PREDICTIONS AT Y = 1e12 (block X = isqrt(Y)//2, random Y over a 20 % window, >= 60 Y):
+  Q1  sum|B_run|/mu (total) in [0.090, 0.098].
+  Q2  frag = 0.0560 +- 0.0025, bulk = 0.0379 +- 0.0025 (the two fitted exponents extrapolated).
+  Q3  frag/bulk = 1.44 +- 0.15 -- the crossover continues past 1; this is the clause that
+      distinguishes "crossover of two powers" from "one flat law".
+  Q4  within-population exponents p_single and p_multi both = 0.50 +- 0.05; 1/3 excluded at >= 3 sigma
+      in the single population.
+  Q5  N_frag = 163 +- 25 and N_bulk = 11.9 +- 2.5 runs per Y; mean ell_frag = 23.2 +- 4,
+      and the single population's share by count >= 0.92.
+  Q6  mass_single (share of sum|B_run|) = 0.59 +- 0.03.
+
+INDEPENDENT IMPLEMENTATION (registered before it is run): my own minimiser, written from the
+definition b_x = min_k (k^2 gamma_x + ||k beta'_x||) with the guaranteed stopping rule and my own
+run/passage segmentation, must agree with h213/core.minim on the narrow indicator with ZERO
+differences and max |delta a| <= 1e-12 on a full block at 1e8 and 1e10, and must reproduce
+frag/bulk at 1e10 within 5 %.  If it does not, the first round's numbers are not to be trusted.
+
+CONCLUSION PREDICTED FOR ITEM 4 (stated now so it cannot be fitted afterwards):
+  Whether the two terms are powers (Y^+0.057, Y^-0.058) or logarithms (frag ~ lnK_0, bulk ~ 1/lnK_0 --
+  which fit the same data equally well, since lnK_0 rises by 1.721 over 1e7-1e11 and 10^(4*0.0566)
+  = 1.69), the fragment term RISES relative to mu on either reading.  Therefore sum|B_run| is NOT
+  o(mu) and the run decomposition supplies no asymptotic saving for 48.  I predict this conclusion
+  is robust to the log-versus-power ambiguity, which is why it does not need to be resolved.
