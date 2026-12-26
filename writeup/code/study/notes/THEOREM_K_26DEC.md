@@ -1,0 +1,217 @@
+# Theorem K: the exact vertex-law constant at every integer $Y$ on the bottom of the locator band
+
+Consolidated statement of sections 165, 166, 170, 171 and 172 of `GAP_25DEC.md`, with the referee's fixes of sections 170 and 171 applied. Sources: [`../gap/h129/NOTE.md`](../gap/h129/NOTE.md) (locality lemma), [`../gap/h133/PROOF.md`](../gap/h133/PROOF.md) (first draft: parametrisation, mean, discrepancy), [`../gap/h134/REPORT.md`](../gap/h134/REPORT.md) (referee of h133: exceptional set, one-interval theorem, the invalid Koksma–Hlawka step and the carry identity), [`../gap/h135/PROOF.md`](../gap/h135/PROOF.md) (Lemma I, Lemma C, Bound A, Bound B, the corrected ranges), [`../gap/h137/NOTE.md`](../gap/h137/NOTE.md) (the edge identity, context only). Written 26 December 2026, 00:22 UTC, loops 909–912. Two results are pending at the time of writing and are marked: *[h138 pending]* (a bound on the number of linear pieces of the boundary function) and *[h139 pending]* (the deciding-offset lemma $\lvert k^{\ast}\rvert \le \gamma^{-1/3} + 1$).
+
+Labels. *Proved*: complete here or in the cited source. *Proved modulo (named input)*: complete given the named recalled input. *Derived*: obtained by a valid argument from a statement whose own status is weaker (a model, a measured law). *Computed*: a number from a script, named. Which sources were refereed: h133 was refereed by h134; h135 and h129 were not refereed by a separate fork (h135 was written as a second, independent treatment of the same assembly and agrees with h134 on every point where they overlap: the one-interval theorem, the invalidity of Koksma–Hlawka, the measured $\mathrm{Var}(a)$ and piece counts).
+
+## 0. Statement
+
+Throughout, $V(Y)$ is the number of strict vertices of the lower convex hull of the points $b^+(x) = (x, \lfloor Y/x\rfloor + 1)$ over the band $z < x \le A$, $z = \lfloor Y^{1/3}\rfloor$, $A = \lfloor\sqrt Y\rfloor$, and $L_x(Y) \in \{0, 1\}$ is the indicator that $b^+(x)$ is such a vertex, so that $V(Y) = \sum_{z < x \le A}L_x(Y)$. The vertex law (Theorem 3.1 of `LOCATOR_THEOREMS_25DEC.md`, Section 4 of `VERTEX_THEOREMS_25DEC.md`) gives the mean $\mu(Y) = c'Y^{1/3}\ln(A/z)$, $c' = 0.692543094$, at almost every $Y$ (Theorem P) with the vertex density $c'Y^{1/3}/x$ per unit $x$. Write $\gamma_x = Y/x^3$ and $\rho(\gamma)$ for the exact vertex density of the local model of Section 5, with $\rho(\gamma) = c'\gamma^{1/3}(1 + o(1))$ as $\gamma \to 0$ and $c'\gamma_x^{1/3} = c'Y^{1/3}/x$.
+
+**Theorem K (block law at every integer $Y$; proved modulo the exponent pair $(1/6, 2/3)$ and the vertex law in its affine-invariant form).** Let $X = Y^{1/3 + \eta}$ with $0 \le \eta < 14/861 = 1/61.5$. Then for every integer $Y$,
+$$\sum_{X < x \le 2X}L_x(Y) \;=\; \sum_{X < x \le 2X}\rho(\gamma_x)\,\bigl(1 + O(Y^{-\delta'})\bigr),\qquad \delta' = \tfrac12\Bigl(\tfrac1{21} + \tfrac{4\eta}7\Bigr) - \tfrac{7\eta}4 - \varepsilon > 0,$$
+for every $\varepsilon > 0$, with an implied constant depending on $\varepsilon$ only. Since $\rho(\gamma_x)/(c'\gamma_x^{1/3}) \to 1$ uniformly on the block when $\eta > 0$, this is the exact constant $c'$ of the vertex law at every $Y$, with no exceptional set, on the band segment $Y^{1/3 + \varepsilon} < x \le Y^{1/3 + 1/61.5}$.
+
+**Corollary (the bottom block).** At $\eta = 0$, for every integer $Y$,
+$$\sum_{z < x \le 2z}L_x(Y) = \sum_{z < x \le 2z}\rho(\gamma_x) + O\bigl(Y^{1/3 - 1/42 + \varepsilon}\bigr),$$
+where $\sum_{z < x \le 2z}\rho(\gamma_x)$ is the block's deterministic finite-size value ($1.24$–$1.26$ times $c'Y^{1/3}\ln 2$ at $Y = 10^9$–$10^{10}$, Section 8). This corrects section 165 of the log, which listed the bottom segment as uncontrolled.
+
+**What Theorem K is not.** It is not the constant on the whole band: in the logarithmic measure of the band ($\ln x$ from $\tfrac13\ln Y$ to $\tfrac12\ln Y$, total length $\tfrac16\ln Y$) the proved range $\eta < 1/61.5$ covers a share $6/61.5 = 9.8$ % of $\mu$. The conditional range of Section 7 ($\eta < 1/51$) covers $11.8$ %, and the method has a ceiling: with the measured piece count it cannot reach past $X = Y^{0.406}$ even under the exponent-pair conjecture (Section 7), so the top third of the band, $x > Y^{4/9}$, is outside its reach. The constant at every $Y$ on the whole band, hence at every prime, remains open; the complementary tool there is the depth channel (Theorem H, sections 159, 162, 168 of the log), see Section 10.
+
+**Novelty.** Theorem P (`LOCATOR_THEOREMS_25DEC.md`, Section 5) gives the constant $c'$ at almost every $Y$; Theorem D (same note, Section 5) gives the exponent $1/3 + o(1)$ at every $Y$ with a constant about $100$ times $c'$. Theorem K is the first statement with the exact constant that holds at every $Y$, for a part of the band. The literature has only the order of magnitude (Section 9).
+
+## 1. Setting and notation
+
+- Band $z < x \le A$, points $b^+(x) = (x, \lfloor Y/x\rfloor + 1)$, lower convex hull, strict vertices (collinear points are not vertices; the monotone chain pops them with a $\le 0$ test).
+- Block $[X, 2X]$, $X = Y^{1/3 + \eta}$, $0 \le \eta \le 1/6$; $N \asymp X$ points per block.
+- Local parameters at $x$: $\alpha_x = \{Y/x\}$ (the offset), $\beta_x = Y/x^2 = B_x + \beta'_x$ with $B_x = \lfloor\beta_x\rfloor$ and $\beta'_x = \{Y/x^2\}$ (the slope residue), $\gamma_x = Y/x^3$ (the curvature). On a block, $\gamma \asymp Y/X^3 = Y^{-3\eta}$.
+- Locality radius $R(x) = 2x^{3/2}/\sqrt Y = 2/\sqrt{\gamma_x}$; on a block $R \asymp 2Y^{3\eta/2}$. Window half-width $W = 1.5R + 3$ (the local hull is taken over $\lvert k\rvert \le W$).
+- Vertex density of the law per unit $x$: $c'Y^{1/3}/x = c'\gamma_x^{1/3}$; the law mean of a block is $c'Y^{1/3}\ln 2$ for $\eta > 0$ in the limit.
+- $e(t) = \exp(2\pi it)$; $\{t\}$ the fractional part; $D_N$ the (star) discrepancy of a point set of size $N$ in $[0, 1)^2$.
+
+## 2. Locality (Lemma A; proved)
+
+**Lemma A** ([h129](../gap/h129/NOTE.md), Section 1). Let $\ell$ be the $x$-length of a hull edge with right endpoint $b$. Then $\ell \le 2b^{3/2}/\sqrt Y$. Consequently $b^+(x)$ is a strict vertex of the global lower hull if and only if it is a strict vertex of the lower hull of the points $\{b^+(x') : \lvert x' - x\rvert \le R\}$ for any $R \ge 2.1\,x^{3/2}/\sqrt Y + 1$ (for $x \ge 8$).
+
+*Proof sketch.* Edge bound: the edge joins $b^+(a), b^+(b)$ with $a < b$, $\ell = b - a$, midpoint $m$. Every point of the region $\{xy \ge Y + 1\}$ lies on or above the edge, so $b^+(m) \le Y/m + 1$ lies on or above the chord. The chord of the convex function $Y/x$ at the midpoint exceeds the function by at least $\min f''\cdot\ell^2/8 = (2Y/b^3)\ell^2/8 = Y\ell^2/(4b^3)$, and the chord of $b^+(a), b^+(b)$ lies above the chord of the curve. Hence $Y/m + 1 \ge Y/m + Y\ell^2/(4b^3)$, i.e. $\ell \le 2b^{3/2}/\sqrt Y$. Locality: if $b^+(x)$ is not a global vertex it lies on or above a global edge whose endpoints are within $R$ of $x$ by the edge bound, so it is not a strict local vertex; if it is a global strict vertex, the local hull lies above the global one and touches it at $x$, and a local edge through $x$ would force the global hull to be affine across $x$. $\square$
+
+*Check* (`h129/lemma.py`, registered): local against global vertex status, $0$ mismatches of $2945$ ($Y = 10^7$, every $x$) and of $2000$ random $x$ at $10^8$; the maximal edge length per $x$-octave divided by $x^{3/2}/\sqrt Y$ is $1.72$–$1.95$ against the bound $2$.
+
+So $L_x(Y)$ is a function of the floor values $\lfloor Y/x'\rfloor$ for $\lvert x' - x\rvert \le R(x)$, hence of the single real $Y/x$ and the integer $x$: through $Y/x' = (Y/x)/(1 + (x' - x)/x)$ it depends on $\alpha_x$ exactly and on $\lfloor Y/x\rfloor$ through $\lfloor Y/x\rfloor k/x \bmod 1$, $\lvert k\rvert \le R$, i.e. on $Y \bmod x$ exactly and on $Y \bmod x^2$ at resolution $x/R(x)$.
+
+## 3. Parametrisation (Lemma 1; proved, exceptional set proved modulo the exponent pair)
+
+**Lemma 1** ([h133](../gap/h133/PROOF.md), Section 1; exceptional set as corrected in [h134](../gap/h134/REPORT.md), item 1). For $\lvert k\rvert \le W$,
+$$\frac{Y}{x + k} = \frac{Y}{x}\Bigl(1 + \frac kx\Bigr)^{-1} = (n + \alpha) - k\beta + k^2\gamma - k^3\delta + \dots,\qquad n = \lfloor Y/x\rfloor,\ \delta = Y/x^4 .$$
+The local heights are $n - kB + \lfloor\alpha - k\beta' + k^2\gamma - k^3\delta + \dots\rfloor$. The affine part $n - kB$ does not change the lower hull's vertex set. The remainder after the quadratic term is at most $\sum_{j \ge 3}\lvert k\rvert^jY/x^{j + 1} \le 54\,x^{1/2}Y^{-1/2}(1 + o(1)) \ll X^{1/2}Y^{-1/2}$ on the block. Hence, with
+$$\Phi(\alpha, \beta'; \gamma) := \text{the strict-vertex indicator at } k = 0 \text{ of the lower hull of } \{(k, \lfloor\alpha - k\beta' + k^2\gamma\rfloor) : \lvert k\rvert \le W\},$$
+one has $L_x(Y) = \Phi(\alpha_x, \beta'_x; \gamma_x)$ for all $x \in [X, 2X]$ outside an exceptional set $E_X(Y)$.
+
+*Exceptional set.* A height error $\varepsilon_x \ll X^{1/2}Y^{-1/2}$ at the point $x + k$ can change a floor only when $\{Y/(x + k)\}$ lies within $\varepsilon_x$ of an integer. For one integer $Y$ this is not a probability statement: the number of exceptional $x$ in a block is at most
+$$(2W + 1)\cdot\#\{x' \in [X - W, 2X + W] : \{Y/x'\} \in [0, \varepsilon) \cup (1 - \varepsilon, 1)\} \le (2W + 1)\,N\,(2\varepsilon + D^{(1)}_N),$$
+where $D^{(1)}_N$ is the one-dimensional discrepancy of $\{Y/x'\}$ over the block, bounded in Section 6 (the modes $h \ne 0$, $k = 0$) by $Y^{-\delta(\eta) + \varepsilon}$ with the same exponent pair. So
+$$\lvert E_X(Y)\rvert \ll \frac{X^3}{Y} + WNY^{-\delta(\eta) + \varepsilon},$$
+and relative to the block mean $\asymp Y^{1/3}$ the second term is $Y^{\eta + 3\eta/2 + 1/3 + \eta - \delta - 1/3} = Y^{7\eta/2 - \delta(\eta) + \varepsilon}$, which is below $Y^{-\delta'}$ exactly in the range of Theorem K (Section 7 uses the same condition $\delta > 7\eta/2$); the first term is $Y^{3\eta}$, below $Y^{1/3}$ for $\eta < 1/9$. Label: proved modulo the pair.
+
+*Check* (exact integer arithmetic, `h134/ref_lemma1.py`; second-order floors $\lfloor(r_1x^2 - kr_2x + k^2Y)/x^3\rfloor$ with $r_1 = Y \bmod x$, $r_2 = Y \bmod x^2$): mismatches between $L_x$ and $\Phi$ are $2/460$, $1/3713$, $1/2287$ at $10^8$ and $2/994$, $2/10001$, $0/1100$ at $10^9$, in blocks with $X^2/Y$ from $0.001$ to $0.9$; rates $\le 4\cdot10^{-3}$ per $x$, not growing with $X^2/Y$, and genuine Taylor truncation (at $x = 626$, $W = 7$, the fourth-order term $k^4Y/x^5 \approx 2.5\cdot10^{-3}$ at $k = 7$ changes a floor with the observed frequency). The crude bound is far from sharp.
+
+$\Phi$ is well defined on the torus $(\alpha, \beta') \in (\mathbb R/\mathbb Z)^2$: $\alpha \to \alpha + 1$ shifts all heights by $1$, $\beta' \to \beta' + 1$ shifts the height at $k$ by $-k$; both are affine changes, which leave the hull's vertex set invariant.
+
+## 4. The one-interval theorem (Lemma I) and the boundary function (Lemma C); both proved
+
+Fix $(\beta', \gamma)$ and write $h_k(\alpha) = \lfloor\alpha + c_k\rfloor$ with $c_k = -k\beta' + k^2\gamma$, $c_0 = 0$, so $h_0 = 0$ on $\alpha \in [0, 1)$. With $d_k = h_k - h_0$ the point $0$ is a strict vertex of the lower hull iff
+$$\min_{k > 0}\frac{d_k}{k} \;>\; \max_{j > 0}\frac{-d_{-j}}{j}\qquad(\ast)$$
+(the chord from $(-j, h_{-j})$ to $(k, h_k)$ passes strictly above $(0, h_0)$ iff $k\,d_{-j} + j\,d_k > 0$; dividing by $jk$ and taking the min over $k$ and the max over $j$ gives $(\ast)$).
+
+**Lemma I** ([h135](../gap/h135/PROOF.md), Section 1; independently [h134](../gap/h134/REPORT.md), item 3). For fixed $(\beta', \gamma)$ the vertex status at $0$ is non-decreasing in $\alpha \in [0, 1)$. Hence $\{\alpha : \Phi(\alpha, \beta'; \gamma) = 1\} = [a(\beta'), 1)$ for a function $a(\beta') \in [0, 1]$ ($a = 1$: empty; $a = 0$: full), one cyclic interval on $\mathbb R/\mathbb Z$ with the fixed endpoint $1 \equiv 0$.
+
+*Proof.* On $[0, 1)$, $h_0 = 0$ is constant, and each $h_k$ with $k \ne 0$ is non-decreasing: it jumps by $1$ exactly once, at $\alpha = t_k := 1 - \{c_k\}$, or not at all if $c_k \in \mathbb Z$. The left side of $(\ast)$ is non-decreasing in each $d_k$, $k > 0$, and the right side is non-increasing in each $d_{-j}$, $j > 0$. So the truth value of $(\ast)$ can only pass from false to true as $\alpha$ increases. The status at $\alpha + 1$ equals the status at $\alpha$ (all heights shift by $1$), which gives the cyclic statement. $\square$
+
+*Checks.* $800$ random sections ($200$ per $R \in \{10, 30, 100, 300\}$, grid of $4000$ values of $\alpha$): every section has exactly one upward jump, $0$ violations (`h135/lemmaI_var.py`); $340$ sections at $R = 5.7, 45, 128, 362$: components histogram $\{1\}$ only, $0$ monotonicity failures (`h134/ref_interval.py`). The mean interval length $1 - \mathbb E_{\beta'}a$ is $0.2417, 0.1137, 0.05103, 0.024532$ at $R = 10, 30, 100, 300$ against $c'\gamma^{1/3} = 0.2368, 0.1139, 0.05103, 0.024531$: equal to four digits from $R = 30$ on (the $2$ % excess at $R = 10$ is the finite-size excess of the bottom of the band).
+
+**Lemma C** ([h135](../gap/h135/PROOF.md), Section 2). $a : \mathbb R/\mathbb Z \to [0, 1]$ is continuous and piecewise linear. On each linear piece $a(\beta') = t_{k^{\ast}}(\beta') = 1 - \{-k^{\ast}\beta' + k^{\ast 2}\gamma\}$ for one index $k^{\ast} = k^{\ast}(\beta') \ne 0$, the *deciding offset*, so $a' = k^{\ast}$ there. Consequently
+$$\mathrm{Var}(a) = \int_0^1\lvert a'(\beta')\rvert\,d\beta' = \mathbb E_{\beta'}\lvert k^{\ast}(\beta')\rvert \le \max_{\beta'}\lvert k^{\ast}\rvert \le W = 1.5R + 3 .$$
+
+*Proof.* Between the wrap points (the $\beta'$ at which some $c_k \in \mathbb Z$) the integer parts $\lfloor c_k\rfloor$ are constant and the thresholds $t_k$ move continuously with slope $k$ in $\beta'$. By Lemma I, $a$ is the smallest threshold value $t$ for which $(\ast)$ holds with the set $S(t) = \{k : t_k \le t\}$ switched on; $(\ast)$ is monotone in $S$ and $S(t)$ grows with $t$, so $a = t_{k^{\ast}}$ for the index whose switch-on completes $(\ast)$. When two thresholds cross, the two candidate values coincide, so $a$ is continuous there; between crossings $k^{\ast}$ is constant. At a wrap of $t_k$ at $\beta'_0$ (where $c_k(\beta'_0) = m \in \mathbb Z$): just below, $d_k(\alpha) = m - 1 + \mathbf 1[\alpha \ge \delta]$; just above, $d_k(\alpha) = m + \mathbf 1[\alpha \ge 1 - \delta]$, with $\delta \to 0$; on $\alpha \in [\delta, 1 - \delta]$ both equal $m$ and the other $d_j$ are unchanged, so the status on $[\delta, 1 - \delta]$ is the same on both sides and $a$ moves by at most $\delta$: continuous. $\lvert k^{\ast}\rvert \le W$ since all indices lie in $[-W, W]$. $\square$
+
+*Checks.* On a grid of $20\,000$ values of $\beta'$ the part of $\sum\lvert\Delta a\rvert$ carried by steps larger than the maximal continuous step is exactly $0$ at $R = 10, 30, 100$ (no jumps); the slopes on the grid are integers to rounding; grid convergence of $\mathrm{Var}(a)$ at $R = 30$: $2.5103, 2.5147, 2.5157$ at $M = 5000, 20\,000, 40\,000$ (`h135/decomp.py`, `pieces.py`).
+
+*Consequence for the shape of $\Phi$.* $\Phi(\alpha, \beta') = \mathbf 1[\alpha \ge a(\beta')]$: the indicator of the region above the graph of a continuous piecewise-linear function with integer slopes. On a piece with slope $k$, in the coordinates $u_k = \alpha - k\beta' \bmod 1$ the region is axis-parallel, $\{u_k \ge c\}$, and the exact carry identity $\mathbf 1[\{u\} + \{v\} \ge 1] = \{u\} + \{v\} - \{u + v\}$ gives, on that piece,
+$$\Phi(\alpha_x, \beta'_x) = \{Y/x\} + \{c_k(x)\} - \{Y/x + c_k(x)\},\qquad c_k(x) = -kY/x^2 + k^2Y/x^3,$$
+three one-dimensional sawtooth functions of smooth phases ([h134](../gap/h134/REPORT.md), item 5). This is the local form of the depth-phase relation $\varphi_v = \{\delta_v\}$ of section 163: the vertex event on a piece is a carry.
+
+## 5. The mean (proved modulo the vertex law in affine-invariant form)
+
+**Proposition M.** Under $(\alpha, \beta')$ uniform on $[0, 1)^2$ and fixed $\gamma$, $\mathbb E\,\Phi(\cdot, \cdot; \gamma) = \rho(\gamma)$, the vertex density per unit $x$ of the lattice in uniformly random position relative to a parabola of curvature $2\gamma$; and $\rho(\gamma) = c'\gamma^{1/3}(1 + o(1))$ as $\gamma \to 0$.
+
+*Why.* A horizontal shift $u$ of the lattice relative to the parabola changes $\beta$ by $2\gamma u$, so $\beta'$ uniform is $u$ uniform over a parabola segment of length $1/(2\gamma) \gg R$, and $\alpha$ uniform is the vertical shift; the configuration $\lfloor\alpha - k\beta' + k^2\gamma\rfloor$ is therefore the real-parameter model of the vertex manuscript at curvature parameter $\gamma$. Its hull-vertex density equals the vertex law's density $c'Y^{1/3}/x = c'\gamma^{1/3}$ as $\gamma \to 0$ by the law's affine invariance (section 38 of the log, registered $4/4$; the general-curve form of Theorem 3.1 of the locator note, proved modulo routine assembly). The statement therefore relies on the vertex law in its affine-invariant local form; h133's phrase "identity of models" is right but leans on section 38. Label: proved modulo the vertex law.
+
+*Checks (computed).* Monte Carlo over uniform $(\alpha, \beta')$: $\mathbb E\,\Phi/(c'\gamma^{1/3}) = 1.066, 1.010, 1.032$ at $R = 5.7, 45, 362$ (`h133/step2.py`); own code of the referee: $1.044, 1.021, 1.005$ at $R = 5.7, 45, 128$ (`h134/ref_interval.py`); the Lemma I check above gives agreement to four digits at $R = 30, 100, 300$ from the mean interval length. At $R = 2$ every point is a vertex ($\mathbb E\,\Phi = 1$ against $c'\gamma^{1/3} = 0.69$): the finite-size excess of the bottom block, deterministic, is the difference between $\sum_x\rho(\gamma_x)$ and $c'Y^{1/3}\ln 2$ there.
+
+## 6. Discrepancy of $(\{Y/x\}, \{Y/x^2\})$ for a single $Y$ (proved modulo recalled exponent pairs)
+
+For one integer $Y$ the points $(\alpha_x, \beta'_x)$, $x \in [X, 2X]$, have the Weyl sums
+$$S_{h,k} = \sum_{X < x \le 2X}e\bigl(hY/x + kY/x^2\bigr).$$
+For $h \ne 0$ and $\lvert k\rvert \le hX/6$ the phase $f(x) = hY/x + kY/x^2$ has $f' = -hY/x^2 - 2kY/x^3$ and $f'' = 2hY/x^3 + 6kY/x^4$, so $f^{(j)} \asymp FX^{-j}$ with $F = hY/X \ge X$ (as $X^2 \le Y \le hY$). An exponent pair $(\kappa, \lambda)$ (in the convention $\sum e(f) \ll (\lvert f'\rvert)^\kappa N^\lambda$ for $\lvert f'\rvert \asymp F/X$ on a range of length $N \asymp X$) gives
+$$\frac{\lvert S_{h,k}\rvert}{N} \ll \Bigl(\frac{hY}{X^2}\Bigr)^\kappa X^{\lambda - 1} = h^\kappa\,Y^{-s(\eta)},\qquad s(\eta) = (1 + 2\kappa - \lambda)\Bigl(\frac13 + \eta\Bigr) - \kappa .$$
+The three pairs used: $(1/2, 1/2)$ gives $s = 3\eta/2$; $(1/6, 2/3)$ (van der Corput's $AB$-process, classical, recalled) gives $s = \tfrac23(\tfrac13 + \eta) - \tfrac16 = \tfrac1{18} + \tfrac{2\eta}3$; Bourgain's $(13/84, 55/84)$ (recalled) gives $s = \tfrac{55}{84}(\tfrac13 + \eta) - \tfrac{13}{84} = \tfrac{4}{63} + \tfrac{55\eta}{84}$.
+
+For $h = 0$, $k \ne 0$: $f' = -2kY/x^3$; the first-derivative test (Kusmin–Landau) gives $\lvert S_{0,k}\rvert/N \ll Y^{-1/3 + 2\eta}/k$ when $\lvert f'\rvert < 1/2$, i.e. $k < Y^{3\eta}/2$; for larger $k$ the second-derivative test gives $\lvert S_{0,k}\rvert/N \ll k^{1/2}Y^{-1/6 - 2\eta} + k^{-1/2}Y^{-1/6 + \eta}$, which is $\le Y^{-\delta(\eta)}$ for $\eta < 5/66$ (the fix of [h134](../gap/h134/REPORT.md), item 4; it changes no range).
+
+Erdős–Turán–Koksma in two dimensions with $H \le X/6$:
+$$D_N \ll \frac1H + \sum_{0 < \lvert h\rvert \le H}\ \sum_{\lvert k\rvert \le H}\frac{\lvert S_{h,k}\rvert/N}{\max(1, \lvert h\rvert)\max(1, \lvert k\rvert)} + \sum_{0 < \lvert k\rvert \le H}\frac{\lvert S_{0,k}\rvert/N}{\lvert k\rvert} \ll \frac1H + H^\kappa Y^{-s}\log^2H + Y^{-1/3 + 2\eta},$$
+and the choice $H = Y^{s/(1 + \kappa)}$ gives $D_N \ll Y^{-\delta(\eta) + \varepsilon}$ with $\delta = s/(1 + \kappa)$:
+$$\delta_{(1/2, 1/2)}(\eta) = \eta,\qquad \delta_{(1/6, 2/3)}(\eta) = \frac{1/18 + 2\eta/3}{7/6} = \frac1{21} + \frac{4\eta}7,\qquad \delta_{\rm Bourgain}(\eta) = \frac{4/63 + 55\eta/84}{97/84} = 0.0550 + 0.567\,\eta .$$
+The pair $(1/6, 2/3)$ beats the trivial pair for $\eta < 1/9$. The dependence of $\gamma$ on $x$ across a block is handled by sub-blocks of length $X/Y^\varepsilon$, on which $\gamma$ is constant to $1 + O(Y^{-\varepsilon})$ and $\rho$ is continuous; the exponent-pair bound on a sub-interval of length $L$ is $(F/X)^\kappa L^\lambda$, a loss $Y^{\varepsilon(1 - \lambda)}$, absorbed in the $\varepsilon$.
+
+*Shifted frequencies.* Bound B of Section 7 needs the same bound for the points $(u_{k, x}, \beta'_x) = (\{Y/x - kY/x^2\}, \{Y/x^2\})$ with $\lvert k\rvert \le W$: their Weyl sums are $\sum_xe(hY/x + (h' - hk)Y/x^2)$, the same family with the second frequency shifted by $hk$. Since the second frequency enters $f''$ through $6(h' - hk)Y/x^4$ and $WY/X^4 \ll (Y/X^3)(R/X) \ll Y/X^3$, the exponent-pair bound holds for them with the same $\delta(\eta)$ (the shift is absorbed in the $\varepsilon$; the frequencies needed are $\lvert k\rvert \le HW \le hX/6$ since $W \ll X$).
+
+## 7. Assembly
+
+### 7.1 Why Koksma–Hlawka does not apply
+
+The first draft ([h133](../gap/h133/PROOF.md), Section 3) bounded $\lvert\sum_x\Phi(\alpha_x, \beta'_x) - N\rho\rvert$ by $V_{\rm HK}(\Phi)\,N\,D_N$ with the Hardy–Krause variation $V_{\rm HK}(\Phi) \ll 1 + \mathrm{Var}(a)$. This step is void: $\Phi = \mathbf 1[\alpha \ge a(\beta')]$ with $a$ continuous and piecewise linear of non-zero integer slopes is the indicator of a region with a tilted boundary, and such an indicator has infinite Vitali, hence infinite Hardy–Krause, variation (already the indicator of a triangle does: a grid of mesh $h$ meets a segment of slope $k \ne 0$ and length $\ell$ in $\asymp(1 + \lvert k\rvert)\ell/h$ cells, each with $\lvert\Delta^2\Phi\rvert = 1$, unbounded as $h \to 0$). The quantity measured in h133 ("$\beta'$-jumps at fixed $\alpha$", mean $0.25R^{2/3}$) is $\mathrm{Var}(a)$ by the Banach indicatrix, which controls the variation of $\Phi$ along lines, not the two-dimensional variation. Found independently by [h134](../gap/h134/REPORT.md) (item 5) and [h135](../gap/h135/PROOF.md) (Section 4); the ranges $\eta < 1/72$ (proved) and $1/40$, $1/30$ (conditional) of section 166 are withdrawn.
+
+### 7.2 Bound A (strips; proved)
+
+Cut $[0, 1)$ in $\beta'$ into $m$ equal intervals $I_i$ and let $\mathrm{osc}_i$ be the oscillation of $a$ on $I_i$, so $\sum_i\mathrm{osc}_i \le \mathrm{Var}(a)$. On the strip $[0, 1) \times I_i$ the region $\{\alpha \ge a(\beta')\}$ lies between the rectangles $[\max_{I_i}a, 1) \times I_i$ and $[\min_{I_i}a, 1) \times I_i$, whose areas differ by $\mathrm{osc}_i/m$, and the number of points $(\alpha_x, \beta'_x)$ in each rectangle is within $ND_N$ of $N$ times its area. Summing over the $m$ strips,
+$$\Bigl\lvert\sum_{X < x \le 2X}\Phi(\alpha_x, \beta'_x) - N\rho(\gamma)\Bigr\rvert \le mND_N + \frac{N\,\mathrm{Var}(a)}{m} \le 2N\sqrt{\mathrm{Var}(a)\,D_N}\qquad\bigl(m = \sqrt{\mathrm{Var}(a)/D_N}\bigr),$$
+and with Lemma C, $\mathrm{Var}(a) \le W = 1.5R + 3$, for every $(\beta', \gamma)$:
+$$\Bigl\lvert\sum_x\Phi - N\rho\Bigr\rvert \le 2N\sqrt{(1.5R + 3)D_N}.$$
+The factor $1.5R + 3$ can be replaced by $\gamma^{-1/3} + 1$ if the deciding-offset lemma holds *[h139 pending]*.
+
+### 7.3 Bound B (pieces; proved modulo the shifted-frequency bound of Section 6)
+
+On a linear piece $I$ of $a$ with slope $k$, $\{\alpha \ge a(\beta')\} \cap (\mathbb R \times I) = \{u_k \ge c\} \cap (\mathbb R \times I)$ in the coordinates $(u_k, \beta')$, an axis-parallel rectangle; the restriction $\mathbf 1_I(\beta'_x)$ is handled by Vaaler majorants in $\beta'$ (modes $S_{0, j}$, which save $Y^{-1/3 + 2\eta}$, far more than needed). Each piece contributes at most $ND^{(k)}_N \ll NY^{-\delta(\eta) + \varepsilon}$ by Section 6, and with $P$ linear pieces (including the pieces on which $\Phi \equiv 0$ or $\equiv 1$),
+$$\Bigl\lvert\sum_x\Phi - N\rho\Bigr\rvert \ll P\,N\,Y^{-\delta(\eta) + \varepsilon}.$$
+Equivalently, by the carry identity of Section 4, the sum over a piece is three one-dimensional sawtooth sums along smooth phases, each bounded by the one-dimensional Erdős–Turán inequality with the same input. The only proved bound on $P$ is the crude $P \ll W^3 \asymp 3.4R^3$ (between two of the $\asymp W^2$ wrap events $a$ is the upper envelope of at most $2W + 1$ lines, [h134](../gap/h134/REPORT.md)); a better bound is *[h138 pending]*. Measured: $P = 5, 81, 293, 1015$ at $R = 5.7, 45, 128, 362$ (h134) and $13, 43, 235, 1011$ at $R = 10, 30, 100, 300$ (h135), i.e. $P \asymp R^{1.2}$–$R^{1.28}$, consistent with $(R/2)^{4/3}$.
+
+### 7.4 The range, step by step
+
+Parameters on a block: $N \asymp X = Y^{1/3 + \eta}$; $\gamma \asymp Y/X^3 = Y^{-3\eta}$; $R = 2/\sqrt\gamma \asymp Y^{3\eta/2}$; block mean $N\rho(\gamma) \asymp Y^{1/3 + \eta}\cdot Y^{-\eta} = Y^{1/3}$; $D_N \ll Y^{-\delta(\eta) + \varepsilon}$ with $\delta(\eta) = \tfrac1{21} + \tfrac{4\eta}7$ for the pair $(1/6, 2/3)$.
+
+*Bound A with $\mathrm{Var}(a) \le W \ll R$ (proved).* The error is
+$$2N\sqrt{(1.5R + 3)D_N} \ll Y^{1/3 + \eta}\cdot Y^{3\eta/4}\cdot Y^{-\delta/2 + \varepsilon} = Y^{1/3 + 7\eta/4 - \delta(\eta)/2 + \varepsilon}.$$
+This is $o(Y^{1/3})$ with a power saving iff $\tfrac{7\eta}4 < \tfrac{\delta(\eta)}2$, i.e. $\tfrac{7\eta}2 < \tfrac1{21} + \tfrac{4\eta}7$, i.e. $\eta\bigl(\tfrac72 - \tfrac47\bigr) = \eta\cdot\tfrac{41}{14} < \tfrac1{21}$, i.e.
+$$\eta < \frac{14}{21\cdot41} = \frac{14}{861} = \frac1{61.5},$$
+and the saving exponent is $\delta' = \tfrac12\delta(\eta) - \tfrac{7\eta}4 - \varepsilon$, as in the statement. With Bourgain's pair, $\tfrac{7\eta}2 < 0.0550 + 0.567\eta$ gives $\eta < 0.0550/2.933 = 0.0188 = 1/53$. The exceptional set of Section 3 is $Y^{7\eta/2 - \delta + \varepsilon}$ relative, i.e. $Y^{-2\delta'}$: inside the range.
+
+*The bottom block, $\eta = 0$.* $R = 2$–$6$ and $\mathrm{Var}(a) \le W = O(1)$, so the error is $\ll Y^{1/3}\cdot Y^{-\delta(0)/2 + \varepsilon} = Y^{1/3 - 1/42 + \varepsilon}$: the Corollary. (Section 166 stated $Y^{1/3 - 1/21}$ through the invalid step; $1/42$ is what Bound A gives. Bound B with $P = O(1)$ at $\eta = 0$ would give $Y^{1/3 - 1/21 + \varepsilon}$, since on the bottom block the pieces are $O(1)$ in number: $P = 5$ at $R = 5.7$; so the Corollary's exponent can be stated as $1/21$ via Bound B, with $P = O(1)$ at $R = O(1)$ proved by the crude bound $P \ll W^3 = O(1)$. Both are proved; $1/21$ is the better one.)
+
+*Conditional ranges.* Bound A with $\mathrm{Var}(a) \le \gamma^{-1/3} + 1 \asymp R^{2/3} = Y^\eta$ *[h139 pending]*: error $Y^{1/3 + \eta + \eta/2 - \delta/2}$, condition $3\eta < \delta(\eta)$, i.e. $\eta(3 - \tfrac47) = \tfrac{17\eta}7 < \tfrac1{21}$, i.e. $\eta < \tfrac{7}{357} = 1/51$ (Bourgain: $\eta < 0.0550/2.433 = 0.0226 = 1/44$). Bound B with $P \asymp R^{4/3} = Y^{2\eta}$ (measured) *[h138 pending]*: error $Y^{1/3 + \eta + 2\eta - \delta}$, condition $3\eta < \delta(\eta)$: the same range $1/51$ ($1/44$ Bourgain). Bound B with $P \ll R^2 = Y^{3\eta}$: condition $4\eta < \delta$, i.e. $\eta(4 - \tfrac47) = \tfrac{24\eta}7 < \tfrac1{21}$, $\eta < 1/72$ (the range of section 166, now conditional on a piece bound). Bound B with the crude $P \ll R^3 = Y^{9\eta/2}$ (proved): condition $\tfrac{11\eta}2 < \tfrac1{21} + \tfrac{4\eta}7$, $\eta\cdot\tfrac{69}{14} < \tfrac1{21}$, $\eta < 14/1449 = 1/103.5$, weaker than Bound A.
+
+*Ceiling.* Under the exponent-pair conjecture $(\varepsilon, \tfrac12 + \varepsilon)$, $s = \tfrac12(\tfrac13 + \eta) - \varepsilon$ and $\delta = s/(1 + \varepsilon) = \tfrac16 + \tfrac\eta2 - \varepsilon$. Bound A with $\mathrm{Var}(a) \asymp Y^\eta$: $3\eta < \tfrac16 + \tfrac\eta2$, $\eta < 1/15$, $X \le Y^{0.400}$; Bound B with the measured $P \asymp Y^{1.8\eta}$ (h134's fit): $2.8\eta < \tfrac16 + \tfrac\eta2$, $\eta < 0.0725$, $X \le Y^{0.406}$; with $P \asymp Y^{2\eta}$: $\eta < 1/15$. In every case $X \le Y^{0.41}$: no exponent pair reaches the top third of the band ($X > Y^{4/9}$) by this route, and the first draft's ceiling $Y^{4/9}$ (which used the invalid step) is superseded.
+
+*The two losses, in exponent.* (1) Resolution: the vertex event has probability $\rho(\gamma) \asymp Y^{-\eta}$, so the residues must equidistribute at that resolution with power to spare; the exponent pairs give $\delta(\eta) > \eta$ only for $\eta < 1/9$, the conjecture only for $\eta < 1/3$. (2) Boundary: Bound A pays $\sqrt{\mathrm{Var}(a)} \asymp R^{1/2}$ (proved) or $R^{1/3}$ (conditional), Bound B pays $P \asymp R^{4/3}$ (measured) or $R^3$ (proved); a cell decomposition in $\beta'$ fine enough to fix $a$ gives cells of $x$-length $\asymp Y^{2\eta}/2$, on which the second-derivative test saves only $Y^{-\eta/2}$, below the resolution needed: no gain.
+
+### 7.5 Theorem K, assembled
+
+For $0 \le \eta < 14/861$: Lemma 1 writes $\sum_{X < x \le 2X}L_x(Y) = \sum_x\Phi(\alpha_x, \beta'_x; \gamma_x) + O(\lvert E_X(Y)\rvert)$; sub-blocks fix $\gamma$ to $1 + O(Y^{-\varepsilon})$; on each sub-block Bound A with Lemma C and the discrepancy bound of Section 6 gives $\sum\Phi = N_{\rm sub}\rho(\gamma)(1 + O(Y^{-\delta'}))$; Proposition M identifies $\rho$; summing the sub-blocks and adding the exceptional set gives the statement. Every input is either proved here or one of the two named inputs: the exponent pair $(1/6, 2/3)$ and the vertex law in affine-invariant form. $\square$
+
+## 8. Numerics (computed)
+
+**Single-$Y$ block tables** (`h133/step4.py`; three blocks reproduced exactly by `h134/ref_blocks.py`). $Y = 10^9 + 7$, $z = 1000$, law $c'Y^{1/3}\ln 2 = 480.0$ per block; $Y = 10^{10} + 19$, $z = 2154$, law $1034.2$. $D^{\ast}$ on a $50 \times 50$ grid; $D_\alpha$, $D_{\beta'}$ the one-dimensional discrepancies.
+
+| block | $N$ | $V_{\rm block}$ | dev$/$law | $D^{\ast}$ | $D_\alpha$ | $D_{\beta'}$ |
+|---|---|---|---|---|---|---|
+| $10^9$: $[z, 2z)$ | 999 | 593 | $+0.235$ | 0.033 | 0.033 | 0.021 |
+| $[2z, 4z)$ | 2000 | 480 | $0.000$ | 0.041 | 0.041 | 0.006 |
+| $[4z, 8z)$ | 4000 | 471 | $-0.019$ | 0.016 | 0.016 | 0.007 |
+| $[8z, 16z)$ | 8000 | 459 | $-0.044$ | 0.026 | 0.018 | 0.021 |
+| $[16z, A]$ | 15623 | 460 | $-0.025$ | 0.110 | 0.006 | 0.110 |
+| $10^{10}$: $[z, 2z)$ | 2153 | 1304 | $+0.261$ | 0.026 | 0.025 | 0.016 |
+| $[2z, 4z)$ | 4308 | 1059 | $+0.024$ | 0.015 | 0.015 | 0.004 |
+| $[4z, 8z)$ | 8616 | 1063 | $+0.028$ | 0.011 | 0.011 | 0.003 |
+| $[8z, 16z)$ | 17232 | 1045 | $+0.010$ | 0.014 | 0.009 | 0.014 |
+| $[16z, 32z)$ | 34464 | 1041 | $+0.007$ | 0.042 | 0.005 | 0.042 |
+| $[32z, A]$ | 31073 | 561 | $+0.010$ | 0.156 | 0.003 | 0.156 |
+
+Totals $V = 2463$, $\mu = 2391.9$ (ratio $1.030$) and $V = 6073$, $\mu = 5726.2$ ($1.061$). The bottom block carries the finite-size excess ($+24$–$26$ %, the deterministic value $\sum\rho$ of the Corollary); the middle blocks are within $\pm4.4$ % of the asymptotic law; $D_\alpha$ sits at the random level $\asymp N^{-1/2}$; $D_{\beta'}$ is far below random in the middle (a slow smooth sweep) and large in the top blocks ($Y/x^2$ sweeps $O(1)$ units there). The Koksma–Hlawka-type bound $N D^{\ast}$ exceeds the observed block deviations by a factor $5$–$20$ even without any variation factor: the bounds are far from sharp.
+
+**The boundary function** (`h134/ref_interval.py`, `h135/lemmaI_var.py`, `pieces.py`):
+
+| $R$ | $W$ | $\mathrm{Var}(a)$ | $0.25R^{2/3}$ | $\max\lvert k^{\ast}\rvert$ | $\gamma^{-1/3} = (R/2)^{2/3}$ | pieces $P$ |
+|---|---|---|---|---|---|---|
+| 5.7 | 11 | 1.09 | 0.80 | 2 | 2.0 | 5 |
+| 10 | 18 | 1.293 | 1.16 | 3 | 2.92 | 13 |
+| 30 | 48 | 2.516 | 2.41 | 6 | 6.08 | 43 |
+| 45 | 70 | 3.29 | 3.16 | 8 | 7.9 | 81 |
+| 100 | 153 | 5.537 | 5.39 | 14 | 13.57 | 235 |
+| 128 | 195 | 6.26 | 6.35 | 16 | 16.0 | 293 |
+| 300 | 453 | 11.19 | 11.21 | 29 | 28.23 | 1011 |
+| 362 | 546 | 11.19 | 12.7 | 30 | 32.0 | 1015 |
+
+Exponent of $\mathrm{Var}(a)$ in $R$: $0.63$ (h135, $R = 10$–$300$), $0.6$ (h134). $\mathrm{Var}(a) \approx 0.28/\rho(\gamma)$, i.e. $0.28$ times the mean edge length: the deciding offset is a hull neighbour of typical size $\gamma^{-1/3}$, not of the maximal size $R$ (derived explanation of the exponent $2/3$). The maximal deciding offset equals $\gamma^{-1/3}$ within $3$ % at $R = 10, 30, 100, 300$ (h135) and within rounding at $R = 5.7, 45, 128, 362$ (h134's "max slope" column); the slopes that occur are $\le 30 \ll W$. The pieces grow like $R^{1.2}$–$R^{1.28}$, consistent with $(R/2)^{4/3}$: about $\gamma^{-1/3}$ relevant offsets, each with $\asymp\gamma^{-1/3}$ teeth. Observation only: the deciding offsets are predominantly odd (all eight most frequent $\lvert k^{\ast}\rvert$ at $R = 300$; $81$ % at $R = 100$).
+
+## 9. Prior art
+
+Alcántara, Blanco, Criado and Santos (arXiv 2501.19193, 2025; read against the paper in section 150 of the log) prove that the convex hull of the lattice points of $\{xy \ge n\}$ has between $2n^{1/3} - 2$ and $Cn^{1/3}(\log_2n + 2)$ vertices, $C = 8.205$, and find the next vertex in $O(\log n)$ operations. Balog and Bárány (arXiv 2602.06897, 2026, *Acta Sci. Math.*) prove that the number of vertices is of order $N^{1/3}\log N$. Both are bounds with explicit constants in the bounds only; neither states an asymptotic constant, for almost every or for every $N$. A web search in the main session (26 Dec 2026, 00:15 UTC, section 170 of the log) found no exact asymptotic constant in print. The almost-every constant $c' = 0.692543094$ with $I = 2.712521697793$ is ours (`VERTEX_THEOREMS_25DEC.md`, Theorem 3.1 of the locator note), and Theorem K is, as far as that search reaches, the first every-$Y$ statement with the exact constant on any part of the band.
+
+## 10. Status table and open items
+
+| statement | label |
+|---|---|
+| Lemma A (edge length $\le 2b^{3/2}/\sqrt Y$; vertex status local within $R(x)$) | proved; $0$ mismatches ($10^7$ all $x$; $10^8$, $2000$ $x$) |
+| Lemma 1 (local heights $=$ affine $+ \lfloor\alpha - k\beta' + k^2\gamma\rfloor$; $L_x = \Phi(\alpha_x, \beta'_x; \gamma_x)$ off an exceptional set) | proved; exceptional set $\ll X^3/Y + WNY^{-\delta}$ proved modulo the pair; mismatch $\le 4\cdot10^{-3}$ per $x$ in exact arithmetic |
+| $\Phi$ well defined on the torus | proved |
+| Lemma I (vertex set in $\alpha$ is $[a(\beta'), 1)$) | proved (h134, h135 independently); $1140$ sections, $0$ violations |
+| Lemma C ($a$ continuous, piecewise linear, $a' = k^{\ast}$; $\mathrm{Var}(a) = \mathbb E\lvert k^{\ast}\rvert \le W$) | proved; $0$ jumps measured, integer slopes |
+| Carry identity on a piece: $\Phi = \{Y/x\} + \{c_k\} - \{Y/x + c_k\}$ | proved (exact identity) |
+| Proposition M ($\mathbb E\,\Phi_\gamma = \rho(\gamma) \to c'\gamma^{1/3}$) | proved modulo the vertex law in affine-invariant form (section 38); ratios $1.00$–$1.07$ measured |
+| Discrepancy $D_N \ll Y^{-\delta(\eta) + \varepsilon}$, $\delta = \tfrac1{21} + \tfrac{4\eta}7$ | proved modulo the exponent pair $(1/6, 2/3)$ (recalled); Bourgain's pair gives $0.0550 + 0.567\eta$ |
+| Koksma–Hlawka step of the first draft | invalid (infinite Hardy–Krause variation of a tilted indicator); withdrawn with its ranges $1/72$, $1/40$, $1/30$ |
+| Bound A (strips), Bound B (pieces) | proved (B modulo the shifted-frequency bound, same $\delta$) |
+| **Theorem K**, every $Y$, $0 \le \eta < 14/861 = 1/61.5$ | proved modulo the pair $(1/6, 2/3)$ and the vertex law; $9.8$ % of $\mu$ in log measure |
+| Corollary, bottom block, error $Y^{1/3 - 1/21 + \varepsilon}$ (Bound B, $P = O(1)$) or $Y^{1/3 - 1/42 + \varepsilon}$ (Bound A) | proved modulo the pair; corrects section 165 |
+| Theorem K for $\eta < 1/51$ ($1/44$ Bourgain) | conditional on $\lvert k^{\ast}\rvert \ll \gamma^{-1/3}$ *[h139 pending]* or $P \ll R^{4/3}$ *[h138 pending]* |
+| Theorem K for $\eta < 1/72$ | conditional on $P \ll R^2$ *[h138 pending]* |
+| Ceiling $X \le Y^{0.406}$ under the exponent-pair conjecture | derived; the top third of the band is out of reach of this route |
+| $\mathrm{Var}(a) \approx 0.28/\rho(\gamma) \asymp R^{2/3}$; $\max\lvert k^{\ast}\rvert = \gamma^{-1/3}$ within $3$ % | computed; explanation (typical edge length) derived |
+| Prior art: order $N^{1/3}\log N$ only in print | checked (web, section 170) |
+
+**Open items.**
+1. *The deciding-offset lemma* $\lvert k^{\ast}(\beta')\rvert \le \gamma^{-1/3} + 1$ for every $(\beta', \gamma)$ *[h139 pending]*. Measured to hold within $3$ % at eight scales. It would make the range $\eta < 1/51$ unconditional. The attempt in h135: at the moment $0$ becomes a vertex it lies exactly on the lattice chord from $-j$ to $k^{\ast}$, which forces $\gamma jk^{\ast} < 1$ and the sagitta conditions for the points between; these give $j + k^{\ast} < R$ only; the stronger bound must use the quadratic structure of the fractional parts along the edge.
+2. *The piece count* $P \ll R^{4/3 + \varepsilon}$ *[h138 pending]*; proved only $P \ll W^3$. A proof through the Farey structure of the candidate offsets (the binding chord joins the two hull neighbours, whose offsets are best-approximation denominators of $\beta'$ at the local scale) would give the same range $1/51$ by Bound B.
+3. *The ceiling.* Both bounds pay a power of $R$ against a discrepancy saving that itself fails above $\eta = 1/9$. A route that uses the one-interval structure without paying for the boundary (a direct exponential-sum treatment of $\mathbf 1[\{Y/x\} \ge a(\{Y/x^2\})]$ in which the deciding offset is summed over as a variable, i.e. a sum over $(x, k)$ of a carry indicator with the smooth phase $Y/x - kY/x^2 + k^2Y/x^3$) is the natural next attempt; it is open.
+4. *The top of the band and the depth channel.* Above $X = Y^{0.41}$ the residue route cannot work even conjecturally. There the single-$Y$ fluctuation is carried by the depth phases $2\sqrt{nY}$ of the edge directions, in quadrature (the response law $r_v = f_v - \kappa_vm_v$, sections 168–169 of the log, refereed), and Theorem H (sections 159, 162) bounds the smooth part of that channel by $Y^{\theta + \varepsilon}$ at every $Y$ modulo the divisor-problem exponent and one exponent pair; the unproved step there is the replacement of each edge term by its average over the shift. The exact edge identity $V - \mu = \sum_e(1 - \kappa_eK_e) + 1 - c' + O(Y^{-1/6}\ln Y)$ ([h137](../gap/h137/NOTE.md), section 172) is the common frame: Theorem K controls the edges of the bottom blocks through their residues, the depth channel controls the top through the directions, and the band between $Y^{0.41}$ and $Y^{4/9}$ is covered by neither route at present. See the single-$Y$ paragraph of `LOCATOR_THEOREMS_25DEC.md`, Section 9.
+5. *Independence of the pair.* The range $1/61.5$ depends on the exponent pair; a range bounded below independently of any pair would need the discrepancy of $(\{Y/x\}, \{Y/x^2\})$ at the bottom of the band from a different source. No such source is known to us.
