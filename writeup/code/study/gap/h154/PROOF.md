@@ -107,3 +107,13 @@ The logarithmic average of $\gamma^{-1/3}\rho$ over $[\Gamma/8, 2\Gamma]$ at $\G
 2. The existence of $\lim g$ rests on the recalled horocycle equidistribution; without it the theorem holds in the Cesàro form (a), which already pins the constant of the elementary integral (its $\liminf$ and $\limsup$ bracket $c'$, and every logarithmic average tends to $c'$).
 3. The relative error exponents of Lemma 1 are crude ($Y_0^{-1/3 + 3\eta}$ from the parametrisation count of h133, where the measured mismatch rate is $\lesssim 10^{-3}$ per $x$); any $\eta \in (0, 1/9)$ works and a single $\eta$ suffices, so this does not affect the theorem.
 4. Not a new value: the theorem identifies two existing constants; its use is that $c'$ now has an elementary definition (one integral over $\beta$ of a minimum over $k$) provably equal to the vertex-law constant, so Theorem K's constant and the vertex manuscript's constant are one number by proof, not by numerics.
+
+
+---
+
+## Referee corrections (h156, section 191 of GAP_25DEC.md; added by the main session 04:05 UTC)
+
+1. Lemma 1: the Koksma–Hlawka step is invalid (tilted boundary, infinite Hardy–Krause variation); the direct column count is the valid argument: for fixed $i$ the count of $j$ is $x(1 - a(i/x)) + O(1 + 1.145\,\gamma^{-1/3})$, relative error $\gamma^{-2/3}/x = Y_0^{-1/3 + \eta}$; multiplicity error $x^2/Y_0$; $\gamma$-drift relative $Y_0^{-1/3 + 2\eta}$.
+2. Lemma 2: the block law is not a displayed statement of the vertex manuscript (its Theorem 4 is for the band $z = Y^{0.41}$); it follows from the arc-wise structure of the proof of its Theorem 1, within Lemma 5B's range.
+3. Proposition 4 / statement (a): the weight is a tent in $\ln\gamma$, $w = \frac14(\min(2, 8t)^{4/3} - \max(1, t)^{4/3})$ on $[\Gamma/8, 2\Gamma]$, mass $0.790106$, zero at both ends; (a) holds for the tent-weighted mean, not for the flat logarithmic mean (counterexample $c^{\prime} + \sin(\omega_0\ln\gamma)$).
+4. Theorem (b) $C = c^{\prime}$ holds: the limit exists (horocycle equidistribution, recalled), and tent-weighted means of a convergent function converge to its limit. Label: proved modulo the routine assembly of the vertex manuscript restricted to one arc and the recalled horocycle theorem.
