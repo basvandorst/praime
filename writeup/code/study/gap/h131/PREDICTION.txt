@@ -1,0 +1,21 @@
+gapH131 (loops 857-862): the quadrature response of the hull vertex count to the depth phases.
+Convention: hull of {(a, floor(Y/a)+1): Y^0.41 < a <= sqrt Y} (h100/h120/h127), directions with LAMBDA = 40, phi_v = {-2 sqrt(n (Y+1))}.
+Profiles from the comb model (theta-grid, agrees with hullmodel.f_exact to 5e-4): f_v(phi) = P(edge), m_v(phi) = E[(k-1)_+] (mean lattice
+excess length of the supporting chord).  Derived candidate (mean-field tiling): the response of V to direction v at phase phi is
+  r_v(phi) = f_v(phi) - kappa_v m_v(phi),  kappa_v = q_v / <ell>(x_v),  <ell>(x) = mean edge x-length near x (measured),
+because an edge of x-length q(k-1) displaces q(k-1)/<ell> other edges (edges tile the x-range exactly).
+Measured object: the response kernel beta_L(phi) = regression coefficients of V - mean(V) on the bin counts N_{L,b}(Y) = #{v in band L: phi_v(Y) in bin b}
+(5 lambda bands [0.5,1), [1,2), [2,4), [4,8), [8,40); 20 phi bins), fresh random Y: 2000 at 10^8 (seed 131), 1000 at 10^9 (seed 1319).
+
+P1 (per-direction conditional mean, Y = 10^8+7 and 10^9+7): the empirical mean of E_v given phi_v (20 bins) in each band below 8 agrees with
+   f_L(phi) with rms <= 0.08, while the quarter-shifted f_L(phi + 1/4) has rms >= 0.15: the per-direction conditional mean is NOT phase-shifted.
+P2 (kernel shape, 10^8): in bands [0.5,1) and [1,2): corr over bins of beta with r (C3) >= 0.5 and corr with f (C1) <= 0.3.
+   In bands [2,4) and [4,8): |corr(beta, f)| <= 0.5 (the in-phase response is suppressed); there f = m so C3 is proportional to C1 and the
+   mean-field candidate CANNOT produce a quadrature: if beta is in quadrature there, the mechanism is incomplete for lambda >= 2 (I expect this).
+   Fundamental Fourier lag of beta behind f_L (V lags P) in [0.15, 0.40] cycles in every band below 8 at both scales.
+P3 (sums): corr(V - mean, R) >= 0.3 with R(Y) = sum_v (r_v(phi_v) - mean), and corr(V - mean, Ptilde) in [-0.15, 0.15] with
+   Ptilde = sum_v (f_v(phi_v) - mean), at 10^8 (2000 Y) and 10^9 (1000 Y).
+P4 (Task C, 2048 consecutive Y from 100012345 at 10^8, same stretch as h127): the count of hull edges with n = q p' < 100 has sd <= 2.5
+   and the share of its power in V's power above period 1000 is <= 20 %: the long-period channel is not the small-n edge count.
+P5 (lag structure, same consecutive stretch): the cross-correlation of V with R peaks at |lag| <= 60 with value >= 0.3, while that of V with
+   Ptilde peaks near lag 150 (h127).
