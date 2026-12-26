@@ -1,0 +1,17 @@
+gapH150 (loops 957-962): class structure of the residual Q = V - mu - R. Registered before any window run.
+
+Setting (h141/h144 convention): band Y^0.41 < x <= sqrt Y, T = Y^(1/6), ell = 0.09 ln Y, H = 100 (Ys uniform in [Y0, Y0 + 2 sqrt(Y0) H]).
+Per-direction residual: for every direction v = (q, p') of the profile table (lambda <= 40 at 1e8, <= 8 above),
+  w_v = E_v - kappa_v K_v   (E_v = 1 if v is an edge of the lower hull, K_v = steps = k - 1, else 0),
+  r_v = f_v(phi_v) - kappa_v m_v(phi_v)   (comb-model profiles, phi_v = {-2 sqrt(n_v (Y+1))}),
+  q_v = w_v - r_v.
+Q_model = sum_v q_v; Q_full = Q_model + sum over hull edges outside the table of (1 - kappa_e K_e). Identity: V - mu_law = Q_full + R + 1 - c' + offset (offset ~0.6, h141).
+Coherence shares: indep = sum_v Var q_v; diag_n = sum_n Var(S^Q_n), S^Q_n = sum_{v: n_v = n} q_v; diag_c = sum_s Var(S^Q_s) over squarefree classes n = s m^2; tot = Var Q_model.
+  pair share (same n) = (diag_n - indep)/tot; class share = (diag_c - diag_n)/tot; between-class = (tot - diag_c)/tot.
+
+P1. Q is NOT class-coherent: pair share (same n) < 0.30 in absolute value at 1e8 and 1e9, and the class share < 0.15. Reason: q_v is w_v minus its conditional mean given the depth phase, so it depends on the comb offset theta_v, which differs between the divisors of one n (shift s_v and position x_v differ) and varies with Y at the short mixed-mode periods of section 165; it carries no common phase. Predicted: Q is incoherent, Var Q ~ indep within 30 %.
+P2. The lambda < 0.5 directions (n <= 0.4 T^2) carry a share of Var Q_model in [0.40, 0.70] at 1e8 and 1e9 (less concentrated than R's 0.85, since Var q_v is the conditional variance E[Var(w_v | phi)], which stays of order f(1-f) + kappa^2 Var(K) out to lambda ~ 2, while R's variance is concentrated where the profiles swing).
+P3. Var_W Q scales as T^2 ell (ONE log, the direction count), not T^2 ell^2: Var Q_model/(T^2 ell) at 1e8, 1e9 (and 1e10 if run) agree within 15 % of each other; Var/(T^2 ell^2) falls by more than 8 % per decade. Reason: an incoherent sum over the D = C T^2 ell directions of bounded terms. (h141's sd Q/T = 0.240, 0.258, 0.271 gives Var/(T^2 ell) = 0.0347, 0.0357, 0.0354: already consistent; this is a prediction for Q_model in the window set, the same-n/class test being new.)
+P4. corr(Q_full, R) = -0.29 +- 0.05 at 1e8 and -0.36 +- 0.05 at 1e9 (section 175, independent seeds).
+P5. Per-direction support: q_v is bounded, |q_v| <= 1 + kappa_v * max K; the per-direction distribution has mean |E q_v| < 0.01 (conditional centring) and sd below 0.5 for all lambda.
+Seeds: 1501 (1e8, nY = 1500), 1502 (1e9, nY = 600), 1503 (1e10, nY = 200 if under the time cap).
