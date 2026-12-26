@@ -1,0 +1,52 @@
+# gapH153 (loops 973-978): the pointwise size of the coherent part $R$
+
+Setting (sections 168-169, 172, 179, 186): band $z = Y^{0.41} < x \le A = \sqrt Y$, $T = Y^{1/6}$, $\ell = \ln(A/z) = 0.09\ln Y$; model $R(Y) = \sum_v g_v(\varphi_v)$, $g_v = f_v - \kappa_vm_v$ minus its mean, over the primitive directions with $\lambda_v \le 40$ (tables of h144); $\varphi_v = \{-2\sqrt{n_v(Y + 1)}\}$, $n_v = qp^{\prime}$. Files: `PREDICTION.txt`, `REGISTERED.sha256` (03:50:27 UTC, before every run), `fourier.py` (+ `fourier_1e8.log`, `fourier_100000000.json`), `profdecay.py` (+ `profdecay.log`), `extremes.py` (+ `ext_*.log`, `ext_*.json`), `common.py` (copy of h144).
+
+## 1. $R$ as one exponential sum (derived; checked at $10^8$)
+
+**Step 1 (proved, section 179 / h151).** Group by $n$: $S_n(\varphi) = \sum_{v: n_v = n}g_v(\varphi)$; group by squarefree class $n = sm^2$: $\varphi_{sm^2} = \{-m\theta_s\}$ with $\theta_s = 2\sqrt{s(Y + 1)}$. So
+$$R(Y) = \sum_{s\ \mathrm{sqfree}}\Psi_s(\theta_s),\qquad \Psi_s(\theta) = \sum_{m}S_{sm^2}(\{-m\theta\}).$$
+
+**Step 2 (derived).** Each $S_n$ is periodic of period $1$ and mean zero. Write $S_n(\varphi) = \sum_{k \ne 0}\hat c_n(k)e(k\varphi)$. Then $S_{sm^2}(\{-m\theta\}) = \sum_k\hat c_{sm^2}(k)e(-km\theta)$, so the $j$-th Fourier coefficient of $\Psi_s$ is a divisor sum over the members of the class,
+$$c_{s,j} = \sum_{m \mid j}\hat c_{sm^2}(-j/m),$$
+and, since $e(j\theta_s) = e(2\sqrt{j^2s\,(Y + 1)})$ and every $n \ge 1$ is uniquely $n = sj^2$ with $s$ squarefree,
+$$R(Y) = \sum_{n \ge 1}a_n\,e\bigl(2\sqrt{n(Y + 1)}\bigr),\qquad a_n = c_{s,j}\ (n = sj^2),\quad a_{n}\ \text{paired with}\ \overline{a_n}\ \text{for the sign of } j.$$
+This is the shape of the truncated Voronoi series of $\Delta(Y)$, with arithmetic weights $a_n$ in place of $d(n)n^{-3/4}$.
+
+**Step 3 (computed at $10^8$, `fourier.py`).** $1097$ classes, $3452$ directions, $n_{\max} = 3419$. Parseval: $\sum_s\mathbb E_\theta\Psi_s^2 = \sum_n|a_n|^2 = 136.90$, equal to the class-coherent model variance of section 179 (registered P5, second half: holds exactly). The $j = \pm1$ terms carry $29$ % of the power; power by $|j|$ relative to $j = 1$: $1, 0.98, 0.34, 0.34, 0.075, 0.28, 0.024, 0.075, 0.029, 0.061, 0.005, 0.085$: the even $j$ are strong because the $m = 2$ members feed $j = 2k$. Decay: $\sum_s|c_{s,j}| \asymp j^{-1.37}$ on $2 \le j \le 20$ (registered P5 first half, $\ge 1.5$ predicted: **fails**, mildly); per class $j^{-0.96}$ ($s = 1$) to $j^{-1.39}$ ($s = 30$). The single-direction profiles decay faster in the bulk ($\lambda \in [0.1, 8)$: $k^{-1.5}$ to $k^{-1.65}$, `profdecay.py`) and slower at the two ends ($\lambda < 0.1$: $k^{-0.95}$, dominated by the band-boundary direction $(1, 1)$ whose profile has a step; $\lambda \ge 8$: $k^{-0.74}$ on the under-resolved $50$-point grid); the class coefficients decay slower than the profiles because $c_{s,j}$ sums the harmonics $m \mid j$ of all members. Absolute convergence: $\sum_n|a_n| = 399.0 = 0.519\,T^2\ell$, i.e. $34$ standard deviations of $R$, and $0.75$ of the main term $\mu = c^{\prime}Y^{1/3}\ell = 533$ at $10^8$ (ratio $0.519/0.6925$, independent of $Y$ to leading order since both sides are $\asymp T^2\ell$; computed at $10^8$ only).
+
+## 2. Pointwise bounds (derived; the exponent-pair arithmetic checked)
+
+**Trivial bound (proved given Step 2).** $|R(Y)| \le \sum_n|a_n| \asymp T^2\ell$: the size of the main term itself ($0.75\,\mu$ at $10^8$). So the constant at every $Y$ needs any power saving over the trivial bound, while the window scale ($\mathrm{sd}\,R = 0.33\,T\ell$) is a square-root saving.
+
+**Exponent pairs for unit weights (recalled, arithmetic redone).** For $f(n) = 2\sqrt{nY}$ on $n \sim M$: $f^{\prime} = \sqrt{Y/M}$, $f^{\prime\prime} = \tfrac12\sqrt Y M^{-3/2}$, so $|f^{(j)}| \asymp FM^{-j}$ with $F = \sqrt{MY}$. An exponent pair $(k, l)$ gives $\sum_{n \sim M}e(f(n)) \ll (F/M)^kM^l = (Y/M)^{k/2}M^l$. The brief's "$(f^{\prime\prime})^kM^l$" is the same thing written with $F/M^2$; the correct exponent at $M = Y^{1/3}$ is $(Y^{2/3})^{k/2}Y^{l/3} = Y^{(k + l)/3}$ (the brief's second version, "$Y^{k/3 + l/3}$", is right; "$Y^{l/3}$" was wrong). Since $l > k/2$ for every pair, the bound grows with $M$, so the top block $M \asymp Y^{1/3}$ dominates and smaller blocks use $\min(M, (Y/M)^{k/2}M^l)$:
+- $(1/6, 2/3)$: $Y^{5/18} = Y^{0.278}$: a saving of $Y^{1/18}$ over the trivial $Y^{1/3}$, enough for the constant; $Y^{1/9}$ short of the window scale $Y^{1/6}$.
+- Bourgain $(13/84, 55/84)$: $Y^{68/252} = Y^{0.270}$.
+- Conjectural $(\varepsilon, 1/2 + \varepsilon)$: $Y^{1/6 + \varepsilon}$, the window scale up to $Y^\varepsilon$.
+
+**The weights are arithmetic (derived).** $a_n$ depends on $n$ through the squarefree part $s$, the square part $j^2$ and the band-divisor structure of the members $sm^2$ ($m \mid j$): not of bounded variation on dyadic blocks (neighbouring $n$ have unrelated $(s, j)$), so partial summation does not transfer the unit-weight bound. What applies is the route of Theorem H (h120, refereed h128): group by $n$, split the profile into its $s_v$-average (smooth half) and the remainder (arithmetic half), Möbius and sector identities for the smooth half, then the exponent pair for the single sums. The model $R$ has the same two halves as the pure part there (the profiles $g_v$ depend on $(\lambda_v, s_v)$). *Expected by the same proof, not re-derived here (conditional):* $R_{\rm smooth}(Y) \ll Y^{\theta + \varepsilon}$ for every integer $Y$, $\theta$ the divisor exponent ($517/1648 = 0.3137 < 1/3$: a saving of $Y^{0.02}$), modulo R1 and R2 of h120; $R_{\rm arith}$ is the Kloosterman-fraction obstruction of section 159 (rms $16$-$21$ % of the smooth half), open. The alternative, cancellation between the classes $s$ at a single $Y$, is the statement that the vector $(2\sqrt{s(Y + 1)})_{s \le 0.4T^2}$ is equidistributed mod $1$ at that $Y$, i.e. the same exponential sum.
+
+## 3. Measurement (registered 03:50:27 UTC; runs 03:50-03:52 UTC)
+
+$x = R/(T\ell)$; Gaussian reference for the two-sided maximum of $n$ independent samples with sd $0.33$.
+
+| run | $n$ | sd | max $\lvert x\rvert$ | Gaussian $\mathbb E\max$ (sd $0.33$ / measured sd) | kurtosis | $M_6/{\rm sd}^6$ | $P(\lvert x\rvert > 2{\rm sd})$ | $P(> 3{\rm sd})$ |
+|---|---|---|---|---|---|---|---|---|
+| $10^8$, $2\cdot10^4$ random $Y$ in $H = 2000$ | $20000$ | $0.328$ | $1.463$ | $1.344$ / $1.337$ | $3.040$ | $15.69$ | $0.0456$ | $0.0024$ |
+| $10^8$, $10^4$ consecutive $Y$ | $n_{\rm eff} = 32$ | $0.347$ | $0.965$ | $0.727$ / $0.765$ | $2.46$ | $9.1$ | $0.034$ | $0$ |
+| $10^9$, $5000$ random $Y$ in $H = 2000$ | $5000$ | $0.340$ | $1.255$ | $1.234$ / $1.270$ | $2.981$ | $14.69$ | $0.0454$ | $0.0024$ |
+| $10^{10}$, $3000$ random $Y$ in $H = 2000$ | $3000$ | $0.345$ | $1.166$ | $1.191$ / $1.246$ | $3.040$ | $15.22$ | $0.0470$ | $0.0030$ |
+
+Gaussian values: $0.0455$, $0.0027$, kurtosis $3$, $M_6/{\rm sd}^6 = 15$. Verdicts: P1 holds ($1.463 \in [1.1, 1.6]$, $9$ % above the Gaussian mean of the maximum, within the spread of a maximum); P2 holds ($3.04$); P3 holds ($1.255$, $2.98$); P4 holds ($0.965 < 1.1$; $n_{\rm eff} = 32$ from the autocorrelation, as predicted $10$-$30$); P5 half (Parseval exact, decay $1.37$ not $1.5$). Across $10^8$-$10^{10}$ the tails of $R/(T\ell)$ are Gaussian to three standard deviations at the $10^{-3}$ level and the sixth moment is Gaussian within $5$ %: no sign of a heavy tail or of a power-law growth of the maximum (computed).
+
+## 4. What score 48 reduces to (derived)
+
+Score 48 (the exact constant at every integer $Y$ on the whole band): $V(Y) = \mu(Y)(1 + o(1))$ for every $Y$, with $V - \mu = R + Q + 1 - c^{\prime} + O(Y^{-1/6}\ln Y)$ (section 172) and both $R$, $Q$ of trivial size $\asymp T^2\ell \asymp \mu$. It is implied by:
+
+(i) **a pointwise power saving for $R$**: $R(Y) \ll Y^{1/3 - \delta}$ for every $Y$, i.e. a power saving in the short Voronoi-type sum $\sum_na_ne(2\sqrt{n(Y + 1)})$ with the band-divisor weights of Step 2 (absolutely convergent, dominated by $n \le 0.4T^2 \cdot 4$). Known: the smooth half by Theorem H modulo R1, R2 (saving $Y^{0.02}$); the arithmetic half open (Kloosterman fractions). Square-root cancellation (the window scale $Y^{1/6}$) at every $Y$ would need the conjectural exponent pair even for unit weights, and is not needed for the constant. The relation to the divisor problem: the truncated Voronoi series of $\Delta(Y)$ at length $N = Y^{1/3}$ has amplitudes $Y^{1/4}n^{-3/4} \ge 1$ and is $\ll Y^{\theta + \varepsilon}$ pointwise only through the divisor bound itself (recalled: the truncated series equals $\Delta$ up to $O(Y^{1/2 + \varepsilon}N^{-1/2}) = O(Y^{1/3 + \varepsilon})$ at $N = Y^{1/3}$, so no pointwise bound for it is known beyond $Y^{1/3}$ except via $\Delta \ll Y^{\theta}$ and the error term: that is exactly why Theorem H routes through R1).
+
+(ii) **a large-deviation bound for $Q$** (section 185): $Q$ is a sum of $\asymp T^2\ell$ bounded, conditionally mean-zero, nearly uncorrelated terms with sd $0.26\,T$; the constant needs $|Q| = o(T^2\ell)$, a deviation of $\asymp T\ell$ standard deviations. Chebyshev at order $2j$: the density of exceptional $Y$ in a dyadic block is $\ll K_{2j}(0.26/(\varepsilon\ell))^{2j}Y^{-j/3}$; $j = 1$ (the variance, computed) already gives density $Y^{-1/3}$; every $Y$ in a block of length $Y$ needs $j = 3$ up to logarithms, $j = 4$ with margin $Y^{-1/3}$.
+
+**Proved unconditionally (given the measured variances as computed laws):** for every $\lambda > 1$, all but a fraction $\le 1/\lambda^2$ of the $Y$ in a window have $|R| \le \lambda\cdot0.33\,T\ell$ and $|Q| \le \lambda\cdot0.26\,T$; so $V = \mu + O(\lambda T\ell)$ outside a set of density $2/\lambda^2$, and the exact constant holds for all $Y$ outside a set of density $\ll Y^{-1/3}(\varepsilon\ell)^{-2}$ (Chebyshev at order $2$ with the window variances; the variances are computed, their derivations are sections 179/186 for $R$ and open for $Q$). The step from density $1 - Y^{-1/3}$ to every $Y$ is (i) plus (ii); Theorem K already gives every $Y$ on the bottom block of the band, which is the part of the sum with $x \le Y^{1/3 + 1/51}$.
+
+Labels: Steps 1-2 derived from proved couplings; Step 3 computed; Section 2 recalled (pairs) and derived (weights), with one conditional expectation marked; Section 3 registered and computed; Section 4 derived.
