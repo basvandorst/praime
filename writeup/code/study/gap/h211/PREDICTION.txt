@@ -1,0 +1,49 @@
+h211 (idea 6: double Poisson + the spectral large sieve on the k-sum), registered before any run.
+Time stamp: REGISTERED.sha256. Written 26 Dec 2026, 14:05 UTC.
+
+Objects. Theorem N's narrow sum (THEOREM_N_26DEC.md Prop. 4.2) at Y = 1e8, blocks X = 5000 (eta = 0.128)
+and X = 3600 (eta = 1/9), plus Y = 1e10, X = 41975 for the power check. Per narrow passage (k, n, j, I):
+  phase in the residue variable  f(j) = 2 m sqrt(Y (nk+j)/k) = 2 m u sqrt(L),  L = n + j/k, u = sqrt(Y);
+  f'(j) = m u / (k sqrt L),  f''(j) = - m u / (2 k^2 L^(3/2));
+  the j-sum runs over one period of length k (ALL residues), so the Poisson dual count is |f'| over that period;
+  weights G_m(I, j/k) = sum_{x in I} e(-m j x / k);  K_0 = 1.1447 gamma^(-1/3), gamma = Y/x^3; k_1 = 0.44 gamma^(-1/6).
+Q = f'(j)/k = (dual count)/(length of the sum it came from).  A = 4 pi f'/k = the Bessel argument 4 pi sqrt(h h')/c
+that a Kuznetsov/DI treatment with modulus c = k and dual variables h, h' ~ f' would carry; kappa = A/2 the forced
+spectral parameter; N = number of narrow passages per Y (the arithmetic side).
+
+P1 (THE DUAL SCALE - the whole job). m = 1: median f' over narrow passages lies in [100, 4000] at Y = 1e8
+    (the Y^(1/3) = 464 scale, NOT Y^(1/2) = 1e4 as idea 6 guessed), and the inflation Q = f'/k satisfies
+    median(Q)/Y^(1/6) in [0.3, 3] at both blocks AND at Y = 1e10: the Poisson dual of the j-sum is longer than
+    the j-sum itself by exactly one factor K_0 ~ Y^(1/6), no more and no less.
+P2 (the killer, oscillatory Bessel). A >= 20 for EVERY narrow passage at Y = 1e8 (min over passages), and
+    median(A)/Y^(1/6) in [3, 60]: the Bessel weight J_{2 i kappa}(A) is in its oscillatory regime at every
+    passage, so the Kuznetsov transform localises the spectral parameter at kappa ~ A/2 and no test function
+    can keep the spectral cutoff below it.
+P3 (DI sits exactly at its crossover). With K = median(kappa): K^2 / N in [10, 1000] at Y = 1e8 on both blocks,
+    and K^2/N at Y = 1e10 within a factor 3 of the Y = 1e8 value (no power drift). Reading: the spectral side
+    (Weyl law: ~ K^2 forms below kappa = K at bounded level) is at least as large as the arithmetic side N,
+    so the (K^2 + N^(1+eps)) shape of the Deshouillers-Iwaniec spectral large sieve returns the diagonal of
+    section 248 and nothing better.
+P4 (self-duality: the j-dual IS the x-sum). The stationary point of the combined (j, x) phase
+    f(j) - m j x / k is x = u/sqrt L exactly; it lies inside the passage interval I for >= 95 % of narrow
+    passages, and the median |x_mid - u/sqrt L| is <= 0.25 of the passage half-length (h207 measured 0.032;
+    this is an independent re-check with my own code).
+P5 (no multiplicative inverse: Ramanujan, not Kloosterman). G_m(I, j/k) depends on j only through m j mod k:
+    for all narrow passages with k <= 40 and all m <= 5, G_m(I, j/k) = G_m(I, j'/k) to 1e-10 whenever
+    m j = m j' (mod k); and sum_{j mod k}^* e(-m j x / k) equals the Ramanujan sum c_k(m x) to 1e-10 for
+    k <= 40 and sampled integer x. No inverse jbar mod k occurs anywhere in the narrow sum.
+P6 (sources, observed before registration, not a prediction). The two primary sources for Huxley's chain in
+    references/ (Bourgain-Watt 1709.04340v1, Li-Yang 2308.14859) contain no occurrence of "Kloosterman",
+    "spectral", "Kuznetsov" or "Deshouillers": in the frame section 232 verified, the first and second spacing
+    problems are lattice-counting problems with no Kloosterman input. Iwaniec-Mozzochi is recall, not read.
+
+Verdict rule. Idea 6 closes 48 only if a spectral bound beats the diagonal Y^(1/3) at a single Y.
+We predict DISPROVED by two independent failures: (i) hypothesis failure, P5 - Kuznetsov/DI need Kloosterman
+sums S(a,b;c) and our only mod-k structure is an additive character (Ramanujan sums), the phase being an
+algebraic irrationality in the residue, not a rational quadratic; (ii) scale failure, P1-P3 - even granting the
+structure, the dual scale m Y^(1/3) with modulus k ~ K_0 forces the Bessel argument and hence the spectral
+parameter to kappa ~ K_0, so the spectral side K^2 ~ K_0^2 ~ Y^(1/3) equals the arithmetic side N ~ Y^(1/3):
+the spectral large sieve is exactly diagonal here, the same diagonal as 248's ordinary large sieve, and the
+deficit against the needed saving is again the K_0 wall of 234/248/251.
+If instead P2 fails (A = O(1) at a positive proportion of passages), idea 6 becomes live and the concrete
+open object is the Kuznetsov transform of the narrow sum with modulus k and dual variables at scale Y^(1/3).

@@ -1,0 +1,47 @@
+h212 (the Erdos-Turan / omega(1) reduction of section 252), registered before any run.
+Time stamp: REGISTERED.sha256. Objects: Y = 1e8 block X = 5000 (eta = 0.128), Y = 1e10 block X = 41975 (eta = 0.111),
+narrow cut k > k_1 = 0.44 gamma^(-1/6), labels and minimiser exactly as in gap/h205/window.py.
+C_nar = sum over narrow x of psi(alpha_x - a_x); N = number of narrow x; P = number of narrow passages.
+True harmonics (computed from the definition, no Proposition 4.2 approximation):
+    W_r = sum over narrow x of e(r (alpha_x - a_x)),  rho_r = |W_r| / N.
+Section 252 / h209 section 9 object (fixed first weights, dilated phase): R_r = |sum_theta |G_1| e(r u Psi)| / sum_theta |G_1|.
+
+P1 (the displayed inequality is FALSE as stated). Section 252 displays
+    |sum_theta w e(phi)| << (sum w)/R + sum_{r=2}^R (1/r) |sum_theta w e(r phi)|,
+i.e. it bounds the FIRST harmonic by the higher ones. Prediction: refuted by an explicit counterexample,
+the weighted point set with density 1 + cos(2 pi phi), whose first harmonic is exactly W/2 while every
+harmonic r >= 2 vanishes. Numerically with P = 170 points (the realised passage count at Y = 1e8):
+|sum e(phi)|/P >= 0.35 while max_{2<=r<=8} |sum e(r phi)|/P <= 0.30, so the inequality fails by a factor
+>= 1.2 at P = 170 and by a factor growing like sqrt(P) (LHS ~ P/2, RHS ~ P/R + sqrt(P) ln R).
+P2 (the corrected reduction, and the measured object is not its input). The valid reduction is the
+Vaaler/Erdos-Turan truncation of the sawtooth applied to the point set {alpha_x - a_x : x narrow} with
+UNIT weights, whose harmonics are W_r = sum_theta e(r c_0) G_r(theta) -- the r-th weights G_r, not |G_1|.
+Prediction: the two objects differ substantially; |rho_r / R_r - 1| >= 0.3 for at least 5 of r = 1..8 at
+Y = 1e8, and the passage form sum_theta e(r c_0) G_r reproduces W_r to within 5 % of N (Proposition 4.2).
+P3 (the true harmonics are small, with divisor resonances). Over 200 strided Y at 1e8: mean rho_r <= 0.25
+for every r = 1..16; mean rho_r shows local maxima at r divisible by a k in (k_1, K_0] (k | r gives
+G_r = |I|, full coherence); the growth from r = 1 to r = 16 is at most a factor 3 in the mean.
+P4 (sup over u, the decisive question for assumption (a)). max rho_r over each sample:
+(i) strided u, (ii) consecutive u, (iii) arithmetic progressions in u, (iv) u near smooth numbers,
+(v) Y with many band divisors (the Lemma E1 set of section 240, d(Y-1)+d(Y)+d(Y+1) in the top 1 %).
+Prediction: sup rho_r <= 0.5 on every set for r <= 16, and the divisor-heavy set (v) is worse than the
+strided control by at most a factor 2 in the mean -- i.e. the known exceptional set is NOT the obstruction
+to a pointwise bound; if (v) is worse by a factor >= 3 the exceptional set is the obstruction and the
+route changes to splitting by d(Y) (idea 11).
+P5 (the full-period collapse, new here). If a passage covers exactly k consecutive x then Raabe's
+distribution relation gives B_theta = sum_{x in I} psi(c_0 - jx/k) = psi(k c_0) exactly. Prediction:
+|I| = k for at least 50 % of narrow passages and ||I| - k| <= 2 for at least 90 %; and
+sum_theta psi(k_theta c_0(theta)) has correlation >= 0.5 with C_nar over strided Y, rms within a factor 2.
+(If true, Theorem N on the top third is equivalent to a sawtooth sum over the square-root phases
+2 sqrt(Y k (nk+j)) -- a one-parameter smooth phase, where van der Corput applies.)
+P6 (dilation gives nothing at a single u -- assumptions (a) and (c) are one assumption). Under
+phase dilation by r both the frequency gaps and the frequency range scale by exactly r, so the
+normalised minimal gap Delta_r / Lambda_r is independent of r. Prediction: measured
+(Delta_r / Lambda_r) / (Delta_1 / Lambda_1) = 1.000 +- 0.01 for r = 1..16, whence no spacing or
+large-sieve gain exists at a single u, and every such gain needs an average over u (assumption (a)).
+
+Verdict rule. The reduction of section 252 survives only in the corrected form (P2). Idea 16's live lever
+is then: o(1) savings at the first R harmonics W_r with their own weights -- which is the classical Vaaler
+truncation already used in THEOREM_N, so the Erdos-Turan framing adds rigour for the tail and no new
+arithmetic. We predict the verdict "reduction corrected, not new; assumptions (a) and (c) collapse into
+one (an average over u is unavoidable); the one genuinely new object is the full-period collapse P5".

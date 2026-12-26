@@ -1,0 +1,61 @@
+h213 (repair of the measurement base of sections 247-252), registered before any run.
+Time stamp: REGISTERED.sha256. Written after reading sections 247-254 and gap/h210/NOTE.md,
+before executing any script of my own.
+
+OBJECTS. Block B = x in (X, 2X]. Top octave: X = floor(sqrt(Y)/2) (h210's object). Legacy blocks:
+X = 5000 and X = 3600 at Y = 1e8 (h203-h209's objects). Integer-exact fractional parts
+alpha_x = (Y mod x)/x, beta'_x = (Y mod x^2)/x^2, gamma_x = Y/x^3.
+Exact minimiser: b_x = min_{k>=1} (k^2 gamma_x + ||k beta'_x||) with the guaranteed stopping rule
+k <= sqrt(b_x/gamma_x) (h210's safe.py); a_x = 1 - b_x; minimiser k_x.
+V'(Y) = #{x: alpha_x >= a_x}; C(Y) = sum_x psi(alpha_x - a_x), psi(u) = {u} - 1/2;
+narrow = {x: k_x > 0.44 gamma_x^(-1/6)}; S = C_nar = sum over narrow x of psi;
+passages = maximal runs of consecutive narrow x with equal (k, n, j); P = their number;
+B_theta = the exact passage sum of psi; sum|B_theta| = the trivial bound on C_nar.
+PROTOCOL: random Y (never an arithmetic grid, which aliases against the periods x in (X,2X]);
+exact per-Y thresholds (never frozen a_x evaluated away from its freezing point);
+every variance quoted with a standard error, correlation length L = c' Y^(1/3) divided out
+(SE(v)/v = sqrt(2 L / n) for n consecutive Y, SE = sample SE / sqrt(n_eff) for random Y).
+
+P1 (reproduction of the defect, independent implementation). The capped minimiser
+W = int(1.145 gamma^(-1/3)) + 3 of window.py overcounts V' relative to the exact minimiser by
+between 0 and 3 % at Y = 1e8, 1e9, 1e10 (h210: 1.8 %, 1.2 %, 2.0 %); at least 99 % of the columns
+where the two disagree are overcounts (capped a_x too small), and max|a_capped - a_exact| >= 0.01.
+
+P2 (the variance constant). Top octave, exact minimiser, random Y: v = sigma^2/mu lies in
+[0.155, 0.166] at Y = 1e8 (reproducing h210's 0.1604 +- 0.0011 to 2 sigma with my own code) and in
+[0.153, 0.179] at Y = 1e9. My standard error is below 0.004 with >= 4000 random Y.
+
+P3 (rho(H), the quantity sections 247/249/251 quote as 0.75 / 0.72 / 0.614). With random window
+starts and exact per-Y thresholds, rho(H) = Var(window mean of V')/Var(V') decreases monotonically
+in H, and at H/Y^(1/3) = 0.346, 0.87, 1.0, 1.4, 2.0 lies in
+[0.50,0.80], [0.25,0.55], [0.20,0.50], [0.12,0.40], [0.05,0.30] respectively.
+The conclusion of 247/249 (the admissible window keeps a large share of the variance, so the
+increment reduction is not weaker than 48) SURVIVES iff rho(0.346) >= 0.4: predicted to survive.
+
+P4 (correlation length). The first zero of acf_{V'} lies in [0.7, 1.4] x c' Y^(1/3) = [225, 450]
+at Y = 1e8 (Lemma P's span, proved, is c' Y^(1/3) = 321.4); acf(1) >= 0.97.
+
+P5 (moments of S). Exact minimiser, >= 20000 samples: m4/sigma^4 in [2.5, 3.3],
+m6/sigma^6 in [9, 18], m8/sigma^8 in [40, 115] (248 measured 2.66/2.86, 10.5/13.2, 53/82):
+Gaussian or lighter, so 248's reading (the off-diagonal near-solutions cancel; only the triangle
+inequality cannot see them) survives.
+
+P6 (the main lead: 252's omega(1) accounting). mu/Y^(1/3) lies in [0.455, 0.495] at Y = 1e8
+(252's 0.481 corrected downward by the ~1.8 % overcount) and within 10 % of that at 1e9 and 1e10;
+sum|B_theta|/mu lies in [0.38, 0.50] at all three scales with a drift of at most 0.03 per decade.
+Hence the trivial bound stays a CONSTANT fraction of mu and 48 still needs only an unbounded
+saving omega(1), not a power. Flagged risk: if sum|B_theta|/mu grows like a positive power of Y the
+lead dies; predicted it does not (252's rise 0.422 -> 0.453 over two decades is logarithmic at most).
+
+P7 (random walk over passages). rms C_nar / sqrt(P) lies in [0.75, 1.35] at 1e8, 1e9, 1e10
+(252 measured 0.859, 1.165, 1.038).
+
+P8 (what the repair cannot touch). Lemma 3 (247), Lemma P and the span c' Y^(1/3) (251), Lemma 5
+(252), the frequency-gap bound and s <= 3/2 (248), the focusing proposition and p* -> 3 (250), the
+Ramanujan identity and K^2/N (254) use no measured variance; every check of them I rerun agrees
+with the published value.
+
+VERDICT RULE. The repair overturns a conclusion of 247-252 only if (i) rho(0.346) < 0.4, or
+(ii) sum|B_theta|/mu grows like a positive power of Y, or (iii) S is heavy-tailed (m6/sigma^6 > 25).
+I predict none of the three occurs: the repair moves numbers by a few per cent and leaves every
+conclusion of today standing, with 253's disproof of the v-identity the only casualty.
