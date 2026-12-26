@@ -1,0 +1,12 @@
+gapH143 registered prediction (loops 925-928, 26 Dec 2026): extension of the h100 Gaussian test of K_6 to Y0 = 1e11 (600 Y) and 1e12 (300 Y).
+Convention as in h100/tails.py: band z = Y^0.41 < a <= sqrt(Y), lower hull of (a, floor(Y/a)+1) (monotone chain, cross <= 0 pops);
+Y drawn uniformly with seed 100 + len(str(Y0)) from [Y0, Y0 + 2 sqrt(Y0) H], H = 100; T = Y0^(1/6); u = (V - mean)/sd.
+Predictions (hypothesis K_6 sub-Gaussian window law, plus data checks):
+ (K1) sample kurtosis in [2.7, 3.3] at both scales;
+ (K2) max |u| <= 4.5 at both scales;
+ (K3) M_6/sd^6 in [11, 19] at both scales (Gaussian 15; h100: 16.3, 13.8, 13.9 at 1e8-1e10);
+ (K4) Var/T^2 in [0.25, 0.45] (h100: 0.263, 0.332, and the 1e10 value);
+ (K5) mean/mu with mu = c' Y0^(1/3) ln(A/z), c' = 0.692543094, A = sqrt(Y0), z = Y0^0.41: in [1.0000, 1.0030] at 1e11 and [1.0000, 1.0020] at 1e12
+      (h100 trend 1.0095, 1.0031, 1.0012 at 1e8, 1e9, 1e10: the finite-size excess decays roughly like Y^(-1/6)).
+Pass rule: K1-K3 at both scales pass -> K_6 supported at this size; one K1/K3 miss -> inconclusive; any K2 failure -> warning.
+Trend statement to test: M_6/sd^6 shows no growth with Y across 1e8-1e12 (all five values within [11, 19]).
