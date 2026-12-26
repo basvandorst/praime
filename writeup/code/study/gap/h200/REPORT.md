@@ -1,0 +1,47 @@
+# h200: referee of Lemma E1 (h199, the exceptional set is a divisor set)
+
+Loops 1233–1238, 26 Dec 2026. Files: `REPORT.md`, `ref_excset.py` (own code, exact integers), `ref_excset.json`.
+
+Sources read: `gap/h199/PROOF.md` (whole), `THEOREM_K_26DEC.md` Sections 0–4 (Lemma A, Lemma 1, Lemma I, Lemma C, Theorem 1 with both halves, Corollary 2, Lemma D).
+
+## Verdict
+
+**Lemma E1 holds as stated, with two hypothesis corrections (Y-threshold, Lemma D at the bottom of the band) and one remark (band ends). Label: proved.** The route is the right one: the only non-trivial step, offsets between K_1 and R_loc, is handled by a direct inequality that needs no floor information, and I verified it line by line. My own code reproduces h199's mismatch counts exactly and explains every mismatch inside the band by a divisor of Y at distance exactly the deciding offset.
+
+## Step by step
+
+**(1) Exact remainder (proved).** $1/(1+t) = 1 - t + t^2 - t^3/(1+t)$ is an identity; with $t = k/x$, $Y/(x+k) = Y/x - kY/x^2 + k^2Y/x^3 - k^3Y/(x^3(x+k)) = n + \alpha - k\beta + k^2\gamma - k^3\gamma/(x+k)$. Correct.
+
+**(2) Flip equivalence (proved).** Lemma 1 of THEOREM_K writes the heights as $n - kB + \lfloor\alpha - k\beta' + k^2\gamma - \dots\rfloor$ with $B = \lfloor Y/x^2\rfloor$, $\beta' = \{Y/x^2\}$: the same convention as h199, so $n - kB \in \mathbb Z$ and $\{u_k + \rho_k\} = \{Y/(x+k)\}$. Sign cases: for $k > 0$ a flip means $\{u_k\} < |\rho_k|$, equivalently $\{Y/(x+k)\} \ge 1 - |\rho_k|$, i.e. $Y \bmod (x+k) \ge (x+k) - k^3\gamma$; with $k^3\gamma < 2$ the only integer residue allowed is $x + k - 1$ (and none at all when $k^3\gamma < 1$), so a flip forces $(x+k) \mid (Y+1)$. For $k = -j$, a flip means $Y \bmod (x-j) < j^3\gamma < 2$, so $(x-j) \mid Y$ or $(x-j) \mid (Y-1)$. Only the necessary direction is used. Correct.
+
+**(3) Step (a), $\Phi = 0 \Rightarrow L_x = 0$ (proved).** The necessity half of Theorem 1 is exactly: for $t = \alpha + k^2\gamma < 1$, $\lfloor t - w\rfloor + \lfloor t + w\rfloor \ge 1$ iff $t \ge \max(w, 1-w) = 1 - \|k\beta'\|$ (I re-derived the case table; the manuscript's proof has it). $\Phi = 0$ gives $t < 1 - \|k_0\beta'\| \le 1$ for the minimiser $k_0$, so $G_{k_0} + F_{k_0} \le 0$. The chord test in THEOREM_K Section 4 is $k\,d_{-j} + j\,d_k > 0$ for all $1 \le j, k$ in the window, with the heights taken relative to the affine part and $d_0 = 0$ (here $\hat h_0 = \lfloor\alpha\rfloor = 0$, $\rho_0 = 0$); for the pair $(k_0, k_0)$ it reads $\hat h_{-k_0} + \hat h_{k_0} \ge 1$. With no flip at $\pm k_0$ the exact heights equal the model heights, the pair fails, and $b^+(x)$ is not a strict vertex of the exact local hull; Lemma A transfers this to the band hull. Needs $k_0 \le R_{\rm loc}$: $K_0 = 1.1447\gamma^{-1/3} < 2.1\gamma^{-1/2} + 1$ for $\gamma < 1$. Correct.
+
+**(4) Step (b), $\Phi = 1 \Rightarrow L_x = 1$ (proved).** $\Phi = 1$ means $\alpha \ge 1 - m_W$ with $W = 1.5R + 3 \ge R_{\rm loc}$, hence $\alpha \ge 1 - k^2\gamma - \|k\beta'\|$ for every $k \le R_{\rm loc}$ directly from the definition of $m_W$ as a minimum (Lemma D is not even needed for this part). The sufficiency half of Theorem 1 then gives $F_j \ge 1$, $G_k \ge 0$ for all $j, k \le R_{\rm loc}$ (I re-checked both cases $w \le 1/2$, $w > 1/2$). $\rho_{-j} > 0$ can only raise $\hat F_j$; for $k \le K_1$ no flip, so $\hat G_k = G_k$; for $K_1 < k \le R_{\rm loc}$: $\alpha + k^2\gamma - w_k - k^3\gamma/(x+k) \ge \alpha - 1 + k^2\gamma(1 - k/(x+k)) \ge \alpha - 1 + (10/11)k^2\gamma$ when $k \le x/10$, and $(10/11)k^2\gamma \ge (10/11)K_1^2\gamma = 1.3104\gamma^{1/3} \ge m_W \ge 1 - \alpha$ by Lemma D. Constants: $(3/2)^{2/3} = 1.31037$, $1.1 \times 1.31037 = 1.44141$, $\sqrt{1.44141} = 1.20059$, $K_1^3\gamma = 1.7306 < 2$. The chord sum $k\hat F_j + j\hat G_k + jw_k - kw_j \ge k(1 - w_j) + jw_k > 0$ and is an integer (it equals $k\hat h_{-j} + j\hat h_k$), hence $\ge 1$. Correct.
+
+**(5) The hypothesis $R_{\rm loc} \le x/10$ (corrected).** $R_{\rm loc} = 2.1x^{3/2}Y^{-1/2} + 1$ is Lemma A's radius (THEOREM_K Section 2, "$R \ge 2.1x^{3/2}/\sqrt Y + 1$ for $x \ge 8$"). The condition $R_{\rm loc} \le x/10$ is most restrictive at the top of the band, $x = \sqrt Y$: $2.1Y^{1/4} + 1 \le Y^{1/2}/10$, which needs $Y^{1/4} \ge 21.5$, i.e. **$Y \ge 2.13 \cdot 10^5$**, not $10^4$ (computed: fails at $Y = 2\cdot10^5$, holds from $Y = 213\,000$). At the bottom, $x = Y^{1/3}$: $3.1 \le Y^{1/3}/10$ needs $Y \ge 3\cdot10^4$. h199's "$Y \ge 10^4$" is wrong; the lemma's statement should read $Y \ge 2.2\cdot10^5$ (for smaller $Y$ one can enlarge the margin $1/11$, which raises $K_1$ and admits more residues; irrelevant for the theorems).
+
+**(5') Lemma D at the bottom of the band (gap in the citation, repaired here).** Lemma D is proved for $\gamma < 1/2$ (its Minkowski argument needs $t < 1$); for $Y^{1/3} < x < (2Y)^{1/3}$ one has $\gamma \in (1/2, 1)$ and the inequality $m_W \le 1.3104\gamma^{1/3}$ can fail (e.g. $\gamma = 0.9$, $\beta' = 1/2$: $m_W = 1.4 > 1.26$). Both uses survive without it: in (a) the minimiser is $k_0 = 1$ when $\gamma \ge 1/2$ (any $k \ge 2$ has $k^2\gamma \ge 2 > \gamma + 1/2$), so $k_0 \le K_1$ still; in (b) for $k > K_1 \ge 1.2$, i.e. $k \ge 2$, $(10/11)k^2\gamma \ge (10/11)\cdot4\cdot\tfrac12 = 1.82 > 1 \ge 1 - \alpha$, so $\hat G_k \ge 0$ holds trivially. So Lemma E1 holds on the whole band, but the proof text should say so for $\gamma \ge 1/2$ instead of citing Lemma D.
+
+**(6) Counting (proved).** $K_1(x)$ increases with $x$, so $k \le K_1(x) \le K_1(2X) = 1.2006\,(8X^3/Y)^{1/3} = 2.4012\,XY^{-1/3}$. Each divisor $m$ of $Y$ or $Y - 1$ in $[X - K_1(2X), 2X]$ accounts for at most $K_1(2X)$ values $x = m + k$, each divisor of $Y + 1$ in $[X, 2X + K_1(2X)]$ for at most $K_1(2X)$ values $x = m - k$. Overlaps only help. Block bound correct; band bound by $\sum X \le \sqrt Y$ over dyadic blocks, correct.
+
+**(7) Band ends (remark, outside the lemma's hypotheses but inside Theorem K's top block).** THEOREM_K defines $V(Y)$ as the vertex count of the hull of the band points $z < x \le A$ only. For $x$ within $K_0$ of an end, step (a) uses the pair $(\pm k_0)$, which may fall outside the band, so the lemma does not apply there; the truncated hull can only gain vertices. In my run the single unexplained mismatch is $x = A = 31\,622$ at $Y = 10^9$ (the last point of the band hull is always a vertex; $\Phi = 0$ there), exactly the one end vertex that section 228 measured. The end effect is at most $K_0(A) + K_0(z) + 2 \le 1.15Y^{1/6} + 4$ values of $x$ (crude), far below every error term; a sentence should say so in the manuscript's top block. h199's test extended the hull $3R$ beyond the band, which is why it saw $277/277$; the band hull gives one more at the top end.
+
+**(8) Independent numerics (own code `ref_excset.py`; computed).** Exact integer hull (monotone chain, pops on cross $\le 0$) over the band points within $3R$ of the block; $\Phi$ from exact integers ($\alpha x^3$, $k^2Y + x\,\|k\beta'\|x^2$, window $\lfloor K_0\rfloor + 2$). Divisors from `sympy`.
+
+| $Y$ | $d(Y-1), d(Y), d(Y+1)$ | $\eta = 0.02$ | $0.03$ | $0.06$ | top | h199's counts |
+|---|---|---|---|---|---|---|
+| $10^9$ | 4, 100, 8 | 2 | 2 | 1 | 2 (+1 at $x = A$) | 2 / 2 / 1 / 2 |
+| $735\,134\,400$ | 24, 1344, 8 | 31 | 43 | 46 | 53 | (not in h199) |
+| $1\,008\,000\,000$ | 8, 350, 4 | 10 | 13 | 15 | 11 | 10 / 13 / 15 / 11 |
+
+Totals: $230$ mismatches in $12$ blocks, $229$ explained, the one unexplained is the band end $x = A$. Every explained mismatch has $\Phi = 0$, $L_x = 1$, is explained by $(x - k^{\ast}) \mid Y$ with $k^{\ast}$ the deciding offset ($229/229$), none via $Y \pm 1$. Bounds of Lemma E1: $552, 680, 1265, 5771$ ($10^9$); $4889, 5998, 11067, 48834$ ($735\,134\,400$); $1722, 2119, 3948, 18019$ ($1\,008\,000\,000$), all met with room $10$–$10^3$. The $V_{\rm true}$ and $\sum\Phi$ columns of h199's table agree with mine where comparable ($10^9$: $507/505$, $489/487$ against h199's $490/488$ at $\eta = 0.03$: a one-vertex difference from the block boundary convention $X < x \le 2X$ versus $[X, 2X]$; $470/469$; $1\,008\,000\,000$: $504/494$, $489/476$, $473/458$, $472/461$ identical).
+
+## Corrections for the manuscripts (exact text)
+
+1. THEOREM_K Section 3 and PAPER Lemma 2.3: replace "$R_{\rm loc}(x) \le x/10$ (true throughout the band for $Y \ge 10^4$)" / "(true for $N \ge 10^4$)" by "(true throughout the band for $Y \ge 2.2\cdot10^5$)".
+2. Add after the Lemma D citation in step (b): "For $\gamma \ge 1/2$ (the first $26$ % of the bottom block) Lemma D is not available, but then $k_0 = 1$ and $(10/11)k^2\gamma \ge 1.82 > 1$ for every $k \ge 2$, so both steps hold trivially."
+3. Add to the top block of Theorem K: "At the two ends of the band the hull is truncated and the lemma's window leaves the band; this changes at most $1.15Y^{1/6} + 4$ values of $L_x$ (in practice one, the last point), below every error term."
+
+## Labels
+
+(1), (2), (3), (4), (6): proved, verified line by line. (5): hypothesis corrected, proved with $Y \ge 2.2\cdot10^5$. (5'): gap in the citation of Lemma D for $\gamma \ge 1/2$, repaired by a two-line argument, proved. (7): remark, crude bound proved. (8): computed, agrees with h199 and explains $229/229$ in-band mismatches. Observation that no mismatch has $\Phi = 1$, $L_x = 0$ and none involves $Y \pm 1$: computed, consistent with h199, not explained (the $Y \pm 1$ cases need a residue $1$ or $m - 1$ AND a tie, two coincidences).
