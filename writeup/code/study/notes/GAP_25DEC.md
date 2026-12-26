@@ -2059,3 +2059,11 @@ Files: [`../gap/h172/NOTE.md`](../gap/h172/NOTE.md) (derivation, predictions P1�
 ## 211. Sixth consistency pass (sections 199–208, the three notes, the manuscript): nine contradictions (the square-direction obstruction and the bounded-ratio law still stated as facts in two notes; "48 equivalent to exponent-pair progress" in three places against 197/200/206; the $K_8$ law as the every-$Y$ law), seven stale labels, one arithmetic mismatch ($0.23$ against $0.27$: $\mathrm{Var}\,Q_{\rm full} = 0.036$ in h168), four synthesis additions; all applied, with 209–210 added to the "Added since 47" paragraph; all links resolve (loops 1073–1076, hand-off, 05:20 UTC)
 
 [`../gap/h174/CONSISTENCY6.md`](../gap/h174/CONSISTENCY6.md). Not in scope, noted: the manuscript's piece-count rows keep "unrefereed" for the Davenport–Schinzel step. Score **47**.
+
+## 212. Mean square over the box (h175): only the coefficient vector $\equiv 1$ enters; regime A proved elementary, regimes B and C open; conditional range $\eta < 1/15$; main-session run of the registered test: total $= 0.994$ and $1.007$ of the diagonal at $Y = 10^7$, $X = Y^{0.5}$ and $Y^{0.4}$ (loops 1079–1084, 1090; 05:33 UTC)
+
+Files: [`../gap/h175/PROOF.md`](../gap/h175/PROOF.md), [`meansq.py`](../gap/h175/meansq.py), [`meansq.jsonl`](../gap/h175/meansq.jsonl). Superseded in its use by section 213. Score **47**.
+
+## 213. Anatomy of the chain (h176): the full-box mean square bounds $\sum_k|A_k|^2$ by a factor $10^5$ too much; cell $k = 1$ carries $82$ % of the tilted sum, and it sits in windows $|x - x^{\ast}| \le 3\gamma^{-1/2}$ around the integer crossings of $Y/x^2$ ($80$–$95$ % of the whole tilted sum, three blocks at $Y = 10^8$); consequence, derived and unproved: a bound $Y^{1/2}X^{-1/2}\log K_0$ at every $Y$, $o(\mu)$ on the whole band above $Y^{1/3}(\log Y)^2$, with no $L^1$ factor $K_0$ (loops 1085–1089, hand-off, 05:30 UTC)
+
+Files: [`../gap/h176/NOTE.md`](../gap/h176/NOTE.md), `anatomy.py`, `lags.py`, `crossings.py`, json. Numbers in the NOTE. The theorem to write: the per-crossing bump, the cancellation away from the crossings, the total; fork h177, then a referee before any label. Score **47**.
