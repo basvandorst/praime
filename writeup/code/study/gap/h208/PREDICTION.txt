@@ -1,0 +1,42 @@
+h208 (the break of section 249: net increment instead of total variation), registered before any run.
+Time stamp: REGISTERED.sha256. Objects as in h206/real_window.py (unchanged definitions):
+block B = (X, 2X], alpha_x = {Y/x}, a_x = 1 - min_{k<=wmax}(k^2 gamma_x + ||k beta_x||), gamma_x = Y/x^3,
+beta_x = {Y/x^2}, ind_x = 1[alpha_x >= a_x], Vmod(Y) = sum_{x in B} ind_x, mu_block = c' ln2 Y^(1/3),
+c' = 0.692543, K0 = 1.1447 gamma^(-1/3). Runs at Y0 = 1e8 (X = 5000, 3600) and 1e9 (X = 15811).
+
+P1 (Lemma P, the exact pairing). On any window on which a_x is constant, ind_x is the indicator of the
+    union of intervals [ (n + a_x) x, (n+1)x ): exactly one up-crossing and one down-crossing per period x,
+    the down-crossing at the multiple of x (the wrap) and the up-crossing at distance L_x = (1 - a_x) x
+    BEFORE it. Predicted: per-x up-count = per-x down-count = per-x wrap count = floor((Y0+H)/x) - floor(Y0/x)
+    for every x with at most the O(1) per block exceptions of 249(ii); measured L_x equals (1-a_x)x to 1e-3
+    relative; mean(L_x)/Y^(1/3) = c' = 0.6925 within 0.04, the SAME for both blocks (x-independent).
+P2 (the mechanism of 249 is void at the admissible length). Since the mean pair span is L = c' Y^(1/3) and
+    the admissible window is H_delta = (c'/2) delta Y^(1/3), a pair fits in the window only if L_x <= H:
+    predicted fraction of pairs contained in a window of length 0.346 Y^(1/3) is below 2 % (and 0 for the
+    typical x), rising past 50 % only for H >= c' Y^(1/3). So pairing-within-the-window cancels nothing at
+    delta = 1; the observed smallness of the net change must come from cancellation ACROSS x.
+P3 (net versus total variation). Over >= 500 windows per H: the net change Vmod(Y0+H) - Vmod(Y0) has
+    standard deviation in [0.7, 2.0] times sqrt(2 H ln 2) (two near-independent counts of mean H ln 2),
+    mean |net| / sqrt(H ln 2) in [0.6, 2.5], and max |net| / sqrt(H ln 2) in [2, 4.5] - a square root in H,
+    not O(1) and not H ln 2. At H = 0.346 Y^(1/3) (H ln 2 = 111): sd(net) in [10, 21].
+P4 (the correlation length is the obstruction). The per-x on-intervals have length L = c' Y^(1/3), so
+    acf_S(h) = 1 - h/L + O(h/x) for h <= L, and the window-mean ratio is rho(H) = 1 - H/(3L) for H <= L,
+    rho(H) = L/H - L^2/(3H^2) for H >= L. Predicted values 0.833, 0.76, 0.58, 0.40, 0.306 at
+    H/Y^(1/3) = 0.346, 0.5, 0.874, 1.4, 2, each within 0.10 of the measurement (h206 measured 0.72 and 0.31
+    at the first and the last). Hence rho(H_delta) = 1 - delta/6: the admissible window is at most half the
+    correlation length for every delta <= 2, and delta must exceed 2 before the mean is weaker at all.
+P5 (the frozen threshold breaks at the same scale). max_x |a_x(Y0+H) - a_x(Y0)| / mean(1 - a_x) equals
+    H / (0.605 Y^(1/3)) within a factor 2.5, so the frozen-threshold hypothesis of 249(ii) itself fails at
+    H ~ 0.6 Y^(1/3): the three constants (admissibility c'/2, damping 1/1.1447, freezing 0.605) are one scale.
+P6 (what a net bound would buy, derived, to be checked only numerically for the constants). With a reference
+    point from a k-th moment (exceptional count T M_k / A^k < H) and an increment bound B(H):
+    B = H ln 2 needs k >= 6 for a power saving (247: delta <= 2.1 Y^(-1/21)); B = C sqrt(H ln 2) needs only
+    k = 3 (delta >> Y^(-1/30)) and k = 2 gives delta >= 2.04. Predicted: the empirical C at Y = 1e8 is in
+    [1, 3], i.e. exactly the regime where the constant decides, and the needed H is 0.058 delta^2 Y^(2/3).
+
+Verdict rule. The break closes 48 only if the net increment obeys |net| <= C sqrt(h) at EVERY Y and every
+h <= Y^(3/5) with an absolute C. We predict: P1 and P2 hold (so 249's pairing mechanism is void as stated),
+P3 and P4 hold (the net change is square-root small but the correlation length forbids the window mean from
+being weaker before delta > 2), and the reduction is therefore to the "square-root increment law", which
+implies 48 by P6 and is implied by it: not weaker, but the first statement of the obstruction with the
+right h-dependence, and one the third moment (h205's last provable order 2s = 3) would suffice to use.
