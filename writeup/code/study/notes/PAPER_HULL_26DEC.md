@@ -24,7 +24,7 @@ for almost every $N$, with local vertex density $c'N^{1/3}/x = c'\gamma_x^{1/3}$
 
 Throughout, a *block* is $X < x \le 2X$ with $X = N^{1/3 + \eta}$, $0 \le \eta \le 1/6$. In the logarithmic measure of the band ($\ln x$ from $\tfrac13\ln N$ to $\tfrac12\ln N$) the blocks with $\eta$ in an interval of length $\ell$ carry a share $6\ell$ of $\mu(N)$.
 
-The first result is an exact description of the vertex condition. Let $\alpha_x = \{N/x\}$, $\beta'_x = \{N/x^2\}$, $\gamma_x = N/x^3$. Then (Theorem 3.2 below), up to a negligible exceptional set,
+The first result is an exact description of the vertex condition. Let $\alpha_x = \{N/x\}$, $\beta'_x = \{N/x^2\}$, $\gamma_x = N/x^3$. Then (Theorem 3.2 below), outside the divisor set of Lemma 2.3 (at most $2.41\,XN^{-1/3}(d(N-1) + d(N) + d(N+1))$ values of $x$ per block),
 
 $$L_x(N) = \mathbf 1\Bigl[\alpha_x \ge 1 - \min_{k \ge 1}\bigl(k^2\gamma_x + \|k\beta'_x\|\bigr)\Bigr].$$
 
@@ -38,7 +38,7 @@ so the constant $c'$ has an elementary integral representation.
 
 $$\sum_{X < x \le 2X}L_x(N) = \sum_{X < x \le 2X}\rho(\gamma_x)\,\bigl(1 + O(N^{-\delta'})\bigr),\qquad \delta' = \frac1{45} - \frac{3\eta}5 - \varepsilon,$$
 
-with the implied constant depending on $\varepsilon$ only. The proof uses two recalled inputs: the exponent pair $(1/6, 2/3)$ with its derivative conditions, and Vaaler's majorant and minorant; for $\eta \ge 0.019$ it also uses the divisor-tie description of the exceptional set (Section 3.5, derived), see Lemma 2.2.
+with the implied constant depending on $\varepsilon$ only. The proof uses two recalled inputs: the exponent pair $(1/6, 2/3)$ with its derivative conditions, and Vaaler's majorant and minorant. The exceptional set of the local model costs nothing: it is a divisor set (Lemma 2.3, proved), of relative size $N^{-(1/3 - \eta) + \varepsilon}$.
 
 Since $\rho(\gamma_x)/(c'\gamma_x^{1/3}) \to 1$ uniformly on the block when $\eta > 0$, this is the asymptotic $c'N^{1/3}\ln 2$ with the exact constant, at every $N$, with no exceptional set, on $N^{1/3 + \varepsilon} < x \le N^{1/3 + 1/27}$: a share $6/27 = 22.2$ % of $\mu(N)$. With Bourgain's exponent pair $(13/84, 55/84)$ the range is $\eta < 8/189$, with Huxley's $(32/205, 269/410)$ it is $0.0417$, and for a general pair $(k, l)$ it is $\eta < (1 - k - l)/(3(1 - k + l))$; under the exponent-pair conjecture $(\varepsilon, 1/2 + \varepsilon)$ the range is $\eta < 1/9$, i.e. $X \le N^{4/9 - \varepsilon}$, two thirds of the band. At the bottom block ($\eta = 0$) the Farey route gives the relative error $O(N^{-1/45 + \varepsilon})$, and the discrepancy route with $O(1)$ linear pieces (Remark 4.6) gives $O(N^{1/3 - 1/21 + \varepsilon})$; the main term $\sum_{z < x \le 2z}\rho(\gamma_x)$ is the block's deterministic finite-size value, $1.24$–$1.26$ times $c'N^{1/3}\ln 2$ at $N = 10^9$–$10^{10}$.
 
@@ -48,7 +48,7 @@ The second result is a reduction for the rest of the band. Let $\psi(u) = u - \l
 
 $$\sum_{X < x \le 2X}L_x(N) - \sum_{X < x \le 2X}\rho(\gamma_x) = -\,C_{\rm nar}(N; X) + E(N; X),\qquad |E| \ll N^{1/3 - \min(0.0184,\ \eta/4) + \varepsilon},$$
 
-where $C_{\rm nar}$ is the *narrow-passage sum* of Definition 7.1, an explicit sum of $\asymp N^{1/3}$ bounded terms. The error bound uses Huxley's lattice-point theorem (2003; the exponent $131/416$), the divisor-tie description of the exceptional set (Section 3.5, derived), and, on the top block only, a computed lemma on the running mean of the Farey envelope (Lemma E, Section 6.4).
+where $C_{\rm nar}$ is the *narrow-passage sum* of Definition 7.1, an explicit sum of $\asymp N^{1/3}$ bounded terms. The error bound uses Huxley's lattice-point theorem (2003; the exponent $131/416$) and, on the top block only, a computed lemma on the running mean of the Farey envelope (Lemma E, Section 6.4); the exceptional set of the local model is the divisor set of Lemma 2.3 (proved), below $N^{\eta + \varepsilon}$ on every block.
 
 **Theorem N (open).** For every integer $N$ and every block with $X = N^{1/3 + \eta}$, $\eta > 0$,
 
@@ -86,7 +86,7 @@ Check: local against global vertex status, $0$ mismatches of $2945$ at $N = 10^7
 
 ### 2.3 The local model
 
-**Lemma 2.2 (parametrisation; proved, exceptional set proved modulo the exponent pair).** For $|k| \le W$,
+**Lemma 2.2 (parametrisation; proved, exceptional set bounded by Lemma 2.3, proved).** For $|k| \le W$,
 
 $$\frac N{x + k} = (n + \alpha) - k\beta + k^2\gamma - k^3\delta + \dots,\qquad n = \lfloor N/x\rfloor,\ \delta = N/x^4 .$$
 
@@ -176,13 +176,13 @@ $$\mathbb E\,\Phi(\cdot, \cdot; \gamma) = \rho_W(\gamma) = \int_0^1\min_{1 \le k
 
 The first equality is Theorem 3.2 integrated over $\beta$. For the limit: the minimiser is a convergent denominator of $\beta$, and $\gamma^{-1/3}m(\beta)$ is a continuous bounded function of the lattice $\Lambda$ scaled by $\gamma^{1/3}$ on the modular surface; equidistribution of expanding closed horocycles (Sarnak, Zagier; recalled) gives the limit as an integral over the surface, which the right-edge decomposition of $\rho$ identifies with the Balog–Deshouillers constant. Numerically $\gamma^{-1/3}\rho = 0.692555, 0.692537$ at $\gamma = 10^{-6}, 10^{-7}$ and $0.6925437$ at $10^{-8}$, against $c' = 0.6925431$; an inclusion–exclusion quadrature over the Farey structure of $m$ gives $0.6925481$ and a Haar Monte Carlo $0.69244 \pm 0.00022$.
 
-### 3.5 Divisor ties
+### 3.5 Remark: the fine structure of the exceptional set
 
 With the per-$x$ window of Lemma 3.4, the model indicator $\mathbf 1[\alpha_x \ge a_x]$ equals the true vertex indicator at every $x$ of a block except at distance exactly $|k^{\ast}|$ from a divisor $d \mid N$ in the block, where the dropped cubic term of Lemma 2.2 puts a height on the other side of an integer (model $0$, true $1$, with $\alpha = a$ to $4$–$6$ decimals); this happens at rate $0.4$–$0.5$ per divisor, and exactly one such tie occurs per block at the end of the band. So
 
 $$V(N) - \sum_x\mathbf 1[\alpha_x \ge a_x] = O(d(N))\ \text{over the band},\qquad O(1)\ \text{on the top block},$$
 
-below every error term of Theorems K and R. (Derived; checked at $N$ near $10^9$ in eight structured families.)
+below every error term of Theorems K and R. (Derived; checked at $N$ near $10^9$ in eight structured families and at seven $N$ up to $2\cdot10^{11}$.) This remark describes which elements of the divisor set of Lemma 2.3 are actual mismatches; the proofs use only Lemma 2.3.
 
 ## 4. Theorem K: the Farey route
 
@@ -363,11 +363,11 @@ From (5.1), $\sum_xL_x - \sum_x\rho(\gamma_x) = S + \sum_x\psi(N/x) - C_{\rm res
 
 **Definition 7.1.** $C_{\rm nar}(N; X) = \sum_{k_1 < k \le K_0}\sum_{n, j}B_{k,n,j}$, the exact sum of the exact narrow passage sums of the block.
 
-Theorem 6.4 bounds $S$, Proposition 5.1 the marginal part, Proposition 6.3 $C_{\rm res}$; adding the divisor ties of Section 3.5 (derived), which replace the exceptional set of Lemma 2.2 on these blocks, gives
+Theorem 6.4 bounds $S$, Proposition 5.1 the marginal part, Proposition 6.3 $C_{\rm res}$; adding the exceptional set of Lemma 2.3 ($\le 2.41\,XN^{-1/3}(d(N-1) + d(N) + d(N+1)) \ll N^{\eta + \varepsilon}$, proved) and the band-end effect ($\le 1.15N^{1/6} + 4$) gives
 
-$$|E| \ll N^{131/416 + \varepsilon} + 0.26\,N^{5/12}X^{-1/4} + 1.0\Bigl(\tfrac34\tfrac N{X^2} + 6\Bigr) + 1.6K_0 + 3T_0 + 0.06\,N^{1/2}X^{-1/2} + d(N),$$
+$$|E| \ll N^{131/416 + \varepsilon} + 0.26\,N^{5/12}X^{-1/4} + 1.0\Bigl(\tfrac34\tfrac N{X^2} + 6\Bigr) + 1.6K_0 + 3T_0 + 0.06\,N^{1/2}X^{-1/2} + 2.41\,XN^{-1/3}\bigl(d(N-1) + d(N) + d(N+1)\bigr) + 1.15N^{1/6} + 4,$$
 
-i.e. $|E| \ll N^{1/3 - \min(0.0184, \eta/4) + \varepsilon}$ on $X = N^{1/3 + \eta}$ (Huxley's saving binds for $\eta \ge 0.074$, the resolved bound below). This proves Theorem R, modulo Huxley's theorem, Section 3.5 and, on the top block, Lemma E. $\square$
+i.e. $|E| \ll N^{1/3 - \min(0.0184, \eta/4) + \varepsilon}$ on $X = N^{1/3 + \eta}$ (Huxley's saving binds for $\eta \ge 0.074$, the resolved bound below). This proves Theorem R, modulo Huxley's theorem and, on the top block, Lemma E; the exceptional set enters through Lemma 2.3 (proved). $\square$
 
 | piece | bound at every $N$ | saving over $N^{1/3}$ | label |
 |---|---|---|---|

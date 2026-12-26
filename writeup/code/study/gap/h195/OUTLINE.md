@@ -7,8 +7,8 @@ Sources: `THEOREM_K_26DEC.md` (Sections 0–10, Addenda 1–4), `THEOREM_N_26DEC
 | Paper section | Content | Source |
 |---|---|---|
 | 1 Introduction | the hull, the band, the count $V(N)$, the almost-every law with $c' = 0.692543$, prior art (order $N^{1/3}\log N$ only), statement of Theorems K, R, N, what is new | K §0, §9; N §0, §7 |
-| 2 Setting and locality | points $b^+(x)$, band, local parameters $\alpha, \beta', \gamma$, radius $R$, window $W$; Lemma A (edge length), Lemma 1 (parametrisation, exceptional set), $\Phi$ on the torus | K §1–3 |
-| 3 The boundary function | Lemma I (one interval), Theorem 1 (exact formula), Corollary 2 (deciding offset), Lemma D (Minkowski), the density integral $\rho(\gamma)$ and the constant $c'$, divisor ties | K §4–5; log 228 |
+| 2 Setting and locality | points $b^+(x)$, band, local parameters $\alpha, \beta', \gamma$, radius $R$, window $W$; Lemma A (edge length), Lemma 1 (parametrisation), Lemma E1 = paper Lemma 2.3 (the exceptional set is a divisor set; proved h199, refereed h200), $\Phi$ on the torus | K §1–3; log 240–241 |
+| 3 The boundary function | Lemma I (one interval), Theorem 1 (exact formula), Corollary 2 (deciding offset), Lemma D (Minkowski), the density integral $\rho(\gamma)$ and the constant $c'$, divisor ties as a remark on fine structure | K §4–5; log 228, 240 |
 | 4 Theorem K | Farey route: Lemmas F1–F3, the measures, band-limited approximation (Vaaler, Lemma L), exponential sums in three ranges, the range $\eta < 1/27$; the discrepancy route and its ranges $2/135$, $1/51$ as a remark; the ceiling $4/9$ | K §6–7, Addenda 2–3 |
 | 5 The three-term identity and the marginal part | $L_x = (1-a) + \psi(Y/x) - \psi(Y/x - a)$; Huxley's theorem gives $Y^{131/416+\varepsilon}$; why exponent pairs do not | N §1–2 |
 | 6 Farey cell passages | Definition of passages, counts, local law with the Voronoi phase $c_0 = \{2\sqrt{YL}\}$, Fresnel closed form, resolved part $0.26Y^{5/12}X^{-1/4}$, Theorem S for the smooth-cell piece with Lemma E | N §3, §5 |

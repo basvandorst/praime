@@ -200,7 +200,8 @@ So Theorem R holds with $|E| \ll Y^{1/3 - \delta(\eta) + \varepsilon}$, $\delta(
 | Narrow net sums of square-root size at every $Y$ tested | computed, registered (h177, h180) |
 | Theorem S: $\lvert S\rvert \le 1.0(\tfrac34Y/X^2 + 6) + 1.6K_0 + 3T_0$ | proved modulo Lemma E ([h181](../gap/h181/PROOF.md), refereed [h182](../gap/h182/REPORT.md)); Lemma J repaired ($J \le 1.22/\gamma$ asymptotically, $2/\gamma$ unconditionally, measured $0.89/\gamma$); Lemma E in the sharp form $\lvert A_\gamma(\beta)\rvert \le (\rho - \gamma)^2/2$, extremal value proved, sup computed |
 | Lemma E: $\sup\lvert A_\gamma\rvert \le 0.25\gamma^{2/3}$, $\sup\lvert A'_\gamma\rvert \le 0.25\gamma^{-1/3}$ | computed, three decades, no drift; unproved |
-| **Theorem R** | proved modulo Huxley and, on the top block only ($\eta$ near $1/6$), Lemma E; elsewhere the unconditional Theorem S suffices (h182); the narrow sum defined exactly |
+| Exceptional set of the local model: $\le 2.41\,XY^{-1/3}(d(Y-1) + d(Y) + d(Y+1))$ per block | proved (Lemma E1, [h199](../gap/h199/PROOF.md)), refereed [h200](../gap/h200/REPORT.md); no divisor-tie input |
+| **Theorem R** | proved modulo Huxley and, on the top block only ($\eta$ near $1/6$), Lemma E; elsewhere the unconditional Theorem S suffices (h182); the narrow sum defined exactly; the exceptional set by Lemma E1 |
 | **Theorem N** | open; no method known (Section 4.4) |
 | Identification $C_{\rm nar} = Q$ (the incoherent residual of section 185) | heuristic only (h179: the marginal part and $C_{\rm tilt}$ nearly cancel, neither is a component of $V - \mu$ alone) |
 

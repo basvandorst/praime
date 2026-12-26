@@ -49,7 +49,7 @@ So $L_x(Y)$ is a function of the floor values $\lfloor Y/x'\rfloor$ for $\lvert 
 
 ## 3. Parametrisation (Lemma 1; proved, exceptional set proved: Lemma E1)
 
-**Lemma 1** ([h133](../gap/h133/PROOF.md), Section 1; exceptional set as corrected in [h134](../gap/h134/REPORT.md), item 1, and [h142](../gap/h142/REPORT.md), item 4). For $\lvert k\rvert \le W$,
+**Lemma 1** ([h133](../gap/h133/PROOF.md), Section 1; exceptional set as corrected in [h134](../gap/h134/REPORT.md), item 1, and [h142](../gap/h142/REPORT.md), item 4, and bounded by Lemma E1 below). For $\lvert k\rvert \le W$,
 $$\frac{Y}{x + k} = \frac{Y}{x}\Bigl(1 + \frac kx\Bigr)^{-1} = (n + \alpha) - k\beta + k^2\gamma - k^3\delta + \dots,\qquad n = \lfloor Y/x\rfloor,\ \delta = Y/x^4 .$$
 The local heights are $n - kB + \lfloor\alpha - k\beta' + k^2\gamma - k^3\delta + \dots\rfloor$. The affine part $n - kB$ does not change the lower hull's vertex set. The remainder after the quadratic term is at most $\sum_{j \ge 3}\lvert k\rvert^jY/x^{j + 1} \le 54\,x^{1/2}Y^{-1/2}(1 + o(1)) \ll X^{1/2}Y^{-1/2}$ on the block. Hence, with
 $$\Phi(\alpha, \beta'; \gamma) := \text{the strict-vertex indicator at } k = 0 \text{ of the lower hull of } \{(k, \lfloor\alpha - k\beta' + k^2\gamma\rfloor) : \lvert k\rvert \le W\},$$
@@ -329,7 +329,8 @@ Alcántara, Blanco, Criado and Santos (arXiv 2501.19193, 2025; read against the 
 | statement | label |
 |---|---|
 | Lemma A (edge length $\le 2b^{3/2}/\sqrt Y$; vertex status local within $R(x)$) | proved; $0$ mismatches ($10^7$ all $x$; $10^8$, $2000$ $x$) |
-| Lemma 1 (local heights $=$ affine $+ \lfloor\alpha - k\beta' + k^2\gamma\rfloor$; $L_x = \Phi(\alpha_x, \beta'_x; \gamma_x)$ off an exceptional set) | proved; exceptional set $\ll X^3/Y + WNY^{-\delta}$, relative $Y^{5\eta/2 - \delta}$, proved modulo the pair (h142 fixed the exponent); mismatch $\le 4\cdot10^{-3}$ per $x$ in exact arithmetic |
+| Lemma 1 (local heights $=$ affine $+ \lfloor\alpha - k\beta' + k^2\gamma\rfloor$; $L_x = \Phi(\alpha_x, \beta'_x; \gamma_x)$ off an exceptional set) | proved; exceptional set $\le 2.41\,XY^{-1/3}(d(Y-1) + d(Y) + d(Y+1))$ per block, relative $Y^{-(1/3 - \eta) + \varepsilon}$ (Lemma E1, [h199](../gap/h199/PROOF.md), refereed [h200](../gap/h200/REPORT.md); replaces the discrepancy bound $\ll X^3/Y + WNY^{-\delta}$, which h198 showed insufficient for $\eta \ge 0.019$); mismatch $\le 4\cdot10^{-3}$ per $x$ in exact arithmetic |
+| Lemma E1 (a mismatch $L_x \ne \Phi_x$ forces $(x-k) \mid Y$, $(x-k) \mid (Y-1)$ or $(x+k) \mid (Y+1)$ for some $k \le 1.2006\gamma^{-1/3}$; hypotheses $Y \ge 2.2\cdot10^5$, window inside the band) | proved (h199), refereed h200 with own code: $277/277$ and $229/230$ mismatches explained (the one left is the band end); band ends change $\le 1.15Y^{1/6} + 4$ values |
 | $\Phi$ well defined on the torus | proved |
 | Lemma I (vertex set in $\alpha$ is $[a(\beta'), 1)$) | proved (h134, h135 independently; corollary of Theorem 1); $1140$ sections, $0$ violations |
 | Lemma C ($a$ continuous, piecewise linear, $a' = k^{\ast}$; $\mathrm{Var}(a) = \mathbb E\lvert k^{\ast}\rvert \le W$) | proved, refereed; $0$ jumps measured, integer slopes |
