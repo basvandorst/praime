@@ -1,0 +1,31 @@
+h222 addendum, registered after the P5 run and before harm2.py. Clock: 22:45 UTC 26 Dec 2026.
+
+WHY. P5 as registered is REFUTED: M_min (least harmonic count giving the exact floor sum) grew as
+N^0.113 and N^0.168 over N = 100..1600 for alpha = 1234567/q and 7654321/q, q = nextprime(1e7),
+with M_min/N falling 4.18 -> 0.41. My registered reasoning assumed the truncation errors add in
+absolute value (sum_t min(1/2, 1/(pi M ||alpha t^2||)) ~ N ln M / (pi M), giving M_min ~ N ln N).
+They do not: the per-term errors are signed and oscillate, so they cancel.
+(The alpha = 3/q rows are degenerate and are discarded: alpha N^2 < 1 there, every floor is 0 and
+every alpha t^2 sits next to the integer 0 -- the extreme of idea 20's near-integer case, not the
+ladder's regime, where alpha ell^2 = (Y/x)^(1/3) >> 1.)
+
+NEW PREDICTION (harm2.py), registered before the run:
+Q1 (mechanism). The truncation error of the SUM at harmonic cut-off M behaves like
+    |err(M,N)| ~ c * N^p * M^(-s)  with p = 0.5 +- 0.15 and s = 1.0 +- 0.3,
+    i.e. square-root cancellation over the N terms and the single power 1/M of the sawtooth tail.
+    Fit over N = 200..6400 (dyadic) and M/N in {1/8, 1/4, 1/2, 1, 2}, several alpha, in log-log.
+Q2 (consequence). Hence M_min ~ N^(p/s) = N^(0.5 +- 0.2), NOT linear: the fitted exponent of M_min
+    in N over N = 200..6400, pooled over alpha, lies in [0.25, 0.75].
+Q3 (stability of the estimator). M_min measured with M_max = 4N and with M_max = 8N agree within a
+    factor 2 for at least 80 % of (N, alpha); so the "stable for every M' <= M_max" criterion is not
+    driving the exponent.
+Q4 (the near-integer exceptions, idea 20). The number of t < N with ||alpha t^2|| < 1/M at M = M_min
+    is O(1) on average (median <= 3) for generic alpha, and the largest single-term error at M_min is
+    below 0.5; so exactness is NOT decided by a single near-integer term for generic alpha.
+Q5 (what would break it). If instead p >= 0.9 (errors adding in absolute value) the theta route costs
+    M ~ N harmonics and cannot beat direct evaluation. If p ~ 0.5 the route costs sqrt(N) polylog
+    harmonics, each polylog by Hiary (recall), i.e. N^(1/2+o(1)) per piece -- which does NOT reach
+    poly(log N) either, but is far better than N and changes the ladder's arithmetic:
+    pieces Y^(1/4) x cost (Y^(1/4))^(1/2) = Y^(1/8) gives Y^(3/8) = Y^0.375 > Y^(1/3), so at d = 2
+    the harmonic route would LOSE to the hull unless the exponent p/s is below 1/3.
+    Registered consequence to be computed either way, with the crossover exponent stated.
