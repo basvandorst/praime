@@ -1,0 +1,54 @@
+h207 (idea 4: Vinogradov mean value / BDG decoupling for the Farey phase system), registered before any run.
+Time stamp: REGISTERED.sha256. Written 26 Dec 2026, 13:5x UTC.
+
+THE DERIVATION TO BE TESTED (written out in full in NOTE.md before the run).
+(a) With u = sqrt(Y) the Theorem N phase is EXACTLY LINEAR in u: 2m sqrt(Y(nk+j)/k) = m nu u,
+    nu = nu(n,j,k) = 2 sqrt(n + j/k). So the frequency set is N = #{nu} points on the real line,
+    spread Lambda = max nu - min nu = O(1) on every block, observed over the dyadic window
+    u in [sqrt(Y), sqrt(2Y)], |W| = (sqrt 2 - 1) sqrt(Y). One real variable, no curvature, no torsion:
+    the manifold is a line in R^1. The m-variable only dilates (frequencies m nu), it adds no dimension.
+(b) Decoupling's one advantage over the counting route of section 248 is that it holds for ARBITRARY
+    cap coefficients. For a 1-d frequency set that advantage is self-defeating: the FOCUSING vector
+    a_theta = e(-nu_theta u_0) has |S(u_0)| = N and |S| >= N/2 on |u - u_0| <~ 1/(4 Lambda), so
+        (1/|W|) int_W |S|^p du  >=  c_p N^p / (Lambda |W|),
+    while the l^2-decoupled bound for N caps with |a| <= 1 is Y^eps (sum |a|^2)^(p/2) = Y^eps N^(p/2).
+    Hence any coefficient-blind mean value of this shape can hold only for
+        N^(p/2) <= Lambda |W|,  i.e.  p <= p* := 2 ln(Lambda |W|) / ln N  ->  2(1/2)/(1/3) = 3,
+    and at p = 6 (the order section 247 needs) it fails by N^3/(Lambda|W|) = Y^(1/2)/Lambda.
+    PREDICTION: p* = 3 asymptotically = exactly section 248's threshold s <= 3/2, and the Y^(1/2)
+    sixth-moment deficit of 248 IS the focusing gap, i.e. the price of coefficient-blindness,
+    not an artefact of the triangle inequality.
+(c) BDG (Annals 2016) needs Fourier support in a delta-neighbourhood of a curve in R^n with non-vanishing
+    torsion and the dual ball of radius delta^(-n); Wooley's efficient congruencing needs translation-dilation
+    invariance of the underlying system. Neither hypothesis is met: dimension 1, and h205 measured
+    E_2(0) = 0.998*2N^2, E_3(0) = 0.994*6N^3, i.e. NO exact solutions beyond the diagonal, so there is no
+    system to iterate. PREDICTION: "does not apply by hypothesis", and the mean value it would supply is
+    false at p > 3 by (b).
+
+Objects of the test: Y = 1e8, block X = 5000 (eta = 0.129, N = 174, Lambda = 1.8841 from h205/f5000.json)
+and X = 3600 (eta = 1/9); the label block of h205/freqs.py unchanged; W = u in [sqrt Y, sqrt(2Y)],
+|W| = 4142.14 at Y = 1e8; focusing coefficients a_theta = e(-nu_theta u_0), u_0 the window centre;
+ratio_p := [(1/|W|) int_W |S|^p du] / N^(p/2), grid step <= 0.05 in u (>= 10 samples per period 1/Lambda).
+
+P1 (focusing is realisable and sharp). max |S_focus| over the grid >= 0.9 N; ratio_2 in [0.85, 1.4],
+   ratio_3 in [1.0, 2.5], ratio_4 in [1.5, 8], ratio_6 in [60, 600], ratio_8 >= 2000.
+   The crossover p with ratio_p = 2 lies in [3.0, 4.5] (predicted p* = 2 ln(Lambda|W|)/ln N = 3.82 at this size).
+P2 (the true weights do NOT focus: the control). Grouping the realised narrow psi-values of one Y into the
+   passage sums B_theta (labels (k,n,j)), the coherence c = |sum B_theta| / sqrt(sum B_theta^2) is <= 3
+   (focusing would give sqrt(N_pass) ~ 13), and sum|B_theta| / sqrt(sum B_theta^2) lies in [0.4, 1.2] sqrt(N_pass).
+   From h205/w5000.npz (30000 consecutive Y): max |S| / sigma <= 5.0, against the focusing value
+   sum|B| / sigma >= 15.
+P3 (the two prices are one number). ratio_6(focus) divided by the measured near-energy excess
+   E_3(1/|W|)/(6N^3) - 1 lies in [3, 12] (the derivation gives exactly 9 for a random control, since the
+   random excess is eps N^3/(9 Lambda) times the diagonal; h205 measured 1.64 times the random value).
+P4 (the trend to p* = 3). Recomputing N and Lambda at Y = 1e10 and 1e11 on the same eta = 0.129:
+   N/Y^(1/3) in [0.25, 0.55] at all three sizes, Lambda in [1.2, 4.0], and p* strictly decreasing with
+   values in [3.2, 4.3] (1e8), [3.1, 4.0] (1e10), [3.0, 3.9] (1e11).
+
+VERDICT RULE. Idea 4 closes 48 only if a decoupling/Vinogradov mean value of order 2s >= 6 applies to this
+frequency system. We predict the verdict: DISPROVED as an escape (hypotheses fail by dimension; the
+arbitrary-coefficient mean value is false beyond p = 3 by focusing), with the by-product that 248's
+threshold s <= 3/2 and its Y^(1/2) sixth-moment deficit are PROVED SHARP for every coefficient-blind
+method, and the entire deficit is shown by P2 to be unused by the true weights. If instead P1 fails
+(no focusing: ratio_4 < 1), the 1-d frequency set carries a rigidity h205 did not see and idea 4 becomes
+the open lemma "l^2 decoupling for the Theorem N frequencies at p = 6".
