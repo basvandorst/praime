@@ -1,0 +1,50 @@
+h218 (idea 24: the degree-d piecewise-floor model lower bound for point 49), registered before any run.
+Time stamp: REGISTERED.sha256. Clock: 22:08 UTC, 26 Dec 2026.
+
+MODEL (fixed here, before measuring). M_d on the range (z, A]: a partition of the integers of (z, A]
+into consecutive pieces I_1..I_E, each carrying one real polynomial P_i of degree <= d with
+floor(P_i(t)) = floor(Y/t) for every integer t in I_i. Cost = E (pieces above z) + z (direct evaluation
+below z). The per-piece primitive sum_{t in I} floor(P(t)) is assumed free (poly(d, log Y)): that is
+idea 19's missing primitive, open for d >= 2, and the model's main idealisation.
+l_d(x) := (x^(d+2)/Y)^(1/(d+1))  (idea 17's piece length; l_d(x) <= 1 iff x <= Y^(1/(d+2))).
+
+P1 (the identity, exact). For f(t) = Y/t the (d+1)-st divided difference over any d+2 nodes t_0..t_{d+1}
+    is (-1)^(d+1) Y / (t_0 t_1 ... t_{d+1}); over d+2 consecutive integers starting at x it equals
+    (-1)^(d+1) Y / (x(x+1)...(x+d+1)), and the forward difference is (d+1)! times it. Prediction:
+    exact symbolically (sympy, d = 1..6) and exact in integer arithmetic (no error term).
+
+P2 (the length lemma, the theorem's content). With C_d := ((4(d+1))^(d+1)/(d+1)!)^(1/(d+1))
+    (= 5.657, 6.604, 7.228 for d = 1, 2, 3; increasing to 4e = 10.873), every piece of M_d obeys
+    length <= max(2(d+1), C_d * l_d(right endpoint)). Prediction: in the data the measured longest
+    matching stretch L_d(x) satisfies L_d(x)/l_d(x) <= C_d at EVERY sampled x (a violation refutes the
+    lemma), and the median ratio lies in [0.8, 3.0] for d = 1, 2, 3 at Y = 1e8 and 1e10 (so the lemma
+    is tight up to a constant and the exponent of l_d is right).
+
+P3 (the threshold). No stretch of d+2 consecutive integers admits a degree-d polynomial below
+    x*_d := ((d+1)!/2^(d+1))^(1/(d+2)) Y^(1/(d+2)) (coefficients 0.7937, 0.9306, 1.0845 for d = 1, 2, 3).
+    Prediction: zero stretches of length >= d+2 below x*_d, and stretches of length >= d+2 do occur
+    within a factor 4 of x*_d above it.
+
+P4 (the exponent, measured). The greedy maximal partition of (z, A], z = Y^(1/(d+2)), A = sqrt(Y),
+    has piece count E with E + z fitted as Y^beta over Y = 1e6 ... 1e10: beta = 1/(d+2) to within 0.03
+    for d = 1, 2, 3 (0.3333, 0.2500, 0.2000), and E is within a factor 10 of the lower bound
+    (Y^(1/(d+2)) - z)/W_d, W_d = max(2(d+1), 4C_d) = 22.6, 26.4, 28.9.
+
+P5 (d = 1 against section 138). M_1 is a SUB-model of section 138's signed-polygon model (a partition
+    with one line per piece is a special case), so Theorem 1 at d = 1 is weaker than section 138's
+    Y^(1/3)/9; prediction: my d = 1 constant 1/W_1 = 1/22.6 is below 138's 1/9, i.e. consistent and not
+    an improvement. The signed/mod-2 generalisation (Theorem 2) is predicted to cost an extra factor
+    (2d+3) from the number of intervals of {|Y/t - P(t)| < 1}, since Y/t - P(t) = 0 has <= d+1 roots.
+
+P6 (the conclusion). E + z >> Y^(1/(d+2))/W_d with W_d asymptotic to 2d, hence polylog cost in M_d
+    forces d >= ln Y / ((1+c) ln ln Y) for cost <= log^c Y. Prediction: the d-dependence of the constant
+    is polynomial in d (not exponential), which is what makes the conclusion "polylog needs unbounded
+    degree" quantitative rather than formal.
+
+Verdict rule. The theorem counts for point 49 only if (i) P1 and the length lemma are proved outright,
+(ii) the lower bound matches idea 17's upper bound in the exponent for every d, and (iii) the honest
+reading is stated: it is a lower bound in a MODEL with a free primitive, it does not bound the window
+parity (section 141, Theorem W), and it does not bound methods using the arithmetic of Y (factoring,
+characters, Voronoi; Li's N^(9/28) is outside the model). I expect (i)-(iii) to hold and the point to
+be worth AT MOST a partial credit, because the model's free primitive is exactly where idea 21 says the
+real cost of the d = 2 rung sits (a class number per piece).

@@ -1,0 +1,55 @@
+h216 (cancellation INSIDE the near-rationality classes of section 258), registered before any run.
+Time stamp: REGISTERED.sha256.  Clock: 21:56 UTC 26 Dec 2026.
+
+OBJECTS.  Top-octave block xs in (X, 2X], X = floor(sqrt(Y)/2); exact minimiser of h213/core.py
+(= h210 safe.py criterion); psi_x = psi(alpha_x - a_x); narrow = k_x > 0.44 gamma_x^(-1/6);
+passages = maximal runs of consecutive narrow x with equal (k, n, j); B_theta = sum of psi over a
+passage; jmin(theta) = min(j mod k, (-j) mod k).  Classes: jmin = 1, 2, 3, [4,5], [6,9], [10,inf).
+Per Y and per class: n_j (count), A_j = sum|B|, S_j = sum B (SIGNED), Q_j = sum B^2.
+Random Y in [Yc, 1.01 Yc] (spacing >> correlation length L = c' Y^(1/3)); every ratio formed per Y
+before averaging, so the mu ~ Y^(1/3) drift cancels; standard errors over the Y sample.
+Scales: 1e6 (X=500), 1e8 (X=5000), 1e10 (X=50000); 1e11 (X=158113) if it runs in minutes.
+
+P1 (THE DECISIVE ONE: inside a class the signs are random, no more and no less).
+    R_j = rms_Y(S_j) / sqrt(mean_Y Q_j) lies in [0.75, 1.25] for every class with mean n_j >= 20,
+    at Y = 1e8 and 1e10.  (R_j = 1 is exactly the random-sign null, E[S^2] = sum B^2.)
+    Equivalently the cancellation exponent inside a class is 1/2: rms(S_j)/A_j is within a factor
+    1.4 of 1/sqrt(n_j).  Also: no class carries a systematic bias, |mean_Y(S_j)| < 3 SE for every class.
+P2 (what per-class square-root cancellation would buy, registered as a number).
+    T_cls = mean_Y sum_j |S_j| (the class-wise triangle inequality) satisfies
+    T_cls / sum|B| = sqrt(kbar / (2P)) within a factor 1.5 at 1e8 and 1e10
+    (prediction from A_j ~ n_j A' kbar / j and |S_j| ~ sqrt(n_j) rms_j), i.e. about 0.15 at 1e8 and
+    0.09 at 1e10; hence T_cls/mu < 0.3 at 1e8 and < 0.1 at 1e10, and T_cls/mu FALLS with Y
+    (like ln K_0 * Y^(-1/12), a drop of 20-30 % from 1e6 to 1e10).
+    CONSEQUENCE, registered: per-class square-root cancellation is not merely enough for 48, it is a
+    power saving Y^(1/12) BEYOND the omega(log K_0) that 48 needs.  So if P1 holds, the class
+    decomposition is sufficient and the whole question is whether it is PROVABLE (P3).
+P3 (why it is not provable this way: the dominant class has no better spacing).
+    Frequencies nu_theta = 2 sqrt(L), L = n + j/k (section 250, phase linear in u = sqrt Y).
+    Within class jmin = j the minimal gap is within a factor 2 of j times the global minimal gap
+    (differences of j/k - j/k' are j(k'-k)/(kk')).  So for jmin = 1 - the class carrying 38-70 % of
+    the mass - the spacing is UNCHANGED, the large sieve stays diagonal (section 248), and a per-class
+    bound is available only in mean square over u, never pointwise.  Prediction: measured
+    min-gap(class 1) / min-gap(global) in [0.5, 2], and min-gap(class j)/min-gap(global) grows with j.
+P4 (pointwise worst case).  sup over the sampled Y of sum_j |S_j| / mu is below 3 times its mean,
+    and the sup of |C_nar|/mu is below 0.6 at 1e8 - i.e. no sampled Y is near the trivial bound.
+P5 (item 3, the overlap test of h214: damping and the r = 1 saving TRADE, they do not compound).
+    Differenced kernel coefficients min(1/m, b_x), b_x ~ 1.1447 F(Lambda)/K_0.  The m = 1 term's
+    share of the differenced l^1 mass is 1/ln(1/b) within a factor 2 (0.25-0.45 at 1e8), because the
+    mass is carried by the flat range m <= 1/b, each term contributing b.  So clearing m = 1 - the
+    only harmonic with a real van der Corput saving (section 255: 13-26x) - buys a constant fraction,
+    not the logarithm; damping and saving overlap on a set of relative size 1/ln K_0.
+P6 (structure of the class, for the proof attempt).  The passage starts x_0 inside one class are NOT
+    an arithmetic progression: the coefficient of variation of their gaps is >= 0.5 at 1e8 and 1e10,
+    so no direct Poisson summation or van der Corput in a regular variable is available per class.
+
+VERDICT RULE.  Idea "cancellation inside the classes" closes 48 only if a per-class bound is provable
+pointwise in u.  I predict: P1 holds (the cancellation is there, and is exactly the random-sign null,
+so observing it re-observes section 252's random walk rather than adding information); P2 holds (it
+would be more than enough); P3 holds and is the obstruction (the dominant class jmin = 1 inherits the
+global spacing, so the only available per-class bound is the diagonal large sieve = mean square over
+u).  Therefore the registered verdict is "sufficient but not provable by spacing: the logarithm is
+reducible in truth and irreducible by this decomposition", with the obstruction named as the jmin = 1
+class.  If instead P1 FAILS with R_j well below 1 for some class (extra cancellation beyond random
+signs), that class has internal structure and becomes the new target; if R_j > 1.25 for the jmin = 1
+class, the classes are coherent and the decomposition is actively harmful.

@@ -1,0 +1,51 @@
+h219 (decide section 259's sub-null anomaly R_{10+} = 0.727 +- 0.040, 0.777 +- 0.044).
+Registered before any run.  Clock: see REGISTERED.sha256 (date -u at write time 2026-12-26 ~22:15 UTC).
+
+OBJECTS.  Reference minimiser gap/h213/core.py (= h210 safe.py criterion), top-octave block
+X = int(sqrt(Y)/2), x in (X, 2X].  Narrow cut k > 0.44 gamma^(-1/6).  Passages = maximal runs of
+consecutive narrow x with equal (k, n, j).  B_theta = sum of psi over the passage.
+jm = min(j mod k, (-j) mod k).  q = floor(ell / k) = number of complete periods in the passage.
+R_cell = rms_Y(S_cell) / sqrt(mean_Y Q_cell),  S = sum B,  Q = sum B^2; R = 1 exactly under the
+random-sign null.  Y random on the 20 % window [Y, 1.2Y), nY >= 200.
+
+STRUCTURAL IDENTITY (not a prediction, stated so it is not mistaken for one): jm >= 10 implies
+k >= 20, and for k = 20..21 only j in {10, 11} qualifies, so class 10+ is a strongly k-weighted
+tail selection.  Large minimising k requires small k^2 gamma, i.e. small gamma, i.e. x at the TOP
+of the block: class 10+ is also a spatial selection on the block's upper end.
+
+P0 (estimator sanity).  With the signs of B permuted at random inside each cell, R_perm = 1.00
+within 2 of its own se for every cell with mean n >= 10, at both scales.  If this fails the
+estimator is broken and everything else is void.
+
+P1 (reproduction).  At 1e10, nY >= 300: R_{10+} in [0.70, 0.88] with se <= 0.05, i.e. the sub-null
+survives a larger sample at >= 3 sigma.  At 1e11: R_{10+} <= 0.92 with se <= 0.06.
+
+P2 (the k-tail reading).  Mean k inside class 10+ exceeds the overall kbar by a factor >= 1.5 at
+both scales, and mean x0/X inside class 10+ exceeds the overall mean by >= 0.15.
+
+P3 (THE DECISIVE STRATIFICATION).  Predicted: the sub-null is carried by k, not by jm.
+  (a) R(k >= 20) <= 0.90 at both scales, while R(k < 20) lies in [0.93, 1.07].
+  (b) Within the band k >= 20, R(jm >= 10) and R(jm < 10) differ by less than 2 combined se.
+  (c) The relative-k reading is the same at both scales: binning by k/K0, the lowest R is in the
+      top bin and is <= 0.90, at 1e10 and at 1e11 alike.
+If (a) holds and (b) holds -> SELECTION EFFECT (the anomaly is "k in the upper tail / top of the
+block", not near-rationality).  If (b) fails with jm >= 10 clearly below jm < 10 at fixed k ->
+GENUINE, jm carries it.  If P1 fails -> ARTEFACT of the narrow window and small n.
+
+P4 (mechanism if k carries it).  In the top k band, relative to the overall mean: mean ell/k is
+smaller, the fraction of passages with q = 0 (no complete period) is >= 0.35 against <= 0.12
+overall, and mean |B| is smaller.  A q = 0 passage is a partial sawtooth run, whose sum carries a
+deterministic endpoint bias rather than a free sign -- the proposed mechanism for sub-null rms.
+
+P5 (neighbour versus global).  The negative off-diagonal of the sub-null cell is concentrated in
+x-adjacent passages: 2 * mean_Y(sum over adjacent pairs of B_i B_{i+1}) / mean_Y Q accounts for at
+least half of (R^2 - 1), and the mean adjacent pair correlation is at least 3 times the mean pair
+correlation over all pairs in magnitude.
+
+P6 (size, whatever the verdict).  The mass share of the sub-null cells stays <= 0.15 of sum|B|, so
+the anomaly cannot close 48 by itself at either scale.
+
+CONSEQUENCE IF GENUINE (registered so it is not invented afterwards): a mechanism producing
+anti-correlation among generic (large-jm) passages would predict the same sign of off-diagonal in
+the dominant class j_min = 1 once conditioned on the same q and k; that conditional test is stated
+here as the follow-up and is NOT run in this fork.

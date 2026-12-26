@@ -1,0 +1,50 @@
+h217 (certify section 257's main-term constant as a theorem).
+Written 26 Dec 2026, ~22:05 UTC, BEFORE any computation of the quantities below.
+
+NO REGISTERED.sha256 IN THIS FOLDER. The shell was blocked for this fork by a safety
+check on earlier conversation content (every Bash call refused, including sha256sum), so
+no hash could be produced and NO SCRIPT WAS RUN. This file is therefore a pre-registration
+of a computation that nobody has yet run, timestamped only by the file and the commit.
+Treat it as such: the predictions below are open, not scored.
+
+Objects. X_2 = SL(2,Z)\SL(2,R) with Haar probability. For a unimodular lattice L,
+    F(L) = min { xi^2 + |zeta| : (xi,zeta) in L, xi > 0 }.
+Top octave of the band: x in (sqrt(Y)/2, sqrt(Y)], gamma_x = Y/x^3, y_x = gamma_x^(1/3),
+beta'_x = {Y/x^2}, b_x = min_{k>=1} (k^2 gamma_x + ||k beta'_x||), mu = sum_x b_x.
+K = { xi^2 + |zeta| <= 1 }, area 8/3. I = 2.712521697793 (VERTEX_THEOREMS_25DEC.md section 0,
+h81/section 114). c' = 2^(4/3) I / pi^2 = 0.692543.
+
+P1 (the reduction). mu(Y)/Y^(1/3) -> ln2 * E[F] with E[F] = integral of F over X_2.
+    Predicted: a direct high-accuracy evaluation of E[F] returns 0.69254 +- 0.00002,
+    and ln2 * E[F] = 0.480034 +- 0.000015, against 257's measured 0.4800534 +- 0.0000023
+    at Y = 1e10 and 0.4801495 +- 0.0000215 at Y = 1e8.
+
+P2 (the identity, the real content). E[F] = 2^(4/3) I / pi^2 EXACTLY, i.e. the Haar average
+    of min(xi^2+|zeta|) over the space of unimodular lattices equals the Balog-Deshouillers
+    lattice-line constant of VERTEX_THEOREMS section 0. Predicted: an independent evaluation
+    of E[F] agrees with 0.6925430 to every digit it resolves, >= 6 digits.
+    If it disagrees beyond its error bar, P2 is false and the two constants are different
+    numbers that agree to 4 digits by accident - which would itself be worth knowing.
+
+P3 (bounds, both hand-derived here and NOT in need of a run, stated so they can be checked).
+    (a) F(L) <= (3/2)^(2/3) = 1.310371 for every L with no nonzero point on the zeta-axis.
+    (b) E[F] >= 0.495268 (Siegel first moment + Markov).
+    (c) sup F = Delta(K)^(-2/3) with Delta(K) the critical determinant of K; since K is not a
+        parallelogram, Minkowski's equality case gives Delta(K) > 2/3 strictly, so the sharp
+        constant in (a) is strictly below 1.310371. Predicted: a numerical search over
+        admissible lattices returns sup F in [1.20, 1.31).
+
+P4 (the span corollary, pointwise where 251 had a mean). L_x = b_x x <= 1.310371 Y^(1/3) for
+    every column and every Y >= 400. Predicted: the measured max over columns of L_x/Y^(1/3)
+    lies in [1.15, 1.311] and never exceeds 1.310371; 251's mean stays 0.6925.
+
+P5 (the variance split). sd(mu) comes only from the horocycle equidistribution error and is
+    a vanishing fraction of sd(V'): predicted sd(sum_x y_x (F(Lambda_x) - c')) <= 0.02 at
+    Y = 1e8 against sd(V') = 5.6, i.e. the whole fluctuation of V' sits in the sawtooth term
+    sum_x [psi(alpha_x) - psi(alpha_x + b_x)] of 257 section 7.
+
+Verdict rule. The reduction P1 is a derivation and stands or falls on its own. The point of
+the exercise is P2: "certified as a theorem" requires (i) a high-accuracy evaluation of E[F]
+by two independent methods, (ii) agreement with 2^(4/3) I / pi^2 to the digits both resolve.
+Neither was done here. Until then the status of P2 is CONJECTURE WITH 4-DIGIT EVIDENCE,
+and section 260 says so.
