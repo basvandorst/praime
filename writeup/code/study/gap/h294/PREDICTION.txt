@@ -1,0 +1,54 @@
+h294 — (k,j) PAIR-CORRELATION STRUCTURE OF THE NARROW-PASSAGE SUM
+Registered before any run. Section 337 of notes/GAP_25DEC.md.
+Seed: 29400 (mine; NOT h280's 48244, NOT h284's, NOT h281's 31415926).
+Scales: main 1e9 and 1e10 (random Y, never 10^k); HELD OUT 1e12.
+
+OBJECT. Narrow passages of a top-of-band block, each with (k, n, j) and signed B,
+via gap/h280/passlib.py (reference implementation, not rebuilt).
+s = sign(B); |B| = magnitude; c0 = {2 sqrt(Y L)}, L = (n k + j)/k.
+
+RELATIONS TESTED (all five registered here; no relation added after looking):
+  R1  different k, |k - k'| = 1, any j
+  R2  equal k, adjacent j (|j - j'| = 1)
+  R3  Farey neighbours: |k j' - k' j| = 1, k != k'
+  R4  close ratio: |j/k - j'/k'| <= 1/(2 K0), k != k'
+  R5  close Voronoi phase: ||c0 - c0'|| <= 0.02, any (k,j)
+
+STATISTICS. For each relation: sign correlation rho_s = mean(s s') over pairs in the
+relation, and magnitude correlation rho_m = Pearson of (|B| - median|B| per k) pairs.
+NULL. Permute, independently within each k, the (|B|, s) labels across that k's j-values:
+this preserves every k's multiset of |B| AND its sign rate exactly, and destroys the
+(k,j) pairing. 400 shuffles. z = (observed - null mean)/null sd.
+SAMPLING ERROR, stated with each band: with n_pairs pairs the sd of rho_s under the null
+is ~1/sqrt(n_pairs). Expected n_pairs per Y ~ 9e2 (1e10), so SE(rho_s) ~ 0.033 per Y and
+~0.007 pooled over 24 Y. FLOOR: rho_s >= -1 always, and rho_s cannot exceed 1; for R2 the
+pair count is bounded by (n_narrow - #distinct k), so at small Y the band is wide.
+Registered detection threshold: |z| > 3.0 on the pooled statistic.
+
+CLAUSES
+P1 (machinery). gap/h280/passlib.py at Y=1e10, Xf=1 reproduces h180: npass = 961 and
+   n_narrow = 956 EXACTLY (integers, no tolerance). Falsifier: either differs.
+P2 (R2 shows structure). Equal k, adjacent j: |rho_s| >= 0.05 with |z| > 3 pooled.
+   REASON REGISTERED: by section 324's derived mechanism B = sum_m (-1/2 pi i m) e(m c0) G_m
+   with c0 = {2 sqrt(Y L)} and L = (n k + j)/k, so adjacent j at fixed k shift L by 1/k,
+   i.e. c0 by ~sqrt(Y/k)/k -- NOT small, so I expect this to be WEAK. I register
+   |rho_s| in [0.05, 0.40]; falsifier |rho_s| < 0.05 or > 0.40.
+P3 (R3 Farey neighbours). |z| < 3; falsifier |z| >= 3.
+P4 (R1 adjacent k). |z| < 3; falsifier |z| >= 3.
+P5 (R5 Voronoi phase). SHOWS structure, |rho_s| >= 0.10, |z| > 3 -- by construction, since
+   B is dominated by its m=1 term e(c0). Falsifier: |rho_s| < 0.10.
+P6 (the price). For every relation that shows structure, with nu = mean neighbourhood size
+   and rho the measured sign correlation, |1 + rho*nu| >= 0.5, so the pair structure gives
+   NO power saving (a power saving needs 1 + rho*nu = Y^{-2 delta} -> 0).
+   Falsifier: |1 + rho*nu| < 0.5 for any relation.
+P7 (injection calibration). Injecting a target pair correlation of strength p into the signs
+   along the relation is detected at |z| > 3 for p >= 0.10, and the smallest detectable p
+   is reported. Falsifier: p = 0.20 injected and not detected at |z| > 3.
+P8 (HELD OUT, 1e12). The sign of rho_s for R2 and for R5 is the same as at 1e9/1e10, and
+   each |rho_s| agrees within a factor 3. Falsifier: a sign flip, or a factor > 3.
+
+VERDICT REGISTERED IN ADVANCE: I expect R5 to show structure and to be NON-computable
+(c0 contains sqrt(Y L), which is the information being computed), R2 to be weak or null,
+R1/R3/R4 null, and P6 to hold -- i.e. the pair structure does NOT give a power saving and
+point 48 does not live here either. I am registering this expectation so that a positive
+result is scoreable against it.
