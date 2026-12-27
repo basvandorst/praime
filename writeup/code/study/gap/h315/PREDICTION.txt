@@ -1,0 +1,125 @@
+h315 — Delta via a kernel (exponential-sum) representation
+Registered 20:36:11 UTC 27 Dec 2026, before any run.
+Seed for random Y: 20261227 (stated here, used by core.py).
+
+================================================================
+THE DERIVATION (done on paper before any code was written)
+================================================================
+
+Section 316: S_- = {t<l : M r_t < D}, S_+ = {t<l : M(D-r_t) < D}, Delta = |S_+| - |S_-|,
+with r_t = N_t mod D, N_t = Y(x0^2 - x0 t + t^2), D = x0^3, P(t) = N_t/D.
+
+Write delta = 1/M and define the SIGNED window indicator on R/Z
+
+    g(u) = +1 if {u} in (1-delta, 1),  -1 if {u} in [0, delta),  0 otherwise.
+
+Then exactly  Delta = sum_{t<l} g(P(t))  (up to the t with r_t = 0 exactly, see below).
+
+Fourier coefficients. ghat(0) = delta - delta = 0, and for m != 0
+
+    ghat(m) = int_0^1 g(u) e(-mu) du
+            = [ (1 - e(m delta)) - (e(-m delta) - 1) ] / (-2 pi i m)
+            = (2 - 2 cos(2 pi m delta)) / (-2 pi i m)
+            = i (1 - cos(2 pi m/M)) / (pi m)
+            = 2 i sin^2(pi m / M) / (pi m).
+
+Since g is real, ghat(-m) = conj(ghat(m)) = -ghat(m), so with
+U_m = sum_{t<l} e(m P(t)) = sum_{t<l} e(m N_t / D) (the piece's m-th harmonic),
+
+    Delta  =  - (4/pi) * sum_{m>=1} [ sin^2(pi m / M) / m ] * Im U_m .            (*)
+
+That is the kernel representation. Note the coefficient grows like pi^2 m / M^2 for m << M
+and only decays like 1/m beyond, so sum_m |ghat(m)| DIVERGES logarithmically: (*) converges
+conditionally, through cancellation in Im U_m, not absolutely. This is the Erdos-Turan
+situation and it is the heart of what is tested below.
+
+Sizes to compare (all from section 316/349, to be re-measured here):
+  operating point M = 4*ceil(sqrt(l));  |S| ~ 2l/M = sqrt(l)/2;  |Delta| ~ sqrt(|S|) ~ l^(1/4)/sqrt(2).
+  A generic quadratic exponential sum of length l has |U_m| ~ sqrt(l)  (second difference 2 m gamma).
+
+DERIVED CONSEQUENCE, the thing this run is for:
+  any bound on (*) that passes through |U_m| is at best  ~ sqrt(l) * log  (Erdos-Turan
+  optimised at H ~ sqrt(l)), whereas |Delta| ~ sqrt(l/M). The shortfall factor is therefore
+  ~ sqrt(M) * log l, which at M = 4 sqrt(l) is ~ 2 l^(1/4) log l.
+  And to get Delta EXACTLY (section 349: it enters the identity divided by two and F must be
+  an integer), the truncation H must resolve the window: I derive H_min ~ l, i.e. no saving
+  over enumerating the piece.
+
+================================================================
+CLAUSES
+================================================================
+
+P1 (machinery, checked BEFORE registering anything about it is impossible since this file is
+    hashed first; so it is registered as a clause). My piece builder reproduces section 316/349:
+    (a) 0 intersections of S_+ and S_- over all pieces tested;
+    (b) median |S|/l within a factor 2 of 1/(2 sqrt l);
+    (c) median |Delta|/sqrt(|S|) in [0.35, 1.40] (316 reports 0.6325, 0.6014, 1.1547, 0.5286).
+    Falsifier: any of (a) failing once, or (b)/(c) outside those bands at two of three scales.
+
+P2 (the coefficient). ghat(m) = 2 i sin^2(pi m/M)/(pi m) agrees with numerical integration of
+    the definition to < 1e-9 absolute for all m <= 50 at M = 8 and M = 32, and sympy confirms
+    the closed form symbolically. Falsifier: disagreement > 1e-9.
+
+P3 (the representation converges to Delta). On pieces with no exact integer point (r_t = 0 for
+    no t), the partial sum S(H) = -(4/pi) sum_{m<=H} sin^2(pi m/M)/m * Im U_m converges to the
+    integer Delta: median over pieces of |S(H) - Delta| is a DECREASING function of H over the
+    grid tested, and at the largest H tested is below 1.0.
+    Falsifier: median error not decreasing, or >= 1.0 at the largest H, at two of three scales.
+    PRIOR: 0.80 that this holds. If it fails the representation is wrong or mis-derived and
+    the idea dies at step 1, which I will report in the first line.
+
+P4 (|U_m| sits at the square-root floor). Median over 1 <= m <= M of |U_m|/sqrt(l) lies in
+    [0.4, 2.5] at every scale, with no growth in m across the range (ratio of the median over
+    the top half of the m-range to the median over the bottom half in [0.5, 2.0]).
+    Falsifier: median outside the band, or the top/bottom ratio outside [0.5, 2.0].
+    This is the clause that prices the route: |U_m| ~ sqrt(l) is what makes every
+    absolute-value bound exceed |Delta| ~ sqrt(l/M).
+
+P5 (the shortfall, measured not asserted). Define B_ET(H) = l/H + (4/pi) sum_{m<=H}
+    sin^2(pi m/M)/m * |U_m|, the bound (*) gives when |Im U_m| is replaced by |U_m| and the
+    tail by the trivial l/H. Then min_H B_ET(H) / |Delta| grows with l, and its measured
+    consecutive-scale exponent in l lies in [0.15, 0.40] (my derivation says the factor is
+    ~ sqrt(M) log l = 2 l^(1/4) log l, whose exponent in l is 0.25 plus a log, so I register
+    the band around 0.25 widened for the log and for small-l effects).
+    Falsifier: exponent outside [0.15, 0.40] at both consecutive-scale steps.
+
+P6 (the cost, the decisive clause). Let H_min be the smallest H on the grid with
+    |S(H') - Delta| < 1/2 for every grid H' >= H. Then median H_min grows at least linearly
+    in l: the consecutive-scale exponent of median H_min in l lies in [0.80, 1.30].
+    Falsifier: exponent < 0.80 at both steps -- which would mean fewer than l harmonics suffice
+    and the route gives a genuine saving over enumeration. I register BOTH sides explicitly:
+    an exponent below 0.8 is the outcome that would make this route live, and I am predicting
+    it does not happen.
+    PRIOR: 0.80 on [0.80, 1.30], 0.15 on < 0.80, 0.05 on > 1.30.
+
+P7 (what it costs to evaluate one harmonic -- registered because it decides whether P6 is the
+    binding constraint). U_m is a quadratic exponential sum in t with fixed modulus D, so it
+    admits closed-form/reciprocity evaluation in polylog (Gauss-sum reciprocity), independently
+    of l. I do NOT implement a polylog evaluator here; I register only the weaker, checkable
+    claim that U_m depends on (m, gamma, l) through the quadratic phase and NOT on Y beyond it:
+    two pieces at different Y with matching (second difference 2 m gamma mod 1, linear
+    coefficient mod 1, l) give |U_m| agreeing to 5 %.
+    Falsifier: disagreement > 5 % on a matched pair. Reported as untestable if no matched pair
+    with l within 2 % can be constructed.
+
+================================================================
+HELD-OUT
+================================================================
+Open scales: Y = 10^6, 10^7, 10^8 (small, because S(H) for H ~ l costs l*H per piece).
+Held out: one random Y near 10^9 drawn with seed 20261227, run only after
+VERDICT_BEFORE_HELDOUT.txt is written. Held-out clauses: H1 = P3, H2 = P4, H3 = P6.
+
+================================================================
+SIDE CONDITION I AM CARRYING (the fault the parent made in five briefs)
+================================================================
+Section 352: the first-piece exposure is the family g_c = dist(c, x0 Z) < x0/M, of which
+section 334's c = o(x0) is the k = 0 case, and 13.5 % of random Y are inside it. Every
+first-piece figure below is reported separately from the band, with g_c/(x0/M) beside it.
+I register no prediction about the first piece.
+
+================================================================
+NOT CLAIMED
+================================================================
+- I do not claim (*) is new; it is the standard Fourier expansion of a window indicator, and
+  the point of the run is its PRICE, not its novelty.
+- A shortfall factor is not a lower bound: it prices this representation, not every method.

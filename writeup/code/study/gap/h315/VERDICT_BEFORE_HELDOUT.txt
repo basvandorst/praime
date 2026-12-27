@@ -1,0 +1,66 @@
+h315 — verdict on the open scales, written BEFORE the held-out run.
+Written 20:52 UTC 27 Dec 2026.  Held-out Y: one random Y near 10^9, seed 20261227.
+
+OPEN-SCALE OUTCOMES (Y = 10^6, 10^7, 10^8; 20 pieces each, band (sqrt Y, 2 sqrt Y])
+
+  Y      l_med   H_min   H_min/l   B_opt/|D|   |D|/sqrt|S|   |U_m|/sqrt(l)   ratio
+  1e6    213.5   143     0.836      5.19        0.8556        0.9221          0.9466
+  1e7    350.0   257     0.717     10.60        0.7618        0.8875          1.0176
+  1e8    741.0   575     0.668     18.59        0.5244        0.8807          0.9381
+
+  consecutive exponents in l_med:  H_min  +1.1860, +1.0736
+                                   B/|D|  +1.4446, +0.7487
+                                   |U_m|/sqrt l  -0.0774, -0.0102
+
+CLAUSE VERDICTS ON THE OPEN SCALES
+  P1(a) 0 intersections of S_+ and S_-            HOLDS (0 of 60 pieces)
+  P1(b) |S|/l within 2x of 1/(2 sqrt l)           HOLDS (0.938, 0.881, 0.904 of predicted)
+  P1(c) median |Delta|/sqrt|S| in [0.35,1.40]     HOLDS (0.856, 0.762, 0.524)
+  P2    ghat(m) = 2i sin^2(pi m/M)/(pi m)         HOLDS (symbolic 0; numeric 2.5e-32)
+  P3    converges, median err < 1 at H_max        SUBSTANCE HOLDS, LETTER FAILS.
+        Median error at H_max is 0.0209, 0.0048, 0.0040 -- far below the registered 1.0,
+        and the trend over H/l = 2^-6 .. 2^+4 is 2.19 -> 0.040 (1e6), 2.00 -> 0.025 (1e7),
+        1.71 -> 0.023 (1e8).  But I registered the median error as "a DECREASING function
+        of H over the grid tested", and it is not monotone: 1e7 goes 0.276 -> 0.295 and 1e8
+        starts 1.71 -> 1.80.  My own PREDICTION.txt says the series converges only
+        CONDITIONALLY "through cancellation in Im U_m, not absolutely", i.e. with Gibbs
+        oscillation -- so strict monotonicity is something my own stated reasoning already
+        excluded.  Recorded as a failed clause of the kind the plan keeps logging.
+  P4    |U_m| at the sqrt(l) floor                HOLDS (0.922, 0.887, 0.881; ratio ~0.95)
+  P5    shortfall exponent in [0.15,0.40]         FAILS (+1.4446, +0.7487).
+        Diagnosis, from an unregistered split of the ratio into its two factors:
+        B_opt/sqrt(l) = 0.796, 1.240, 1.256 -- the NUMERATOR behaves as derived, ~ sqrt(l);
+        median |Delta|/l^(1/4) = 0.586, 0.506, 0.353 -- the DENOMINATOR falls instead of
+        being flat.  median |Delta| is a median of small integers (median |Delta| ~ 2) over
+        20 pieces, whose sampling error I never derived.  So the exponent of the RATIO is
+        contaminated by the denominator and P5 as registered tests a statistic I should not
+        have registered.  What is solid is B_opt ~ 1.25 sqrt(l), which with |Delta| ~ 0.6
+        sqrt|S| gives a derived shortfall ~ 3 l^(1/4) = 1.5 sqrt(M).
+  P6    H_min exponent in [0.80,1.30]             HOLDS (+1.1860, +1.0736) -- THE DECISIVE
+        CLAUSE.  H_min is linear in l, median H_min/l = 0.836, 0.717, 0.668.
+  P7    matched-pair test                         UNTESTABLE AS DESIGNED.  The best pair in
+        a ~300-candidate scan matches the second difference to 1.7e-6 but the LINEAR
+        coefficient only to 0.042, so it is not a phase match; matching two independent
+        fractional coordinates to 1e-3 needs a pool of order 10^3 with l within 2 %, which
+        my scan does not contain.  Reported as untestable, not as a failure.  (Incidental,
+        unregistered: a 4.2 % mismatch in the linear coefficient moves |U_1| by 64 %, which
+        says these sums are very sensitive to the linear term, as a Gauss-type sum should be.)
+
+MY VERDICT ON THE TASK, BEFORE THE HELD-OUT RUN
+  The kernel representation is exact, verified, and USELESS for the purpose.  Reaching the
+  integer Delta needs H ~ 0.7 l harmonics -- linear in l -- so evaluating the representation
+  costs what enumerating the piece costs, even though each U_m is individually a quadratic
+  exponential sum.  And any bound that passes through |U_m| is short of |Delta| by ~ 1.5
+  sqrt(M) ~ 3 l^(1/4), because |U_m| sits at the sqrt(l) floor while Delta is the much
+  smaller sqrt(l/M).
+
+EXPECTATIONS FOR THE HELD-OUT SCALE (Y ~ 10^9), stated now
+  H1 (= P3 substance): median error at H_max well below 1.  EXPECT HOLD, high confidence.
+  H2 (= P4): median |U_m|/sqrt(l) in [0.4,2.5], ratio in [0.5,2.0].  EXPECT HOLD; I expect
+     the median to continue drifting slowly down, so around 0.85-0.88.
+  H3 (= P6): median H_min/l in the same range as the open scales.  EXPECT 0.60-0.70 --
+     i.e. I expect the slow DOWNWARD drift of H_min/l (0.836, 0.717, 0.668) to continue,
+     NOT to level off.  If H_min/l comes out below 0.55 that is a drift I cannot call
+     linear, and I will say so.
+  Held-out run uses HMULT = 4 and 8 pieces for cost (l ~ 1000-2500 at 10^9); H_min/l < 0.84
+  on every open scale, so H_max = 4 l still brackets it with margin.
