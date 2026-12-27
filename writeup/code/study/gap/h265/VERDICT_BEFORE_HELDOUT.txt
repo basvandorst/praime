@@ -1,0 +1,56 @@
+h265 / idea 42 - VERDICT, written BEFORE the held-out run (P8).
+
+DISPROVED, and the idea's own killer understates the case twice.
+
+1. The identity the idea states is FALSE. "D(Y) mod 4 = sum_m pi(Y/m^2) mod 2" fails for
+   10241 of the 20000 Y below 20000 - a fair coin. A(Y) = #{(q,m): q m^2 <= Y} counts the
+   n with exactly one ODD exponent; the parity object's increment set is the n with exactly
+   one exponent = 1 mod 4. Corrected identity (0 failures, Y <= 20000):
+       D_half(Y) = T(Y) + s(s-1)/2  (as integers, s = floor(sqrt Y)),
+       T(Y) = A(Y) + B(Y) + S4(Y)   (mod 2),
+   B = #{n = p^(4k+3) m^2, p prime, p not dividing m}, S4 = #{squares with d = 1 mod 4}.
+   S4(Y) = #{k <= sqrt Y : omega(squarefree kernel of k) even}, of size ~ c sqrt Y, so the
+   CORRECTION alone is a Mertens-type count over sqrt Y, costing (sqrt Y)^(2/3) = Y^(1/3):
+   the repair sits exactly ON the wall the idea is trying to get under.
+
+2. The method does not merely redistribute - run over the whole m-range it LEVELS at
+   Y^(1/2). For a primitive of exponent theta, sum_{m <= sqrt Y}(Y/m^2)^theta has exponent
+   EXACTLY 1/2 for every theta < 1/2, with constant 1/(1-2theta); Y^(1/2) log Y at 1/2.
+   The per-term quality cancels against the range length.
+
+3. Every variant of the split costs at least the m = 1 term, with equality only at
+   theta = 1/2 (exact rationals):
+       m = 1 term alone ................ theta
+       symmetric split (phi = theta) ... theta        (pure redistribution, an identity)
+       general split ................... phi/(1 - 2theta + 2phi)
+       split, dual side sieved ......... 1/(3 - 2theta)    (1/3, 2/5, 3/7, 1/2)
+       distinct-argument variant ....... (1 + theta)/3      (1/3, 5/12, 4/9, 1/2)
+       whole m-range, per term ......... 1/2
+   and 1/(3-2theta) > theta exactly when (2theta-1)(theta-1) < 0, i.e. theta < 1/2.
+   So the decomposition is NEUTRAL at the known exponent (Polymath 4, theta = 1/2) and
+   strictly HARMFUL for any better primitive: its overhead GROWS as the primitive improves
+   (Y^(2/21) at theta = 1/3). It cannot be the source of an improvement, only a consumer.
+
+4. Of the idea's two clauses: "the small-m terms are full parity problems" SURVIVES (the
+   m = 1 term is pi(Y) itself, and item 3 shows the rest never undercuts it). "the large-m
+   terms are counts over short ranges where the parity is cheap" FAILS as a route: they are
+   individually cheap and collectively not, which is exactly the levelling of item 2.
+
+5. One real structure, found while testing P7 and NOT registered: Y//m^2 takes only
+   3*2^(-2/3) Y^(1/3) = 1.8899 Y^(1/3) distinct values (measured 1.8898 at six scales
+   including two random Y), because the distinct regime m <= (2Y)^(1/3) and the collapsed
+   regime meet there. So the m-sum needs pi at ~1.89 Y^(1/3) points, not sqrt Y - but the
+   largest is still Y, so the cost is (1+theta)/3 > theta and the killer survives this too.
+   85 % of the distinct arguments keep odd multiplicity (0.8431 at every scale), so no
+   further mod-2 collapse.
+
+Registered clauses that FAILED: P3's numeric form (measured exponent 0.50 +- 0.01) - the
+measured values are 0.539/0.530 at theta = 1/3 because the constant 1/(1-2theta) = 3 sits
+in the measurement; the deviation is exactly ln(1/(1-2theta))/ln Y (predicted 0.03976 vs
+measured 0.03946 at 1e12; 0.02509 vs 0.02506 at theta = 1/4), so the asymptotic claim is
+confirmed and the clause as I wrote it was badly registered. P7 FAILED in part: bit mean
+(0.4927) and the congruence tests hold, but the bits are strongly autocorrelated
+(0.911, 0.885, 0.868 at lags 1-3) with 315 runs against 3536 expected - that is the floor
+collapse of item 5, not arithmetic structure, and it is what led to item 5.
+
+Score: 47, unmoved. No point.
