@@ -92,21 +92,37 @@ sufficient here.
 $(p,q)$ gives $(g')^pk^q \ge k^{p+q} \ge k$." The last inequality needs
 $p + q \ge 1$, which is false for most pairs: $(1/6, 2/3)$ has $p+q = 5/6$ and the
 conjectural pair $(\varepsilon, 1/2+\varepsilon)$ has $p+q = 1/2$. The correct
-accounting, with $N = k$ and $F \asymp m\sqrt Y$ (Section 4.4's own
-$g^{(d)}k^d \asymp m\sqrt Y$), is $(F/N)^pN^q = Y^{p/3 + q/6}$ at the top of the
-band, so a pair beats the trivial $k = Y^{1/6}$ iff
-$$2p + q < 1.$$
-Known pairs: $(1/2,1/2)$ gives $Y^{1/4}$ (worse — and this reproduces Section 4.4's
-own second-derivative figure $Y^{1/4}$, a consistency check); $(1/6,2/3)$ gives
-exactly $Y^{1/6}$, the trivial bound; pairs with $2p+q<1$ do exist and give a small
-power saving in $j$; the conjectural pair gives $Y^{1/12} = k^{1/2}$, square-root
-cancellation. **So exponent pairs are not inapplicable — they apply, and some known
-ones already save a power in the $j$-sum.** The reason they do not rescue Theorem N
-is the budget of §4, plus the fact that the weight must first be removed and is not
-of bounded variation relative to its size (its variation over $j$ is of the order of
-$k$ times its typical value, so Abel costs a factor $k$ unless it is split into the
-$\approx \ell \bmod k$ humps of the Dirichlet kernel, on which the pair acts on
-sums of length $k/(\ell \bmod k)$ and gives almost nothing).
+accounting is as follows. **The bound compared against is that of the unweighted
+$j$-sum at one $(m,k,n)$: its length $\varphi(k) \asymp k \asymp Y^{1/6}$ at the top
+of the band — not the $Y^{1/3}$ of the whole narrow sum.** With $M = k$ and
+$F \asymp m\sqrt Y$ (Section 4.4's own $g^{(d)}k^d \asymp m\sqrt Y$),
+$$(F/M)^pM^q = (m\sqrt Y/k)^pk^q = Y^{p/3 + q/6}\ \text{ at } k \asymp Y^{1/6},
+\qquad \text{below } Y^{1/6} \iff 2p + q < 1.$$
+
+| pair | $2p+q$ | bound | against trivial $Y^{1/6}$ |
+|---|---|---|---|
+| $(0,1)$ | $1$ | $Y^{1/6}$ | equal (it *is* trivial) |
+| $(1/2,1/2)$ | $3/2$ | $Y^{1/4}$ | **worse** by $Y^{1/12}$ |
+| $(1/6,2/3)$ | $1$ | $Y^{1/6}$ | exactly trivial |
+| $A(1/6,2/3) = (1/14,11/14)$ | $13/14$ | $Y^{13/84}$ | **beats** it, saving $Y^{1/84}$ |
+| $A(1/14,11/14) = (1/30,13/15)$ | $14/15$ | $Y^{7/45}$ | beats it, saving $Y^{1/90}$ |
+| conjectural $(\varepsilon,1/2+\varepsilon)$ | $1/2$ | $Y^{1/12}$ | $= k^{1/2}$, square root |
+
+The $Y^{1/4}$ of $(1/2,1/2)$ reproduces Section 4.4's own second-derivative figure, a
+consistency check. **So exponent pairs are not inapplicable — they apply, and a known
+pair, the $A$-process image of $(1/6,2/3)$, already saves $Y^{1/84}$ in the unweighted
+$j$-sum** ($A$ itself is RECALL; the arithmetic above is mine). The reason they do not
+rescue Theorem N is *not* the phase: the pair bounds the **unweighted** sum, and our
+weight must be removed first, which is not
+possible for less than a factor $k$: Abel costs
+$\max_j|G_1| + \mathrm{Var}_jG_1 \asymp k$, so the route gives
+$k\cdot k^{1-\delta} = k^{2-\delta}$ against the weighted trivial bound
+$\sum_j^{\ast}|G_1| \asymp c_2k\ln k$ — **worse by nearly a full power of $k$**.
+Splitting into the $\approx \ell \bmod k$ humps of the Dirichlet kernel leaves the
+pair acting on sums of length $k/(\ell \bmod k)$, which gives almost nothing. The
+obstruction is the weight's concentration (Lemma W, $\ell^1 \approx \ell^2\ln k$),
+and §4's budget is untouched by any of this: it already grants *perfect* square-root
+cancellation in the weighted sum, which is more than any pair delivers.
 
 ## 4. The budget: $j$ is worth $1.42$, and the deficit is all in $k$
 
