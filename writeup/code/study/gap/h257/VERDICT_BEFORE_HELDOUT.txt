@@ -1,0 +1,44 @@
+h257 / idea 33 -- verdict written BEFORE the held-out Y = 1e14 run.
+
+DISPROVED.  The emptiness premise is true and the batching is impossible.
+
+1. Emptiness premise CONFIRMED (and it matters): at h = ceil(ln Y) the non-empty
+   cells are 0.0454 / 0.0161 / 0.0049 of all cells at 1e8 / 1e10 / 1e12, with at
+   most one shell point per cell, and the output size is the shell count itself,
+   39 / 70 / 101 -- i.e. Theorem W's h*ln(A/z), polylog.  So the output-size
+   floors of sections 286, 288 and 293 genuinely do NOT bind here; idea 33 was
+   right that this is the one place where a polylog-shaped algorithm is not
+   excluded by output size.
+
+2. Batching is impossible, and the boundary is definitional.  A single-tangent
+   certificate (sound: 0 false positives in ~400 000 blocks) certifies
+   0.046 / 0.046 / 0.046 of empty single cells at 1e8/1e10/1e12 (0.052/0.047/
+   0.044 on random Y) and EXACTLY ZERO blocks of B >= 2 cells, at every scale and
+   on random Y.  Reason: the Farey cell is by construction the longest range on
+   which the tangent error stays under one period (gamma*ell^2 = 1), measured
+   median E = 0.81-0.84 periods per cell, and certification needs E < 0.5
+   (measured: certified fraction 0.36-0.45 at E < 0.3, 0.17-0.18 at E in
+   [0.3,0.5), and 0.0000 at E >= 0.5).  A block of B cells carries E ~ B^2
+   periods, so the widened target covers the whole circle.
+
+3. The smoothness premise is REFUTED.  Idea 33 asserts the cells' inhomogeneous
+   terms "vary smoothly".  The cell-to-cell increment of the foot phase is
+   exactly uniform: median distance to 0 = 0.2526 / 0.2588 / 0.2499 against 0.25
+   for uniform, fraction below 0.05 = 0.1002 / 0.0943 / 0.0998 against 0.10.
+   There is no smoothness to exploit.
+
+4. Consequence: the certificate tree has NO internal nodes above the leaves, so
+   its cost is the number of leaves, Y^(1/3) -- the wall it was meant to break.
+   The idea's own stated killer is correct and is the root-level form of this:
+   emptiness across cells is a statement about Y's band divisors, and by section
+   293's ND1 the root decision is "does Y have a (near-)divisor in [z, A]".
+
+5. NOT claimed: the apparent law #S = h*(ln(A/z) - 1), which fits Y = 10^k at
+   three scales to 39.3/39, 68.2/70, 101.1/101, is an ARTEFACT of 10^k being
+   divisor-rich; on 12 random Y per scale the ratio to h*ln(A/z) is 1.042/1.291/
+   1.029, consistent with c = 0.  Likewise "every certified cell has ell = 1",
+   true at Y = 10^k, is an artefact: on random Y certified cells reach ell = 50 /
+   20 / 471.  The correct statement is "at most one cell, never two".
+
+Held-out prediction (C7): at Y = 1e14, C1's ratio in [0.80,1.25] at h1 and the
+certified fraction at B = 2 is exactly 0.0000.
