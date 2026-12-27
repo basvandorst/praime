@@ -1,0 +1,52 @@
+h252 / idea 29 (the bits of D(Y)) — pre-registration
+Written 12:24 UTC 27 Dec 2026, before any measuring run.
+
+DERIVED BEFORE REGISTERING (so these are claims, not fits):
+
+  Tower:  D(Y) = sum_{j>=0} 2^j B_j(Y),  B_j(Y) = #{n <= Y : bit j of d(n) is 1}.
+  Demand: D mod 2^k  =  sum_{j<k} 2^j (B_j mod 2^{k-j})   -- so bit k-1 of D needs
+          B_0 mod 2^k, B_1 mod 2^{k-1}, ..., B_{k-1} mod 2.
+  Shape:  A_j = disjoint union over v <= j of { v_2(d(n)) = v  and  bit_{j-v} of the
+          odd part of d(n) is 1 }, and { v_2(d(n)) = v } = { square times r prime
+          powers with odd exponents, sum of v_2(e_i+1) = v }.
+
+CLAUSES.
+
+P1. D(Y) = floor(sqrt Y) mod 2 for every Y <= 2e6. Prediction: 0 failures.
+
+P2. d_half(n) = #{a <= sqrt n : a | n} is odd  <=>  n = q^(4k+1) m^2 with q prime,
+    q does not divide m, OR n is a square with d(n) = 3 mod 4.
+    Prediction: 0 failures for n <= 2e6 (section 136 confirmed, exact integers).
+
+P3. The tower is exact: D(Y) = sum_j 2^j B_j(Y) at every checkpoint. 0 failures.
+
+P4. Densities |A_j(Y)|/Y at Y = 1e7 (main run):
+      j=0: 3.16e-4 +- 10%        j=1: [0.085, 0.105]
+      j=2: [0.35, 0.52]          j=3: [0.25, 0.45]
+      j=4: [0.10, 0.30]          j=5: [0.02, 0.12]      j=6: [0.001, 0.05]
+
+P5. DIRECTION CLAUSE (this is the idea's own premise, and I predict it FAILS):
+    density(A_2) > density(A_1) at every scale measured, i.e. the bit-sets are NOT
+    "sparser as k grows" in the range of k that the tower actually needs. If instead
+    density(A_j) decreases monotonically in j for all j >= 1, idea 29's premise is
+    confirmed and my verdict is wrong.
+
+P6. #{n <= Y : d(n) = 2 mod 4} = sum_{k>=0} sum_{m} #{q prime : q^(4k+1) m^2 <= Y,
+    q does not divide m}, exactly, for Y <= 2e6. Prediction: 0 failures.
+
+P7. HELD OUT, run only after the verdict is written and hashed (Y = 1e8):
+    (a) density(A_1) in [0.085, 0.100];
+    (b) density(A_1) at 1e8 < density(A_1) at 1e7 (falls like 1/log Y);
+    (c) the ordering density(A_2) > density(A_1) persists;
+    (d) the tower identity P3 holds at 1e8.
+
+P8. VERDICT CLAUSE, registered before the held-out run: the tower's cost is
+    NON-DECREASING in k, because rung 2 (D mod 8) needs B_1 mod 4 -- two bits of a
+    prime-times-square count -- and no method below the exact count is known for it.
+    What would refute this: density(A_j) decreasing in j for all j >= 1 AND the
+    demand on each B_j being only mod 2.
+
+WHAT I AM MEASURING vs INFERRING (stated in advance): I measure set sizes and
+structure in exact integers. I do NOT measure a cost exponent -- a cost needs an
+algorithm. Every statement about c_k is an inference from the structure plus the
+project's own recorded exponents, and is labelled as such.

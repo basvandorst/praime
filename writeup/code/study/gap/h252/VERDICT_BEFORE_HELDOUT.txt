@@ -1,0 +1,46 @@
+h252 / idea 29 — verdict, written 12:3x UTC 27 Dec 2026 BEFORE the held-out Y = 1e8 run.
+
+VERDICT: idea 29 is DISPROVED, and not by its own stated killer.
+
+Its killer guessed "every bit costs the same Y^(1/3)". The truth is worse for the idea
+and is structural, not a cost measurement:
+
+1. THE PREMISE IS FALSE. The bit-sets are not "sparser as k grows". Measured at 1e7:
+   density(A_j) = 3.162e-4, 0.1218, 0.3486, 0.4192, 0.2874, 0.1243, 0.0329 for
+   j = 0..6. It RISES to a peak at j = 3 and only then falls. The sparse sets are
+   j = 0 (free: the squares) and j >= 6 (negligible mass); everything in between,
+   which is where the tower's mass lives, is dense.
+
+2. THE DEMAND IS THE WRONG WAY ROUND (derived, verified for k <= 6, 0 failures):
+   D mod 2^k = sum_{j<k} 2^j (B_j mod 2^{k-j}).
+   Bit k-1 of D needs B_0 mod 2^k, B_1 mod 2^{k-1}, ..., B_{k-1} mod 2. So the DENSE
+   low-j sets must be known to high precision, and the sparse high-j sets enter only
+   mod 2. Sparsity is real but it is in the wrong place. This is why "the ladder's
+   cost is the maximum, not the sum" is unavailable: the maximum is over the dense
+   terms carrying the strictest precision demands.
+
+3. THE TOWER STALLS AT RUNG 2, with a price from the project's own log. Rung 1
+   (D mod 4) needs B_1 mod 2 -- the PARITY of the prime-times-square count, which is
+   section 136's object and costs Y^(1/3) by the hull. Rung 2 (D mod 8) needs B_1
+   mod 4, i.e. two bits of that count. GAP_25DEC.md line 102 records pi mod 2 at
+   x^(5/12) and pi mod 4 at about x^(1/2). So rung 2 is priced at ~Y^(1/2) against
+   the Y^(1/3) we already have: the tower is non-decreasing in k and already loses
+   at k = 3.
+
+4. STRUCTURE, exactly (verified): A_1 = {v_2(d(n)) = 1} disjoint-union {squares with
+   d = 3 mod 4}, and in general A_j contains ALL of {v_2(d) = j} because d = 2^j u
+   with u odd has bit j set. {v_2(d) = v} = {square times r prime powers with odd
+   exponents, sum v_2(e_i+1) = v}. So every A_j with j >= 1 is a union of
+   prime-power-times-square sets -- the shapes are right, the densities are not.
+
+5. WHAT I WILL NOT CLAIM. The exact reduction P6 (#{d = 2 mod 4} = sum over k,m of
+   prime counts, 0 failures) does NOT give a hardness barrier: recovering pi(Y) from
+   it needs the m >= 2 terms, i.e. sum_{m <= sqrt Y} T(Y/m^2), which for T = Y^(1/3)
+   is already 3*Y^(1/2). So a fast B_1 does not yield a fast pi, and claiming
+   "the bits are pi-hard" would be wrong. The barrier is item 2, not hardness.
+
+HELD-OUT PREDICTIONS (P7), unchanged from PREDICTION.txt:
+ (a) density(A_1) at 1e8 in [0.085, 0.100]
+ (b) density(A_1) at 1e8 < 0.1218 (the 1e7 value)
+ (c) density(A_2) > density(A_1) at 1e8
+ (d) the tower identity holds at 1e8
