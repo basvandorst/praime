@@ -1,0 +1,56 @@
+h263 / idea 40 (the complexity class of pi(x)) -- pre-registration
+Registered 2026-12-27 ~15:40 UTC, before any computation and before any literature search.
+
+Clause tested, verbatim from notes/IDEAS_50_26DEC.md, idea 40:
+  "Kills it: the input has only $\log x$ bits of freedom, too little to encode a hard
+   instance; this is probably provably the wrong frame, and proving that is itself the
+   result (nature of the obstruction)."
+
+P1 (membership, tight). pi(x) with x in binary is in #P exactly, not merely in FP^{#P}:
+    the NDTM that guesses y in [2, 2^n), accepts iff y <= x and y is prime (AKS, poly
+    time), has exactly pi(x) accepting paths. Check: brute-force accepting-path count
+    equals pi(x) for all x <= 2^12, 0 mismatches, exact integers.
+    => the idea's own upper bound "in FP^{#P}" is true but not tightest.
+
+P2 (the stated killer is FALSE). "The input is a number, not a circuit" carries zero
+    complexity-theoretic content: under binary encoding every language over {0,1} IS a
+    set of integers, so no lower bound and no barrier can follow from the input's shape.
+    Predicted verdict: the idea's killer clause is refuted; any real obstruction must
+    come from the semantics of pi, not from the input being a number.
+
+P3 (prescribed-count formulas). For every l >= 1 and every k with 0 <= k <= 2^l there is
+    a formula on l variables, constructible in poly(l) time, with exactly k satisfying
+    assignments (the comparison circuit "y < k"). Check: brute force for l <= 16 over a
+    sample of k, 0 failures, exact integer counts.
+
+P4 (self-defeat theorem; the real obstruction). If there is a poly-time PARSIMONIOUS
+    many-one reduction g from #SAT to pi (pi(g(phi)) = #phi), then by P3 there is a
+    poly(log k)-time algorithm k |-> x_k with pi(x_k) = k, hence p_k <= x_k < p_{k+1}:
+    the k-th prime located to within one prime gap, unconditionally. Predicted: provable;
+    i.e. the hardness route presupposes the prime-locating power it was meant to forbid.
+
+P5 (expansion price for Turing reductions). If #SAT on m variables Turing-reduces to pi
+    with every query of bit length <= c*m, then #SAT is solvable in 2^{cm/2 + o(m)} time
+    (Lagarias-Odlyzko: pi(x) in time x^{1/2+o(1)}). Predicted exact threshold c = 2 under
+    counting SETH, i.e. a hardness reduction must output x >= 4^{m(1-o(1))}.
+
+P6 (the frame is logically SOUND). Window parity is in Parity-P; L_pi = {(x,k): pi(x)>=k}
+    is in PP; and if pi were #P-hard under poly-time Turing reductions then pi in FP would
+    give FP = #P, hence P = PP. Predicted: all three hold, so "probably provably the wrong
+    frame" is false in the logical sense -- a completeness result WOULD deliver the
+    conditional lower bound the project wants.
+
+P7 (literature). No published result places pi(x), the n-th prime, or the divisor
+    summatory function D(Y) in a completeness class for any counting class, and no
+    conditional lower bound exists for a succinct-input counting problem of this shape.
+    Predicted: none found (falsified by exhibiting one).
+
+P8 (the rescue by richer parameterisation). The richest project object (window parity in
+    (x, x+h] in an arithmetic progression a mod q) has O(log x + log h + log q) = O(n)
+    bits of freedom, a constant factor more, not more in order. Predicted: the counting
+    versions do NOT escape P4 (pi(.;q,a) is surjective onto N too), the parity version DOES
+    escape P4 (a mod-2 count cannot calibrate x_k), so if any version of the frame survives
+    it is window parity, and its obstruction is a different one.
+
+HELD OUT until last, after VERDICT_BEFORE_HELDOUT.txt is written:
+  H1. P3 at l = 18 and l = 20, five random k each, exact brute-force counts.
