@@ -1,0 +1,76 @@
+VERDICT BEFORE THE HELD-OUT SCALE, idea 39, fork h262
+Written 27 Dec 2026, 16:00 UTC, after the main batch (ae_main.json, 9 windows at
+p ~ 1e8, 1e12 and a random p near 1e12) and before any run at p ~ 1e15.
+
+VERDICT: idea 39 is DISPROVED in its central claim, and the disproof is
+quantitative, not rhetorical.
+
+1. The claim "exact with certainty after O(sqrt h) rounds" is false twice over.
+   (a) Counting, not existence, is the task, and the cost of amplitude
+       estimation is governed by sqrt(t(N-t)), not sqrt(N). With the prime
+       density t/N = 1/L this is (sqrt(L-1)/L) N: LINEAR in h, saving only a
+       factor of order sqrt(L) = sqrt(ln p).
+   (b) "With certainty" is not available at all. BHMT's Exact_Count
+       (Theorem 17) is bounded error (>= 2/3), not Las Vegas, and its M is
+       chosen adaptively from a first estimate of t: exactness is a property of
+       the run, not of the algorithm. In the zero-error model the decision
+       form is OR on h bits, with exact quantum query complexity h: no speedup.
+
+2. MEASURED: the luck-free resolution floor M_res = 2 pi sqrt(t(N-t)) - the M
+   below which consecutive estimator grid points are more than 1 apart in
+   t-units, so that no M can separate t from t+-1 - EXCEEDS the candidate count
+   N in every window tested: M_res/N = 1.405, 1.411, 1.414 at 1e8 and
+   1.173, 1.188, 1.077 at 1e12 (1.051-1.218 at a random p near 1e12).
+   The quantum exact count therefore costs MORE oracle calls than the classical
+   scan costs primality tests, at both scales, by 8 % to 41 %.
+
+3. MEASURED: below the floor, Pr[t~ = t] >= 8/pi^2 for 0.374-0.388 of the M
+   values and fails for the rest, with no way to tell which without knowing t.
+   Above the floor it holds for 0.873-0.883, not all. So a fixed sub-floor M is
+   gambling, and the rule forbids gambling on the output.
+
+4. MEASURED: M_stable (the first M from which the condition holds for four
+   consecutive values) satisfies M_stable = c sqrt(t(N-t)) with
+   c in [1.073, 1.640], mean 1.39, spread 1.53 over nine windows spanning two
+   scales and three window lengths. The sqrt(t(N-t)) law is confirmed; a
+   sqrt(N) law is refuted (the same quantity divided by sqrt(N) varies by a
+   factor 2.0 across the same windows and tracks sqrt(t)).
+
+5. Clauses of PREDICTION.txt that FAILED, as registered:
+   - P1: the quadratics and the magnitudes are confirmed exactly
+     (L = 8pi^2 + sqrt(64pi^4 - 16pi^2) = 156.907256, log10 p = 68.1440;
+      L = 32pi^2 + sqrt(1024pi^4 - 64pi^2) = 630.653093, log10 p = 273.8892),
+     but three of the four two-decimal values I registered by hand were wrong
+     in the last place: I wrote 156.91 (correct), 630.66 (is 630.65),
+     68.15 (is 68.14), 273.90 (is 273.89).
+   - P2(a): FAILED for the registered definition of M_min (least M with
+     Pr >= 8/pi^2): the measured c is 0.026-0.269, below the predicted [1, 4pi].
+     Holds only for the stable definition (c in [1.073, 1.640]).
+   - P2(b): FAILED for the registered definition: spread 10.47, not < 2.
+     Holds for the stable definition: spread 1.53.
+   - P2(c): holds at h = 1024 (+17 %) and h = 2048 (+23 %, inside the 25 %
+     band) with the stable definition, FAILS at h = 4096 (+56 %), where the
+     1e12 window has t = 124 against the expected 148.
+   - P3: FAILED in all three readings. At p ~ 1e12, h = 4096 the registered
+     band was M_min/N in (0.2, 1.0); measured 0.004 (raw, luck), 0.184
+     (stable, just below the band) and 1.077 (resolution floor, above it).
+   The cause of the P2/P3 failures is one error of mine, identified: the
+   registered definition "least M with Pr >= 8/pi^2" is not luck-free. At a
+   coarse grid the rounding bin of t has width 1 against a grid spacing of
+   2 pi sqrt(t(N-t))/M >> 1, so a grid point lands in the bin by accident for a
+   positive fraction (measured 3/8) of M. The registered quantity therefore
+   measures luck, not resolving power. The corrected quantity is the
+   resolution floor of item 2, which is derived, not fitted.
+
+6. Unexplained regularity, post hoc, NOT registered: the success fractions sit
+   at 0.375 = 3/8 below the floor and 0.875 = 7/8 above it in all nine windows,
+   to three decimals. No derivation; recorded as an observation.
+
+PREDICTION FOR THE HELD-OUT SCALE (P7, as registered): at p ~ 1e15, h = 2048,
+c_stable within 25 % of the main batch mean (1.39, so the band is [1.04, 1.74]),
+and M_stable/N smaller than at 1e12 with the same h (0.245 there).
+ADDED, derived from item 2 and registered here before the run: M_res/N at 1e15
+should be 2 pi sqrt((L-1))/L with L = ln(1e15) = 34.539, i.e. 1.0618, still
+above 1.
+
+sha256 of PREDICTION.txt: a3a86ac85a2688be6a3b848ac14527bc944c6f7c2d1af9e30c35969718fe66ee

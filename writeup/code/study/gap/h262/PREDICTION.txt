@@ -1,0 +1,75 @@
+PRE-REGISTRATION, idea 39 (Quantum), fork h262
+Registered 27 Dec 2026, 15:43 UTC, before any run of ae.py / roots.py.
+
+Clause being tested, quoted verbatim from notes/IDEAS_50_26DEC.md:
+  "Amplitude estimation counts the primes in a window with $O(\sqrt h)$ calls to a
+   primality oracle acting on a superposition of the $h$ candidates: fewer calls than
+   candidates, and the count is exact with certainty after $O(\sqrt h)$ rounds?"
+
+Setting. N = h candidates in (p, p+h], t = number of primes in the window,
+a = t/N, theta = arcsin(sqrt(a)), L = ln p. Amplitude estimation with M
+applications of the Grover operator Q (M oracle evaluations), estimator
+t~ = round(N sin^2(pi y / M)) for the measured y in {0,...,M-1}.
+
+P1 (derivation, no run). From BHMT Theorem 13 (Counting) with k = 1,
+    |t' - t| <= 2 pi sqrt(t(N-t)) / M + pi^2 N / M^2 ,
+exactness of the rounding estimator (|t' - t| < 1/2) needs
+    M >= 4 pi sqrt(t(N-t))  (up to the second term),
+hence with t = N/L,  M >= (4 pi sqrt(L-1)/L) N: LINEAR in h up to a factor
+sqrt(L). The idea's "O(sqrt h) calls, exact" is therefore FALSE for counting;
+O(sqrt h) is the cost of EXISTENCE (Grover), not of the count.
+Quantitatively, with the BHMT constant the quantum call count equals the
+classical candidate count N at the root of L^2 - 16 pi^2 L + 16 pi^2 = 0 and
+gives a factor-2 saving at the root of L^2 - 64 pi^2 L + 64 pi^2 = 0.
+PREDICTED (to 2 dp): the large roots are L = 156.91 and L = 630.66, i.e.
+log10 p = 68.15 and log10 p = 273.90. Below p = 10^68.15 the quantum exact
+count costs MORE oracle calls than the classical scan costs primality tests.
+
+P2 (simulation). Simulating amplitude estimation exactly (the output
+distribution is the Dirichlet kernel at the two eigenphases theta/pi and
+1 - theta/pi, weight 1/2 each), define M_min = least M with
+Pr[t~ = t] >= 8/pi^2 = 0.81057 (BHMT's k = 1 guarantee). Then
+  (a) M_min = c sqrt(t(N-t)) with c in [1, 4 pi] for every window tested;
+  (b) c is roughly scale-free: max c / min c < 2 over all windows of the
+      main batch (h in {1024, 2048, 4096}, three windows each, at
+      p ~ 10^8 and p ~ 10^12);
+  (c) M_min / sqrt(N) is NOT constant: across the two scales at fixed h it
+      tracks sqrt(t), i.e. the ratio (M_min/sqrt N at 1e8) / (same at 1e12)
+      lies within 25 % of sqrt(t_1e8/t_1e12) = sqrt(ln 1e12 / ln 1e8).
+
+P3 (the actual saving). At p ~ 10^12, h = 4096: M_min / N lies in (0.2, 1.0),
+i.e. the quantum exact count saves at most a factor 5 = sqrt(L) over the
+classical scan and may save nothing. It is never a power saving.
+
+P4 (zero error, the rule). In the exact (zero-error, worst-case) quantum query
+model the decision "is there a prime in (p, p+h]" is OR on h bits, whose exact
+quantum query complexity is h. So with certainty required there is NO quantum
+speedup for the decision form. BHMT's exact counting (Theorem 17) has expected
+cost Theta(sqrt((t+1)(N-t+1))) but is BOUNDED ERROR (succeeds with probability
+>= 2/3), not Las Vegas. PREDICTED: the literature contains no
+exact-with-certainty quantum counting result outside the promise case
+t in {0, t0} (BHMT Theorem 16, Theta(sqrt(N/t0))).
+
+P5 (composition). A dyadic ladder of decisions over h = G, G/2, G/4, ... costs
+sum_{j>=0} 2^{-j/2} sqrt(G) = sqrt(G)/(1 - 2^{-1/2}) = (2 + sqrt 2) sqrt(G)
+exactly, 2 + sqrt 2 = 3.4142136. So composition is geometric and dominated by
+the largest window; it is NOT where the idea fails.
+
+P6 (literature). No quantum algorithm computes pi(x) exactly, and none beats
+the classical exponent for the divisor summatory function D(Y). The strongest
+published quantum claim for pi(x) is Latorre-Sierra (arXiv 1302.6245):
+APPROXIMATE, additive error about (2 pi / c) sqrt(x / ln x) with c sqrt(x)
+oracle calls - a power of x, and an error of RH size.
+
+P7 (HELD OUT until VERDICT_BEFORE_HELDOUT.txt is written and hashed).
+At p ~ 10^15, h = 2048, the measured c = M_min / sqrt(t(N-t)) lies within 25 %
+of the mean c of the main batch, and M_min / N there is smaller than at
+p ~ 10^12 with the same h.
+
+Controls. (i) A random Y control: three windows at a random p near 10^12 that
+is not of the form 10^k, to exclude a 10^k artefact. (ii) The t = 0 case is
+excluded by construction (every window tested has t >= 1); BHMT give t' = 0
+with certainty when t = 0, which is noted but not a general exactness result.
+
+Honest-failure clause. Every clause that fails is reported in NOTE.md and in
+the section, including against this fork's own verdict.
