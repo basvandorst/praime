@@ -1,0 +1,73 @@
+h308 — independent replication of section 347's refutation of Hypothesis K.
+Registered before any run. Seed for all random-Y draws: 20261227 (stated, mine).
+
+OBJECT. passlib defines, per x in the block (X,2X]:
+  alpha = {Y/x}, beta = {Y/x^2}, gamma = Y/x^3,
+  best(x) = min_k [ k^2 gamma + ||k beta|| ],  a(x) = 1 - best(x),  u_x = alpha - a(x).
+T_m := sum_{x in N} e(m u_x) over the NARROW passages N (k > 0.44 gpass^(-1/6)).
+K's literal left side, with w_{m,k}(j) = sum_{x in I} e(-m j x/k) and c0 = {2 sqrt(Y L)},
+L = (nk+j)/k:   Lm := sum_{passages} e(m c0) w_{m,k}(j).
+
+--- P1. THE IDENTIFICATION IS NOT EXACT (the step 347 item 1 calls implementation-independent).
+u_x is not linear in x on a passage: gamma and beta both vary across the passage, so
+sum_{x in I} e(m u_x) != e(m c0) w_{m,k}(j) in general. I predict the aggregate ratio
+  R(m) = sum_pass |sum_{x in I} e(m u_x)| / sum_pass |w_{m,k}(j)|
+is within 15% of 1 for m <= 3 and departs by more than 25% for some m <= 100.
+FALSIFIER: R(m) within [0.95,1.05] for every m <= 100.
+Expectation: UPHELD. Prior 0.85.
+Consequence if upheld: 347 item 2 tests T_m, which is NOT K's left side for m > m*, so the
+refutation of K's literal |m|^(-delta) decay does not follow from the flatness of T_m.
+
+--- P2. T_m FLATNESS REPLICATES. med|T_m|/sqrt|N| over m in [1000,2000], divided by the same
+over m in [200,400], lies in [0.80,1.25] at Y=1e9 and at a Y with c ~ sqrt(Y).
+Band derived: relative SE of a median of n Rayleigh draws ~ 1.253/(2 f(med) sigma sqrt n);
+for n>=1000 per window this is ~4% each, ~6% combined, so [0.80,1.25] is >3 SE and leaves
+room for genuine mild m-dependence. Expectation: UPHELD. Prior 0.85.
+
+--- P3. 347's NULL IS MIS-SCALED BY 20%. Under random phases T_m is complex Gaussian with
+E|T_m|^2 = |N|, so |T_m| is Rayleigh and its MEDIAN is sqrt(|N|/2)*sqrt(2 ln 2) = 0.83255 sqrt|N|,
+while its rms is 1.0 sqrt|N| and its mean 0.88623 sqrt|N|. 347 reports median |T_m|/sqrt|N|
+= 1.015, 0.994, 0.997 and calls this sitting "exactly on" the floor; against the correct
+median null that is 1.19-1.22x ABOVE it. I predict my own random-phase control reproduces
+0.8326 (within 3%) and that the measured medians sit 1.15-1.25x above it.
+FALSIFIER: my random-phase control median lies in [0.95,1.05].
+Expectation: UPHELD. Prior 0.80.
+Note: this is revision 4's SIXTH limits axis (a median read against a mean-scaled null)
+occurring inside the section that was hunting a quantifier error.
+
+--- P4. |T_1| SUPPRESSION REPLICATES: |T_1|/sqrt|N| < 0.1 at both open scales.
+Expectation: UPHELD. Prior 0.90.
+
+--- P5. SUPPRESSION AND m* ARE ONE MECHANISM (347 item 4, unregistered there).
+Mechanism I assert in advance: on a passage the linear model gives sum_{x in I} e(m u_x)
+= e(m c0) sum_{x in I} e(-m j x/k), and sum over k consecutive x vanishes unless k | m
+(gcd(j,k)=1), so while the linear model holds the sum is O(k) not O(l); beyond m* the
+quadratic term m*(second jet term) exceeds 1, the model fails, and no cancellation remains.
+Test: M_supp = max m with |T_m| < 0.2 sqrt|N| for all m' <= m, and M_valid = max m with
+R(m) > 0.9. I predict |M_supp - M_valid| <= 2 at both open scales.
+FALSIFIER: |M_supp - M_valid| > 2 at either scale. Expectation: UPHELD. Prior 0.75.
+
+--- P6. DECISIVE: K's LITERAL LEFT SIDE DOES NOT GO TO THE FLOOR.
+Because the Dirichlet kernel cancels for every m with k not dividing m, I predict
+med |L_m|/sqrt|N| over m in [1000,2000] <= 0.5, i.e. L_m stays well below the floor that
+T_m sits on.
+FALSIFIER: med |L_m|/sqrt|N| over m in [1000,2000] > 0.7.
+Expectation: UPHELD. Prior 0.70.
+Consequence if upheld: K AS LITERALLY STATED IS NOT REFUTED by these data; what is refuted
+is any claim that K controls the narrow-passage sum, since the object Theorem N needs is
+T_m and T_m is flat. The honest verdict is then "K is not false but not about the object",
+which is 351's seventh axis, and 347's headline "refuted as stated, twice over" overstates
+clause one while clause two (the weight) is right and is the whole story.
+
+--- P7 (HELD OUT, third Y, c ~ sqrt(Y), not run until VERDICT_BEFORE_HELDOUT.txt is written).
+max_{4<=m<=2000} |T_m| / sqrt(|N| ln 2000) lies in [0.9,1.6].
+Derived: the max of n Rayleigh(sigma) is sigma sqrt(2 ln n) with Gumbel spread
+sigma/sqrt(2 ln n); in these units 347's figure is 3.67/2.757 = 1.331. Band allows a
+Gumbel fluctuation either way. A value above 1.6 and rising with Y would threaten K'.
+Expectation: UPHELD. Prior 0.80.
+
+--- P8. K' NEEDS THE MAXIMUM, NOT THE MEDIAN. Theorem N needs sum_m |T_m|/(pi m), which is
+driven by the typical |T_m| times ln M, so a median-only confirmation is enough for the
+SUM but not for 351's sup_m form. I predict W/Y^(1/3) at my scales is within 25% of
+347's 0.3188 (1e9) and that the sum is reproduced to that accuracy from my own harmonics.
+FALSIFIER: outside 25%. Expectation: UPHELD. Prior 0.75.
