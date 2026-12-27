@@ -1,0 +1,36 @@
+h283 / section 327 — the error-1 cut and Theorem BR's scope (section 326, objection O10(b))
+Registered before any run. Seed for all random Y: 827341 (my own; sections 314/316 collided on a shared convention).
+
+OBJECT. Piece of the degree-2 ladder at x0: Q(t) = Y/(x0+t), P(t) = N_t/D with N_t = Y(x0^2 - x0 t + t^2),
+D = x0^3, r_t = N_t mod D, eps(t) = P(t) - Q(t).  Near-integer set S = S_- u S_+ with
+S_- = {t : M r_t < D}, S_+ = {t : M(D - r_t) < D}.  Mismatch set F = {t : floor P(t) != floor Q(t)}.
+Error-1 cut: largest l with eps(l-1) <= 1.   Error-1/M cut: largest l with eps(l-1) <= 1/M.
+
+P1. eps(t) = Y t^3 / (x0^3 (x0+t)) exactly, and P = Q + eps >= Q, in exact rationals. 0 failures.
+P2. For every t with eps(t) <= 1: floor P(t) - floor Q(t) in {0,1}. Hence the TOTAL mismatch correction
+    sum_t (floor Q - floor P) = -|F| exactly, a single integer with NO remainder term, at BOTH cuts.
+    0 failures. (If this holds, the number of remainder classes is 1, not O(1) merely.)
+P3. F = {t : r_t/D < eps(t)} exactly -- one-sided, lower side only. 0 failures.
+P4. At the error-1/M cut, F is a SUBSET of S_-, exactly: |F \ S| = 0 in every piece, no extension of
+    BR's proof needed. 0 failures.
+P5. At the error-1 cut, pooled |F|/l = 1/(d+2) = 0.250 for d = 2. Pooled over >= 20 pieces with
+    sum l >= 3000, binomial SE <= sqrt(.25*.75/3000) = 0.0079, so registered band [0.234, 0.266]
+    (3 SE). Per piece the granularity is 1/l and |F| >= 0, so small-l pieces are excluded from the pool
+    (l >= 20 only).
+P6. At the error-1/M cut, |F|/|S| in [0.08, 0.20] pooled (predicted ~1/8 from sum eps(t) ~ l/(4M)
+    against |S| ~ 2l/M); SE of a pooled ratio with |S| ~ 200 total is ~0.02, band is 3 SE wide.
+P7. The table's C = 1/2 row is the error-1/M cut, NOT the error-1 cut, refuting O10(b)'s premise:
+    with l = (x0^(d+2)/(MY))^(1/(d+1)) and M = l^C the total exponent is 1/2 + d(C-1)/(2(d+1+C)),
+    which at C = 1/2 equals (d+3)/(2(2d+3)) symbolically for every d (exact rationals, 0 difference);
+    whereas the error-1 cut, l = (x0^(d+2)/Y)^(1/(d+1)) with Theta(l) mismatches, gives exponent
+    exactly 1/2 for every d -- Proposition 3's own "decisive row" T(d,1) = Y^(1/2).
+P8 (HELD OUT, run only after VERDICT_BEFORE_HELDOUT.txt is written and hashed). At a random Y near
+    10^11 drawn with seed 827341: P2 and P4 hold with 0 failures, and pooled |F|/l at the error-1 cut
+    lies in [0.234, 0.266].
+
+EXPECTATION. P1-P4 and P7 upheld; P5 and P6 are the ones I expect to fail, P6 the more likely (its
+constant rests on a continuum approximation to sum eps(t)).
+
+FALSIFIERS. P2 fails if any floor difference is 2 or more, or negative. P4 fails on one t. P7 fails if
+either symbolic difference is nonzero. A failure of P2 or P4 means the collapse does NOT extend and the
+information-theoretic reading of the floor survives for the mismatch term.
