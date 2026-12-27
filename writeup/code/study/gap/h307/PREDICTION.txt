@@ -1,0 +1,58 @@
+h307 / section 352 — audit: how much of the project depends on the powers-of-ten grid
+Registered 2026-12-27, before any run beyond the two structural identities quoted in D1/D2
+(0 <= c <= 2 x0 over 200000 random Y; beta-1 = c/x0^2 at four Y). Seed for all random Y: 20261227.
+
+DERIVATIONS MADE BEFORE REGISTERING (these are algebra, not predictions)
+D1. c = Y - x0^2 with x0 = isqrt(Y) satisfies 0 <= c <= 2 x0, since (x0+1)^2 = x0^2+2x0+1 > Y.
+D2. At the first piece beta = Y/x0^2 = 1 + c/x0^2, so |beta - 1| <= 2/x0 for EVERY Y.
+D3. The forced initial segment of S_- at the first piece (334 item 2) needs (t^2+c) mod x0 < x0/M.
+    For t^2+c < x0 this is t^2 < x0/M - c, so T = floor(sqrt(x0/M - c)) if c < x0/M, else T = 0.
+    With M = sqrt(l), l = Y^(2/7): x0/M = Y^(5/14) = Y^0.3571, while generic c is of order x0 = Y^0.5.
+
+PREDICTIONS
+P1 (D2, universality of the band-top beta). For every Y tested, |beta_first - 1| <= 2/x0 and
+   beta_first > 1 - 1e-15. Expect: 0 violations of 0 tested. Falsifier: any violation.
+   This is registered as a near-certainty because it is D2; it is here so that the CONSEQUENCE
+   (344's and 346's band-top findings are not grid artefacts) rests on a stated test, not on my algebra alone.
+P2 (the consequence). 346's "V = n^2 until n passes 1/||beta||" survives at c of order x0.
+   Quantitatively: 1/||beta|| = x0^2/c >= x0/2 for every Y with c <= 2x0, and the piece length is
+   l = Y^(2/7) << x0 = Y^(1/2), so V/n^2 >= 0.5 at n = l for every Y, not only perfect squares.
+   Band registered with its scale: median V/n^2 over >= 12 random Y at c/x0 in [0.3,1.7] is in
+   [0.90, 1.00] at n = l. FLOOR IT COULD HIT: V/n^2 <= 1 identically (V is at most n^2), so the
+   band is one-sided and the informative failure is below 0.90. Falsifier: median < 0.90, or any
+   single Y below 0.50.
+P3 (D3, the forced segment is a knife-edge). Forced count T equals floor(sqrt(max(0, x0/M - c)))
+   exactly (tolerance 1, for the integer rounding of x0/M). Expect: 0 failures.
+   And T = 0 at every random Y with c/x0 in [0.3,1.7], since then c > x0/M for Y >= 10^8.
+   Falsifier: T != 0 at any such Y, or |T - formula| > 1 anywhere.
+P4 (how many conclusions change). My prior, stated as a number: ZERO of the five sections'
+   CONCLUSIONS change, and TWO sections carry a control that does not control.
+   Named in advance: (a) 334's non-square control Y = 999999999989 has c/x0 = 1.99999, which is the
+   near-integer family 334 itself names as inflating; (b) 335's two "c != 0 scales" 10^16+12345 and
+   10^16+1 have c/x0 = 1.2e-4 and 1e-8, both still c = o(x0). Falsifier: a third such control I have
+   not named, or any of the five conclusions actually changing.
+P5 (337's super-cancellation at generic c). 337 fixed Y = x0^2+1 throughout and owed c of order x0.
+   Prediction: the super-cancellation is a property of the FORCED segment's removal, so at c of order
+   x0 (where by P3 there is no forced segment) the statistic Q returns to the ordinary range.
+   Band with sampling error: median Q over >= 9 random Y at c/x0 in [0.3,1.7] is in [0.45, 1.10]
+   (half-normal median 0.674; s.e. of a median of 9 draws ~ 0.25 of the spread, so the band is
+   +-0.3 around 0.674, derived not assumed). Both sides registered: below 0.45 means the
+   cancellation is NOT about the forced segment and 337's effect is more general than I expect;
+   above 1.10 means no cancellation at all.
+P6 (the recommended grid introduces no new bias). For Y uniform in a dyadic range, c/x0 is
+   approximately uniform on [0,2). Test: Kolmogorov-Smirnov-style max deviation of the empirical
+   c/x0 distribution from uniform[0,2) over 2000 random Y is < 0.05. Falsifier: > 0.05.
+   And a bulk statistic (|S|/l averaged over interior pieces, which by D3 has no forced segment)
+   agrees between the powers-of-ten grid and the random grid to within 10 %.
+   Falsifier: disagreement > 10 %, which would mean random Y has a bias of its own.
+
+HELD OUT
+One scale, Y near 10^13 (odd power of ten, so not a perfect square), plus a random Y near 10^13,
+not examined until VERDICT_BEFORE_HELDOUT.txt is written.
+
+PRIOR ON THE AUDIT AS A WHOLE
+I expect a NULL: the grid inflates exactly one quantity (the forced segment, hence rho and |S|/l at
+the first piece), every section that measured it either states the condition (334) or flags the gap
+in its Owed (335, 337), and the band-top beta findings (344, 346) are universal by D2. If that is
+right the audit retires a worry rather than creating one, and the only corrections are the two
+non-controlling controls of P4.
