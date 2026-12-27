@@ -1,0 +1,107 @@
+PREDICTION — section 346 (h301)
+Task: section 344's owed item. Median V(beta,n) over the band's beta-density was
+measured at ~n^0.27-n^0.30 over n = 20..500 while Ostrowski predicts polylog. Is
+the growth a log or a power?
+
+Written 2026-12-27, before any run of this fork. Seed for all sampling: 20261227301.
+
+-------------------------------------------------------------------------------
+0. SETUP AND EXACTNESS
+-------------------------------------------------------------------------------
+beta = Y/x^2 is RATIONAL (x integer), so {d beta} = (d*Y mod x^2)/x^2 and every
+quantity below is exactly computable in integers. No float beta is used anywhere;
+partial quotients come from the exact rational Y/x^2 via the Euclidean algorithm.
+Band sampling: x drawn uniformly at random from (X, 2X], X = floor(sqrt Y). NOT
+tiled from X+1 (the fault section 344 disclosed in its own n=10 row). The first
+piece x = X is reported separately and never pooled into a median.
+
+-------------------------------------------------------------------------------
+1. THE DERIVATION I AM REGISTERING (my prior on item 1)
+-------------------------------------------------------------------------------
+V(beta,n) = (6/pi^2) sum_m m^-2 |D_n(m beta)|^2, |D_n(t)|^2 = sin^2(pi n t)/sin^2(pi t).
+
+Since |D_n(t)|^2 <= min(n^2, 1/(4||t||^2)) and is ~ that at the extremes, group the
+m-sum by the continued fraction of beta, using ||q_i beta|| ~ 1/q_{i+1}:
+
+  - m = q_i with q_{i+1} <= n : term ~ q_i^-2 * q_{i+1}^2 / 4 = a_{i+1}^2 / 4
+  - m = q_k with q_k <= n < q_{k+1} : term ~ (n/q_k)^2, in [1, a_{k+1}^2)
+  - all other m : ||m beta|| generic, term ~ m^-2 * O(1), summing to O(1)
+
+so, with k = #{i : q_i <= n},
+
+  (S)  V(beta,n)  ~  sum_{i<k} a_{i+1}^2/4  +  (n/q_k)^2  +  O(1),
+
+dominated by max_{i<=k} a_i^2. By Levy, k ~ ln n / 1.1866 = 0.843 ln n. By
+Gauss-Kuzmin P(a >= M) = log2(1+1/M) ~ 1/(M ln 2), so the median of the max of k
+draws solves k/(M ln2) = ln 2, giving M ~ k/(ln2)^2 = 2.081 k ~ 1.754 ln n. Hence
+
+  (M)  median V  ~  C (ln n)^2,  C = O(1),   i.e. POLYLOG, NOT A POWER.
+
+MY PRIOR, STATED AS A PRIOR AND NOT A FINDING (the parent's, which I inherit and
+am testing, not assuming): there is no gap; n^0.27-n^0.30 is (ln n)^2 misread as a
+power over one decade. Supporting arithmetic done before any run, from section
+344's own three published points median V = 2.67, 5.75, 10.4 at n = 10, 100, 1000:
+the local log-log slope is ALREADY FALLING, 0.333 then 0.257. A true power is flat.
+
+-------------------------------------------------------------------------------
+2. REGISTERED CLAUSES
+-------------------------------------------------------------------------------
+P1 (structural law (S)). Over >= 400 random band beta at n = 10^4, Spearman rho
+   between V and max_{i<=k} a_i^2 is >= 0.60.
+   Falsifier: rho < 0.60. (Band derived from: (S) says the max term dominates a
+   sum of k ~ 8 terms, so monotone association must be strong but not near 1,
+   since the (n/q_k)^2 term and the O(1) floor both add noise.)
+
+P2 (THE DISCRIMINATION — log vs power). Let s(n1,n2) be the consecutive-decade
+   log-log slope of median V. Under (M), s = a/ln(n) locally with a = 2, so s MUST
+   FALL across decades. Registered: s is strictly decreasing over the four decade
+   steps 10->10^2->10^3->10^4->10^5, allowing one inversion from sampling noise.
+   Falsifier: s flat or rising, i.e. s(10^4,10^5) >= s(10,10^2) - 0.02.
+   This is the clause that decides the owed item.
+
+P3 (the exponent a is stable where s is not). Fitting median V = C (ln n)^a on
+   consecutive decade pairs, a lies in [1.0, 3.0] at every pair and varies by less
+   than a factor 2 across them.
+   Falsifier: any pair gives a outside [1.0,3.0], or max(a)/min(a) > 2.
+   (Band derived from (M): a = 2 exactly in the asymptotic, widened to [1,3] for
+   the finite-size drift visible in 344's own points, where a reads 1.11 then 1.46.)
+
+P4 (the first piece is exactly n^2 at square Y — provable, used as a wiring check).
+   At Y = 10^12, X = 10^6, beta_first = 1 exactly, {d beta} = 0, B_2(0) = 1/6, so
+   V = n + 12*(1/6)*sum_{d<n}(n-d) = n + n(n-1) = n^2.
+   Falsifier: computed V(beta_first,n) != n^2 exactly for n in {10,100,1000}.
+   This clause is not invariant under any null; it tests my implementation.
+
+P5 (which population carries the growth). Splitting band beta at the median of
+   max_{i<=k} a_i, the upper half's median V exceeds the lower half's by a factor
+   >= 3 at n = 10^4, and the lower half's own growth across decades is slower than
+   the pooled growth.
+   Falsifier: factor < 3, or the lower half growing faster than pooled.
+
+P6 (exact-vs-float). My float64 evaluation of V agrees with an exact integer
+   rational evaluation to relative error < 1e-9 at n = 1000 over 20 beta.
+   Band derived, not guessed: pairwise summation gives error ~ eps*sqrt(log n)*
+   sum|terms| ~ 1e-16 * 1e3 * 0.17*1e3 = 2e-11 relative to V ~ 10, so 1e-9 is two
+   decades of margin. (Section 344 lost P1 for registering a tolerance without
+   this derivation; this is that derivation.)
+
+P7 (held-out scale). At a held-out Y chosen by my seed, NON-SQUARE and not a power
+   of ten, the decade slopes s reproduce the main run's to within 0.05 at every
+   decade, and P2's verdict is unchanged.
+   Falsifier: any decade slope differing by more than 0.05, or P2 flipping.
+
+-------------------------------------------------------------------------------
+3. WHAT WOULD MAKE ME REPORT A GENUINE POWER
+-------------------------------------------------------------------------------
+Only P2 failing with s flat to within 0.02 across three decade steps AND P3's a
+rising past 3. In that case the claim is about a classical object (the variance of
+an inhomogeneous rotation sawtooth sum, median over a smooth beta-density) and I
+must search arXiv, Zenodo and GitHub before claiming it. I expect not to need this.
+
+-------------------------------------------------------------------------------
+4. SCOPE I AM NOT TESTING
+-------------------------------------------------------------------------------
+- Hypothesis K itself (quoted from 328 in the section, not re-derived here).
+- The narrow-passage sum: V is the rotation model, and 344 item 4 already showed
+  the quadratic first-piece sequence is a different object.
+- Whether the Ostrowski bound is sharp pointwise; only the median over beta.

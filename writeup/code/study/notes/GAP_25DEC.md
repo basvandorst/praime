@@ -6032,6 +6032,72 @@ The four do price four different axes — blind-versus-true at one $Y$ (284), av
 
 **Owed.** The $\zeta(-\tfrac12)$ constant is the limit of $\sum\lVert\gamma\rVert/\sqrt Y$; that $K_1/\sum\lVert\gamma\rVert\to1$ is measured ($1.0906$, $1.0481$) and not proved, so $K_1/\sqrt Y\to0.2467$ inherits that gap. Score **47**, unmoved — a referee pass: one constant corrected, one phrase corrected, five propositions standing.
 
+## 346. Section 344's owed item: **the growth of median $V$ is a logarithm, not a power — $n^{0.27}$–$n^{0.30}$ was $(\ln n)^2$ read off a bending curve over one decade. Measured over six decades the local slope falls monotonically from $0.303$ to $0.113$ and lands on the $(\ln n)^2$ prediction, and median $V$ is a function of $n$ alone, scale-free in $Y$ to $4\,\%$ across three orders of magnitude** (h301, registered 19:09:03 UTC before any run, verdict hashed 19:18:30 before the held-out $Y$; [`../gap/h301/PREDICTION.txt`](../gap/h301/PREDICTION.txt), [`vlib.py`](../gap/h301/vlib.py), [`check.py`](../gap/h301/check.py), [`median.py`](../gap/h301/median.py), [`popn.py`](../gap/h301/popn.py), [`gk.py`](../gap/h301/gk.py), [`heldout.py`](../gap/h301/heldout.py), five json)
+
+Section 344 established the exact variance of the rotation sawtooth sum and dissolved sections 337 and 342's super-cancellation into one artefact, but left one number owed: median $V$ grew as $\approx n^{0.27}$–$n^{0.30}$ where Ostrowski's theory predicts polylog, over the range $n = 20$–$500$. This settles it. **The measurement was right and the reading was wrong**, and the fault is one the project has now made three times: a power fitted over one decade to a quantity whose local slope was already falling inside that decade — 344's own three published points, median $V = 2.67, 5.75, 10.4$ at $n = 10, 10^2, 10^3$, give local slopes $0.333$ then $0.257$, and a power law is flat by definition.
+
+### 1. What the classical theory predicts for a *median*, derived before measuring
+
+The Ostrowski bound is a statement about **one** $\beta$: for $\beta$ with partial quotients $a_i$ and convergent denominators $q_i$, $\bigl|\sum_{h\le n}\psi(h\beta)\bigr| = O\bigl(\sum_{q_i\le n}a_{i+1}\bigr)$, which is polylogarithmic **only when the partial quotients are bounded** (Ostrowski 1922; the explicit continued-fraction formula and sharpened constants are in Brown–Shiue 1995, [`references/web`](../../../../references/web) not fetched — cited from the secondary literature and **not cleared to primary standard**). Applying "polylog" to a median over $\beta$ drawn from a smooth density is the error: the partial quotients of a typical $\beta$ have a heavy tail with **infinite mean** (Gauss–Kuzmin, $P(a\ge M) = \log_2(1+1/M)$).
+
+Grouping the $m$-sum of $V(\beta,n) = \frac6{\pi^2}\sum_m m^{-2}|D_n(m\beta)|^2$ by the continued fraction, using $|D_n(t)|^2 \le \min(n^2, \tfrac14\|t\|^{-2})$ and $\|q_i\beta\| \approx 1/q_{i+1}$:
+
+$$(\mathrm{S})\qquad V(\beta,n)\;\asymp\;\sum_{i<k}\frac{a_{i+1}^2}{4}\;+\;\Bigl(\frac n{q_k}\Bigr)^2\;+\;O(1),\qquad k=\#\{i: q_i\le n\},$$
+
+dominated by $\max_{i\le k}a_i^2$. With Lévy's $k \approx \ln n/1.1866 = 0.843\ln n$ and Galambos's limit law for the maximum — equivalently, solving $k/(M\ln 2) = \ln 2$ — the median of $\max_{i\le k}a_i$ is $\approx k/(\ln 2)^2 = 2.081k$, so
+
+$$(\mathrm{M})\qquad \text{median } V \;\asymp\; C(\ln n)^2 .$$
+
+**The three classical inputs are not assumed but checked on the band's own density** $\tfrac12\beta^{-3/2}$, which is not the Gauss measure ([`gk.py`](../gap/h301/gk.py), 4000 $\beta$, exact integer continued fractions of $\beta = Y/x^2$): the Gauss–Kuzmin tail of $a_2,\dots,a_{14}$ matches $\log_2(1+1/M)$ with ratio $0.94$–$1.06$ over $M = 1\ldots1000$; Lévy's $\ln q_8/8$ has mean $1.114$ against $\pi^2/(12\ln2) = 1.1866$ (slow convergence at $k=8$); and median $\max a_i$ runs $5, 10, 15, 20, 24, 29$ against $2.081k = 4.86, 8.84, 12.86, 16.88, 20.88, 24.91$, i.e. **linear in $k$ with a flat $3$–$19\,\%$ excess**. The excess is the band's own doing: $\beta\in[1/4,1)$ pins $a_1\in\{1,2,3\}$ (no heavy tail there at all), while $\beta\to1$ at the band top forces a huge $a_2$.
+
+### 2. The discrimination: six decades, and the slope falls onto the predicted curve
+
+$\beta = Y/x^2$ is **rational**, so $\{d\beta\} = (dY \bmod x^2)/x^2$ and every quantity is integer-exact; no float $\beta$ is used. $x$ is drawn uniformly at random on $(X,2X]$, $X=\lfloor\sqrt Y\rfloor$ — **not** tiled from $X+1$, the fault 344 disclosed in its own $n=10$ row. $2000$ $\beta$ at each $n$ ($500$ at $n=10^7$), the same sample at every $n$ so the slopes are paired, bootstrap errors from $400$ resamples ([`median.py`](../gap/h301/median.py)).
+
+| $n$ | $10$ | $10^2$ | $10^3$ | $10^4$ | $10^5$ | $10^6$ | $10^7$ |
+|---|---|---|---|---|---|---|---|
+| median $V$ | $2.700$ | $5.429$ | $9.935$ | $15.980$ | $23.933$ | $34.268$ | $44.432$ |
+| bootstrap s.e. | $0.053$ | $0.141$ | $0.359$ | $0.603$ | $0.979$ | $1.559$ | $3.762$ |
+| mean $/$ median | $2.00$ | $8.16$ | $35.9$ | $105.9$ | $208.8$ | $3132$ | $34650$ |
+
+| decade step | $10\to10^2$ | $10^2\to10^3$ | $10^3\to10^4$ | $10^4\to10^5$ | $10^5\to10^6$ | $10^6\to10^7$ |
+|---|---|---|---|---|---|---|
+| slope $s$ | $0.3033$ | $0.2625$ | $0.2064$ | $0.1754$ | $0.1559$ | $0.1128$ |
+| s.e. | $0.0139$ | $0.0187$ | $0.0222$ | $0.0242$ | $0.0266$ | $0.0417$ |
+| $s$ if $a=2$ | $0.602$ | $0.352$ | $0.250$ | $0.194$ | $0.158$ | $0.134$ |
+| $a$ implied | $1.008$ | $1.490$ | $1.652$ | $1.810$ | $\mathbf{1.969}$ | $1.685$ |
+
+**Strictly falling at all six steps, a factor $2.7$ in all, with no inversion.** A power law has a constant local slope by construction, so this refutes the power outright; and the slope does not merely fall but **converges onto the $(\ln n)^2$ curve from below**, agreeing to within one bootstrap $\sigma$ at the last three steps ($0.1559$ against $0.158$ at $10^5\to10^6$), with $a$ implied rising to $1.969$. A control at a random non-power-of-ten $Y = 83\,910\,630\,550\,134$ reproduces it ($0.3046, 0.2607, 0.2115, 0.1634, 0.1474$).
+
+Descriptively, $(\mathrm{S})$ predicts a quadratic in the number of continued-fraction steps, and median $V = 0.342k + 0.207k^2$ fits the six points with $R^2 = 0.9983$, within $3\,\%$ for $k\ge6$ ($n\ge10^3$) and $-29\,\%$ at $n=10$, where $k = 2.33$ is too small for an asymptotic. **Stated against myself:** a global power fit, $V\sim n^{0.2188}$, has a comparable log-residual spread ($0.112$ against $0.128$), so the power is refuted by the *structure of the local slope* and by the held-out reproduction, not by goodness of fit.
+
+### 3. Which $\beta$ carry the growth, and the first piece
+
+Splitting at the median of $\max_{i\le k}a_i$ ([`popn.py`](../gap/h301/popn.py)), the upper half's median $V$ exceeds the lower half's by $2.72, 3.40, 4.75, 5.77, 6.30, 7.28$ at $n=10\ldots10^6$, and **both halves fall**: slopes $0.286, 0.189, 0.180, 0.148, 0.115$ (low) against $0.383, 0.334, 0.264, 0.186, 0.178$ (high). The large-partial-quotient population carries the growth, as $(\mathrm{S})$ says it must, but the logarithm is visible in both, so the verdict does not depend on the split. Spearman $\rho(V, \max a_i^2) = 0.768, 0.728, 0.771, 0.798, 0.801, 0.823$ — $(\mathrm{S})$'s dominance claim, confirmed and not tight, as registered.
+
+**The first piece confirms $(\mathrm{S})$ at its extreme, two decades further than 344 took it.** At $Y=10^{13}$, $x=X=3\,162\,277$, $\|\beta\| = 4\,175\,271/X^2 = 4.18\cdot10^{-7}$ with a **single** partial quotient $a_1 = 2\,395\,053$: $V/n = 9.9999, 99.99, 999.17, 9916.7, 91\,824, 339\,274$, i.e. $V\approx n^2$ while $n \lesssim \|\beta\|^{-1} = 2.4\cdot10^6$ and bending only as $n$ passes it. Relative to the band median, $V$ at the first piece is $37.0, 1842, 1.01\cdot10^5, 6.21\cdot10^6, 3.84\cdot10^8, 9.90\cdot10^9$ times larger. **The band's own endpoint is the one $\beta$ at which the rotation does not cancel at all**, which is why it is the extreme of every statistic in this project (§334) and why it must never be pooled into a median.
+
+### 4. What it leaves for Hypothesis K
+
+Section 328 states K as: there is $\delta>0$ such that for **every** integer $Y$, **every** top-of-band block and **every** $m\ne0$, $\bigl|\sum_{k_1<k\le K_0}\sum^{\ast}_{j\bmod k}\sum_n w_{m,k}(j;n)e(2m\sqrt{Y(nk+j)/k})\bigr| \ll |m|^{-\delta}Y^{1/3-\delta}$. **Nothing here is evidence for it, and the rotation branch is now closed.** The quantity whose behaviour looked anomalous is a logarithm in $n$ and carries no arithmetic: it is **scale-free in $Y$** — median $V$ agrees between $Y=10^{13}$ and the held-out $Y = 8\,557\,568\,411\,593\,061$ to $0.4\,\%$–$3.8\,\%$ at every $n$, across three orders of magnitude in $Y$ — so it is a function of $n$ alone, determined by the Gauss measure and not by $Y$. K asks for a power saving at every $Y$; a $Y$-independent logarithm cannot supply one, and §344's Proposition BC had already closed the block parameter at $-0.2623 > -1/2$. With this, the five closures of the elementary degrees of freedom (§§284, 324 twice, 339, 342/344) carry **no remaining owed item**.
+
+### Clauses
+
+**All seven hold — which is itself unusual here, so each is reported with how close it came.**
+
+- **P1** (structural law): $\rho = 0.798$ at $n=10^4$, registered $\ge0.60$. Held with margin; the band was deliberately loose, since $(\mathrm{S})$ predicts dominance, not determination.
+- **P2** (the discrimination): strictly falling at all six steps, no inversion used. This is the clause that decided the item.
+- **P3** ($a$ stable where $s$ is not): $a\in[1.008, 1.969]$, registered $[1.0,3.0]$ with spread $<2$; **the spread is $1.953$ and all but passed**. Had I registered the tighter and more natural $[1.5,2.5]$ it would have failed at the first pair, where $a=1.008$. Recorded as a near miss, not a success.
+- **P4** (wiring): $V = n^2$ **exactly** at the square-$Y$ first piece, $n=10,10^2,10^3$, in exact rational arithmetic.
+- **P5** (population): ratio $5.77$ at $n=10^4$, registered $\ge3$; lower half slower than pooled at every step.
+- **P6** (float vs exact): worst relative error $2.32\cdot10^{-11}$ over $20$ $\beta$ at $n=10^3$, registered $<10^{-9}$ **with the tolerance derived from pairwise summation beforehand** — the derivation 344 lost its own P1 for omitting.
+- **P7** (held out): every decade slope within $0.05$ of the main run (worst $-0.0287$), strictly falling, and the sharper pre-stated test — median $V$ within $15\,\%$ at every $n$ — held at $0.4$–$3.8\,\%$.
+
+**Owed by me:** the Ostrowski and Brown–Shiue statements are cited from secondary sources; neither primary text was fetched, so item 1's attribution is **not** at the standard section 341 set. The $(\ln n)^2$ law for the median over a smooth $\beta$-density is a statement about a classical object and I did **not** search for prior art, because my registration made that conditional on finding a power; with the answer being a log that condition never triggered, which in hindsight is the wrong way round — a clean asymptotic deserves the search either way.
+
+Score **47**, unmoved: an owed number explained, no exponent moved.
+
+
 ## 348. Revision 4 of the barrier paper: **the six sections since revision 3 applied — one of them strikes the paper's most prominent claim about point 48 as a regression of our own, and revision 3 turns out never to have renamed itself** (h303, nine changes, fourteen checks rebuilt in exact arithmetic, [`../gap/h303/PAPER_BARRIER_REV4.md`](../gap/h303/PAPER_BARRIER_REV4.md), [`CHANGES4.md`](../gap/h303/CHANGES4.md), [`CHECKS4.md`](../gap/h303/CHECKS4.md), [`chk4.py`](../gap/h303/chk4.py))
 
 A drafting pass. `notes/PAPER_BARRIER_27DEC.md` and `notes/PLAN_GAP_25DEC.md` are untouched; the
@@ -6102,3 +6168,141 @@ moot for the same reason.
 $1.0481$, from above) and not proved, so $K_1/\sqrt Y\to0.2467$ inherits that gap; the exponent does
 not. Hypothesis K's measured evidence has now gone three revisions without being rebuilt. Score **47**,
 unmoved — a drafting pass applies results; this one also removes a claim.
+## 347. Is Hypothesis K true? **No — it is refuted as stated, twice over, and point 48 survives the repair: what the data show is square-root cancellation in $x$, not decay in $m$.** The true harmonics sit *on* the random-phase floor $\sqrt{\lvert N\rvert}\asymp Y^{1/4}$ for every $m \ge 4$, flat out to $m = 2000$; and K's own weight $w_{m,k}(j)$ represents the truth only for $\lvert m\rvert \le 2$–$4$ (h302, registered $19{:}09{:}31$ UTC before any run, verdict hashed $19{:}16{:}04$ UTC before the held-out $10^{12}$; [`../gap/h302/NOTE.md`](../gap/h302/NOTE.md), [`../gap/h302/PREDICTION.txt`](../gap/h302/PREDICTION.txt), `xlevel.py`, `p1.py`, `main.py`, `mech.py`, `blocks.py`, `heldout.py`, `valid.py`, six json)
+
+Point 48 rests on Hypothesis K alone: sections 284, 324, 339 and 342 price every elementary degree
+of freedom in the narrow-passage sum (as 345 corrects, two of those four are constants, $1.10$ and
+$1.41$, while the $8\%$ sign-bias item is a null and 284's triangle inequality an identification),
+and 343 prices the analytic routes. **K had become load-bearing without anyone asking whether it is
+true**, as opposed to consistent with the data: every supporting measurement was of the $m$-summed
+quantity $B$, and no run had ever varied $m$.
+
+**1. The statement and the object.** K (§328 item 1) asserts a $\delta>0$ with, for **every** $Y$,
+**every** top-of-band block and **every** $m \ne 0$,
+$$\Bigl|\sum_{k_1<k\le K_0}\ \sideset{}{^{\ast}}\sum_{j\bmod k}\ \sum_n w_{m,k}(j;n)\,e\bigl(2m\sqrt{Y(nk+j)/k}\bigr)\Bigr| \;\ll\; |m|^{-\delta}Y^{1/3-\delta}.$$
+By §324's mechanism paragraph $w_{m,k}(j)=\sum_{x\in I}e(-mjx/k)$, so the left side, with $w$ and the
+phase recombined, **is** the true $m$-th harmonic of the narrow-passage sum,
+$$T_m \;=\; \sum_{x\in N} e(m\,u_x),\qquad N=\text{the narrow-passage }x\text{'s},\ u_x=\text{the sawtooth argument}.$$
+Testing $T_m$ is implementation-independent and needs no rebuilding of the jet expansion. **Machinery
+(P1, holds):** `passlib.py` reproduces **all eight** of h180's figures at $Y=10^{10}$ — my two
+apparent misses were my own labels, $636.5298$ and $1.038876$ being the *narrow* $\sum|B|$ and
+*narrow* rms, confirmed exactly — and my own x-level code (`xlevel.py`, written to passlib's
+definitions but returning per-$x$ data, which passlib aggregates away) reproduces its $\mathrm{npass}=961$,
+narrow $=956$, narrow net $-17.41970046697554$ and $\sum|B|=786.8358777512076$ exactly.
+
+**2. There is no decay in $m$ (P2, P3 hold; K's $|m|^{-\delta}$ is false).** Three random $Y$ at each
+scale, $m=1\ldots2000$, $|N|\approx X=\sqrt Y$:
+
+| | $10^9$ | $10^{10}$ | $10^{12}$ (held out) |
+|---|---|---|---|
+| median $\lvert T_m\rvert/\sqrt{\lvert N\rvert}$, $m\in[1000,2000]$ | $1.015$ | $0.994$ | $0.997$ |
+| flatness med$[1000,2000]$/med$[200,400]$ | $1.025$ | $1.119$ | $0.990$ |
+| $\lvert T_1\rvert$ | $2.6$ | $6.6$ | $11.8$ |
+| noise floor $\sqrt{\lvert N\rvert}$ | $177$ | $312$ | $983$ |
+| $W/Y^{1/3}$, $W=\sum_{m\le2000}\lvert T_m\rvert/(\pi m)$ | $0.3188$ | $0.2513$ | $0.1671$ |
+
+The harmonics sit **exactly on** the random-phase floor at all three scales and are **flat in $m$**.
+Since $|m|^{-\delta}Y^{1/3-\delta}\to0$ as $m\to\infty$ while $|T_m|$ does not, **K fails for every
+fixed $\delta$** once $|m|$ exceeds $Y^{(1/12-\delta)/\delta}$ — at $\delta=1/12$ already at $m=O(1)$.
+The maximum is logarithmic, not a power: $\max_{4\le m\le M}|T_m|/\sqrt{|N|}$ grows by $1.318$ from
+$M=100$ to $M=2000$ against the Rayleigh law $\sqrt{\ln 2000/\ln 100}=1.285$ ($2.6\%$), sitting at
+$3.67$ against $\sqrt{\ln 2000}=2.757$. So $\sup_{m\le M}|T_m| \asymp \sqrt{|N|\ln M}$.
+
+**3. Why there is no $k\mid m$ spike (P4 fails, in the direction opposite to the one I registered).**
+Since $\gcd(j,k)=1$, $k\mid mj$ iff $k\mid m$, and then $w_{m,k}(j)=|I|$ exactly — the full passage
+length, **no weight cancellation at all** — so I registered a spike of $2$–$100$. Measured
+$S/G$ (median $|T_m|$ over $m$ divisible by a narrow $k$, against $m$ divisible by none) is
+$$0.791,\quad 0.776,\quad 0.807 \qquad (10^9,\ 10^{10},\ 10^{12}\ \text{held out}),$$
+i.e. special $m$ are consistently **smaller**, by a stable factor $0.78$–$0.81$, and never larger.
+`mech.py` gives the reason, and it is about K's formulation rather than about the sum: comparing each
+narrow passage's true $|\sum_{x\in I}e(mu_x)|$ with the geometric-sum model, the aggregate ratio is
+$1.044,\ 1.058,\ 1.059$ at $m=1,2,3$ and then collapses to $0.779,\ 0.524,\ 0.516,\ 0.586$ at
+$m=4,5,7,8$, with worst per-passage error rising from $4.1$ to $624$–$915$ against passage lengths
+$\approx100$. **$k\mid m$ cannot spike because $w$ stops representing the truth before any $k\mid m$
+matters.** Writing $m^{\ast}$ for the largest $m$ at which the model holds to $15\%$ in aggregate,
+$$m^{\ast} = 2,\ 2,\ 3,\ 4 \qquad\text{at } Y=10^{8},10^{9},10^{10},10^{12}.$$
+My derived $m^{\ast}\asymp Y^{1/6}$ ($21.5$, $31.6$, $46.4$, $100$) is **refuted**. The overall
+exponent $0.0753$ over four decades is nearer $1/12=0.0833$ — the size of $k_1$, the *lower* edge of
+the narrow range, where passages are longest — than $1/6$; but four integer values cannot pin an
+exponent and I record this as a reading, not a measurement.
+
+**4. The low harmonics are suppressed, and exactly on the same range.** $|T_1|/\sqrt{|N|}$ has median
+$0.0149$ over all nine $Y$ — **the $m=1$ harmonic is a factor $67$ below the noise floor**, not at it
+— with $|T_1|,|T_2|,|T_3| = 5.6,\ 6.4,\ 2.2$ at one $Y$ against a floor of $312$. The range on which
+$|T_m|<0.2\sqrt{|N|}$ is $2,2,2$ at $10^9$ and $3,3,3$ at $10^{10}$: **identical to $m^{\ast}$ at
+$6$ of $6$ $Y$.** So the suppression *is* the geometric-sum cancellation — the Dirichlet kernel being
+small — and beyond $m^{\ast}$ the model breaks and the sum goes to noise. One mechanism, two faces.
+*Unregistered.*
+
+**5. The block and $Y$ quantifiers do not break it.** P7 holds: a perfect square, a square plus one
+and a highly composite $Y$ give $0.631$, $0.631$, $0.779$ of the random-$Y$ median of $T_1/Y^{1/3}$,
+with floors $0.977$, $0.976$, $1.095$ — all *below* random, none near the $3\times$ falsifier.
+(Registered in advance: §328's control point $10^{10}=(10^5)^2$ is itself a perfect square.)
+**P6 fails by its letter and the fault is my statistic, not the blocks:** $T_1/Y^{1/3}$ is
+$0.00250$, $0.000091$, $0.00081$ at $X_f=1.0,1.3,1.6$, a factor $27.5$ — but these are ratios of a
+quantity that is essentially *zero*, so the ratio measures only how near zero each landed. The
+meaningful block statistic, the floor, is $0.992$, $0.974$, $0.917$: stable to $8\%$. Under the
+repaired statement of item 6 the block quantifier is safe; under the registered one the test was
+meaningless. Section 344's $\beta\to1$ at the band top does **not** propagate to the harmonics.
+
+**6. Verdict: (ii) refuted as stated, repairable, and 48 survives the repair.** K is false twice:
+its $|m|^{-\delta}$ decay (item 2), and its weight, in which the left side is *written*, representing
+the truth only for $|m|\le m^{\ast}=2$–$4$ (item 3). The repair is forced by the data and is
+weaker in form but stronger in content:
+
+> **Hypothesis K$'$.** There is $\varepsilon\ge0$ with $|T_m| \ll Y^{1/4+\varepsilon}$ uniformly in
+> $Y$, in the block and in $m$, where $T_m=\sum_{x\in N}e(mu_x)$ is the true $m$-th harmonic.
+
+**Point 48 survives.** Theorem N needs $\sum_m |T_m|/(\pi m)=o(Y^{1/3})$; K$'$ gives
+$Y^{1/4+\varepsilon}\ln M$, which is $o(Y^{1/3})$ for any $M$ polynomial in $Y$. Measured, $W/Y^{1/3}$
+is $0.3188$, $0.2513$, $0.1671$, and its scale law is **derived then confirmed**: $W\asymp Y^{1/4}$
+forces $W/Y^{1/3}\asymp Y^{-1/12}$, predicted ratio $100^{-1/12}=0.6813$ from $10^{10}$ to $10^{12}$
+against measured $0.6650$ — $2.4\%$. So the saving Theorem N requires is present with a factor
+$Y^{1/12}/\log$ to spare, and it is square-root cancellation **in $x$** (over $|N|\asymp\sqrt Y$
+points), not decay **in $m$**. K$'$ is the honest form of the project's analytic conjecture, and
+§328's reduction constant $\asymp1/\delta$ disappears with it.
+
+**7. Validation** ([`valid.py`](../gap/h302/valid.py), independent route — complex recurrence
+$e(mu)=e((m-1)u)e(u)$ rather than main.py's trig). My $\sum_{x\in N}\psi(u_x)$ reproduces passlib's
+narrow net to $7.1\cdot10^{-15}$ ($-17.4197004670$ both ways), and the harmonic expansion
+$-\sum_m \mathrm{Im}(S_m)/(\pi m)$ converges on it: partial sums $-17.589$, $-17.015$, $-18.204$,
+$-17.569$ at $M=10,10^3,5\cdot10^3,6\cdot10^4$, relative error $-0.86\%$ at $M=6\cdot10^4$. So the
+$T_m$ measured here are the harmonics of the right object, and not of a reconstruction of it.
+
+**8. The cheapest decisive test for K$'$**, in concrete terms. K$'$ is refuted by any $(Y,\text{block},m)$
+with $|T_m| \ge Y^{1/4+c}$ for a fixed $c>0$. Since $\sup_{m\le M}|T_m|\asymp\sqrt{|N|\ln M}$ (item 2),
+the test is to push $M$ past $|N|$ itself — $m$ up to $Y^{3/4}$, where the $e(mu_x)$ can no longer be
+treated as independent across $x$ — and check whether $\max_m|T_m|/\sqrt{|N|}$ continues to track
+$\sqrt{\ln M}$ or turns into a power. That is one pass per $m$ over $|N|$ points, so it is
+$O(Y^{5/4})$ work at the honest scale and $O(Y^{3/4})$ on a subsample; the subsampled version is a
+few minutes at $10^{10}$ and is where the next session should start.
+
+**Clauses.** P1, P2, P3, P5, P7 hold; **P4 and P6 fail**, P4 twice (open and held-out scales), and
+both failures are mine rather than the project's:
+- **P4's literal wording is an empty set** — "$m\in[k_1,K_0]$ with no divisor in the narrow range" is
+  unsatisfiable, since every such $m$ divides itself. I tested the repaired form (divisible by some
+  narrow $k$ against by none) and report it as repaired. Its *substance* also failed: I registered a
+  spike $2$–$100$ and the truth is $0.78$–$0.81$, because I reasoned from the weight's algebra
+  without asking over what range of $m$ the weight is valid. **Same fault as the four other forks of
+  this evening**: a quantity asserted from its shape instead of integrated.
+- **P6 registered a ratio of a near-zero quantity**, which has no stable value; the derived scale I
+  should have used is the floor, and under it the block quantifier is safe.
+Held out, all six verdict predictions hold: H1 $0.990, 1.089, 0.798$; H2 $1.021, 0.997, 0.986$;
+**H3 confirmed my stated expectation against my own registered band** ($S/G = 0.807, 0.862, 0.770$,
+all below $1$); H4 $0.1639, 0.1672, 0.1671$ inside $[0.13,0.22]$ against the derived $0.171$;
+H5 $|T_1| = 12.01, 7.91, 11.85$ against a floor of $983$; H6 $m^{\ast}=4\in[2,6]$.
+Registered priors: fatal $0.10$, repairable $0.65$, survives $0.25$ — the outcome is the one I
+gave $0.65$, but for a reason I had not listed (the weight's range of validity, not the $m$-decay).
+
+**Owed.** $|T_1|$ is $0.95$–$12.01$ over nine $Y$, a within-scale spread of a factor $6.4$ at $10^9$
+alone, so its growth cannot be read from these data: whether $|T_1|$ is $O(1)$, or a constant
+$1.5\%$ of the floor, or something between, is **not** settled here, and item 4's factor $67$ is a
+median and not a law. The $m^{\ast}$ exponent rests on four integers. And nothing here proves K$'$ —
+it moves the conjecture to a form the data support, which is a repair and not a theorem.
+
+**For §298's status line** (proposed; `notes/PLAN_GAP_25DEC.md` and `notes/PAPER_BARRIER_27DEC.md`
+untouched): *48 is conditional on Hypothesis K$'$ — $|T_m|\ll Y^{1/4+\varepsilon}$ uniformly in $Y$,
+block and $m$ — which is square-root cancellation in $x$ and is measured at its value at three
+scales, with the Theorem N integral at $0.17$–$0.32$ of $Y^{1/3}$ and falling like $Y^{-1/12}$ as
+derived. Hypothesis K as stated in §328 is refuted: there is no decay in $m$, and its weight
+represents the sum only for $|m|\lesssim Y^{1/12}$.*
