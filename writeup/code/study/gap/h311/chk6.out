@@ -1,0 +1,45 @@
+=== C1. K' => K'' , exact ===
+  K' with eps gives K'' with Y-exponent 2eps: True  => K'' exponent = 2*varepsilon
+
+=== C2. K'' => Theorem N : the threshold on K'''s own epsilon ===
+  per-octave exponent: varepsilon/2 + 1/4    equals 1/3 at eps = [1/6]
+  so K'' needs eps < 1/6 = 1/6 = 0.16666666666666666
+  K'  needs eps < 1/12 = 1/12 = 0.08333333333333333
+  ratio of the two thresholds: 2
+
+=== C3. the (1/2,1/2) / second-derivative bound on the interval ===
+  X*sqrt(|f''|)  = Y**(1/4)*sqrt(m) = sqrt(m) * Y^(1/4)
+  |f''|^(-1/2)   = Y**(1/4)/sqrt(m) = 1/sqrt(m) * Y^(1/4)
+  total          = (sqrt m + 1/sqrt m) Y^(1/4)  : confirmed
+  this is Y^(1/4+eps) iff sqrt m <= Y^eps, i.e. m <= Y^(2 eps)  -> m must be Y^(o(1))
+
+=== C4. horn (a): per-passage vs summed, and the two thresholds ===
+  per-passage term 1 : 103*sqrt(2)/50 * sqrt(m) * Y^(-1/12)   [num 2.9133]
+  per-passage term 2 : sqrt(2)/2 / sqrt(m) * Y^(1/4)   [num 0.7071]
+  SUMMED  term 1     : 1.3022 * sqrt(m) * Y^(1/4)
+  SUMMED  term 2     : 0.3161 / sqrt(m) * Y^(7/12)
+  -> 350's display pairs the UNsummed term 1 (2.9134 sqrt m Y^(-1/12))
+     with the SUMMED term 2 (0.3161 Y^(7/12)/sqrt m).  Summed term 1 is 1.3022 sqrt(m) Y^(1/4).
+  endpoint term > trivial Y^(1/2)  iff  m < 199809*Y**(1/6)/2000000 = 199809/2000000 * Y^(1/6)
+     numerically  m < 0.0999 Y^(1/6)   (350 says 'for all m < Y^(1/6)')
+  endpoint term reaches Y^(1/4)    iff  m = 199809*Y**(2/3)/2000000  i.e. 0.0999 Y^(2/3)
+  summed term 2 dominates for m < 25*Y**(1/3)/103  i.e. 0.2427 Y^(1/3)
+
+=== C5. large-sieve threshold from the measured delta ===
+  measured delta^-1/|N|^2 = 2.218, 2.147, 0.399, 0.794  -> delta^-1 asymp |N|^2 asymp Y
+  Montgomery useful for M >> delta^-1, so the threshold is M >> Y^(1-o(1)), NOT Y^(5/6).
+     Y=1e8  : delta^-1 = 2.218 * Y ;  Y^(5/6)/Y = 4.642e-02
+     Y=1e9  : delta^-1 = 2.147 * Y ;  Y^(5/6)/Y = 3.162e-02
+     Y=1e10 : delta^-1 = 0.399 * Y ;  Y^(5/6)/Y = 2.154e-02
+     Y=1e12 : delta^-1 = 0.794 * Y ;  Y^(5/6)/Y = 1.000e-02
+
+=== C6. the Rayleigh/1-over-ln2 link, both directions ===
+  E|T|^2 = N  =>  median = sqrt(log(2)) * sqrt(N) = 0.8325546111576978
+  median = sqrt(N) =>  E|T|^2 = N/log(2) = 1.4426950408889634 * N
+  1/ln2 = 1.4426950408889634
+
+=== C7. octave shares sum, and the share above m* ===
+  shares sum to 100.02 %
+  share at m>3 (octaves m=1 and m=2-3 removed): 99.09 %
+  share at m>7 : 92.39 %
+  -> '94-99 % of the weight at m > m*' for m* = 2-4 : consistent
