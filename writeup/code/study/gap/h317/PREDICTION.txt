@@ -1,0 +1,89 @@
+h317 / section 362 — "paying Theta(l) to resolve a 1/M window": theorem or conjecture?
+Registered before any run of width.py, tol.py, firstpiece.py, cheap.py, heldout.py.
+Seed for all random-Y draws: 317 (python random.Random(317)), stated here.
+
+MACHINERY (validated BEFORE this registration, valid.py / valid.json, not a prediction):
+  |U_m|/sqrt(l) = 0.9218, 0.8979, 0.8816 at Y=1e6,1e7,1e8 against 360's 0.922, 0.887, 0.881;
+  top/bottom-half ratio 1.071, 0.968, 0.924 (360: 0.947, 1.018, 0.938); S+ ^ S- empty, 0 of 48;
+  |S|/(l/(2 sqrt l)) = 0.995, 0.987, 0.947 (360: 0.938, 0.881, 0.904);
+  median H_min/l = 0.804, 0.788, 0.840 (360: 0.836, 0.717, 0.668).
+  KD reproduces Delta: partial at H=4l within err_med 0.10, 0.21, 0.10.
+
+THE LAW UNDER TEST (my statement, sharper than 360's and falsifiable by P2):
+  (LAW W) Let a piece have length l and harmonics at the square-root floor, |U_m| = alpha sqrt(l)
+  with alpha = Theta(1) flat in m.  Let g be any test function with jump discontinuities, so that
+  ghat(m) = Theta(1/m).  Then returning sum_t g(P(t)) as an EXACT integer by summing harmonics
+  costs H_min = Theta(alpha^2 l), independent of the window width 1/M.
+  Derivation (mine): with Im U_m modelled as independent mean-zero of variance alpha^2 l/2 and
+  E[sin^4(pi m/M)] = 3/8 over m >> M,
+      Var(tail_H) = (16/pi^2)(alpha^2 l/2)(3/8) sum_{m>H} 1/m^2 = 3 alpha^2 l/(pi^2 H),
+      rms(tail_H) = (alpha/pi) sqrt(3 l / H).
+  Setting rms = eps gives H_min = 3 alpha^2 l/(pi^2 eps^2); at eps=1/2, H = 12 alpha^2 l/pi^2.
+  With alpha = 0.88..0.92 that is 0.94..1.03 l for an rms criterion and 0.43..0.47 l for a
+  median criterion (median/rms = 0.6745); the measured "stays below for all H' >= H" statistic
+  must lie between.  So the DERIVED band for median H_min/l is [0.43, 1.03] and the exponent
+  in l is 1.  I therefore do NOT claim the constant, only the exponent and the two scalings.
+
+P1  Exponent. Consecutive-decade exponent of median H_min against median l lies in [0.80, 1.20]
+    at both open steps.  Derived: H_min prop l exactly; band allows the 1.3x grid spacing
+    (log1.3/log10 = 0.114 per decade) doubled.
+    FALSIFIER: either consecutive exponent outside [0.80,1.20].
+
+P2  M-INDEPENDENCE (the clause that separates my law from 360's wording).  For pieces with
+    l >= 256, compute H_min at M = 8, 16, 32, 64 (fixed, window width varying 8x at fixed l).
+    Predict median over pieces of max_M H_min / min_M H_min <= 2.2.
+    Derived: H_min is M-free, so the spread is grid spacing (1.3) compounded with the stochastic
+    crossing point; 1.3^2 = 1.69, rounded up to 2.2.  If instead H_min prop M the ratio is 8;
+    if prop sqrt(M) it is 2.83.  Both falsify.
+    FALSIFIER: median ratio > 2.2 at two of the three open scales.
+    I register the OTHER side too: if the ratio is <= 2.2 then 360's phrase "to resolve a 1/M
+    window" names the wrong quantity, and the law must be restated without the 1/M.
+
+P3  TOLERANCE (this is the "rule creates the hardness" clause, with a rate).  H_min(eps) for
+    eps = 1/2, 1, 2 on the same pieces.  Predict median H_min(1/2)/H_min(2) in [6, 40].
+    Derived: H_min prop eps^-2 gives exactly 16; band is 16 divided and multiplied by the
+    1.3-grid compounded twice (1.69) and rounded outward.
+    FALSIFIER: median ratio outside [6, 40] at two of three scales.
+
+P4  alpha^2 SCALING ACROSS PIECES.  Pooling all pieces at the three open scales (n >= 40),
+    Spearman rho(H_min/l, alpha^2) >= +0.25.  Null s.e. of rho_s at n=45 is 1/sqrt(44) = 0.151,
+    so +0.25 is 1.66 s.e. — registered as WEAK, and I state in advance that a value in
+    [0.00,0.25] is uninformative rather than a refutation, because alpha varies little across
+    band pieces (0.88-0.92 in the medians above).
+    FALSIFIER: rho_s <= -0.15 (the wrong sign at 1 s.e.).
+
+P5  THE FIRST PIECE — a prediction that explains an owed item of 360.  Section 360 reports
+    H_min/l = 2.03 at the first piece of its held-out Y, "unexplained", and notes it is OUTSIDE
+    352's family so c does not explain it.  My law explains it as elevated alpha: H prop alpha^2.
+    Predict at x0 = floor(sqrt Y): alpha_first/alpha_band in [1.2, 2.2] and
+    (H_min/l)_first / (H_min/l)_band in [1.4, 5.0], at two of three open scales.
+    Derived: H_first/H_band = (alpha_first/alpha_band)^2, so the two bands are consistent by
+    construction (1.2^2 = 1.44, 2.2^2 = 4.84).
+    FALSIFIER: alpha_first/alpha_band < 1.2 at two of three scales, i.e. the first piece is
+    harder WITHOUT having larger harmonics — which would refute the alpha^2 mechanism.
+
+P6  THE CHEAP CASE (item 3 of the directive).  On the forced interval of 335/338 at a first
+    piece with c = Y - x0^2 = 0, the window indicator g(P(t)) is CONSTANT: predict the fraction
+    of t in {t : t^2 < x0/M} with g = -1 is exactly 1.000, 0 exceptions.
+    Derived: 334/335 — every such t is in S_- by force.
+    FALSIFIER: any exception.
+    Purpose: to show the three "cheap" routes (335's forced interval, 338's wrap classes,
+    340's minimum interval count) do not resolve a window at all — the indicator never crosses
+    an edge there — so they do not refute LAW W.
+
+P7  PROVABILITY (analysis, not measurement; registered so the verdict is not retrofitted).
+    Prior 0.80 that LAW W is NOT provable unconditionally, for two reasons I register now:
+    (a) the information argument of my directive fails by a wide margin, because Delta is ONE
+        integer of size ~ l^{1/4}, i.e. O(log l) bits, not Theta(l) bits, so entropy permits
+        O(log l) measurements and gives no Theta(l);
+    (b) the edge-count/pigeonhole argument fails because the per-point Gibbs errors CANCEL
+        across t rather than adding — measured in 321 ("the ln D factor I registered is
+        spurious") — so an absolute-value argument overshoots, exactly as 354 found for K''.
+    What remains is the derivation above, whose lower-bound direction needs a LOWER bound on
+    the tail (no super-square-root cancellation), which is unproved and is NOT K'' — K'' is an
+    upper bound.  Prior 0.75 that the honest verdict is "conjecture with a derivation,
+    conditional on an anti-cancellation hypothesis".
+
+HELD OUT: Y = 10^9 and one random Y drawn with seed 317 in [10^8, 10^10].  VERDICT_BEFORE_HELDOUT.txt
+is written and hashed before either is run.  Held-out clauses: H1 = P2's ratio <= 2.2;
+H2 = P3's ratio in [6,40]; H3 = P5's alpha ratio in [1.2,2.2].

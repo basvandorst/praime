@@ -1,0 +1,34 @@
+Written before heldout.py is run.  Open-scale results (valid.json, main_*.json, width.json,
+tol.json, wrap.json) are in hand; Y = 10^9 and the seed-317 random Y are not.
+
+What the open scales already say:
+ * P1 FAILS by its letter: consecutive exponents of median H_min on median l are 0.678 and 1.204,
+   the first outside my [0.80,1.20].  This is the defective ratio-of-medians statistic that 360
+   itself flagged, and I registered it anyway.  The robust statistic, median(H_min/l), is
+   0.804, 0.788, 0.840 - flat to 7 %.
+ * P2 FAILS by its band (median max/min over M = 2.84, 4.79, 5.45 against <= 2.2) but the
+   hypothesis it was built to test SURVIVES: the per-piece OLS slope of log H_min on log M is
+   +0.078 and -0.081, i.e. zero.  My band was derived from grid spacing only and ignored the
+   stochastic spread of the crossing point, which dominates.  The slope is the statistic I
+   should have registered.
+ * P3 HOLDS: median H_min(1/2)/H_min(2) = 5.29, 12.61, 10.49; outside [6,40] at one scale only.
+   Sharper, from tol.py: the eps-exponent is -2.070 +- 0.285 and -1.835 +- 0.340 against the
+   derived -2, both inside 0.6 s.e.
+ * P5 FAILS with its falsifier met: alpha_first/alpha_band = 0.999, 1.042, 0.926, nowhere near
+   [1.2,2.2].  So 360's first-piece anomaly is NOT elevated harmonics.  The first piece does not
+   settle inside H <= 4l at 2 of 3 scales, so it is harder, but not by my mechanism.
+ * P6 FAILS by its letter, 1 exception at each of Y = 10^6 and 10^12, 0 at 10^8 and 10^10.
+   Cause found: my T = floor(sqrt(x0/M)) includes t with t^2 = x0/M exactly when x0/M is a
+   perfect square, where the condition t^2 < x0/M is strict.  An off-by-one in my own test.
+ * UNREGISTERED and decisive (wrap.py): 338's wrap classes resolve the window per piece at
+   nclass = l^2/x0 (matched to 3 digits), nclass/l = 0.047, 0.022, 0.010 falling as Y^(-1/6)
+   (ratios 0.46, 0.46 against 10^(-1/3) = 0.464), with r_t exactly polynomial on every class
+   (0 exceptions) and O(1) indicator runs per class (1.30-1.81).  So the window IS resolved
+   below Theta(l) per piece, and LAW W is false as a general cost statement.
+
+Expectations for the held-out scales, recorded now:
+ H1 (P2 ratio <= 2.2): I expect it to FAIL again, around 3-6, for the same noise reason.
+ H2 (P3 ratio in [6,40]): I expect it to HOLD, around 8-16.
+ H3 (P5 alpha ratio in [1.2,2.2]): I expect it to FAIL, around 0.9-1.1.
+ I also expect the eps-exponent to be within 0.5 of -2 and nclass/l to continue falling as
+ Y^(-1/6); if either breaks, the derivation is wrong and I will say so.
