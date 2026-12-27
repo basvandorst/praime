@@ -1,0 +1,41 @@
+h247 / idea 22 -- verdict fixed 12:20 UTC 27 Dec 2026, BEFORE the held-out run at Y = 1e13.
+
+VERDICT: idea 22 is DISPROVED, at its premise, before its own stated killer can apply.
+
+1. C1 confirmed symbolically (form.py): phi(m,t) = m(alpha t^2 + beta t + gamma) has total
+   degree 3 with monomials (m t^2, m t, m); the best binary-quadratic-form fit is
+   b = beta with residual alpha m t^2 + gamma m, i.e. the LEADING term is irreducibly
+   cubic. Hessian [[0, 2 alpha t + beta],[2 alpha t + beta, 2 alpha m]], determinant
+   exactly -(2 alpha t + beta)^2, d(det)/dt = -4 alpha (2 alpha t + beta) /= 0. A theta sum
+   needs a constant Hessian. There is no binary quadratic form, so Siegel renormalisation
+   has no object to act on and "continuous spectrum of indefinite forms" never applies.
+
+2. C6 confirmed by inspection: phi is LINEAR in m, so sum_{m<=M} m^(-1) e(m P(t)) is the
+   truncated sawtooth at P(t) and T_M is the object Psi_M itself (C2 verified this
+   numerically to 4.3e-13 by summing in the opposite order). An algorithm for the "2-d
+   theta sum" IS an exact quadratic floor-sum algorithm, which by section 285 computes
+   h(-q) at a prime full period. Idea 22's hypothesis is therefore equivalent to polylog
+   class numbers, not a route to them.
+
+3. C5 confirmed, AGAINST the expectation in my brief: pricing does NOT kill idea 22.
+   Granting a polylog 2-d algorithm, take M = M_stable ~ l/5 (section 286); then the
+   near-divisor count n_exc ~ 2l/M ~ 10 = O(1) (section 288) and the per-piece cost is
+   polylog. So the two sqrt(l) floors do not bind a method that removes M; the premise is
+   what cannot be granted. I record that my brief's suggested kill was wrong.
+
+4. NEW, and it runs FOR idea 22's motivation: the m-wise triangle inequality loses a
+   POWER, not a logarithm. bound_M = sum_m |inner_m|/(pi m) fits 0.21-0.26 sqrt(l) ln M
+   (exponent 0.619 main / 0.542 ctrl, R^2 0.88/0.87), while |Psi_M| shows no measurable
+   growth over l = 235..18714 (exponent 0.056/-0.009, R^2 0.003/0.000; values roughly
+   5-30). Hence R = |Psi_M|/bound_M falls with scale: medians 0.373, 0.209, 0.126 (round
+   x0) and 0.128, 0.032 (random x0), fitted log R ~ -0.55 log l (R^2 only 0.30/0.19, so
+   the exponent is indicative, not established). My registered model for C3 -- R ~ 1/ln M,
+   a logarithmic loss -- is REFUTED by this decomposition even though the clause's interval
+   held; the interval was too wide to discriminate.
+
+5. Generic control: random odd x0 give n_int = 0 in 10 of 10 pieces (round x0 gave median
+   2-4 exact-integer points, being commensurate with Y = 10^k), and MORE joint cancellation
+   (R median 0.032 vs 0.126 at 1e12), so the round-x0 figures are the conservative ones.
+
+HELD-OUT (C7), to run after this file is hashed: at Y = 1e13, R <= 0.6 and median
+|inner_m|/sqrt(l) in [0.5, 2.0].

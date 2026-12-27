@@ -1,0 +1,49 @@
+h247 / idea 22 (two-dimensional theta sums) -- registered 12:05 UTC 27 Dec 2026,
+before any run (symbolic or numerical).
+
+OBJECT. Degree-2 piece as in h243: P(t) = N_t/D, N_t = Y(x0^2 - x0 t + t^2), D = x0^3,
+l = round((x0^4/Y)^(1/3)). Harmonic expansion psi(u) = -sum_{m>=1} sin(2 pi m u)/(pi m).
+T_M := sum_{m<=M} sum_{t<l} m^(-1) e(m P(t)).
+
+VERDICT REGISTERED IN ADVANCE: idea 22 is expected to FAIL at its premise (C1), i.e.
+before its own stated killer (continuous spectrum of indefinite forms) can apply.
+
+C1 (premise, symbolic). phi(m,t) = m(alpha t^2 + beta t + gamma) is a CUBIC polynomial in
+(m,t) -- the monomial m t^2 has total degree 3 -- hence not a binary quadratic form. Its
+Hessian in (m,t) is [[0, 2 alpha t + beta],[2 alpha t + beta, 2 alpha m]] with determinant
+-(2 alpha t + beta)^2 <= 0: indefinite where it is non-zero, degenerate only on the single
+line t = -beta/(2 alpha), and NOT CONSTANT in (m,t). A theta sum requires a constant
+Hessian (a quadratic form). Prediction: confirmed by sympy, det exactly -(2 alpha t+beta)^2
+and d(det)/dt not identically 0.
+
+C2 (identity, numerical). Psi_M = -(1/pi) Im T_M, to absolute 1e-12, at every scale and
+every M tested. (If this fails the measurement code is wrong, not the mathematics.)
+
+C3 (joint cancellation). R(M) := |Psi_M| / sum_{m<=M} (1/(pi m)) |sum_t e(m P(t))|, the
+ratio of the true joint value to the triangle-inequality bound that treating harmonics
+separately gives. At M = max(1, round(l/5)): prediction R <= 0.6 at all three main scales,
+and R * ln M in [0.2, 3.0].
+
+C4 (inner sums are Gauss-like). median over 1 <= m <= M of |sum_t e(m P(t))|/sqrt(l) lies
+in [0.5, 2.0] at all three main scales.
+
+C5 (pricing, derivation). GRANTING a polylog 2-d theta algorithm outright: taking
+M = M_stable ~ l/5 (h243 section 286 item 2) makes the near-divisor correction count
+n_exc ~ 2 l / M ~ 10 = O(1) (h245 section 288), so the per-piece cost would become polylog
+and the wall WOULD break. Prediction: confirmed -- i.e. pricing does NOT kill idea 22;
+the premise does. This runs against the expectation in my brief that the output-size and
+near-divisor floors would still bind, and it is registered as such.
+
+C6 (circularity, derivation). Because phi is LINEAR in m, sum over m of m^(-1) e(m P(t))
+is the truncated sawtooth at P(t); hence T_M is (up to -1/pi Im) the object Psi_M itself,
+and an algorithm for it is an exact quadratic floor-sum algorithm, which by section 285
+computes h(-q) for a prime full period. Prediction: confirmed; idea 22's hypothesis is
+equivalent to polylog class numbers, not a route to them.
+
+C7 (held out, run only after the verdict is written). At Y = 1e13: C3's R <= 0.6 and C4's
+median in [0.5, 2.0].
+
+Measured quantities are reported whether or not they support the verdict. Literature
+(Siegel, Hiary, Marklof, Cellarosi, Shale-Weil, theta renormalisation) is RECALL only;
+references/ holds Bourgain-Watt and Li-Yang alone. No conclusion may rest on a recalled
+cost exponent.
