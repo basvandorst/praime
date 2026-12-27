@@ -1,0 +1,55 @@
+h236 (idea 9: two-dimensional van der Corput in (n,k) at fixed u), registered before any run.
+Time stamp: REGISTERED.sha256.  Clock: 00:51 UTC 27 Dec 2026.
+
+OBJECT.  Top-octave block x in (X, 2X], X = isqrt(Y)//2 (h213/core.block, h224/mine conventions).
+Narrow columns: k_x > 0.44 gamma_x^(-1/6), gamma_x = Y/x^3.  Passage = maximal contiguous run of
+narrow columns with (k, n, j) constant, n = Y // x^2, j = rint(k beta'_x) mod k, beta'_x = (Y mod x^2)/x^2.
+Phase (section 250, exactly linear in u = sqrt(Y)): the square-root part is F = 2 u sqrt(L), L = n + j/k;
+the full invariant (252, Lemma 5) is u Psi_x = 2 u sqrt(L) - j x_mid / k.
+I differentiate in (n, k) at FIXED u -- a single Y -- which is what idea 9 proposes; in u the phase is linear
+and has no derivatives to exploit.
+
+P1 (the idea's own coordinates; symbolic).  In the coordinates idea 9 names, (n, 1/k) i.e. (n, v) with
+    v = j/k, the phase 2 u sqrt(n+v) is a function of n+v ALONE, so the Hessian has rank 1 and
+    det Hess = 0 IDENTICALLY.  Prediction: sympy returns exactly 0, at every (n,v,u).  Idea 9's premise
+    ("non-degenerate Hessian in the directions (n, 1/k)") is therefore false in its own coordinates.
+
+P2 (the surviving frame; symbolic + numeric).  In (n,k) at fixed j: det Hess = - u^2 j / (k^3 L^2), exactly.
+    Prediction: sympy residual 0; numerically on real narrow passages the median |det| / Y^(1/2) lies in
+    [0.05, 50] at both 1e8 and 1e10, and the median |det| grows by a factor in [5, 20] between them
+    (i.e. as Y^(1/2) to within an order).  So the Hessian is not "bounded away from zero" in the useful
+    direction -- it is far too LARGE, which is the many-stationary-points (Poisson) regime of section 254.
+
+P3 (the box, and the directive's guess is backwards).  n = Y//x^2 over x in (X,2X] takes values in
+    {1,2,3,4} by arithmetic (Y/(2X)^2 = 1 to Y/X^2 = 4), so the n-side is O(1) at EVERY scale.
+    Prediction: the number of distinct n over all narrow passages is <= 5 at every sampled Y, at both
+    scales (fraction 1.00); the number of distinct k among narrow passages has median >= 5 at 1e8 and
+    >= 12 at 1e10.  Aspect ratio (n-side : k-side) is therefore 4 : Theta(Y^(1/6)): the box is thin in n,
+    not in k.  A two-dimensional exponent pair needs both sides long; ours has M = 4 fixed.
+
+P4 (j as the third variable).  Fixing j to keep the (n,k) frame of P2 leaves almost nothing to sum over.
+    Prediction: the median over Y of the largest j-class (number of narrow passages sharing one j) is
+    <= 0.35 of all passages at both scales; the median j-class size is <= 6 at 1e8 and <= 12 at 1e10; and
+    the number of distinct (n,k) pairs inside the modal j-class has median <= 10 at 1e8.
+
+P5 (derivatives along the only long direction).  With F(k) = 2u sqrt(n + j/k):
+    F' = -u j /(k^2 sqrt L),  F'' = 2 u j /(k^3 sqrt L) - u j^2 /(2 k^4 L^(3/2)).
+    Since k <= O(Y^(1/6)) gives k^3 = O(Y^(1/2)) = O(u), F'' is of order j >= 1.
+    Prediction: median |F''| >= 0.5 and the fraction of narrow passages with |F''| >= 1 is >= 0.80 at both
+    scales; |F'| >= Y^(1/6) for >= 90 % of passages.  Van der Corput's second-derivative test saves only
+    when lambda_2 << 1 (its bound K lambda_2^(1/2) + lambda_2^(-1/2) is trivial at lambda_2 >= 1), so there
+    is no saving in k either -- the k-direction joins the j-direction, which 252 item 6 already measured dead.
+
+P6 (HELD OUT at Y = 1e11, registered with bars before that run).
+    distinct n per Y = 4 +- 1 (never above 5);  median distinct k among narrow passages = 25 +- 12;
+    fraction |F''| >= 1 = 0.85 +- 0.12;  median |det Hess| / Y^(1/2) = 1.0 +- 0.9 (same order as 1e8, 1e10
+    within a factor 5);  largest j-class share = 0.25 +- 0.12.
+
+VERDICT RULE.  Idea 9 helps 48 only if a two-dimensional van der Corput saving survives on this box.
+We predict DISPROVED, and priced: (i) P1 -- in the idea's own coordinates the Hessian vanishes identically,
+the phase being a function of L = n + j/k alone; (ii) P2 -- the only non-degenerate frame has
+|det| = u^2 j/(k^3 L^2) asymp j Y^(1/2), the regime where the method IS Poisson, already priced in 254
+(dual height 1.5 Y^(1/3), O(1) dual terms, j-Poisson self-dual);  (iii) P3 -- the box is 4 x Theta(Y^(1/6)),
+so there is no second long direction and the method degenerates to the 1-d test in k;  (iv) P5 -- the 1-d
+test in k is trivial because |F''| >~ 1.  If instead P5 fails with median |F''| << 1, a genuine saving in k
+exists and must be carried through to the narrow sum; that would be a real result and we say so.
