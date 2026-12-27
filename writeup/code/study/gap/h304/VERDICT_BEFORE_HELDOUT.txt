@@ -1,0 +1,47 @@
+# Written BEFORE the held-out run. Fork h304, section 349.
+# Held-out scale: Y = 4836291750643 (13 digits, not a power of ten).
+# Seed/choice rule, stated: digits chosen by me at registration time from the
+# date label 2026-12-27 as an arbitrary non-round 13-digit integer; it is a
+# fresh scale, not in main.py's grid (10^8, 10^10, 10^12), and it is a CONTROL
+# for divisor-richness as well (10^k is divisor-rich; this is not).
+# 200 pieces (half the grid of the main run, for cost), P4 subsample 20.
+
+VERDICT ON ITEM 1, DECIDED BEFORE THE HELD-OUT RUN:
+
+Delta's VALUE is consumed. Its parity does NOT suffice. The idea is dead at
+step 1 and I stop there, as the directive instructs.
+
+The reason is an identity, not a measurement. Section 316's Theorem BR(i) is
+R(S) = Delta/2 + E with |E| < 1/2 above the balance point, and the piece's
+floor sum obeys the exact rational identity
+
+    F = sum_t P(t) - l/2 - [sum_{t not in S} psi] - Delta/2 - E ,
+
+verified here to equal the directly computed integer F at every piece tested
+(0 failures). Delta enters DIVIDED BY TWO. So knowing Delta only modulo 2
+leaves Delta/2 undetermined modulo 1, hence leaves F undetermined by an
+arbitrary integer. Measured consequence (P4): replacing Delta by Delta + 2
+changes the reconstructed F by EXACTLY -1 at every piece tested, so two
+Delta values of the SAME parity give floor sums of OPPOSITE parity.
+Parity of the output therefore does not weaken the demand on Delta: the
+output's parity is reached only through the exact integer F, and F needs
+Delta exactly.
+
+Delta = |S| (mod 2) is TRUE (P2, P3: S_+ and S_- disjoint at M >= 3, 0
+exceptions; congruence 0 exceptions) - so the congruence the idea rests on is
+real. It is simply the wrong invariant: it is the one bit of Delta that the
+architecture cannot use.
+
+Empirically, from the main run at three scales, Delta mod 2 and F mod 2 are
+INDEPENDENT (phi = -0.0256, +0.0660, +0.0094 over 400 pieces each, null
+s.e. 0.05, registered band |phi| <= 0.15). So Delta's parity carries no
+information about what the locator needs - the measurement agrees with the
+algebra.
+
+PREDICTIONS FOR THE HELD-OUT SCALE (all registered above, restated here):
+ P1 |phi| <= 0.15 (null s.e. for n=200 is 0.0707, so <= 0.15 is ~2.1 s.e.)
+ P2 intersection count = 0
+ P3 0 congruence failures
+ P4 0 failures: recon == F and shift(Delta+2) == -1 exactly
+ P5 cheap-predictor hit rate near 0.50, certainly < 0.60
+ P6 first piece |S|/l >= 2x the band median (measured 2.36, 2.40, 2.56x)

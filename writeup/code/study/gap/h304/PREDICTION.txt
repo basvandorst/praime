@@ -1,0 +1,71 @@
+# Section 349 - Delta mod 2 via |S| parity. Registered before any run.
+# Fork h304. Clock label from `date` at registration, below.
+
+TASK: does Delta's PARITY suffice for the locator, or is its VALUE consumed?
+
+PRIOR (item 1), stated before any computation: I expect the VALUE is consumed,
+prior 0.85. Reason I can state in advance: section 316's Theorem BR(i) gives
+R(S) = Delta/2 + E with |E| < 1/2 above the balance point. Delta/2 is a
+HALF-integer when Delta is odd. Knowing only Delta mod 2 therefore leaves
+R(S) undetermined modulo 1, hence leaves the piece's integer floor sum
+undetermined by an arbitrary integer - and parity of an undetermined integer
+is undetermined. Parity of the OUTPUT does not weaken the demand on Delta,
+because the output's parity is reached only through the exact integer.
+If that is right the idea dies at step 1 and I stop there, as directed.
+
+P1. Delta mod 2 and (piece floor sum) mod 2 are statistically INDEPENDENT
+    over pieces of the band.
+    Statistic: phi coefficient of the 2x2 table (Delta odd/even) x (floor sum
+    odd/even), pooled over sampled pieces, at three scales.
+    Band registered WITH its sampling error: for n pieces the null s.e. of phi
+    is 1/sqrt(n); I sample n >= 400 per scale, so s.e. <= 0.05, and I register
+    |phi| <= 0.15 (3 s.e.) at ALL THREE scales as "independent".
+    FALSIFIER (the side I do NOT expect): |phi| >= 0.20 at two of three scales
+    => an association exists => Delta's parity carries information about what
+    the locator needs, and P1 is refuted. I register this side explicitly
+    because an association would be the result, not a nuisance.
+
+P2. S_+ and S_- are disjoint for every M >= 3. Expect 0 exceptions.
+    FALSIFIER: any single (piece, M) with M >= 3 and S_+ ^ S_- nonempty.
+    (If they intersect, Delta = |S_+| - |S_-| is not congruent to |S| mod 2
+    and the idea's premise is false for a second, independent reason.)
+
+P3. Delta = |S| (mod 2), 0 exceptions over all sampled (piece, M) with M >= 3.
+    FALSIFIER: any exception.
+
+P4. The sensitivity check, registered as a prediction and not a definition:
+    replacing Delta by Delta + 2 in Theorem BR(i) changes the reconstructed
+    piece floor sum by EXACTLY 1 (so same-parity Delta values give
+    opposite-parity floor sums).
+    Expect: exactly 1, at every sampled piece, 0 exceptions.
+    FALSIFIER: any piece where the change is 0 or >= 2 - which would mean the
+    floor sum is insensitive to Delta at the unit scale and the reduction is
+    NOT value-consuming after all.
+
+P5. |S| is NOT cheaper than enumerating S, at the operating M.
+    Registered band WITH its floor: the only M-uniform primitive is excluded
+    already by section 316(ii) (at M=1, S = [0,l) entirely and R(S) is the
+    whole sawtooth sum, i.e. (H1)); so a cheap |S| at SOME M is expected and
+    is not evidence. I register the only non-vacuous form: there is no
+    statistic of the continued fraction of beta = {Y/x0^2} that determines
+    |S| mod 2 at the operating M without enumerating t.
+    SUCCESS would require: a formula reproducing |S| mod 2 at >= 95 % of
+    pieces at two scales AND at a held-out scale, with cost o(l).
+    I register 50 % (a fair coin) as the expected hit rate.
+    FALSIFIER of my expectation: hit rate >= 60 % at two scales.
+    NOTE: P5 is contingent - if P1 holds, the idea is dead regardless of P5,
+    and I report P5 as a bounded side check, not as the answer.
+
+P6. The first piece x0 = floor(sqrt(Y)) is an outlier on |S|/l relative to the
+    band (section 334 measured one interval covering half of S there).
+    Expect: |S|/l at the first piece >= 2x the band median.
+    FALSIFIER: within 1.5x of the band median.
+    Reported SEPARATELY from the band throughout, per the standing warning.
+
+HELD OUT: one scale, written to VERDICT_BEFORE_HELDOUT.txt BEFORE it is run.
+Held-out Y and seed stated there. Random-Y controls are controls, not
+predictions (Y = 10^k is divisor-rich and is used only as a control).
+
+EXACTNESS: every r_t, |S|, Delta and floor sum in exact Python integers.
+No floats anywhere in a quantity a clause depends on.
+Sun Dec 27 07:28:10 PM UTC 2026
