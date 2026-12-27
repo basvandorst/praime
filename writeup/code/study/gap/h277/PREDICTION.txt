@@ -1,0 +1,74 @@
+h277 / section 321 -- pricing the three non-enumerative routes to Delta
+Registered 27 Dec 2026 before any run. Seed for all random Y: random.Random(77731)
+(deliberately NOT the convention of sections 314/316/318).
+
+OBJECT (from sections 316/318, not rederived):
+  piece at x0, l = round((x0^4/Y)^(1/3)), D = x0^3, r_t = Y(x0^2 - x0 t + t^2) mod D,
+  W = floor((D-1)/M), S- = {t<l: r_t <= W}, S+ = {t<l: r_t >= D-W}, Delta = |S+| - |S-|.
+  Operating point M = 4 sqrt(l). |S| ~ 2l/M ~ sqrt(l)/2.
+
+ROUTE 1 -- Gauss-sum / Fourier completion.
+Exact identity to be used: with f = 1_[D-W,D-1] - 1_[0,W],
+  Delta = sum_{|h|<D/2} c_h T(h),  T(h) = sum_{t<l} e(h r_t / D),
+  D c_h = 2i*Sw(h) - 1,  Sw(h) = sum_{s=1}^{W} sin(2 pi h s/D)
+        = sin(pi h W/D) sin(pi h (W+1)/D)/sin(pi h/D),   c_0 = -1/D.
+Delta_H := c_0 l + 2 Re sum_{h=1}^{H} c_h T(h).
+H* := the STABLE threshold: least H such that |Delta_H' - Delta| < 1/2 for EVERY H' in
+[H, H_cap]. (Stable, not first-crossing: a first-crossing statistic rewards luck -- the
+error that broke h262's P2 and h267's P3(b) today.)
+
+P1. The Fourier identity is exact: |Delta_{H_cap} - Delta| < 1/2 at H_cap = 40000 for
+    every piece measured, and Delta_H -> Delta monotonically in the mean. Floor: the
+    h=0 term is exactly -l/D, reproducing section 318 item 6's asymmetry.
+P2. H* is LINEAR in l: OLS slope of log H* on log l = 1.00 +/- 0.20 (SE from the fit;
+    band widened for the heavy tail of 1/d_min, see P4). Range of fit: l in [12,120].
+P3. H*/(l ln D) has median in [0.3, 4.0] across pieces. Band is wide by design: the
+    error is dominated by the single closest approach d_min of r_t to a window edge,
+    E[1/d] has a logarithmic divergence, so the scatter is heavy-tailed and the median
+    is the only stable statistic. Floor: H* >= 1 trivially; for l <= 20 small-number
+    effects may put H*/(l ln D) below the band, so the clause is registered on the
+    median over pieces with l >= 20, not on every piece.
+P4. THE HEADLINE, and the clause that decides route 1: H*/l >= 1 for at least 90 % of
+    pieces (and median H*/l >= 10). I.e. Fourier completion needs MORE frequencies than
+    the piece has points, so it cannot beat enumeration whatever one frequency costs.
+    Floor: H*/l >= 1/l is the trivial floor; the content is the factor >= 1.
+P5. Evaluating one frequency is not the bottleneck: sum_{|h|<=H*} |c_h| = O(log D),
+    measured median below 20 at our scales. Hence an eps-accurate engine needs only
+    eps < 1/(2 sum|c_h|), i.e. O(log log) bits -- accuracy is CHEAP and the frequency
+    COUNT is the wall. (This is route 3's real pricing.)
+
+ROUTE 2 -- Coppersmith / Howgrave-Graham on the short-interval congruence.
+P6. The t-range is far inside the CHG bound: l / D^(1/2) < 10^-3 at every piece
+    measured (degree d = 2, so the CHG root bound is D^(1/d) = x0^(3/2)). So the
+    range is NOT the obstruction -- registered because I expect the idea's natural
+    reading to be wrong here.
+P7. The obstruction is the number of TARGETS, not the root size: the window holds
+    W+1 = floor((D-1)/M)+1 residues, and (W+1)/l >= 10^4 at every piece measured.
+    A root-finder returns the t for one target c; the window needs W+1 of them.
+P8. Root multiplicity is O(1): max over sampled targets c of #{t < l : r_t = c} is
+    <= 4 at every scale (typical 1). So the roots are few -- which is exactly why
+    per-target solving is cheap and the target count is the whole cost.
+P9. The interval version is rank-deficient, like section 278: the two-variable form
+    Y(x0^2 - x0 t + t^2) - v x0^3 has Hessian in (t,v) with determinant IDENTICALLY 0
+    (no v^2 term), so it is rank 1 and no indefinite-binary-form or 2-d method acts on
+    it. To be verified symbolically. If true this is the same degeneracy that killed
+    idea 9 (section 278) and idea 10 (section 279), reached from a third direction.
+
+ROUTE 3 -- eps-accurate theta engine with exact boundary correction.
+P10. The correction set is small but unfindable: #{t < l : r_t within delta of a window
+    edge} ~ 4 l delta/D, so for delta = eps D it is O(l eps) -- yet identifying it
+    requires evaluating r_t for each t (enumeration) or a near-divisor locator, which
+    section 288 prices at Theta(sqrt l) even when FREE. Registered prediction: the
+    measured correction count at eps = 2^-20 is 0 for >= 90 % of pieces (so the
+    correction is vacuous at useful eps), and the route is therefore circular rather
+    than expensive. Floor: the count cannot be negative and is 0 whenever eps D < 1.
+
+VERDICT REGISTERED IN ADVANCE: I expect all three routes to fail, route 1 by the
+frequency count being Theta(l log D) (which would make it section 286 item 4's linear
+harmonic law one level down), route 2 by the target count, route 3 by circularity.
+I expect NO exact Delta below Theta(|S|) and no lower bound. If any route gives a fast
+exact Delta I will say so plainly: it would weaken the project's own barrier case.
+
+HELD OUT until after VERDICT_BEFORE_HELDOUT.txt is written: one random Y near 10^10
+drawn from random.Random(77731) after the main batch, pieces with l in [12,120];
+clauses P1-P5 and P7-P8 re-run there.

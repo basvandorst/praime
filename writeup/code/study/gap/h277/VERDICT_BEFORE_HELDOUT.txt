@@ -1,0 +1,50 @@
+h277 / section 321 -- verdict written BEFORE the held-out random Y near 1e10.
+Hash of PREDICTION.txt: 5fc3adbe4ec55e2af37e39b7552738f0ea5e573a573467a379a08034d4849e64
+
+VERDICT: all three routes fail. No exact Delta below Theta(|S|), and no lower bound.
+But route 1's margin is FAR smaller than I registered, and my registered reason was wrong.
+
+Route 1 (Fourier / Gauss-sum completion): the frequency count for exactness is
+H* = Theta(l) with median H*/l = 0.886 -- NOT l log D. My registered ln D factor
+(P3, band 0.3-4.0 on H*/(l ln D); measured 0.0368) is spurious: the per-point Gibbs
+errors CANCEL across t instead of adding, so there is no logarithm. P4, the headline
+clause (median H*/l >= 10, >=1 for 90 % of pieces), FAILS at 0.886 and 0.488.
+So Fourier completion needs about as many frequencies as the piece has points -- it
+TIES enumeration rather than losing to it. It still loses to |S| = Theta(sqrt l) by a
+factor sqrt l (median H*/|S| = 13.25), so the route fails, but on a thinner margin
+than registered and I say so.
+  Mechanism found (unregistered): H* is set by the closest approach d_min of r_t to a
+  window edge, not by l -- corr(log H*, log D/(pi d_min)) = 0.9106 against 0.5584 for
+  log l, median H*/(D/(pi d_min)) = 0.3936, and d_min ~ 0.149 D/l, which is what makes
+  H* linear in l.
+  EXACT FAILURE MODE (unregistered, and the better finding): when x0 | Y, r_0 = 0
+  exactly, which sits at the wrap where f jumps by 2; the truncated series converges to
+  the jump's midpoint, so |Delta_H - Delta| -> 1 and NO finite frequency count gives
+  Delta exactly. Measured 0.9864, 0.9939, 0.9979 at H = 1e3, 1e4, 4e4 for Y=1e8,
+  x0=3200 (x0 | Y). Census: 0 edge hits in 720 pieces at random Y -- so this is the
+  adversarial divisor-aligned cut point of sections 286/312/317, reached a third way.
+  Repairing it needs the boundary points LOCATED, which is section 288's problem.
+
+Route 2 (Coppersmith / Howgrave-Graham): dead twice over. The t-range is far inside
+the CHG bound (P6 holds, median l/sqrt(D) = 2.4e-4), so the range was never the
+obstruction; the window holds W+1 targets with (W+1)/l median 4.24e7 (P7 holds).
+P8 FAILS and in the harsher direction: roots per target are not O(1) but up to
+sqrt(D) (480, 1000, 572 at x0 = 60, 100, 143), because t -> r_t mod x0^3 is massively
+non-injective (only 3.2-21.3 % of residues are hit). And P9 holds: the two-variable
+form Y(x0^2-x0 t+t^2) - v x0^3 has Hessian [[2Y,0],[0,0]], det identically 0, rank 1 --
+the same degeneracy that killed ideas 9 and 10 (sections 278, 279), from a third side.
+
+Route 3 (eps-accurate engine + boundary correction): circular, as registered (P10
+holds, correction count 0 in 24/24 pieces at eps = 2^-20). With P5 (sum|c_h| median
+1.92, max 4.25, so eps < 0.118 suffices) the unifying statement is: ACCURACY IS FREE
+AND THE COUNT IS EVERYTHING. That sharpens section 286, whose load-bearing distinction
+was eps-accurate vs exact: inexactness per se was never the binding constraint.
+
+Clause status before the held-out run: FAILED P1 (one piece, the x0 | Y piece, never
+converges), P3, P4, P8. HELD: P2 (pooled slope 1.2667 +/- 0.3013, 1.0 within one SE,
+but the within-scale fits scatter 0.40-2.01 and the exponent is not pinned), P5, P6,
+P7, P9, P10.
+
+Registered for the held-out run: H*/l median in [0.4, 2.0]; H*/(l ln D) median below
+0.1 (i.e. P3's failure reproduces); corr(log H*, log D/(pi d_min)) > 0.7; sum|c_h|
+median below 5; (W+1)/l >= 1e4; and 0 edge hits (random Y, so no x0 | Y).
