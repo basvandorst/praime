@@ -40,3 +40,19 @@ Nothing about the barrier case gets stronger: a constant number of counts of an 
 can compute is still an object nobody can compute.
 
 EXPECTED VERDICT: P1 holds, P2 holds, P3 gives J_min = 2 or 3, P4 holds, P5 holds.
+
+=== ADDENDUM, registered after section 333 was written and before the adversarial run ===
+Section 333 item 4's threshold rests on rho = |S|M/(2l) <= 1.86, an observation on 75 pieces.
+Adversarial scan: >= 500 pieces, five Y (two of them 10^k, divisor-rich; one with x0 | Y forced).
+A1. max rho over >= 500 pieces EXCEEDS 1.86.  Band [1.9, 3.5], floor 1.86.  Derivation: rho is
+    |S| over its mean 2l/M ~ 2 sqrt(l) ~ 30-90, Poisson CV ~ 0.18 with the project's measured
+    overdispersion ~2 giving ~0.26, and the max of 500 draws sits ~3.3 sd up, i.e. ~1.9; the
+    small-l pieces have smaller means and larger CV, which is what pushes the top of the band.
+A2. SOME piece has |E'| >= 1/2 once there are enough of them.  Registered fraction band
+    [0.0 %, 1.5 %], and I expect it to be NON-ZERO, i.e. the corrected collapse fails rarely
+    rather than never.  Derivation: sd(E') ~ sqrt(|S|/12)/M ~ 0.08 and the 25-piece maximum was
+    0.36 ~ 4.5 sd, so at 500 pieces the max should reach ~5.5 sd ~ 0.44 and crossing 0.5 is a
+    coin toss.  Falsifier for the band: > 1.5 %.
+A3. Divisor-aligned x0 (x0 | Y) does not inflate rho or |E'| relative to non-aligned pieces at
+    the same Y — the pattern section 327 found for one-sidedness.  Falsifier: aligned pieces'
+    max of either statistic exceeds the non-aligned max by more than 25 %.
