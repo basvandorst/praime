@@ -1,0 +1,62 @@
+REFEREE REGISTRATION -- h278, referee of Theorem B (section 319)
+Registered before any check is run or any source beyond section 319 / gap/h275 is read.
+Seed for all random sampling: 20261227 (stated here, used in heldout.py).
+Verdict registered in advance: MINOR REVISION.
+
+Objections, each with my prior expectation (UPHELD = a real defect, WITHDRAWN = proof is right):
+
+O1. Lemma 3, the factor 2 and the support of P_k.
+    Expectation: WITHDRAWN. I derive, before checking, that the monomials of c_{n+1}
+    containing b_{n+1-k} have remaining parts summing to exactly k, so:
+      P_1 = 0
+      P_2 = -3 b_1^2
+      P_3 = -6 b_1 b_2 + 4 b_1^3
+      P_4 = -6 b_1 b_3 - 3 b_2^2 + 12 b_1^2 b_2 - 5 b_1^4
+    (counts: ordered tuples of a composition with the b_{n+1-k} part inserted; sign (-1)^j.)
+    Falsifier: any disagreement with symbolic expansion, or any P_k containing b_i with i >= k.
+
+O2. Triangularity / the index set T and the boundary cases.
+    Expectation: WITHDRAWN. I claim T = {j : 2j > n+1} equals exactly {n+1-k : 1 <= k <= m},
+    m = floor(n/2), for every n >= 1; so every A_j is accounted for by some k and the system
+    is square. Falsifier: any n <= 12 where the two sets differ, or where some A_{n+1-k}
+    contains a b_j with j in T (which would break triangularity).
+
+O3. Lemma 2's diagonal case j = j', and double counting of the middle variable.
+    Expectation: WITHDRAWN. b_j^2 with 2j > n+1 is impossible; for n odd the middle index
+    m+1 has 2(m+1) = n+1 exactly, so it is NOT in T and Lemma 4 does not contradict Lemma 2.
+    Falsifier: a monomial b_j^2 with 2j > n+1 in any expansion, or m+1 in T.
+
+O4. The odd-n closed form and |g|^2 = q for prime-power q.
+    Expectation: WITHDRAWN. The proof's own computation g gbar = sum_w psi(w^2) sum_v psi(2vw)
+    uses only that sum_{v in F_q} psi(cv) = q*1{c=0}, true for any finite field and nontrivial
+    psi, plus 2 invertible. Falsifier: |g|^2 != q at any odd prime power, or a step that needs
+    q prime.
+
+O5. Prime powers generally (q = p^e, e > 1): does the cascade survive?
+    Expectation: WITHDRAWN. Lemmas 1-4 are identities with integer coefficients reduced into
+    the prime field F_p inside F_q; "2b_k" is 2.1_{F_q} != 0 for odd p; division by 2 is legal.
+    Falsifier: any (q,n) with q an odd prime power where the predicted closed form fails
+    element-by-element.
+
+O6. Characteristic 2: total degeneracy as claimed.
+    Expectation: WITHDRAWN. A_n = 2b_1 = 0, so theta loses b_n and W is supported on y_n = 0.
+    Falsifier: |W|^2 taking more than two values, or a nonzero W off y_n = 0.
+
+O7. Does Theorem B prove section 239's statement |S_1(Y)| = q^{n/2} for every Y?
+    Expectation: UPHELD as a presentation defect, not a mathematical one. I expect the
+    identification (S_1(Y) = W(y) at a y determined by Y, same normalisation) to be TRUE but
+    nowhere stated in section 319, so the section proves bentness and asserts the equivalence.
+    Falsifier for the mathematical half: any Y where |S_1(Y)| != q^{n/2} while bentness holds,
+    or a normalisation mismatch that makes the two statements inequivalent.
+
+O8. Completeness of the write-up: P_k for k >= 3 is not written down (section 319 admits this),
+    and R(b), lambda, mu are not given in closed form in y.
+    Expectation: UPHELD as a minor defect; the proof does not need them, but a reader cannot
+    reconstruct the closed form without them.
+
+Held out, to be run only after the verdict is written and hashed:
+  H1. (q,n) = (9,4)  -- even n, prime power q, exhaustive over all y if feasible, else 200
+      random y at seed 20261227. Predicted: |W|^2 = 9^4 = 6561 at every y, 0 failures, and
+      the even-n closed form exact element-by-element in Z[omega_3].
+  H2. (q,n) = (13,3) -- odd n, prime q, exhaustive. Predicted |W|^2 = 13^3 = 2197, 0 failures.
+  Neither pair appears in section 319's verification list, nor in my main batch.
