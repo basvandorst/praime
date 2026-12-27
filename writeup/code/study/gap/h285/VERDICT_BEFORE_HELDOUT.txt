@@ -1,0 +1,31 @@
+h285 verdict, written before the held-out 1e12 run. Hash of PREDICTION.txt in REGISTERED.sha256.
+
+MAIN FINDING (main scales only, 1e8 and 1e10, n_Y = 60 each):
+1. The barrier case is NOT weakened by averaging as such. To refute "polylog at every Y" a floor
+   is needed at infinitely many Y only - one Y per scale suffices - so a floor holding on average
+   or for almost all Y is MORE than enough, provided it is a lower bound in that mode.
+2. What IS defective is the DIRECTION in ND3 (293.4) and in 288.3: both evaluate the balance
+   min_M[M + count] at the MEAN count 2A/M (resp. 2l/M), and min is concave, so
+   E[min_M(M+|ND|)] <= min_M(M + E|ND|). The balance at the mean count is therefore an upper
+   bound for the mean cost, not a lower bound for it, and not a floor at any individual Y.
+3. Measured: rho_ND = |ND(Y,M*)|/(2A/M*) has CV 0.1498 (1e8, n=60), 0.1297 (1e10), 0.1618
+   (n=150 at 1e8), min 0.6486 over 150 Y, max 1.696 - order-one fluctuation in the tails.
+   c(Y) = min_M[M+|ND|]/(2 sqrt2 Y^(1/4)) is BELOW 1 at 0.667 of Y at 1e8 and 0.433 at 1e10,
+   median 0.979 and 1.008, min 0.848 and 0.900. So the CONSTANT 2 sqrt2 is not a pointwise floor;
+   the EXPONENT 1/4 is untouched (the deficit is bounded, 15 % at worst, and shrinks with Y).
+4. C1 FAILS as registered (CV 0.1498 and 0.1297 against a registered >= 0.15 at both scales; the
+   threshold was arbitrary and 0.1498 is 0.01 SE from it). C3 FAILS at 1e10 (mean c = 1.0135,
+   registered < 1.00): the cause is that E|ND| exceeds 2A/M (rho_mean 1.039), so the stated floor
+   sits BELOW min_M[M + E|ND|] and the concavity ordering does not pin it to 1. My C3 conflated
+   2 sqrt2 Y^(1/4) with min_M[M + E|ND|]; they differ by the O(ln M) term.
+5. C4 FAILS in its comparative half and the failure reverses my reasoning: the per-piece count
+   fluctuates MORE than the global one (CV 0.2441 against 0.1498), because a piece averages over
+   l points and ND averages over A = sqrt(Y) >> l. "Intra-piece averages concentrate better" is
+   backwards.
+6. Classification carried into the section: SS(i),(iii), Theorem S, Proposition R pointwise;
+   SS(ii), ND3, 288.3 averaged with the direction defect; Proposition 2's mismatch fraction and
+   the ladder row pointwise only up to a constant factor; Theorem N an every-Y claim supported by
+   typical-Y evidence.
+
+PREDICTION for the held-out 1e12 run (H1): CV(rho_ND) >= 0.15 and fraction{c<1} >= 0.30.
+I expect CV near 0.12-0.14 (so H1's first half may fail as C1 did) and fraction{c<1} near 0.35.
