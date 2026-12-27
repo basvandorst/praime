@@ -1,0 +1,73 @@
+h310 — adversarial attack on Hypothesis K'' (section 355).
+Registered before any octave run.  Seed 310 for all random Y draws.
+
+OBJECT.  T_m = sum_{x in N} e(m u_x), u_x from my own narrow.py (validated: 6 of 6 of
+passlib's published figures at Y=1e10 reproduced to every digit, |N| = 91637).
+K'' (section 350): sum_{m ~ M} |T_m|^2 << M |N| Y^eps for EVERY dyadic M <= M_0.
+
+NULL AND SAMPLING ERROR (derived, used for every band below).
+Expanding the square, sum_{m<=M}|T_m|^2 = M|N| + sum_{x /= x'} D_M(u_x - u_x'), so the
+diagonal alone gives exactly M|N| and R := mean_{m in band} |T_m|^2 / |N| has null
+expectation 1.  Sections 350/353 measure ~1.4, i.e. a +40% off-diagonal excess.
+If |T_m|^2/|N| ~ Exp(mean mu = 1.4) (Rayleigh modulus => exponential square) then a
+single sample has sd = mu = 1.4 and the mean of n samples has sd = 1.4/sqrt(n).
+Independence across m is justified to section 353's rho_m(1) = -0.006, rho_m(2) = -0.0005.
+All bands below are mu +- 4 sd with falsifiers at +- 8 sd, n = number of m sampled.
+
+P1 MACHINERY.  narrow.py reproduces passlib at Y=1e10 to rel 1e-12 on npass, narrow count,
+net, narrow sum|B|, narrow rms, all-passage sum|B|.  Falsifier: any mismatch > 1e-10.
+[Already run and recorded above; registered for the record, not as a prediction.]
+
+P2 CUMULATIVE REPLICATION.  R_cum(M=2000) = sum_{m<=2000}|T_m|^2/(2000|N|) lies in
+[1.25,1.55] at Y=1e9 and Y=1e10 (sd 1.4/sqrt(2000) = 0.031, so 4 sd = 0.125 about 1.40;
+band widened to cover 350's spread 1.360-1.417 and 353's 1.368-1.496).
+Falsifier: outside [1.10,1.80].
+
+P3 STATEMENT VERSUS MEASUREMENT.  The cumulative statistic 350 reports can dilute a bad
+octave by the factor (octave length)/M.  Prediction: no octave inside m <= 2000 has
+R_oct > 3 while R_cum(2000) < 1.6.  Falsifier: such an octave exists.  (If it does, 350's
+table does not measure the hypothesis 350 states.)
+
+P4 PER-OCTAVE FLATNESS, THE QUANTIFIER OVER M.  For every dyadic octave (M/2, M] with
+n >= 64 sampled m, R_oct lies in 1.4 +- 4*1.4/sqrt(n).  Falsifier: any such octave outside
+1.4 +- 8*1.4/sqrt(n).
+
+P5 THE UNTESTED REGIME M >= |N|.  No measurement anywhere in the project exceeds M = 2000
+while |N| = 1e4..1e6, so M << |N| always.  As M -> infinity the off-diagonal vanishes and
+R_oct -> 1.  Prediction: for every octave with M >= 4|N|, R_oct in [0.75,1.35].
+Falsifier: R_oct > 2.0 at any octave with M >= 4|N|  (this would refute K''s large-M half).
+Stated against myself: at M = 4|N| the expected number of pairs within 1/M is |N|/4 and
+each contributes about M, so an uncancelled off-diagonal would be about 0.25 of the
+diagonal; the band is not tight enough to detect that and I do not claim it is.
+
+P6 THE DIVISIBLE-m SPIKE (my own refutation hypothesis, two-sided).  Within a passage
+u_x is an AP mod 1 of step -j/k (353: within-passage intercept sd 0.0088 turns), so for
+k | m the passage sums coherently to its full length l, and coherence survives only while
+m * 0.0088 << 1, i.e. m <~ 18-57.  If a fraction c of narrow passages have k | m and their
+phases are independent, |T_m| ~ l sqrt(cP) and
+  |T_m|^2/|N| ~ c l^2 P / |N| = c (2.07 Y^{1/6})^2 (0.447 Y^{1/3}) / (0.92 Y^{1/2})
+             = 2.08 c Y^{1/6},
+which GROWS like Y^{1/6} (46.4 at Y=1e10) and would refute K'' by a power.
+Prediction: among m <= 128 with at least 4 narrow divisors, max |T_m|^2/|N| >= 3.0 at
+Y=1e10.  Falsifier: max < 1.5, i.e. no elevation at all.
+Prior on elevation >= 3: 0.45 only.  Against it: 347 measured S/G = 0.78-0.81 (m divisible
+by a narrow k are SMALLER, never larger) and 353 measured the model/object ratio already
+collapsed to 0.73 by m = 4.  Both sides registered deliberately; I do not know which way
+this goes.
+
+P7 ADVERSARIAL Y AND BLOCK.  Section 352's exposed family is g = dist(c, x0 Z) < x0/M with
+c = Y - floor(sqrt Y)^2.  Prediction: |R_cum(inside family) - R_cum(outside)| <= 0.30 at
+one scale.  Falsifier: > 0.60.  Also the band top: 352 proved 1/||beta|| >= x0/2 >> l
+always, so the first piece is universal, not a grid artefact.
+
+P8 IS T_m EXEMPT FROM THE WEIGHT DEFECT?  T_m contains no w, so 353's collapse of
+w against the true passage sum cannot apply to it by construction; the residual worry is
+numerical, since gamma = Y/x^3 enters u as float64.  Prediction: recomputing u with gamma
+in exact rational arithmetic changes R_cum(2000) by < 1% and changes max_m |T_m| by < 1%
+for m <= 2^18.  Falsifier: > 5%.
+
+PRIORS ON THE THREE VERDICTS.  K'' refuted 0.25; K'' survives every attack 0.45;
+K'' needs repair (e.g. restricted range of M, or a constant that drifts) 0.30.
+
+HELD OUT.  One random Y near 1e11 drawn with seed 310, not examined until
+VERDICT_BEFORE_HELDOUT.txt is written and hashed.
