@@ -2983,7 +2983,13 @@ the degree-2 floor sum lives only in $q \equiv 3 \pmod 4$.**
 **7. Verdict: option (c), with teeth.** The primitive is not solved and not impossible; it is
 *equivalent*, in $O(1)$ arithmetic and in both directions, to computing class numbers of imaginary
 quadratic fields — a recognised open problem. Not found in the literature as a floor-sum statement
-(*recall*; `references/` holds only Bourgain–Watt and Li–Yang).
+(*recall*; see the amendment below). **Amended 27 Dec 2026 (section 313):** a degree ladder *is*
+in print — Li, arXiv 2609.29949, now in `references/Li_2609.29949.pdf` — with its own threshold
+lemma (degree three cannot improve on $1/3$, degree four suffices), but it raises the degree of the
+*dual* phase and reads block sums from precomputed moments; it evaluates no exact
+$\sum_t\lfloor P(t)\rfloor$ with $\deg P \ge 2$, so the primitive above is still not in print and no
+conclusion of this section changes. The clause "`references/` holds only Bourgain–Watt and Li–Yang"
+was false in both halves and is withdrawn.
 
 **Registered clauses that failed.** **P5** (least-$M$ exponent 0.50 ± 0.10) is refuted, and my two
 measurements of it disagree, so no law is established — this failed against my own hope of an
@@ -3398,8 +3404,12 @@ floor-sum algorithm is open — item 3 says only that any complete such method i
 primitive itself.
 
 *Literature (Siegel, Hiary, Marklof, Cellarosi, Shale–Weil, theta renormalisation) is
-recall; `references/` holds only Bourgain–Watt and Li–Yang. Items 1–4 are symbolic or
-arithmetic and depend on no recalled cost exponent.*
+recall. Items 1–4 are symbolic or
+arithmetic and depend on no recalled cost exponent.* **Amended 27 Dec 2026 (section 313):** the
+clause "`references/` holds only Bourgain–Watt and Li–Yang" is withdrawn — `references/` now also
+holds Li, arXiv 2609.29949. Hiary's Theorem 1.1 was read at the source in section 313 and is
+$\varepsilon$-accurate for *quadratic* phases with no exactness claim, which confirms this section's
+load-bearing distinction; Li never cites Hiary.
 
 ## 291. Idea 23 (Li's factoring trick ported to the window): the premise is **false** — the minimum distance is $0$, not $Y^{9/28}$; every informative query is non-compliant and every compliant one vacuous; and the prize is $Y^{1/84}$ (h248)
 
@@ -3409,7 +3419,7 @@ Files: [`../gap/h248/NOTE.md`](../gap/h248/NOTE.md), `mine.py`, `union.py`, `der
 
 1. **The distance audit refutes the idea's premise.** Over a full parity bisection of the window (5 primes per scale, exact integers, union of the factored intervals): with the transition below the query, $\min|N-p| = \mathbf 0$ — **$p$ itself is factored** — at $Y = 10^8, 10^{10}, 10^{12}$ and held out at $10^{14}$, for 5 of 5 primes at every scale, with 0.75–0.97 of the candidates factored too; with the transition above, $\min|N-p| = \lceil G/2\rceil \le G$ and the candidate fraction is **exactly $0.500$** (the union is $(y_{\min}, y_{\min}+H]$ for $y_{\min}$ the window midpoint). Idea 23 says the factored integers lie "at distance up to $Y^{9/28}$ from $p$, far outside any gap bound $G$": *up to*, yes — but the minimum is zero, and the refined rule turns on the minimum. The separation is also weaker than the rhetoric: $H/G$ = 12–186 at $10^8$ (median $\approx 20$), and $H/\log^2 p$ = **1.10**, 3.09, 9.43, 30.4 across $10^8$–$10^{14}$, reaching 355 only at $10^{18}$ — at $10^8$ the factored window is barely longer than the gap bound it is supposed to dwarf.
 
-2. **Lemma (no safe placement; proved).** A smoothing evaluation of $D(y)$ factors every integer of an interval of length $H = Y^{9/28}$ adjacent to $y$, because the identity pins $D$ to the foot of the weight. If the query distinguishes candidates then $y \in (p, p+G]$, and $G < H$ gives: $[y-H,y) \ni p$ since $y-p \le G < H$; and $(y, y+H]$ contains every candidate above $y$ since $p+G-y \le G < H$. Conversely a factored interval disjoint from $[p, p+G]$ forces $y > p+H+G$, resolving the next prime only to within length $> H \gg G$. **Every informative query is non-compliant; every compliant query is uninformative** — under the gap bound $G \ll \log^2 p$ that the rule itself invokes, the smallest compliant query has a known answer, and unconditionally ($H = p^{0.321}$, below Baker–Harman–Pintz $p^{0.525}$) it cannot be proved vacuous but still cannot locate the prime. Measured: $G \le 58 < 372 \le H$ at every scale. This re-poses the rule question: not "may we factor far from $p$" — no such placement exists — but **"may we factor the candidates themselves"**.
+2. **Lemma (no safe placement; proved).** A smoothing evaluation of $D(y)$ factors every integer of an interval of length $H = Y^{9/28}$ **centred on** $y$ (amended 27 Dec 2026 from "adjacent to $y$", per section 315 item 7, which read Li's identity at the source: $v(n) = \mathbf 1_{n \le N}$ outside $|n - N| \le H$, so the factored set straddles the evaluation point; this strengthens item 1's minimum-distance-$0$ finding), because the identity pins $D$ to the foot of the weight. If the query distinguishes candidates then $y \in (p, p+G]$, and $G < H$ gives: $[y-H,y) \ni p$ since $y-p \le G < H$; and $(y, y+H]$ contains every candidate above $y$ since $p+G-y \le G < H$. Conversely a factored interval disjoint from $[p, p+G]$ forces $y > p+H+G$, resolving the next prime only to within length $> H \gg G$. **Every informative query is non-compliant; every compliant query is uninformative** — under the gap bound $G \ll \log^2 p$ that the rule itself invokes, the smallest compliant query has a known answer, and unconditionally ($H = p^{0.321}$, below Baker–Harman–Pintz $p^{0.525}$) it cannot be proved vacuous but still cannot locate the prime. Measured: $G \le 58 < 372 \le H$ at every scale. This re-poses the rule question: not "may we factor far from $p$" — no such placement exists — but **"may we factor the candidates themselves"**.
 
 3. **What the permission would entail, as a fact rather than a verdict.** $d(n) = 2$ exactly when $n$ is prime. In the transition-above placement at the first query $y = p+1$, the factored set contains $\{p+2, \dots, p+G\}$ and $p+1$ is even, so **the factored data alone names the next prime**, with none of the count machinery used. Permitting this factoring permits a complete solution of the gap problem as a sub-step of the method. The decision belongs to Bas (idea 48); recorded here is only what is being decided.
 
@@ -3519,7 +3529,10 @@ the registered $\ge10^{5}$ and was rerun at full size before being reported; and
 item 4 is grid coarseness, not a measured excess over $2\sqrt2$, so the floor should be quoted
 as $2\sqrt2$ and not as $2.9$. **Owed:** ND3 assumes one unit per unresolved point; a method
 that batches them is not covered, and nothing here rules one out. Literature (Pollard, ECM,
-NFS, Coppersmith, Shanks) is **recall**: `references/` holds only Bourgain–Watt and Li–Yang.
+NFS, Coppersmith, Shanks) is **recall**. **Amended 27 Dec 2026 (section 313):** the clause
+"`references/` holds only Bourgain–Watt and Li–Yang" is withdrawn (Li, arXiv 2609.29949, is now in
+`references/`); Coppersmith's $N^{1/4}$ divisors-in-intervals range was corroborated twice but the
+1996/1997 papers themselves remain unread.
 
 ## 294. Idea 27 (do counting oracles factor?): **no — and the factoring barrier for point 50 is withdrawn, not weakened**
 
