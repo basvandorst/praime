@@ -1,0 +1,48 @@
+h275 / section 319 -- PROOF ATTEMPT: the F_q[t] bent identity (sections 239, 305)
+Registered 27 Dec 2026, before any run.
+
+OBJECT. q odd, n >= 1. B(s) = 1 + b_1 s + ... + b_n s^n over F_q; 1/B(s) = sum_k c_k s^k.
+f = theta_n : F_q^n -> F_q, f(b) = c_{n+1}(b). psi a nontrivial additive character of F_q.
+W(y) = sum_{b in F_q^n} psi( f(b) - <y,b> ).  Claim (239, 305): |W(y)|^2 = q^n for every y.
+
+MY DERIVED MECHANISM (done by hand before registering; the clauses below test it).
+Every monomial of c_{n+1} is prod b_{i_t} with sum i_t = n+1, so at most one index exceeds
+(n+1)/2 and no two "top" indices can occur together. Hence theta is LINEAR, simultaneously,
+in all of b_j for j > (n+1)/2, and
+  A_{n+1-k} := d theta / d b_{n+1-k} = 2 b_k + P_k(b_1..b_{k-1}),
+with P_1 = 0, P_2 = -3 b_1^2. Summing over the top variables b_n, b_{n-1}, ..., b_{n+1-m}
+(m = floor(n/2)) therefore yields m deltas which fix b_1, b_2, ..., b_m uniquely by a
+TRIANGULAR solve; this is a one-shot cascade, not an induction, so section 305's refuted
+quadraticity hypothesis is not needed. n even: W = q^{n/2} psi(const). n odd: one middle
+variable b_{(n+1)/2} survives with coefficient 1 on its square, giving a Gauss sum of
+modulus sqrt q. Characteristic 2 must fail twice over: 2b_k is not invertible and x^2 is
+additive.
+
+CLAUSES (exact arithmetic throughout; any single mismatch falsifies).
+P1. For 3 <= n <= 10 and every j > (n+1)/2: deg_{b_j} theta_n = 1, and no monomial of
+    theta_n contains two distinct such b_j. Falsifier: any monomial of degree >= 2 in the
+    top variables jointly.
+P2. For 1 <= k <= floor(n/2) and 3 <= n <= 10: d theta_n / d b_{n+1-k} = 2 b_k + P_k with
+    P_k a polynomial in b_1..b_{k-1} only; and P_1 = 0, P_2 = -3 b_1^2 exactly.
+    Falsifier: any dependence of A_{n+1-k} on b_j with j > k, or a leading coefficient != 2.
+P3. For n odd, 3 <= n <= 9: coefficient of b_{(n+1)/2}^2 in theta_n is exactly 1 and
+    deg_{b_{(n+1)/2}} theta_n = 2.
+P4. MAIN. The brute-force exact Walsh transform equals the cascade's predicted closed form
+    at EVERY y, 0 failures, for (q,n) = (3,2),(3,3),(3,4),(3,5),(5,2),(5,3),(7,2),(7,3),
+    (9,2),(9,3). Prediction computed from the triangular solve, compared as exact elements
+    of Z[omega_p] (integer count vectors), never as floats.
+P5. |W(y)|^2 = q^n exactly at every y in the P4 batch (239's identity reconfirmed).
+P6. Characteristic 2 fails: for q in {2,4} and 2 <= n <= 4 the multiset {|W(y)|^2} has at
+    least two distinct values, and the cascade prediction fails at >= 1 y.
+P7. HELD OUT, not to be touched until VERDICT_BEFORE_HELDOUT.txt is written: (q,n) = (9,5)
+    at a uniformly random sample of 200 y (seed fixed in the script), and (11,3) full sweep.
+    Predicted: 0 failures of the closed form and |W|^2 = q^n.
+P8. For n even, W(y) q^{-n/2} is a value of psi (a p-th root of unity) at every y; for n odd,
+    W(y) / (q^{(n-1)/2} g) is a value of psi, g = sum_u psi(u^2).
+
+EXPECTATION ON THE OUTCOME, registered: the identity is PROVED by the cascade, and the proof
+is elementary (no Weil representation, no induction on a family). If P1 or P2 fails the proof
+is wrong and I report that, not a repair.
+
+SCOPE. Side identity from the F_q[t] test bed, whose idea (38) was disproved in section 305.
+I claim no bearing on the prime gap unless shown.
