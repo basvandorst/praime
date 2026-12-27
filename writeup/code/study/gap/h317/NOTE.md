@@ -31,3 +31,8 @@ Clauses: P3, P7 hold; P1 (letter, defective statistic 360 had flagged), P2 (band
 survives), P4 (falsifier met, rho_s = -0.235), P5 (falsifier met — the first-piece anomaly is
 NOT elevated harmonics, so 360's item stays owed), P6 (letter, my own off-by-one) fail.
 Held out: H2 holds; H1 and H3 fail exactly as recorded before the run.
+
+Provenance note: valid.py's dump `valid.json` is absent from the folder — the validation figures
+quoted in SECTION.md section 0 are transcribed from its console output, and every one of them is
+independently recomputed by main.py, whose dump `main_1000000_10000000_100000000.json` IS
+committed (alpha, H_min/l and the pooled per-piece pairs at the same three scales).
