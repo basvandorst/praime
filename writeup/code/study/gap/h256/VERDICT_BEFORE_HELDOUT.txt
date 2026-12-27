@@ -1,0 +1,39 @@
+VERDICT, written 27 Dec ~13:05 UTC, BEFORE the held-out Y = 1e13 run.
+
+IDEA 32 IS DISPROVED - and its own stated killer UNDERSTATES the damage.
+
+1. The failure is located entirely in the ORACLE'S REACH, not in the tree and not in the
+   output size. Granting a perfect emptiness oracle the recursion visits O(#S log(A-z))
+   nodes, measured 0.75-1.01 times #S log2(A-z) at fixed h = 100, i.e. POLYLOG at the gap
+   scale, since #S = h ln(A/z) = O(log^3 Y) there. The architecture is sound.
+
+2. The trapezoid test reaches only L* = 2x sqrt(h/Y) (derived; measured reach/L* =
+   0.86-1.00). That is SHORTER than a Farey cell by exactly 2 sqrt(h/x), confirmed to four
+   decimals at every scale. Hence Theta(sqrt(Y/h) ln Y / 12) nodes: fitted exponent 0.49-0.50
+   at h = ln^2 Y and 0.51-0.53 at fixed h. The idea's killer says the recursion visits
+   Y^(1/3) nodes; the truth is Y^(1/2)/sqrt(h), a further power of Y^(1/6) worse.
+
+3. Below x = sqrt(Y)/(2 sqrt h) the trapezoid certifies NOTHING (L* < 1): the method
+   degenerates to column-by-column scanning there. That threshold enters the band at
+   Y = 1e10 exactly (ln^2 Y = Y^(1/3)/4), so the defect is invisible at 1e8 and switches on
+   between 1e8 and 1e10 - which is why the small-scale numbers look like the cell count.
+
+4. Lenstra is the wrong algorithm class, for two independent reasons: (i) it decides
+   FEASIBILITY in a CONVEX body, and the strip is not convex, so the subtree emptiness
+   question is not a Lenstra query; the legitimate route is the difference of two convex
+   counts, #{xy >= Y+1} - #{xy >= Y+h+1} over a box (verified exact, 0 failures of 60
+   boxes), which needs COUNTING (Barvinok) rather than feasibility; and (ii) both need
+   POLYHEDRA, and polygonalising the hyperbola reintroduces exactly the sagitta of item 2.
+   So the Stern-Brocot recursion is not optional, and item 2 prices it.
+
+5. ND3 (section 293) does NOT apply: idea 32 uses no harmonics and rounds no approximation
+   to Y/x, so the >= 1-per-harmonic charge is not in force. Idea 32 is one of the few routes
+   that escapes ND3 - and it fails anyway, for a purely geometric reason.
+
+6. The output size is NOT the obstruction and the idea is not aiming at the wrong quantity:
+   #S = h ln(A/z) is polylog at h ~ log^2 Y (measured ratio 0.87-0.97 of h ln(A/z)), far
+   below Y^(1/3). The shell is cheap to hold and expensive to FIND - exactly Theorem W's
+   reading (section 141).
+
+What would be needed: a certificate of emptiness valid across many cells at once, i.e.
+idea 33, which the idea itself points to.

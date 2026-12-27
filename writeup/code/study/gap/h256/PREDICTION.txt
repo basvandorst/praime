@@ -1,0 +1,35 @@
+h256 / idea 32 (thin-strip enumeration with Lenstra's test)
+Registered 27 Dec 2026, 12:4x UTC, BEFORE any measuring run.
+Derived symbolically first (sympy, see note): sagitta = L^2 Y/(4x^3), strip width = h/x,
+crossing L* = 2 x sqrt(h/Y); L*/cell = 2 sqrt(h/x); node count = sqrt(Y) ln Y/(12 sqrt h).
+
+Scales: Y = 1e8, 1e10, 1e12 (main), Y = 1e13 HELD OUT (run last, after the verdict is written).
+Two h: h_gap = ceil(ln^2 Y)  and  h_nd = round(Y^(1/4)/sqrt(2))  (section 293's M* = sqrt2 Y^(1/4)).
+Band: z = Y^(1/3) to A = floor(sqrt Y).  All lattice tests in exact integers.
+
+P1 (crossing scale). The largest range L over which the chord of y=Y/x through the endpoints
+stays within the strip width h/x, measured at x ~ A and x ~ Y^0.40, is L* = 2x sqrt(h/Y)
+to within a factor [0.75, 1.35].
+
+P2 (L* is SHORTER than a Farey cell). measured L*/cell < 0.20 at every (Y, x) tested with
+h = h_gap; and the ratio equals 2 sqrt(h/x) to within [0.8, 1.25].
+
+P3 (trapezoid-oracle tree). Nodes visited by the recursion whose dismissal test is the
+trapezoid bound = sqrt(Y) ln Y/(12 sqrt h) to within a factor 3, with fitted exponent in Y
+of 0.50 +- 0.05 at fixed h-rule h_gap.
+
+P4 (perfect-oracle tree). With an EXACT emptiness oracle the recursion visits
+O(#S log(A-z)) nodes: measured nodes <= 200 * #S at every scale, fitted exponent in Y
+below 0.10 for h = h_gap. (If this fails the architecture itself is at fault, not the oracle.)
+
+P5 (strip content). #S = h ln(A/z) (1 + o(1)): measured/predicted in [0.7, 1.4] for both h.
+
+P6 (convex difference). #strip over a box = #{xy >= Y+1 in box} - #{xy >= Y+h+1 in box},
+0 failures over all boxes tested (both regions convex; the strip itself is not).
+
+P7 (held out, 1e13). P3's ratio to prediction within a factor 3, and
+nodes/Y^(1/3) = Y^(1/6)/sqrt(h) to within a factor 2.
+
+Verdict direction expected: idea 32 DISPROVED, with the failure located entirely in the
+oracle's reach (P2/P3) and NOT in the tree (P4) nor the output size (P5, polylog at h_gap).
+ND3 (section 293) is expected NOT to apply: no harmonics, no rounding of an approximation.
