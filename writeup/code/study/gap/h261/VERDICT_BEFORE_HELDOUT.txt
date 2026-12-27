@@ -1,0 +1,34 @@
+h261 verdict, fixed 2026-12-27 before the held-out runs (hash of PREDICTION.txt:
+138e6f9d7ee70f3a52760d07cfb6da40d7a46de5a325001dd702a01991a83b70).
+
+IDEA 38 IS DISPROVED IN ITS CENTRAL PROPOSAL, AND ITS HINT IS REAL.
+
+(1) The hint (bent identity) is confirmed and EXTENDED: bentness holds for odd PRIME POWERS
+    q = 9, 25 as well as primes 3,5,7,11 (h196 tested primes only), and fails for q = 2, 4.
+    So the phenomenon is a statement about odd CHARACTERISTIC, not about prime fields.
+(2) New structure, proved: theta(b) = -sum_{i+j=n+1} b_i c_j is the INVERSION DEFECT of the
+    canonical polynomial section of U/U_{n+2} -> U/U_{n+1}, its quadratic part is exactly the
+    anti-diagonal pairing sum_j b_j b_{n+1-j} (one-line proof from c_j = -b_j + O(2)), and it
+    obeys the exact functional equation
+        theta(ab) = theta(a) + theta(b) + omega(a,b) + omega(iota a, iota b),
+        omega(a,b) = sum_{i+j=n+1} a_i b_j,  iota = inversion,
+    verified with 0 failures in 32583 pairs over 7 (q,n) including q = 9.
+(3) The proof RESISTS at a precisely located point. The only subgroup acting LINEARLY on the
+    Walsh coordinates is U_n (last-coordinate translations), which yields exactly one delta
+    (theta = 2 b_1 b_n + rest) and reduces n to n-2; the general group element acts by a
+    cocycle whose second term omega(iota a, iota b) is NONLINEAR in the coordinates, so the
+    group action does not transport the Walsh variable. P2 (my hoped-for "theta is quadratic
+    in b_2..b_n") is REFUTED - the degree there grows like floor(n/2) - so the reduced
+    function is not a smaller member of the same family and the induction does not close.
+(4) The central proposal - that an algebraic-circuit lower bound for lex-next-irreducible is
+    reachable in F_q[t] - is FALSE for two independent reasons:
+    (a) vacuity: every function F_q^m -> F_q is a polynomial, so "the count is a polynomial
+        function of the coefficients" is no restriction; the measured counting function has
+        near-maximal degree, which is exactly the bad case for Strassen's degree bound
+        (circuit size >= log deg gives only O(log nq));
+    (b) model mismatch: a bound for F_q-arithmetic circuits does not bound a bit-complexity
+        procedure (the cost model settled in section 297), which branches on the encoding and
+        needs only a DECISION, not the count.
+    The strongest finite-field technique that does give exponential bounds (Grigoriev-
+    Karpinski/Razborov, depth-3 over fixed F_q; recall) is restricted to depth 3 and does not
+    reach a branching procedure.

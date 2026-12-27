@@ -1,0 +1,41 @@
+h261 / idea 38 (the F_q[t] test bed) -- pre-registration
+Written 2026-12-27 12:5x UTC, BEFORE any run of this fork.
+
+Context taken as given (not re-tested): h196/NOTE.md + section 239 -- the F_q[t] lattice
+count is degenerate; E_Y|S_1|^2 = q^d exactly; |S_1(Y)| = q^{n/2} for every Y at d = n for
+odd PRIME q (p = 3,5,7 tested there), equivalently theta(b) = [s^{n+1}](1/B) is bent on
+F_q^n; fails at p = 2; theta is not quadratic for (p,n) = (3,>=5) and p = 5.
+
+Notation. B(s) = 1 + b_1 s + ... + b_n s^n over F_q, c_k = [s^k](1/B),
+theta_n(b) = c_{n+1}. Walsh W(y) = sum_b psi(theta(b) + <b,y>), psi = additive character.
+
+P1 (bent, extended to PRIME POWERS -- new). For every odd q in {3,5,7,9,11,25} and every
+    n tested (n >= 1, q^n <= 3e4), |W(y)|^2 = q^n exactly at EVERY y. Specifically I predict
+    bentness depends only on odd characteristic, NOT on q being prime: q = 9 and q = 25 behave
+    exactly like q = 3 and q = 5. Fails: any (q,n,y) with |W|^2 != q^n to 1e-9.
+P2 (structure L1). theta_n has total degree <= 2 in (b_2,...,b_n) when b_1 is treated as a
+    parameter: no monomial of theta_n has degree >= 3 in b_2..b_n alone. Tested symbolically
+    for all n <= 8. (This is the hypothesis that makes an induction possible.)
+P3 (structure L2). After fixing b_1 = beta, the quadratic form of theta_n in the n-2
+    variables (b_2,...,b_{n-1}) is NONDEGENERATE for every beta, and its determinant is
+    INDEPENDENT of beta, equal to +-1. Tested symbolically for all n <= 8.
+P4 (quadratic part). The degree-2 part of theta_n is exactly sum_j b_j b_{n+1-j}, i.e.
+    coefficient 2 on b_j b_{n+1-j} for j < n+1-j and coefficient 1 on the middle square
+    b_{(n+1)/2}^2 when n is odd. Tested symbolically for all n <= 8.
+P5 (characteristic 2). For q in {2,4}, bentness fails: some |W(y)|^2 != q^n.
+P6 (short-interval irreducible count, the circuit-lower-bound object). Let pi(f;h) be the
+    number of monic irreducibles in {g monic, deg n : deg(g-f) <= h}, as a function of the
+    m = n-h-1 free top coefficients of f. Reduced as a polynomial F_q^m -> F_q of
+    pi(f;h) mod p, I predict it is NOT a low-degree sparse object: total degree >=
+    0.5*m*(q-1) and monomial density >= 0.25, for (q,n,h) with q in {3,5}, n <= 6, h in {0,1},
+    m >= 2. (If instead it comes out low-degree/sparse that is evidence FOR idea 38.)
+P7 (held out, run only after the verdict is written and this file is hashed).
+    (a) bent at (q,n) = (3,7) and (5,5): |W|^2 = q^n at every y.
+    (b) count at (q,n,h) = (3,5,1): degree and density inside the P6 bands.
+
+Verdict I expect to write (recorded so the held-out run cannot rescue it): idea 38's bent
+hint is real and provable; its central proposal -- that an algebraic-circuit lower bound for
+the lex-next-irreducible procedure is reachable -- is FALSE, because (i) every function
+F_q^m -> F_q is a polynomial, so "the count is a polynomial" is vacuous, and (ii) a bound in
+an F_q-arithmetic-circuit model does not bound a bit-complexity procedure (section 297's
+cost model), which may branch, test equality and decide rather than count.
