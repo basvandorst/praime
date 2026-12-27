@@ -3173,7 +3173,7 @@ Prop 3) and **zero** per exceptional point,
 
 $$\min_M\Bigl[M + n_{\rm exc}(1/M)\Bigr] \;=\; 2.51\,\ell^{0.5234} \;=\; 1.04\times 2\sqrt{2\ell}$$
 
-on average (range 0.84–1.24 of $2\sqrt{2\ell}$), the minimum falling at
+on average (range 0.84–1.24 of $2\sqrt{2\ell}$) **[amended 27 Dec 2026, section 329: the per-piece count is the *less* concentrated of the project's two counts, $\mathrm{CV} = 0.244$ against $0.150$ for $|\mathrm{ND}|$, because a piece averages over $\ell$ points and $\mathrm{ND}$ over $\sqrt Y$; by Lemma CC this floor is evaluated at the mean count too, so it needs the concentration clause more than ND3, not less]**, the minimum falling at
 $M = 1.29\sqrt\ell$ (range 0.83–1.97); pooled with the held-out scale the exponent is
 0.5121. **A perfect and entirely free locator still leaves $\Theta(\sqrt\ell)$ points.**
 This is a *different* mechanism from section 286 item 4 — there the $\ell/M$ term was the
@@ -3503,6 +3503,8 @@ $|\mathrm{ND}|=26$).
 $\ge 1$ unit per harmonic, $\ge 1$ unit to resolve each point the rounding cannot decide —
 $$\mathrm{cost}\;\ge\;\min_M\Bigl[M+\frac{2\sqrt Y}{M}\Bigr]\;=\;2\sqrt2\,Y^{1/4}
 \quad\text{at } M^{\ast}=\sqrt2\,Y^{1/4}.$$
+
+**[Amended 27 Dec 2026, section 329 (Lemma CC).** As written this evaluates the balance **at the mean count**, and since $\min_M$ is concave, $\mathbb E[\min_M(M+|\mathrm{ND}|)] \le \min_M(M+\mathbb E|\mathrm{ND}|)$ — so the display bounds the *mean* cost from **above** and is a lower bound in no mode. The repaired form: $\mathrm{cost}(Y) \ge \min_M[M+|\mathrm{ND}(Y,M)|]$ at every $Y$ (per-execution, Proposition R), and since $|\mathrm{ND}(Y,M)| = (2\sqrt Y/M)(1+O(Y^{-1/8}))$ with the exponent measured at $-0.095$ over four decades, this is $(1-o(1))\,2\sqrt2\,Y^{1/4}$ pointwise. **The constant is not a pointwise floor**: $c(Y) < 1$ at $0.667, 0.433, 0.625$ of random $Y$ at $10^8, 10^{10}, 10^{12}$, worst case $0.848$ — which is also why section 311's measured dip below $2\sqrt2\,Y^{1/4}$ is the expected $\sqrt{\text{count}}$ behaviour and not an anomaly.**]**
 Measured $1.0238,\ 1.0231,\ 1.0239$ times $2\sqrt2 Y^{1/4}$ at $10^{8},10^{10},10^{12}$ (the
 excess is the discrete $M$-grid), with $M^{\ast}$ at $1.034, 0.999, 1.000$ times
 $\sqrt2 Y^{1/4}$. **Held out at $10^{13}$ after the verdict was hashed: $1.0116$ and
@@ -4370,7 +4372,7 @@ $$\mathbb E|\mathrm{ND}(Y,M)|=\frac{2A}{M}+O(\ln M),\qquad
 \mathbb E|\mathrm{Shell}(Y,H)|=2H+2H\ln\frac{A}{2H}+O(1),$$
 so at the idea's uniform window $H=A/M$,
 $$\frac{\mathbb E|\mathrm{Shell}(Y,A/M)|}{\mathbb E|\mathrm{ND}(Y,M)|}=1+\ln\frac M2\quad\textbf{exactly},$$
-which is section 293's measured overcount, here derived rather than fitted. **This is the taper, quantified:** the idea's rectangular reading is right only at the top of the band, $x\asymp\sqrt Y$, and overcounts by a logarithm everywhere below it.
+which is section 293's measured overcount, here derived rather than fitted. **[Amended 27 Dec 2026, sections 325 and 329, on both halves of that sentence.** (a) *Scope:* the expectation is over $Y$ **uniform in a dyadic range**; the pointwise ratio is not this constant (measured rel $0.891, 0.791$ at $10^8$ for the larger $M$, and $0.629, 0.334$ at $Y = 10^8$ itself), with **two** causes, finite size and divisor-richness, not one. By **Proposition R1** — $|\mathrm{ND}(Y,M)| = \sum_{|n|\le A/M}\#\{x : x\mid Y+n,\ M|n| < x \le A\}$, exactly — a pointwise **lower** bound on $|\mathrm{ND}(Y,M)|$ is a statement about the divisor counts of the integers within $A/M$ of $Y$, **which is this theorem's own object**, so part (ii) is not a fixable gap and only the upper bound $\ll (A/M)Y^{o(1)}$ is unconditional. (b) *Priority:* "here derived rather than fitted" misdescribes section 293 — both size laws, $1+\ln(M/2)$ included, are already in 293 item 3 under "sizes, derived and then measured", and part (i) is 293's **Theorem ND2** restated in the same words. What is new here is the explicit density argument, $H^{\ast} = Y^{1/4}/\sqrt2$, and the forbids/permits analysis.**]** **This is the taper, quantified:** the idea's rectangular reading is right only at the top of the band, $x\asymp\sqrt Y$, and overcounts by a logarithm everywhere below it.
 
 **(iii) Resolution–window duality, and the fixed point.** At the top of the band the tapered half-length is $A/M$, so
 $$M\cdot H=\sqrt Y\ \ \text{exactly},\qquad H=1\iff M=A,$$
