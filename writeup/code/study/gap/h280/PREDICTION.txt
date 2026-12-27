@@ -1,0 +1,57 @@
+h280 — point 48: is there a non-coefficient-blind input?
+Registered 27 Dec 2026 before any run of this fork's scripts.
+Seed for all random-Y draws: 48244 (my own; NOT the 314/316 convention).
+
+OBJECT. Narrow-passage sums B_{k,n,j} of a top-of-band block, built by h180/narrow.py's
+exact decomposition (minimiser k, j = round(k beta') mod k, n = round(Y/x^2 - j/k),
+psi(Y/x - a) summed per passage). Narrow = k > 0.44 gamma_pass^(-1/6).
+Blind bound = sum |B| over narrow passages (section 284 Prop 1: at one Y a
+coefficient-blind estimate IS the triangle inequality, constant 1).
+Per-k partial sum Xi_k = sum of B over narrow passages with that k.
+
+P1 (candidate 1: is blindness binding?). Over >= 20 random Y at scale 1e10,
+ R = |net_narrow| / sum|B|_narrow.
+ Predict: median R <= 0.15, and max(R)/min(R) >= 5 across the Y,
+ WHILE the blind bound itself is stable: rel. sd of sum|B|/Y^(1/3) <= 0.10.
+ Sampling error: with n=20, SE(median R) ~ 1.25*sd(R)/sqrt(20); I require the
+ max/min >= 5 claim only if sd(R) itself exceeds 2*SE, else inconclusive.
+ FALSIFIER: max/min < 2 (then the coefficients carry little and 284's framing
+ would need amending in the direction "blindness is not the binding constraint").
+
+P2 (candidate 1, depth). Median cancellation depth sum|B|/|net| >= 5 at 1e10.
+ Floor note: the ratio is unbounded above when net ~ 0, so I use the MEDIAN, not the mean,
+ and report the IQR.
+
+P3 (candidate 3, THE test: computable structure in k). For each statistic s(k) below,
+ Spearman correlation of s(k) with (a) sign(Xi_k) and (b) Xi_k / sqrt(sum_k Xi_k^2),
+ pooled over all (Y, k) pairs at 1e10, against a null from 400 shuffles of Xi over k
+ WITHIN each Y (preserving the per-Y k-multiset and the Xi-multiset).
+ Statistics: s1 = {2 sqrt(Y/k)}; s2 = k mod 2; s3 = k mod 3; s4 = largest partial quotient
+ of the continued fraction of sqrt(Y/k) truncated at 8 terms; s5 = ||sqrt(Y/k)|| (distance
+ to nearest integer); s6 = phi(k)/k.
+ Predict: NULL for all six, i.e. |z| < 3.0 against the shuffled null for every statistic
+ and both targets (12 tests; Bonferroni-corrected 3 sigma).
+ I register |z| >= 3.5 as a real signal, 3.0 <= |z| < 3.5 as marginal and to be held out.
+ FALSIFIER of the null: any |z| >= 3.5.
+
+P4 (sign balance). Fraction of narrow Xi_k > 0, pooled at 1e10: 0.50 +- 3/sqrt(N_k)
+ where N_k = number of (Y,k) pairs. With N_k ~ 1000 that is 0.50 +- 0.047.
+
+P5 (detection floor, calibration). Injecting a synthetic sign bias of strength p into
+ sign(Xi_k) (flip signs to agree with s2 with probability p), the test detects it at
+ |z| >= 3 for p >= p_min; predict p_min <= 0.15 at N_k ~ 1000.
+ This makes any null quantitative; a null without it is not evidence.
+
+P6 (candidate 2, reproduction). The short-window route: reproduce section 256's
+ rho(H) at the admissible window H, predict rho in [0.60, 1.00] at 1e10
+ (256 measured 0.81 +- 0.09). If rho is that large, averaging over an admissible window
+ of Y keeps most of the variance and cannot certify every Y more cheaply than pointwise.
+
+P7 (HELD OUT, run only after VERDICT_BEFORE_HELDOUT.txt is written and hashed).
+ At Y ~ 1e12, >= 10 random Y: (a) P1's median R <= 0.15 again; (b) the best statistic
+ of P3 at 1e10 stays below |z| = 3.0.
+
+P8 (random-Y control). All Y above are drawn uniformly at random in [Y_c, 1.2 Y_c) with
+ seed 48244, never Y = 10^k itself; I additionally report the single Y = 10^k value
+ separately, expecting it to be an outlier in R (10^k is divisor-rich, measured four
+ times today).
