@@ -1,0 +1,112 @@
+h314 / section 359 -- the prime bias in the off-diagonal carrier d*
+Registered 2026-12-27, written before every run except P0 (machinery), whose
+output is quoted below because the directive requires the object to be
+reproduced before any clause is registered.
+
+Seed for all randomised parts: 3141592 (python random.Random(3141592)).
+Scales, open: Y = 1e8, 1e9, 1e10.  Held out: one random non-power-of-ten Y in
+[5e10, 2e11], drawn with that seed; VERDICT_BEFORE_HELDOUT.txt is written and
+hashed before the held-out run.
+
+----------------------------------------------------------------------
+P0  MACHINERY (already run; mach.py, mach.json)
+----------------------------------------------------------------------
+(a) pl.py (copy of h312/pl.py, which mirrors h280/passlib.py) vs passlib at
+    Y=1e10: npass 961, narrow 956, net -17.41970046697554, narrow sum|B|
+    636.5297847669748, all-passage 786.8358777512076, rms 1.038876032783703,
+    W 108 -- EQUAL on all seven.
+(b) my own independent c_d (kernel written from the Dirichlet form with an
+    explicit t-reduction, gather loop written independently of h312/od.py) at
+    Y=1e8, M=2000: R=1.4170758 (357: 1.4170757), OD=0.41708 (0.41708),
+    d*=31 (31), N=9225, P=208, ell=44.35, W=51.  sum_cd=0.41552 against
+    357's 0.41492; the 0.0006 gap is tail accuracy, my kernel reducing t to
+    [-1/2,1/2] first.
+The object is reproduced.  Nothing below has been looked at.
+
+----------------------------------------------------------------------
+DEFINITIONS (fixed here, not after seeing results)
+----------------------------------------------------------------------
+Window: the same one section 357 used, W357 = [round(0.5 d*), round(1.5 d*)].
+Also reported on the wider [round(0.3 d*), round(2 d*)] as a robustness check.
+Detrending, two ways, both reported:
+  (i) r_d = c_d - median{ c_e : |e-d| <= 5, e != d }
+  (ii) r_d = c_d - (quadratic least squares fit of c over the window)
+Per-pair kernel mean: chat_d = c_d * (M*N) / (2*npair_d).
+Narrow-divisor count: Dnar(d) = #{ k : k | d, kmin <= k <= W }, kmin the
+smallest narrow k in the block.
+Classes inside the window: PRIME; PP = prime power p^a, a>=2; SPF7 = composite
+with least prime factor >= 7; SPF5 = composite, lpf >= 5; EVEN; DIV3 = odd,
+3 | d; COP6 / COP30 = composite and coprime to 6 / 30; SEMI = p*q with
+p,q >= 7 (p=q allowed).
+
+----------------------------------------------------------------------
+CLAUSES
+----------------------------------------------------------------------
+P1  THE CONFOUND (primality vs small-factor-freeness).  Compare mean r_d over
+    PRIME against mean r_d over SPF7, both detrendings.  s.e. of the gap is
+    computed from the two classes' own spreads, sqrt(s1^2/n1 + s2^2/n2); no
+    band is asserted, the band IS that s.e.
+    - Registered outcome: the gap is under 1 s.e. at >= 2 of 3 open scales,
+      i.e. prime d behave like composite d with no small factors, and the
+      effect is a multiplicative density in gcd(d, primorial), NOT primality.
+    - Falsifier: gap > 2 s.e. with PRIME above SPF7 at >= 2 of 3 open scales.
+    - Prior: 0.55 small-factor-freeness, 0.30 genuine primality, 0.15 neither
+      (not significant at all, or carried by the pair count -- see P3).
+
+P2  THE DIVISOR-IN-WINDOW MECHANISM (my leading candidate, registered as such).
+    Section 357 refuted k | d as an ENRICHMENT mechanism (1.3-2.5% of close
+    pairs).  I register the opposite sign: c_d is DEPRESSED when d has many
+    divisors in the narrow-k range, because for k | d and beta ~ j/k the
+    first-order difference d*beta collapses to 0 mod 1 and the near-coincidence
+    stops being supplied by the j/k offset.  Prime d have Dnar = 0 or 1.
+    - Statistic: Spearman rho(r_d, Dnar(d)) over the window.
+    - Registered outcome: rho < -2/sqrt(n-1) (two null s.e., n = window size)
+      at >= 2 of 3 open scales.
+    - Falsifier: rho > -1/sqrt(n-1) at >= 2 of 3 open scales.
+    - Prior: 0.50.  If P2 holds and P1's gap vanishes once Dnar is controlled,
+      the answer is "divisor structure in the narrow-k window", which is
+      neither primality nor lpf, and I register that as the most likely
+      single outcome at 0.40.
+
+P3  PAIR COUNT OR PHASE.  Same PRIME-vs-SPF7 comparison applied to npair_d
+    (detrended the same way).
+    - Registered outcome: the npair gap is under 2 s.e. at >= 2 of 3 open
+      scales, i.e. the pair count carries no class structure and the bias is
+      in the phases.
+    - Falsifier: npair gap > 2 s.e. at >= 2 of 3 open scales.
+    - Prior: 0.75 that npair is clean.
+    - Also reported: the same comparison on chat_d.  If the class gap in
+      chat_d is under a third of the gap in c_d, the effect is a pair-count
+      effect after all and P3's registered outcome is wrong.
+
+P4  THE EIGHT-OF-EIGHT.  Two p-values for "the top eight c_d in the window are
+    all prime" at Y=1e10.
+    (a) naive hypergeometric C(npr,8)/C(n,8) over the window;
+    (b) trend-preserving permutation: permute the residuals r_d among the
+        window's d, rebuild c = trend + permuted r, recount, 20000 draws.
+    - Registered outcome: (b) gives p < 0.01.
+    - Falsifier: (b) gives p > 0.10.
+    - Prior: 0.60.  (b) is the honest one; an extreme-order statistic over a
+      small set rewards luck, the fault logged in 339, 352's P5, 355's P6.
+
+P5  IS rho_p ITSELF SIGNIFICANT.  Permutation p for section 357's own
+    statistic rho_p = mean(c_d : d prime)/mean(c_d : d composite) over W357,
+    permuting the prime labels among the window, 20000 draws.
+    - Registered outcome: p < 0.05 at >= 2 of 3 open scales.
+    - Falsifier: p > 0.20 at >= 2 of 3 open scales.
+    - Prior: 0.70.
+
+P6  HELD OUT.  Whatever verdict P1 reaches on the open scales repeats at the
+    held-out Y, and rho_p > 1.15 there (357 measured 1.604-1.824 open and
+    1.673 held out, so 1.15 is well inside its own range and is not a band I
+    am free to choose).
+    - Falsifier: P1's verdict reverses held out.
+
+----------------------------------------------------------------------
+WHAT I WILL NOT CLAIM
+----------------------------------------------------------------------
+A bias in the separation d is not a statement about the distribution of
+primes.  Even if P1's falsifier is met and primality survives, the finding is
+that a quantity blocking point 48 has divisor structure in d, nothing more.
+Neither a proof nor a counterexample of K'' follows from a class bias, and I
+will claim neither.

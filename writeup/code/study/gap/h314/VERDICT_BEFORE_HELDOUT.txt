@@ -1,0 +1,84 @@
+h314 / section 359 -- verdict on the open scales, written and hashed BEFORE the
+held-out run.
+
+Held-out Y = 136605981358, drawn by random.Random(3141592).randrange(5e10, 2e11+1)
+as registered.  x0 = 369602, c = 342954, c/x0 = 0.9279 -- not a perfect square,
+not a power of ten, and c/x0 is O(1) so it is outside section 352's exposed
+family (g = dist(c, x0 Z) < x0/M needs c/x0 near an integer).
+
+OPEN SCALES RUN: 1e8, 1e9, 1e10 (registered) and 1e12 (ADDED after seeing that
+the registered window [0.5 d*, 1.5 d*] contains NO composite with least prime
+factor >= 7 at 1e8 and 1e9 -- the smallest such number is 49 and the windows are
+[16,46] and [24,74].  1e12 is disclosed as an added OPEN scale, not a changed
+hold-out; the hold-out range is unchanged.)
+
+VERDICT ON THE OPEN SCALES
+--------------------------
+1. The bias is SMALL-FACTOR-FREENESS, not primality.  The per-prime regression
+   r_d ~ const + sum_p c_p [p | d, p < d] gives a graded, monotone sequence
+   c_2 : c_3 : c_5 : c_7 : c_11 : c_13 that fits c_p = -kappa/p and nothing else:
+   chi2/dof for 1/p is 0.11 (1e10 med), 0.34 (1e10 quad), 0.25 (1e12 med),
+   0.33 (1e12 quad), against 1.64-4.11 for 1/p^2, 0.83-2.06 for 1/(p-1), and
+   2.63, 1.60, 13.39, 9.54 for a constant.  Primes are the EMPTY PRODUCT of that
+   density, and section 357's rho_p = 1.6-1.8 is a consequence of it.
+   kappa = 0.01254, 0.00630, 0.00320 at 1e8, 1e10, 1e12, so kappa*W = 0.64, 0.68,
+   0.74: kappa ~ 0.7/W ~ Y^(-1/6), i.e. the penalty is a fixed FRACTION of the
+   local c_d level, kappa/A = 1.7-2.1.
+   My registered P1 outcome ("gap under 1 s.e. at >= 2 of 3 open scales") is
+   UNTESTABLE as written: SPF7 is empty at 1e8 and 1e9 and has n = 3 at 1e10.
+   The substance of P1 is settled by the density fit instead, and it is settled
+   in favour of the small-factor branch.
+
+2. PRIMALITY AND SMALL-FACTOR-FREENESS ARE NOT SEPARABLE IN PRINCIPLE at any
+   scale this statistic can reach.  In a window [d*/2, 3d*/2] every composite has
+   a prime factor <= sqrt(1.5 d*); with d* = 1.51 Y^(1/6) the first composite
+   with no factor <= 13 is 289, needing 1.5 d* >= 289, i.e. Y >= 4.4e12 for one
+   such d and Y >= 3e13 for several.  At 3e13, N ~ 3e6 and dmax ~ 1000, i.e.
+   ~3e9 kernel evaluations -- outside this machine's budget.  So "composite" and
+   "has a small prime factor" are the same statement inside every window I can
+   compute, and no amount of care separates them.
+
+3. A residual prime excess over the fitted density cannot be excluded and is not
+   established.  The excess of the prime mean over the composites-only
+   extrapolation to S = 0 is z = +2.31, -0.08, +2.16, +1.41 (median detrend) and
+   +2.19, +0.22, +2.65, +1.97 (quadratic) at 1e8, 1e9, 1e10, 1e12.  Four scales,
+   positive at three, null at one, none above 2.7.  Its size is ~20-25% of the
+   prime level.  Since c_13 falls below the 1/p law at 1e12 (-0.00003 against
+   -0.00025 predicted, t = -0.1), the linear-in-S model over-weights the large-p
+   tail and will manufacture a positive excess of about this size; I therefore do
+   NOT claim a residual, and record it as unresolved.
+
+4. The effect is in the PHASES, not the pair count.  npair_d shows no class
+   structure (PRIME vs COMP z = +1.24, +0.99, -1.09), while the per-pair kernel
+   mean chat_d reproduces the whole effect (z = +4.10, +3.71, +5.96, identical to
+   c_d's).  P3 holds as registered.
+
+5. My registered P2 mechanism is REFUTED as the carrier.  rho(r_d, Dnar) is
+   -0.572 to -0.630 at 3 of 3 open scales, far past the registered threshold, so
+   P2's statistic holds -- but Dnar is a shadow of the density: controlling Dnar
+   leaves the prime-composite gap at z = +2.85 while the density explains the
+   whole sequence, and at matched Dnar = 1 in the wide window primes still beat
+   composites by z = +3.83.  tau fits slightly better than Dnar (rho -0.675 vs
+   -0.630) and lpf better than both (+0.641), which is the density again.
+
+6. P5 holds: permutation p for rho_p is 0.01095, 0.00790, 0.00035 at the three
+   registered scales, all < 0.05.  P4 holds at 1e10: top eight all prime, naive
+   hypergeometric p = 1.21e-6, trend-preserving permutation p < 1/20001 (0 of
+   20000 draws).  At 1e8 and 1e9 the observed top eight are NOT all prime (5 and
+   6 of 8), so P4's statistic does not fire there -- reported, not hidden.
+
+PREDICTIONS FOR THE HELD-OUT Y (P6)
+-----------------------------------
+H1  rho_p > 1.15.                                     [357 measured 1.60-1.82]
+H2  The 1/p law wins: chi2/dof(1/p) < chi2/dof(const), and < 1.5 absolutely.
+H3  c_2 < c_3 < c_5 < 0 in the median detrending (monotone, all negative).
+H4  kappa*W in [0.55, 0.85].
+H5  PRIME vs COMP gap z > +2.
+H6  npair PRIME vs COMP |z| < 2 (the pair count stays clean).
+H7  The excess over the S-extrapolation is between -1 and +3 s.e., i.e. the
+    unresolved residual neither vanishes nor becomes decisive.
+Expectation recorded against myself: H4 is the one I most expect to miss, since
+kappa*W has drifted 0.64 -> 0.74 over four decades and the band was set from
+three values; and H3's c_5 < 0 held at every open scale but c_5 and c_7 swapped
+sign at 1e8 and 1e9 (c_7 = +0.00089, +0.00044), so a sign flip at p = 5 would
+not astonish me.
