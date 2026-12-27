@@ -1,0 +1,44 @@
+h254 / idea 31 (the statement of 50) - pre-registration
+Written 27 Dec 2026, 12:30 UTC, before any run.
+
+This is a proof-and-writing task. The numerical clauses below check ARITHMETIC
+used inside the reduction; none of them is evidence for the reduction itself,
+which stands or falls on its proof. Recorded so that a defect in the arithmetic
+cannot be quietly absorbed.
+
+P1. Hyperbola identity, exact integers: D(Y) = 2*sum_{x<=isqrt(Y)} (Y div x) - isqrt(Y)^2
+    for every Y <= 3000. Prediction: 0 failures.
+P2. Mertens identity, exact integers: sum_{n<=x} mu(n)*(x div n) = 1 for every
+    integer x in [1,3000]. Prediction: 0 failures.
+    (Purpose: the pi-route needs WEIGHTED floor sums; this exhibits the weight.)
+P3. von Mangoldt identity: sum_{n<=x} Lambda(n)*(x div n) = log(x!) for every
+    integer x in [1,400], as exact rationals via log-free form
+    sum_{p^k<=x} (x div p^k) * log p compared with sum_{j<=x} log j to 1e-9.
+    Prediction: 0 failures, max abs deviation < 1e-9.
+P4. Degree needed. With D2(Y) = ceil(ln Y / ln ln Y) (= d+2), the ladder's
+    balance point satisfies Y^(1/D2) <= (ln Y)^1.05 for every Y = 10^k,
+    k = 8,10,12,16,20,30. Prediction: holds at all six.
+P5. Total piece count at that degree: (D2-1) * Y^(1/D2) <= (ln Y)^3 for the
+    same six Y. Prediction: holds at all six.
+P6. Bounded degree is NOT enough: at d = 2, Y^(1/4) / (ln Y)^3 -> infinity;
+    concretely Y^(1/4) > (ln Y)^3 for every Y >= 10^8. Prediction: holds.
+P7 (HELD OUT, run last). P4 and P5 at Y = 10^50 and Y = 10^100.
+    Prediction: both hold.
+
+Verdict on the reduction will be written to VERDICT_BEFORE_HELDOUT.txt before P7 runs.
+
+--- ADDENDUM, 27 Dec 2026 12:50 UTC, added AFTER P1-P7 were run ---
+Reason: the reduction's piece-count step turns out to depend on WHICH polynomial
+H2 returns. Section 261 measured the longest exact match over ALL degree-d
+polynomials (LP in Chebyshev coefficients): L/ell_d median 1.41-1.98, i.e. the
+optimal polynomial matches for ~ell_d. The TAYLOR polynomial should do worse,
+and my derivation says the Taylor-only exact-match length is
+    L_T(x0,d)  ~  x0 * Y^(-1/(d+2)),
+(from: Taylor error at distance t is (t/ell_d)^(d+1), first mismatch when the
+expected count sum_{t<=T}(t/ell_d)^(d+1) reaches 1).
+
+P8. For Y = 1e8 and 1e10, d = 2 and 3, 40 random x0 in [Y^0.40, sqrt(Y)]:
+    median of L_T / (x0 * Y^(-1/(d+2))) lies in [0.3, 3.0] in all four cells.
+P9. In the same runs, median L_T / ell_d(x0) < 1 in all four cells
+    (Taylor is strictly worse than the optimal polynomial of section 261).
+Exact rational arithmetic throughout; floors by integer division.
