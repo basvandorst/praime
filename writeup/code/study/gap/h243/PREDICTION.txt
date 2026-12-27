@@ -1,0 +1,60 @@
+PREDICTION — h243, idea 18 (Hiary's theta algorithm as the engine)
+Registered 11:4x UTC 27 Dec 2026, BEFORE any measuring run.
+
+OBJECT. A degree-2 piece of the band: x_0 in the band of Y, t = 0..l-1,
+P(t) = Y/x_0 - Y t/x_0^2 + Y t^2/x_0^3 = Y(x_0^2 - x_0 t + t^2)/x_0^3,
+exact as the integer ratio N_t/D with N_t = Y(x_0^2 - x_0 t + t^2), D = x_0^3.
+TARGET S = sum_t floor(P(t)), computed exactly as sum_t (N_t // D).
+ESTIMATOR S_M = sum_t [P(t) - 1/2 - psi_M(P(t))],
+psi_M(u) = -sum_{m=1..M} sin(2 pi m u)/(pi m)  (truncated sawtooth, NO near-integer
+corrections, NO smoothing): this is the naive harmonic recovery whose cost idea 18
+proposes to pay with Hiary's engine.
+M_exact = least M with round(S_M) = S; M_stable = least M such that round(S_M') = S
+for every M' in [M, M_cap].
+
+DERIVED LAW (before measurement). The truncation error of psi_M at u is
+O(min(1, 1/(M ||u||))), and over a piece it is dominated by the single t minimising
+||P(t)||. Exactness therefore needs M >~ kappa / min_t ||P(t)||, and since the l
+values P(t) are equidistributed mod 1, min_t ||P(t)|| ~ 1/l, giving M_exact ~ l.
+NOT M ~ sqrt(l). The near-divisors make min_t ||P(t)|| arbitrarily small, so the
+distribution of M_exact is heavy-tailed with no a-priori bound.
+
+C1. log M_exact against log(1/min_t ||P(t)||): Pearson r >= 0.90 at all three scales,
+    and the fitted kappa = median[M_exact * min_t ||P(t)||] lies in [0.3, 1.0].
+C2. median[M_exact / l] lies in [0.5, 5.0] at each of Y = 1e8, 1e10, 1e12.
+C3. sqrt(l) is NOT enough: median[M_exact / sqrt(l)] rises by a factor >= 1.5
+    from the smallest l bin to the largest l bin.
+C4. Heavy tail: max[M_exact] / median[M_exact] >= 5 at at least one scale.
+C5. PRECISION (the clause that decides the idea). If each harmonic value
+    sum_t e(m P(t)) is known only to absolute error eps, the induced error in S_M is
+    at most eps * H_M / pi with H_M = sum_{m<=M} 1/m, so exactness survives while
+    eps <~ pi/(2 H_M): log(1/eps) = O(log log l). Measured proxy: inject uniform
+    absolute noise eps into each harmonic and find eps_break, the largest eps keeping
+    round(S_M) = S for 20 of 20 trials. Predict eps_break * H_M / pi in [0.1, 1.0].
+    => the eps side of the stated killer FAILS: polynomially small eps is far more
+    than enough, indeed near-constant eps suffices.
+C6. HELD OUT, run only after the verdict is written: a fourth configuration
+    (Y = 1e13, l ~ 3000, 12 pieces). The kappa fitted in C1 predicts its median
+    M_exact with ratio predicted/observed in [0.5, 2.0].
+C7. ARCHITECTURE (derivation, not measurement). Proposition 3 of
+    PAPER_BARRIER_27DEC.md charges the harmonic term at exactly M, i.e. ONE unit per
+    harmonic, which is already the floor for emitting M numbers. An engine costing
+    polylog per harmonic therefore leaves M + l/M + l^{c_L} unchanged up to polylog
+    factors, the balance point stays M = sqrt(l), and C = max(1/2, c_L) is untouched.
+    PREDICTION: idea 18 changes NEITHER the exponent NOR the constant inside this
+    architecture; it only certifies an assumption already made at its most optimistic.
+    Falsified if any re-optimisation of M + l/M + l^{c_L} with the harmonic term
+    reduced below M yields a smaller C.
+
+VERDICT REGISTERED IN ADVANCE: disproved as a route to 49/50 — the engine makes the
+already-cheapest term cheap. If C5 fails (eps must be exponentially small) the idea
+dies for the OTHER reason and the killer stands as stated; either way it does not
+move the exponent. C7 is the clause that would have to fail for idea 18 to be alive.
+
+LITERATURE IS RECALL. Hiary (2011), "Fast methods to compute the Riemann zeta
+function" / the quadratic-sum theta algorithm: assumed statement is that
+sum_{t<N} e(a t^2 + b t) is computable to absolute precision eps in time
+poly(log N, log(1/eps)) via iterated theta renormalisation. references/ holds only
+Bourgain-Watt and Li-Yang, so this CANNOT be checked here. Every conclusion that
+depends on it is marked; C1-C6 and C7 do not depend on the cost exponent at all,
+only on the claim being polylog in log(1/eps).

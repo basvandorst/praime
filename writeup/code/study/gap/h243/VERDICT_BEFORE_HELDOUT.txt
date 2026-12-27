@@ -1,0 +1,37 @@
+VERDICT, written 12:1x UTC 27 Dec 2026, BEFORE the held-out run (C6).
+
+IDEA 18 IS DISPROVED as a route to 49/50, and the two sides of its stated killer
+split cleanly:
+
+(a) The PRECISION side of the killer FAILS. Measured eps_break * H_M / pi =
+    0.545, 0.891, 0.358, 0.626, 0.486, 0.584 (registered band 0.1-1.0, C5 HELD).
+    Absolute precision of order ONE per harmonic suffices; the requirement is
+    eps ~ pi/(4 H_M) ~ pi/(4 ln M), so log(1/eps) = O(log log l). Hiary's
+    poly(log N, log(1/eps)) cost is therefore paid in full at a negligible
+    precision budget. Exactness does NOT need exponentially small eps.
+
+(b) The HARMONIC-COUNT side holds, and is now quantified:
+    log M_stable = 0.981 * log(l) - 1.35, i.e. M_exact = 0.26 * l^0.98 ~ l/5.
+    LINEAR in the piece length, not sqrt(l). So the naive harmonic route needs
+    Theta(l) harmonics, and at polylog per harmonic the piece still costs
+    l * polylog -- no better than evaluating its l floors directly.
+
+(c) THEREFORE, even granting Hiary's theorem in full: with near-integer
+    corrections (idea 20) the architecture needs M = sqrt(l) harmonics plus
+    Theta(l/M) = sqrt(l) located corrections, which is exactly Proposition 3's
+    accounting, where the harmonic term is ALREADY charged at 1 unit per
+    harmonic -- the floor for emitting M numbers. A polylog-per-harmonic engine
+    cannot go below 1 per harmonic, so min over M of [M * polylog + l/M] is
+    still l^(1/2) up to logs, and C = max(1/2, c_L) is untouched.
+    IDEA 18 CHANGES NEITHER THE EXPONENT NOR THE CONSTANT inside this
+    architecture. It certifies an assumption already made at its most optimistic.
+
+(d) Sharpest form of the obstruction, found in passing: at an EXACT divisor
+    (x0 | Y, giving P(t) an exact integer value) the Fourier series converges to
+    0 while psi = -1/2, so recovery fails for EVERY M -- err_final = 0.988 at
+    Y = 1e8, x0 = 4000, n_int = 2. No engine helps; those points must be located
+    exactly, which is idea 20's business and not idea 18's.
+
+HELD-OUT CLAUSE C6 to be run now, unchanged: Y = 1e13, l ~ 3000, 12 pieces;
+kappa = 0.0761 fitted above (NOT the 0.3-1.0 registered, which failed);
+test median[0.0761/minnorm] / median[M_stable] in [0.5, 2.0].
