@@ -1,0 +1,44 @@
+IDEA 45 PILOT -- degree-2 rung by brute force, Y ~ 1e10
+Registered 27 Dec 2026, before any run of this fork (h268).
+Quantitative forms of the three public predictions of idea 45, plus three
+measurements no previous run made (positions, discriminant, fixed-M law).
+
+SETUP (fixed before measuring).
+  Band: x_0 from Y^(1/3) to floor(sqrt(Y)), tiled by CONSECUTIVE degree-2
+  pieces (no random sampling): piece at x_0 has
+      P(t) = Y(x_0^2 - x_0 t + t^2)/x_0^3 = N_t/D,  D = x_0^3,
+      ell(x_0) = floor((x_0^4/Y)^(1/3))   [Taylor error < 1, sections 285/286]
+  next x_0 := x_0 + ell. Exactness criterion: M_stable = least M such that
+  |Psi_M - Psi| < 1/2 for EVERY M' in [M, cap], Psi exact in rationals
+  (Psi = (1/D) sum_t (N_t mod D) - ell/2). cap = max(200, 6*ell).
+  Main Y = 10^10. HELD OUT: Y_rand = a random non-power-of-ten Y in
+  [1e10, 2e10] (control), and Y = 10^11 (scaling). Verdict written first.
+
+P1. "pieces asymp Y^(1/4)" is FALSE as stated; the cut gives Y^(1/3) at the
+    band top. Predict max_piece ell / Y^(1/4) = 6.81 +- 0.10 at Y = 1e10
+    (= Y^(1/12) = 6.8129), and number of pieces in the tiling = 362 +- 20.
+    Falsifier: if max ell / Y^(1/4) lies in [0.9, 1.1], idea 45's form is
+    right and mine is wrong.
+P2. "exceptions << d(Y-1)+d(Y)+d(Y+1) in total" is FALSE. With M = M_stable
+    per piece and the near-divisor threshold ||P(t)|| < 1/M, predict
+    total exceptions over the tiling >= 5 * (d(Y-1)+d(Y)+d(Y+1)).
+    Sub-clause P2b: total exact-integer points over the tiling > 0 (the
+    tiling contains x_0 | Y, which random sampling in 288 excluded).
+P3. "harmonics M asymp ell" is TRUE. Predict median M_stable/ell =
+    0.195 +- 0.030 at Y = 1e10, fitted exponent of M_stable in ell
+    = 0.98 +- 0.08, and heavy tail max/median M_stable >= 10.
+P4. Positions of the exceptions are UNIFORM in t over [0, ell): chi^2 on 10
+    equal bins, pooled over pieces, p > 0.01. Sub-clause P4b: pieces with
+    x_0 | Y carry an exceptional point at t = 0 exactly.
+P5. (Settles the conflict flagged in section 285 item 5.) At FIXED M, the
+    error |Psi_M - Psi| GROWS with ell as sqrt(2 ell / M), it does not
+    saturate: fitted exponent in ell at fixed M = 200 is 0.50 +- 0.15.
+    Falsifier: exponent < 0.30 (saturation; 285's second measurement right
+    and the linear least-M law and this one both need re-reading).
+P6. Discriminant of the rational approximation. q_ex = x_0^3/gcd(Y, x_0^3)
+    is the exact denominator; predict median log(q_ex)/log(Y) = 1.50 +- 0.10
+    at the band top and ell/q_ex ~ Y^(-7/6). For q_apx = least convergent
+    denominator of alpha = Y/x_0^3 reproducing ALL floors of the piece,
+    predict fitted exponent of q_apx in ell = 2.0 +- 0.4 (precision 1/ell^2),
+    hence q_apx^(1/4) ~ sqrt(ell) << ell: the class-number cost q^(1/4)
+    binds the FULL PERIOD, not the piece, confirming section 289.
