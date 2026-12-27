@@ -1,0 +1,86 @@
+PRE-REGISTRATION -- idea 41, mutual information between truncated zero sums and the gap
+Fork h264.  Written before any run that touches prime data.  Clock: see REGISTERED.sha256.
+
+CLAUSE TESTED (idea 41, verbatim): "the explicit-formula sum truncated at height T at the
+point p, as a predictor of the next gap, for T from 10 to 10^5 on primes near 10^12.
+Theory (ideas 34, 35) predicts the information stays at the level of the residue features
+until T asymp p/log p."
+
+ZERO INVENTORY (established before registration, not a prediction):
+  writeup/data/riemann/odlyzko_zeros1.txt = the first 100,000 zeros, 3e-9 accurate,
+  ceiling height gamma_100000 = 74920.827498994.  Cross-checked against the independent
+  FLINT table of the first 40,000 (writeup/data/riemann/zeros_40000_flint.txt):
+  max |difference| = 2.972e-9 at index 21719, consistent with the stated 3e-9.
+  Height T = 10^5 needs N(10^5) = 138069 zeros and is NOT reachable; the other reading of
+  "T = 10^5", the first 10^5 zeros, IS exactly reachable.  Both readings are reported; the
+  curve is indexed by height T, the truncation of the explicit formula.
+
+FEATURES (registered definitions).  L = ln p, rho = 1/2 + i gamma.
+  F1 (point form)  Z_T(p) = -2 sum_{0<gamma<=T} cos(gamma L)
+     = sqrt(p) times the deviation from 1 of the smoothed von Mangoldt density at p,
+       truncated at height T.
+  F2 (window form, the rung-D object)  for window length h,
+     W_T(p,h) = -2 sum_{0<gamma<=T} Re[ ((p+h)^rho - p^rho)/rho ], h = 28 (~ ln p).
+  SMOOTHING.  With a Gaussian kernel of width Delta in log scale the zero terms carry
+  exp(-gamma^2 Delta^2/2).  A smoothing narrow enough to matter for the gap needs
+  Delta p <~ ln p, i.e. Delta <= 2.8e-11, whence gamma Delta <= 2.1e-6 for all gamma <= 7.5e4:
+  the damping factor is 1 - 2e-12.  So at every accessible height the registered feature IS
+  the sharp-cutoff sum, and smoothing is not a free parameter at these heights.
+  CONTROLS.  C1 position qbin(p); C2 fake zeros (Riemann-von Mangoldt mean positions,
+  no zeta data, same n(T)); C3 shuffled-label null (inside the estimator); C4 positive
+  control p mod 30 and the previous gap.
+TARGETS.  K_2 and K_31: the rank of the next prime among the z-rough integers above p,
+  z = 2 and z = 31, exactly the target of section 2 (rung A2), computed by its convention.
+ESTIMATOR.  gap/a2/lib.py `gain` unchanged: cross-fitted random half split, conditional
+  table shrunk to the marginal with m = 20, K capped at the 0.99 quantile, nshuf = 40
+  shuffled nulls.  Binning: `qbin`, 4 bins (and 8 bins for F1).  Excess = gain - null mean.
+SAMPLE.  Span [10^12, 10^12 + 2.4e9), every 870th prime, N ~ 100000, all counts exact
+  integers.  T ladder: 20, 50, 100, 300, 1000, 3000, 10000, 33190.
+HELD OUT (not computed until VERDICT_BEFORE_HELDOUT.txt is written):
+  (a) the top zero block, zeros 40001..100000, giving T = 50000 and T = 74921;
+  (b) a second cell [10^13, 10^13 + 2.4e9), N ~ 30000, at the top T.
+
+DERIVED LAW (theory.py, no data).  The zeros below T perturb the local prime density by
+  delta_T = sqrt(2 n(T)/x) in relative terms, and a relative perturbation delta of the
+  geometric success rate costs delta^2/(2 ln 2) bits, so
+        I(T) = n(T) / (x ln 2)  bits per gap,  i.e. 1/(x ln 2) bits PER ZERO,
+  a flat rate independent of T.  At x = 2e9, n = 50 this gives 3.6e-8 bits, reproducing the
+  "50 zero phases" row of section 2 (logged there as 4e-8), so this is the law behind it.
+  At x = 1e12: I = 1.4e-11 (T=50), 9.4e-10 (T=1000), 1.46e-8 (T=10^4), 1.44e-7 (T=74921),
+  2.0e-7 (T=10^5).  One bit at T = 1.88e11 = 0.188 x; n(T) = x/ln x at T = 0.0112 x.
+  So the idea's threshold T asymp p/log p is reproduced up to a constant, and the whole
+  accessible range is 3-4 orders of magnitude below this test's noise floor: the
+  measurement can only BOUND the information, never confirm the predicted value.
+
+PREDICTIONS (numbered; each has its falsifier).
+ 1. NULL AT EVERY T.  For both targets, both codings, every T in the ladder, the excess
+    (gain - shuffled null) of F1 is consistent with 0 within 3 null sd.
+    FALSIFIER: any T where the excess exceeds max(0.002 bits, 5 null sd).
+ 2. FLAT SHAPE.  The excess curve has no trend in T: |excess(top T) - excess(T=100)|
+    < 0.002 bits, and no monotone rise across the ladder.
+    FALSIFIER: a monotone rise with the top exceeding the bottom by > 0.002 bits.
+ 3. POSITIVE CONTROL.  At z = 2, p mod 30 has excess > 0.2 bits and the previous gap
+    > 0.25 bits (section 2 measured 0.323 at cell A, 0.315 at cell B); at z = 31 both drop
+    below 0.002 bits.  FALSIFIER: positive control below 0.1 bits -- then the curve is
+    uninformative about anything and the run is void.
+ 4. WINDOW = POINT, EXACTLY.  Since ((p+h)^rho - p^rho)/rho = h p^(rho-1)(1 + O(h gamma/p))
+    and h gamma_max / p = 28 * 7.5e4 / 1e12 = 2.1e-6, the window form is a deterministic
+    positive multiple of the point form to relative accuracy 1e-5:
+    W_T(p,h) = (h/sqrt p) Z_T(p) (1 + eps), max |eps| <= 3e-6 predicted, and the 4-bin
+    codes of W_T and Z_T agree for >= 99.9 % of sampled p.
+    FALSIFIER: max |eps| > 1e-4, or code disagreement on > 0.1 % of points.
+    (Meaning: at these heights the truncation cannot resolve the window at all, so the
+    rung-D window object carries exactly the information of the point value -- no more.)
+ 5. FAKE ZEROS AS GOOD AS REAL.  C2 (mean positions, no zeta data) has excess within
+    3 null sd of F1 at every T.  FALSIFIER: real exceeds fake by > 0.002 bits at some T.
+ 6. MONOTONE LEFT END.  For T <= 300 the map p -> Z_T(p) is monotone across the span, so
+    its 4 quantile bins are 4 contiguous blocks of p for >= 99.9 % of points, and the left
+    end of the curve measures the position artefact only.
+    FALSIFIER: non-contiguity on > 0.1 % of points.
+ 7. POSITION CONTROL.  C1 has excess below 0.002 bits at both targets (the mean gap drifts
+    by 2.4e-4 across the span).  FALSIFIER: above 0.002 bits.
+ 8. HELD OUT.  The top-T block and the 10^13 cell both land at the null, with null sd
+    scaling as 1/sqrt(N).  FALSIFIER: either shows an excess above max(0.002, 5 sd).
+ 9. THE BOUND WE EXPECT TO STATE.  At z = 31, |I(F1; gap)| < 1.0e-3 bits per gap at 3 sd
+    at every accessible T.  FALSIFIER: null sd so large that the 3-sd bound exceeds
+    0.005 bits -- the sample would then be too small to say anything.

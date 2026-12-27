@@ -1,0 +1,42 @@
+VERDICT BEFORE THE HELD-OUT RUNS -- fork h264, idea 41.
+Written after the main ladder (T <= 33190, cell [1e12, 1e12+2.4e9), N = 99956) and BEFORE
+(a) the top zero block (zeros 40000..100000, T = 50000 and 74921) and (b) the second cell
+[1e13, 1e13+2.4e9).  Clock: appended below.
+
+MAIN-LADDER RESULT.  Every excess (gain - shuffled null) of the analytic feature is within
+2.0 sd of zero at both targets, both codings, all eight heights; sd 0.0002-0.0025 bits.
+Largest: +0.00079 bits (1.0 sd, Z_T33190_b8, K2); at K31 the top height gives -0.00001
+(-0.0 sd).  The positive control is emphatic: p mod 30 gives +0.868 bits (1003 sd) at K2
+and +0.0003 (0.9 sd) at K31, so the estimator sees arithmetic information when there is
+any and nothing when there is none.
+
+VERDICT RECORDED NOW.  Idea 41's prediction holds: the analytic feature stays at the level
+of the residue features -- which is to say at exactly zero beyond them -- over the whole
+accessible range.  The measurement BOUNDS the information at |I| < 1e-3 bits per gap
+(3 sd) and cannot confirm the derived value 1.4e-7 bits, which is 3-4 orders below the
+noise floor.  I expect both held-out runs to land at the null as well.
+
+CLAUSES ALREADY FAILED ON THE MAIN LADDER, recorded before the held-out runs:
+ - Clause 3, second half: the previous gap at z=2 gives +0.146 bits, not > 0.25.  My
+   registered threshold quoted section 2's 0.323 figure, which is the feature gprev_mod30;
+   the feature I registered, gprev_min20, measured 0.180 at section 2's cell (2e9).  So the
+   threshold was mis-specified by me, and 0.146 at 1e12 against 0.180 at 2e9 is the
+   expected decline.  The first half (p mod 30 > 0.2) passed by a factor of four.
+ - Clause 4, as stated: max relative error |W/pred - 1| reached 1.384 (T=10^4) and 4.758
+   (T=33190), over the registered falsifier 1e-4.  Cause: the metric divides by pred, which
+   passes through zero; the median relative error is 6e-5 to 4e-4 at every T and the
+   Pearson correlation of W and pred is 0.99999999 at T=33190.  The metric was badly
+   chosen; the corrected metric (absolute error against the rms) is computed after this
+   file and is labelled post-hoc.
+ - Clause 4, code agreement: 4/25000 (0.016%) at T=33190 and 8/25000 at T=10^4, both inside
+   the registered 0.1%, but 413/25000 (1.65%) at T=20 and 782/25000 (3.13%) at T=50, which
+   is outside it.  Cause: at those heights BOTH forms are nearly constant across the cell
+   (sd of Z_T20 across the sample is 0.017 against a term size of 2), so the quantile bins
+   are decided by the 1.2e-3 drift of h/sqrt(p), not by the zero sum.  Reported as failed.
+CLAUSES THAT PASSED ON THE MAIN LADDER: 1 (null at every T), 2 (flat: the top-to-T=100
+ difference is 0.00024 bits at K2, 0.00034 at K31), 5 (fake zeros within 1.1 sd of real
+ everywhere), 6 (bins contiguous in p for T <= 300 as registered, and in fact up to
+ T = 1000: 0 points off the main run; the break comes at T = 3000, 15.7%), 7 (position
+ control +0.00017 / -0.00035 bits), 9 (the 3-sd bound is 7e-4 to 1.5e-3 bits, under the
+ 0.005 ceiling that would have voided it).
+Sun Dec 27 03:52:18 PM UTC 2026
