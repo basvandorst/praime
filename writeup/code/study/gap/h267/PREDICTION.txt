@@ -1,0 +1,63 @@
+h267 — idea 44 (randomness inside, determinism outside) — PRE-REGISTRATION
+Registered before any run. Clock: 2026-12-27, written at 16:0x UTC (date -u below in NOTE.md).
+
+CLAUSE TYPES: [proof] = settled by argument, no measurement can refute it, stated so that a
+counterexample inside the architecture would refute it; [meas] = falsifiable measurement.
+
+P1 [proof] QUANTIFIER LEMMA. For a Las Vegas algorithm A (always outputs the exact answer,
+random cost) and any lower bound L(Y) proved by charging units that every correct execution
+must pay at input Y, cost(A(Y,r)) >= L(Y) for EVERY coin string r, hence E_r[cost] >= L(Y).
+Prediction: every floor in the list below is of this kind, so randomness cannot touch any of
+them, and the only obstructions randomness can average over are those indexed by a choice the
+algorithm makes (cut point x0, a/q, window phase) rather than by the input Y.
+Falsifier: exhibiting one proved floor in the list whose proof does NOT charge per-execution
+units, i.e. that binds only the worst case over inputs.
+
+P2 [meas] ND3 IS POINTWISE IN Y, NOT ON AVERAGE. With ND(Y,M) = {x <= A : M*min(r,x-r) < x},
+r = Y mod x, A = floor(sqrt Y): for at least 200 random Y near 1e8, 100 near 1e10 and 30 near
+1e12, the per-Y quantity min_M [ M + |ND(Y,M)| ] satisfies
+    ratio(Y) := min_M[M + |ND(Y,M)|] / (2*sqrt(2)*Y^(1/4))  >= 1.00  at EVERY individual Y,
+and the ratio lies in [1.00, 1.10] at all three scales.
+Falsifier: any single Y with ratio < 1.00.
+
+P3 [meas] THE BAD SET RANDOMNESS AVOIDS IS THE DIVISOR-ALIGNED CUT POINT, and it is thin.
+(a) For random x0 in the top block, P(x0 | Y) <= 1e-3 at Y = 1e8.
+(b) At x0 | Y the harmonic route never resolves: min over M <= 4*ell of |Psi_M - Psi| >= 0.40.
+(c) At random x0 it resolves: M_stable exists with M_stable/ell in [0.05, 0.60].
+Falsifier: (b) dipping below 0.40, or (c) failing at more than 10 % of random x0.
+
+P4 [meas] WHAT RANDOMNESS BUYS IS THE MEDIAN INSTEAD OF THE TAIL MAXIMUM. Over >= 40 random
+x0 at Y = 1e8, max(M_stable)/median(M_stable) >= 5, and the same ratio at Y = 1e10 is larger
+than at 1e8 (direction only; section 286 reports 12.0, 17.7, 66.0 at 1e8, 1e10, 1e12 with 30
+pieces per scale).
+Falsifier: ratio < 5 at 1e8, or the 1e10 ratio below the 1e8 ratio.
+
+P5 [meas] YAO IS REDUNDANT HERE. Because the floors are pointwise in Y (P2), the average-case
+bound under any distribution on Y in a dyadic range equals the pointwise bound; measured as
+min over all sampled Y of ratio(Y) >= 1.00 at every scale (same data as P2). No separate hard
+distribution needs to be exhibited.
+Falsifier: the minimum over sampled Y falling below 1.00, which would mean an average-case
+statement is strictly weaker than the pointwise one.
+
+P6 [meas] RANDOMNESS MOVES THE CONSTANT, NEVER THE EXPONENT. min_M[M + c/M] = 2*sqrt(c) is
+invariant in form under replacing c by any other value, so replacing a tail-maximum c by a
+median c changes only the constant. Measured: the fitted exponent of min_M[M + n_exc(1/M)]
+against ell over random x0 is 0.50 +- 0.03.
+Falsifier: fitted exponent outside [0.47, 0.53].
+
+P7 [meas, HELD OUT] At Y near 1e13, run only after VERDICT_BEFORE_HELDOUT.txt is written:
+over 30 random Y, ratio(Y) stays in [1.00, 1.10] and no Y violates the floor.
+Falsifier: any violation, or a ratio above 1.10.
+
+P8 [proof] DERANDOMISATION BY CONDITIONAL EXPECTATIONS IS IRRELEVANT HERE. The method needs a
+cost or error that is an expectation over a product space of independent choices, derandomised
+coordinate by coordinate. Prediction: the project's randomised choices (one cut point, one
+a/q, one window phase per piece) are single draws from small sets that can be enumerated
+exhaustively for less than the cost of the piece itself, so conditional expectations is not a
+derandomisation tool here but exhaustive search, and the Las Vegas/deterministic distinction
+collapses wherever the choice set is of size polylog.
+Falsifier: naming a place in the architecture where the choice set is superpolynomial in size
+and the cost is an expectation over independent coordinates.
+
+CONTROLS: every measurement uses random Y / random x0, never Y = 10^k alone; all floor and
+divisibility tests in exact integers (r = Y mod x, min(r, x-r), no floats).
