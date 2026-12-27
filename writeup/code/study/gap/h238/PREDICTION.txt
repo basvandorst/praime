@@ -1,0 +1,51 @@
+h238 — ideas 11 (split by d(Y)) and 12 (choose the query points)
+Registered 2026-12-27 09:5x UTC, before any measuring run of mine.py.
+
+OBJECT.  Top block B = (A/2, A], A = isqrt(Y).  V_true = strict lower-hull vertices of
+b+(x) = (x, floor(Y/x)+1) over x in B.  V_model = Lemma E1's Phi-count on B.
+E = V_true - V_model, n_mis = #{x in B: true != Phi}.
+nD = # divisors of Y-1, Y, Y+1 in [A/2 - K1, A + K1], K1 = 1.2006 gamma^(-1/3) at the block top.
+dtot = d(Y-1) + d(Y) + d(Y+1).
+
+DERIVED BASELINES (arithmetic, not measurement).
+  mu_law = c' ln2 Y^(1/3) = 223.1 (1e8), 1035.0 (1e10), 4800.3 (1e12)
+  sd_base = sqrt(v mu), v = 0.1572 (s276) = 5.92 (1e8), 12.76 (1e10), 27.47 (1e12)
+  K1max   = 1.2006 Y^(1/6) = 25.9 (1e8), 55.7 (1e10), 120.1 (1e12)
+  E1's own allowance per block = 2.41 X Y^(-1/3) dtot, i.e. ~2 K1 = 52 / 111 / 240 columns per unit of dtot
+  E[nD] = 3 ln 2 + O(K1/A) = 2.08
+
+OPEN SCALES 1e8 and 1e10.  HELD OUT: 1e12, run only after the verdict text is written.
+
+C1. mean n_mis <= 0.5 * mean nD at both open scales (each band divisor spoils at most ~half a
+    column on average, so E1's allowance of ~2K1 columns per divisor is loose by a factor >= 10^2).
+C2. slope beta of E on nD (ordinary least squares): |beta| <= 0.5 and beta < 0.
+C3. middle ground, stated in nD: at nD = 10 (about five times the mean, which is where dtot is of
+    order log Y) the divisor-induced shift |beta| * 10 is below 0.25 * sd_base at 1e8 and the ratio
+    |beta| * 10 / sd_base is smaller at 1e10 than at 1e8.
+C4. no hump: binning by nD in {0, 1, 2, 3, 4, >=5}, max_bins | sd_bin / sd_all - 1 | <= 0.15,
+    for bins with at least 100 points.
+C5. global d is not the variable: inside the nD = 0 subsample, split at the median of dtot; the two
+    means of V_true differ by less than 3 standard errors.
+C6. exact-integer structure: the number of sampled Y with Y-1, Y, Y+1 all odd is 0 of npts.
+C7. wheel (Y even, Y+-1 free of every prime < log Y): mean nD(wheel) / mean nD(random) lies in
+    [0.30, 0.75] — reduced, but bounded below by the even member's own divisors.
+C8. fraction of wheel-selected Y with nD = 0 is <= 0.65 at 1e8 (a positive proportion of wheel
+    points still carries a band divisor, so the wheel certifies nothing).
+C9. (against the verdict) draws per accepted wheel point <= 12 at 1e8: the wheel itself is cheap,
+    O(log Y) divisions per try and O(1) tries, so idea 12's cost claim is sound.
+
+HELD OUT (1e12): C1, C2 and C4 hold with the same numbers, and |beta| * 10 / sd_base at 1e12 is
+below its value at 1e10 (the middle ground shrinks like Y^(-1/6) since beta = O(1) and
+sd_base grows like Y^(1/6)).
+
+PRE-COMMITTED VERDICT.
+Idea 11: dead as stated.  Its premise is that the random regime fails when Y has many band
+divisors; the measurement should show the divisor effect on V is O(1) per divisor, two orders
+below E1's own allowance and a fraction of the baseline fluctuation even at nD = 10, so the
+trichotomy (random / middle / coherent) does not describe the object.  There is no middle hump
+because there is no hump: the conditioning variable is an artefact of one proof's error term,
+not a property of V.  Dead in the favourable direction — nothing has to be split.
+Idea 12: dead for a second, structural reason.  One of any three consecutive integers is even, so
+Y-1, Y, Y+1 cannot all be wheeled; the even member keeps a near-full band-divisor count.  Where
+the wheel does bite it reduces a mean and never certifies nD = 0, and certifying it costs
+Theta(sqrt Y) trial divisions over the block — more than the Y^(1/3) the locator is protecting.

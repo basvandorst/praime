@@ -1,0 +1,41 @@
+h238 verdict, written 2026-12-27 ~10:20 UTC from the two open scales (1e8, 1e10) only,
+before the held-out run at 1e12.
+
+IDEA 11 (split by d(Y)): DISPROVED AS STATED, in the favourable direction.
+ 1. The exceptional set is driven by divisors of Y alone.  Slope of n_mis on the band-divisor
+    count of each member:  Y-1: -0.023 / -0.143,  Y: +0.5006 / +0.5196,  Y+1: -0.033 / -0.069
+    (1e10 random / 1e10 wheel; at 1e8 the Y-slope is +0.5189 / +0.5250).  Scale-free constant
+    1/2: each band divisor OF Y spoils half a column, divisors of Y+-1 spoil none.
+    Lemma E1's three-term bound d(Y-1)+d(Y)+d(Y+1) therefore carries two idle terms, and its
+    allowance of ~2K1 = 52 (1e8) / 111 (1e10) columns per unit of d is loose by a factor ~10^2.
+ 2. The model only misses vertices, never invents them: E = V_true - V_model = n_mis in
+    3993 of 3999 rows at 1e8 and in all 1994 wheel rows; the 6 exceptions are single columns.
+ 3. The total fluctuation does not see the divisors.  beta(S on nD) = +0.050 +- 0.035 (1e8),
+    -0.045 +- 0.103 (1e10): under 1.5 sigma, while beta(E on nD) = +0.135 +- 0.005 is 28 sigma.
+    E averages 0.34 columns per block against sd(S) = 5.84 / 13.21 — a 1/17 to 1/39 of the noise.
+ 4. No hump, because there is no bump: binned by nD in {0,1,2,3,4,>=5} the conditional sd is flat
+    to 2.0 % (1e8) and 7.1 % (1e10), and inside nD = 0 the global dtot splits the mean by
+    1.33 sigma (1e8) and 0.61 sigma (1e10).
+ 5. The middle ground shrinks: the divisor-induced shift at nD = 10 over the baseline sd is
+    0.2265 (1e8) -> 0.0910 (1e10), consistent with beta = O(1) and sd_base ~ Y^(1/6).
+ So the trichotomy random / middle / coherent is not a property of V.  The conditioning variable
+ is an artefact of one proof's error term; nothing has to be split, and the middle ground the
+ idea feared does not exist.
+
+IDEA 12 (choose the query points): DISPROVED, and the wheel is counterproductive.
+ 6. Pigeonhole, exact: of three consecutive integers one is even and one is divisible by 3, so a
+    wheel on Y+-1 FORCES 6 | Y.  Measured: 2|Y and 3|Y for 1994/1994 (1e8) and 800/800 (1e10)
+    wheel points, and P(5|Y) = 0.3430 against the forced 1/(p-2) = 1/3.
+ 7. The wheel delivers exactly what it promises on the neighbours and pays more than that on Y.
+    Neighbour band-divisor count falls by 0.175 (measured) against prod_{p<log Y}(1-1/p) = 0.1805
+    (derived), while nD(Y) rises by 3.15 (1e8) and 3.48 (1e10).  Since only Y's divisors matter
+    (item 1), the trade is strictly negative: nD up 14-16 %, n_mis up 3.12 (1e8) / 3.52 (1e10).
+ 8. The wheel is cheap and that part of idea 12 is sound: 23.21 draws per accepted point at 1e8
+    against the derived 1/(1/2 prod_{3<=p<z}(1-2/p)) = 22.92, i.e. O(1) tries of O(log Y)
+    divisions.  It buys a strictly worse query point.
+ 9. And it certifies nothing: 41 % (1e8) / 43 % (1e10) of wheel points have nD = 0 against 33 %
+    / 36 % of random points, so a majority still carries a band divisor, and verifying nD = 0
+    needs trial division over the block, Theta(sqrt Y) — more than the Y^(1/3) being protected.
+
+HELD-OUT CLAUSES STILL TO RUN AT 1e12: C1 (mean n_mis <= 0.5 mean nD), C2 (|beta| <= 0.5),
+C4 (sd flat to 15 %), and the shrinking ratio |beta|*10/sd_base below its 1e10 value of 0.0910.
