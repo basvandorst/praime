@@ -1,0 +1,51 @@
+VERDICT, written before the held-out run (Y near 1e12, seed 613229).
+
+1. The condition, rewritten exactly (and the directive's conjecture REFUTED in form):
+   F = { t < ell : {P_2(t)} < delta(t) },  delta(t) = Y t^3 / (x0^3 (x0+t)),
+   where P_2(t) = Y(x0^2 - x0 t + t^2)/x0^3.  So the SEQUENCE whose fractional part is tested is
+   QUADRATIC in t and the THRESHOLD is cubic.  It is NOT {Y t^3/x0^3} < something: via 318's
+   identity r_t = Y t^3 (x0+t)^{-1} mod x0^3, the cubic form carries a modular inverse, which is
+   not a cubic equidistribution condition.  At the error-1 cut delta(t) = (t/ell)^3 to O(t/x0), so
+   sum_t delta(t) ~ ell/4 -- this DERIVES Proposition 2's 1/(d+2) (= int_0^1 u^(d+1) du) instead
+   of measuring it.  Measured mean |F|/ell = 0.2495, 0.2505, 0.2503 (sd 0.003-0.007, 25 pieces).
+
+2. THE DECISIVE FACT (P1, 0 failures of 75 pieces, exact integers):
+        |F| = sum_{t<ell} floor(P_2(t)) - sum_{t<ell} floor(Y/(x0+t)).
+   The second sum IS the degree-2 piece of the hyperbola -- the quantity the ladder must compute.
+   So given an (H1) oracle for the quadratic floor sum, |F| and the piece are interreducible in
+   O(1) arithmetic.  |F| is therefore NOT a subproblem of the piece: given (H1) it IS the piece.
+   Answer to "what would computing |F| alone buy": nothing by itself; it buys the piece only
+   together with (H1), which section 289 shows is class-number equivalent and open.
+
+3. Main term free, exact value not: P9 holds symbolically (difference 0), so sum_t delta(t) is
+   polylog in closed form.  Writing |F| = sum delta + E, the unregistered structural identity
+        E = sum_t {Q(t)} - sum_t {P_2(t)}
+   holds in exact rationals (0 failures of 4 pieces) -- E is a DIFFERENCE OF TWO SAWTOOTH SUMS,
+   the project's central object.  Measured: median |E| = 2.20, 3.61, 4.22; max 22.3, 42.9, 24.2;
+   median |E|/sqrt(ell) = 0.089, 0.066, 0.085; max |E|/sqrt(ell) = 0.685, 0.770, 0.471; fitted
+   exponent 0.4525 +- 0.2384 (bootstrap 95% [-0.045, 0.956]) over one decade of ell.
+   So the candidate window for |F| around the free main term is Theta(sqrt(ell)) wide --
+   the same sqrt(ell) as section 288's floor, arrived at from the opposite direction.
+
+4. Routes priced: (a) three-distance / AP structure: the cubic Y t^3 mod x0^3 has longest AP
+   prefix exactly 2 (trivial) at every piece, matching 318's quadratic finding -- no structure.
+   (b) van der Corput: gamma^(-1/2)/Y^(1/4) = 1.0000 at all three scales, so the Erdos-Turan+VdC
+   discrepancy FLOOR is gamma^(-1/2) ~ Y^(1/4) = ell^(3/4) at x0 = sqrt(Y); measured bound/|E|
+   >= 28.0 everywhere, i.e. the analytic machinery BOUNDS |E| and never produces it.  An
+   approximation is useless here: |F| must be exact (Theorem SS: the escape is exactness).
+   (c) hull machinery one level down: the region between the two curves has area ell/4 and the
+   count needs the sawtooth difference, i.e. the same problem one level down (self-similar).
+   (d) Barvinok: non-polyhedral, excluded by 290.
+
+5. VERDICT: |F| is NOT computable in polylog by any route here, and NOT because it is hard in a
+   new way -- because it is the degree-2 piece itself modulo (H1).  The 49/50 case is therefore
+   neither stronger nor weaker than this morning; it is REDUCED: |F| is not a second unknown
+   alongside Delta, it collapses onto (H1)/(H2), which section 298 already names.  The project's
+   open edge is Delta plus (H1)/(H2), not three independent objects.
+   I claim NO lower bound: an equivalence is not a Theta(ell) proof.
+
+6. Registered clause status at this point: P1 pass, P2 pass (0 of 180686), P3 pass, P4 FAIL
+   (median |E|/sqrt(ell) = 0.066 at 1e10 is below even my falsifier floor 0.08 -- I registered
+   the constant from the wrong intuition, expecting ~1; the truth is ~0.08, a factor 12 smaller),
+   P5 pass (0.4525 in [0.35,0.80], bar very wide), P6 pass, P8 pass.  My registered VERDICT
+   expectation was right in its conclusion and wrong in its reason for P5's size.

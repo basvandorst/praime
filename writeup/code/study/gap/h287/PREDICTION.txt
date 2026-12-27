@@ -1,0 +1,43 @@
+h287 / section 331 -- is |F| (the floor-mismatch count of Prop BR2) computable without enumerating F?
+Registered BEFORE any run. Seed 613229 (my own; not 314/316/318/327's).
+Scales: main 1e8, 1e10, random non-power-of-ten near 5e9; HELD OUT: random near 1e12 (seed-drawn, not inspected until P7).
+Cut: error-1 (the Prop-2 cut), d = 2, tiling upward from x0 = floor(sqrt(Y)), pieces with ell >= 20 pooled.
+All membership tests exact integers; no floating point in any predicate.
+
+DERIVED BEFORE MEASURING (mathematics, not measurement), to be checked by P1/P2/P9:
+  P_2(t) = Y(x0^2 - x0 t + t^2)/x0^3 = N_t/D,  D = x0^3,  r_t = N_t mod D
+  Q(t)   = Y/(x0+t) = P_2(t) - delta(t),  delta(t) = Y t^3 / (x0^3 (x0+t))   [>= 0, so one-sided]
+  mismatch at t  <=>  {P_2(t)} < delta(t)  <=>  r_t (x0+t) < Y t^3     (= 327's predicate)
+  |F| = sum_t floor(P_2(t)) - sum_t floor(Q(t))                         [the equivalence]
+
+P1. |F| = sum_{t<ell} floor(P_2(t)) - sum_{t<ell} floor(Y/(x0+t)) exactly, every piece.
+    Falsifier: any single failure. Expected: 0 failures of >= 60 pieces over >= 3 Y.
+P2. The predicate {P_2} < delta equals 327's r_t(x0+t) < Y t^3 at every t.
+    Falsifier: any single disagreement. Expected: 0 of >= 200000 points.
+P9. Closed form: sum_t delta(t) = (Y/x0^3)[ sum t^2 - x0 sum t + x0^2 * ell - x0^3 * sum 1/(x0+t) ],
+    symbolic difference exactly 0. Falsifier: nonzero. (This makes the MAIN TERM polylog.)
+P3. |F|/ell -> 1/4 because sum_t delta(t) ~ ell/4 (since delta(t) = (t/ell)^3 at the error-1 cut).
+    Registered band for the per-Y mean of |F|/ell: [0.235, 0.265]. Sampling error: with ~25 pieces
+    per Y and per-piece sd of |F|/ell ~ 0.03, SE of the mean ~ 0.006, so the band is ~ +-4 SE.
+    Falsifier: mean outside the band at any scale.
+P4. Discrepancy E = |F| - sum_t delta(t): median |E|/sqrt(ell) over pooled pieces in [0.15, 4.0].
+    (Floor it can hit: |E| >= 0 and E is a real number minus an integer, so no integrality floor;
+    but |F| >= 0 and |F| <= ell cap it.) Falsifier: median outside [0.08, 8].
+P5. Fitted exponent of |E| against ell: in [0.35, 0.80], i.e. between sqrt(ell) and ell^(3/4),
+    with bootstrap SE reported. Falsifier: point estimate outside [0.25, 0.95].
+P6. Exact van der Corput quantities, re-derived here and not quoted: the phase 2*pi*h*P_2(t) has
+    second derivative 2*pi*h*lambda with lambda = 2Y/x0^3 = 2*gamma. At x0 = floor(sqrt Y),
+    gamma^(-1/2)/Y^(1/4) in [0.95, 1.05]. The Erdos-Turan + VdC(A) bound on E is
+    >> ell/H + 2*ell*sqrt(gamma H) + 2.6*gamma^(-1/2); its H-free floor is gamma^(-1/2) ~ Y^(1/4)
+    = ell^(3/4) at x0 = sqrt(Y). Prediction: bound/|E| >= 1 at every piece (sanity, not a result).
+    Falsifier: the identity gamma^(-1/2) ~ Y^(1/4) failing, or bound < |E| anywhere.
+P7. HELD OUT (run only after VERDICT_BEFORE_HELDOUT.txt is written): P1, P3, P4 hold at the
+    held-out Y near 1e12 with the same bands.
+P8. The cubic sequence Y t^3 mod x0^3 has longest arithmetic-progression prefix exactly 2
+    (the trivial length), matching 318's finding for the quadratic Y s^2 mod D -- i.e. NO
+    three-distance structure to exploit. Falsifier: prefix >= 4 at any piece.
+
+VERDICT I EXPECT (registered so it can be scored against me): |F| is NOT computable below Theta(ell)
+by any route here; its main term is free (P9) and its exact value requires the discrepancy, which by
+P1 is the piece sum itself given (H1). I expect P5 to come out near 1/2 (not 3/4) and P6's bound to
+be far above the truth, i.e. the analytic machinery bounds |E| but cannot produce it.
