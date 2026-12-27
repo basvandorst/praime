@@ -1,0 +1,1147 @@
+# What a polylog prime counter would have to do: the barriers, with their proofs
+
+> **Proposed revision 2, not the paper.** This is a parallel draft of
+> [`../../notes/PAPER_BARRIER_27DEC.md`](../../notes/PAPER_BARRIER_27DEC.md) for Bas to diff and
+> adopt or reject; that file is his and was not edited. It began as a copy of
+> [revision 1](../h279/PAPER_BARRIER_REV.md) (§323) and carries the work of 27 December 2026
+> (sections 277–328 of [`../../notes/GAP_25DEC.md`](../../notes/GAP_25DEC.md)), which the paper
+> predates. Every claim cites the section it comes from; everything load-bearing was re-derived
+> here and the results are in [`CHECKS2.md`](CHECKS2.md), with revision 1's in
+> [`../h279/CHECKS.md`](../h279/CHECKS.md). The change list against revision 1 is
+> [`CHANGES.md`](CHANGES.md).
+>
+> **Revision 2 exists because three referee passes and two new propositions landed after revision 1
+> was written**, and two of them change its most prominent claims: §325 (referee of Theorem SS) shows
+> that **part (ii), Theorem ND3 and the per-piece floor are average-over-$Y$ statements**, §326
+> (referee of this document) returned *minor revision* with six fixes and one substantive
+> restriction, §327 settled that restriction by **widening** the withdrawal it questioned, §324 and
+> §328 fix point 48's status as conditional on **Hypothesis K** and test it, §329 audits all seven
+> floors for the pointwise/averaged distinction and finds **a direction error in two derivations
+> rather than a quantifier error**, §331 shows the second of the two integers is **not a second
+> unknown**, and §322 corrects the scope of §10. All seven are folded in.
+
+**In short.** Counting primes or divisors below $Y$ exactly is done today in $Y^{1/3+o(1)}$ by hull
+or Farey methods, and in $Y^{9/28+o(1)}$ by one published method that factors integers centred on
+$Y$. Raising the degree of the local approximation from $1$ to $d$ was the natural route to
+$Y^{1/(d+2)}$. Five statements close it: the piece count in the degree-$d$ model is $\gg
+Y^{1/(d+2)}$, so polylog needs degree $\gg \log Y/\log\log Y$; a piece cut at Taylor error below
+$1$ miscounts the floor on a fraction $1/(d+2)$ of its length; the per-piece exponent is forced to
+$\ge 1/2$ by the cost of **enumerating** the exceptional points — an output-size reading of this
+floor is withdrawn in §7.1 — which makes degree $2$ impossible and degree $3$ a knife-edge;
+the sub-piece architecture cannot operate below $x = Y^{1/3}$, where the second difference of $Y/x$
+reaches $1$; and the gap alphabet of the degree-$2$ near-integer set has size $\Theta(\ell)$ against
+three at degree $1$, which is what Euclid exploits. The first and third of these are **reached
+independently from the dual side**: the published $N^{9/28}$ algorithm's curvature requirement is
+**the same rational function of the degree** as our table, and its own table exponent is triangular
+in the degree, so two independent caps bound it (§315). Neither derivation is evidence for the
+other — Li constrains the curvature of a dual phase and we constrain a primal piece count — but that
+two unrelated routes reach the same cap shows **the cap is not an artefact of one route's modelling
+choices**. On the analytic side the
+random-sign null that blocks every pointwise bound is forced by $\int_0^1 B_2 = 0$, and the moment
+cap behind it is sharp for every method that uses the weights only through their absolute values.
+
+Four things are new since the 26 December version and they change the paper's shape. **The
+self-similarity face is a theorem** (Theorem SS, §314, refereed in §325), with the taper in the
+statement: the exceptional set of an $M$-truncated method is the shell of a longer window with
+half-length $x/M$ *at* $x$, and the fixed point sits at window length exactly $Y^{1/4}/\sqrt2$.
+*The wall is a property of rounding, not of the hyperbola* — unconditionally, because
+$\mathrm{ND}(Y,M)$ is **defined** by the rounding tolerance; and *within the approximate-and-round
+model, and for a polylogarithmic target cost, the only escape it permits is exactness rather than
+finer approximation*. That pair of sentences is the paper's thesis, and the second half is
+model-internal (§325, O2/O3).
+
+**The barrier case has one hole, and it is two objects rather than four.** Above the balance point
+the whole correction collapses to a summary: the near-integer term to the signed count $\Delta$
+(Theorem BR, §316; threshold $2\sqrt\ell$, derived in §7.1 from the *centred* remainder of Proposition BR4, with one measured input and one named exception) and the floor-mismatch term to the plain count
+$(-1)^{d+1}|F|$ (Proposition BR2, §327). Neither is forbidden by output size, neither is fast by any
+of the five routes priced, and neither is bounded from below (§§318, 321) — but **$|F|$ is not a
+second unknown**: by Proposition F1 (§331) it *is* the piece, given the quadratic floor-sum primitive
+(H1), so the open edge is $\Delta$ **together with** (H1)/(H2), the two objects §298 already names.
+**Two of the floors are derived at the mean count rather than pointwise, and that is a direction error
+rather than a quantifier error** (§329, Lemma CC); what repairs them is concentration, and they hold
+pointwise with their exponents and a factor $1-O(Y^{-1/8})$ in place of their constants.
+And **the hardness is created by the project's own rule**, not by the problem: three independent
+sections show that a method permitted to test candidates, or to be wrong, walks under the $x^{1/3}$
+wall (§§305, 306, 311).
+
+## The question
+
+Two targets are open in this project's scale (sections 1–246 of [GAP_25DEC.md](GAP_25DEC.md)).
+
+**(49)** A procedure for the parity of the primes in a short window costing less than $Y^{1/3}$, or a
+lower bound of $Y^{1/3}$ in a uniform integer model with floor.
+
+**(50)** The same in time polynomial in $\log Y$.
+
+Both were pursued through the *degree ladder*: approximate $Y/x$ on a piece by a Taylor polynomial of
+degree $d$, sum the floors of the polynomial by a fast primitive, and correct the few places where
+the polynomial and the hyperbola disagree. Idea 17 of [IDEAS_50_26DEC.md](IDEAS_50_26DEC.md)
+predicted cost $Y^{1/(d+2)}$, with $d = 1$ the known wall $Y^{1/3}$ and $d \to \infty$ polylog.
+
+This note assembles what 26 and 27 December 2026 established about why that does not work, and what
+the analytic side of the companion problem (the vertex count at *every* $Y$, point 48) runs into. It
+is a barrier paper: its value is that each statement is either proved or labelled with the status it
+actually has, and that its retractions are visible. Nothing here is a new algorithm. The companion
+manuscript [PAPER_HULL_26DEC.md](PAPER_HULL_26DEC.md) proves the positive results on the vertex
+count and is not repeated.
+
+Notation follows the companion: $\gamma_x = Y/x^3$, $\alpha_x = \{Y/x\}$, $\beta'_x = \{Y/x^2\}$,
+$K_0 \asymp Y^{1/6}$ the Farey cell scale, $\mu(Y) = c'Y^{1/3}\ln(A/z)$ with $c' = 2^{4/3}I/\pi^2 =
+0.692543\ldots$, and $\psi(u) = \{u\} - 1/2$. A *piece* is a maximal interval of integers carrying
+one polynomial; $\ell$ is its length, $M$ the number of harmonics used, $\ell_d(x) =
+(x^{d+2}/Y)^{1/(d+1)}$. $A = \lfloor\sqrt Y\rfloor$.
+
+## 0. What the rule contributes, stated before the barriers
+
+The project's rule forbids testing the candidates and forbids gambling on the output. Three
+independent sections now show that **both clauses are load-bearing, and that the $x^{1/3}$ wall is a
+wall relative to the rule rather than a cost wall**. This belongs at the front, because a reader who
+takes the barriers below for statements about the difficulty of the *problem* will misread all of
+them.
+
+- **Testing.** In $\mathbb F_q[t]$, irreducibility is decided in $\mathrm{poly}(n,\log q)$ and the
+  irreducibles have density $1/n$, so scanning in lexicographic order finds the next irreducible in
+  polylog of the $q^n$ search space; in $\mathbb Z$ the same holds with AKS. **In both worlds the
+  hardness is created entirely by the no-testing rule** (§305, which draws the consequence that no
+  unconditional lower bound for a lex-next-irreducible procedure can exist).
+- **Superposition queries.** Allowing bounded error and not counting a superposition query as
+  testing, Grover bisection over a gap bound $G = p^{0.525}$ costs $(2+\sqrt2)\,p^{0.2625} =
+  3.4142136\,p^{0.2625}$ — **below the project's own $x^{1/3}$** (§306; the composition constant
+  $2+\sqrt2$ re-derived in `CHECKS.md`). Whether a superposition query counts as testing is a rule
+  question for Bas (idea 48); §306 shows both readings score zero *under the present rule*, so
+  nothing waits on it, but the combination "superposition permitted **and** gambling permitted" beats
+  $x^{1/3}$ and should be excluded in writing.
+- **Wrong answers.** Theorem ND3 and the near-divisor count charge for *resolving* points that a
+  Monte Carlo method may skip, so they stop exactly at the boundary of the no-gambling rule (§311).
+
+None of this weakens the barriers; it fixes what they are barriers *to*. Everything below is a
+statement about exact, candidate-free computation.
+
+## What is proved
+
+| # | statement | status | section |
+|---|---|---|---|
+| 1 | degree-$d$ piece count $\ge Y^{1/(d+2)}/(W_d+1)$ | **proved** | 261 |
+| 2 | a piece at Taylor error $<1$ miscounts the floor on a fraction $1/(d+2)$ | **derived + measured** | 272, 273 |
+| 3 | per-piece exponent $C = \max(1/2, c_L)$; table $T(d,C)$; $T(d,1) = Y^{1/2}$ | **proved** (closed form + optimiser); the floor is an **enumeration** floor — the output-size justification is withdrawn for **both** $\Theta(\ell/M)$ terms, at both cuts and every degree | 273, **316** |
+| 4 | the sub-piece architecture cannot operate below $x = Y^{1/3}$ | **proved** | 270 |
+| 5 | gap alphabet $3$ at $d=1$, $\Theta(\ell)$ at $d=2$ | **measured** | 272 |
+| 6 | the square condition is an exact integer identity; the sieve locator is complete | **proved + measured** | 265, 272 |
+| 7 | full-period quadratic floor sums give class numbers | **classical**, verified; exponents now corroborated from the literature | 265, **313** |
+| 8 | the random-sign null is forced by $\int_0^1 B_2 = 0$ | **proved** | 271, 276 |
+| 9 | the moment cap $s \le 3/2$ is sharp for coefficient-blind methods | **proved** | 248, 250 |
+| 10 | the reassembly identity is algebraically vacuous | **proved** | 275 |
+| 11 | $w_{\rm frag} \to 1$ | **derived**; measured input now has an error bar, and the missing side of the orders is the lower one, partly proved | 276, **320** |
+| **12** | **Theorem SS: the exceptional set is the tapered shell of a longer window; fixed point $Y^{1/4}/\sqrt2$** | **(i) proved** (and is §293 item 3's ND2); **(ii) proved only in the mean over $Y$**, and proving it pointwise needs the theorem's own object (§325); **(iii) definitional** given the coupling $H = A/M$; **(iv) balance point sharp pointwise** (median $1.007$, IQR $\pm8$ %); **(v) constant intensity, clustered spacings, not Poisson** | **314**, **325** |
+| **13** | **Theorem BR: at and above the balance point the near-integer repair is the single integer $\Delta$** — with the coefficient $(1-1/M)/2$ of Proposition BR4, not $1/2$ | identity **proved**; threshold $2\sqrt\ell$ **derived with one measured input** ($\rho \le 1.86$); **one exception**, the first piece of the band, removed in closed form | **316**, **326**, **332**, **333**, **334**, **335** |
+| **14** | **Proposition R: no per-execution floor is moved by internal randomness** | **proved** | **311** |
+| **15** | **Theorem S: a zero-based formula needs $T \ge (\pi/\ln2)(2N^{*}-1-D)$** | **proved** | **302** |
+| **16** | **the degree is capped twice over: our table and Li's table are both $\to 1/3$** | **proved (exact rationals)**; reached independently from the dual side, so the cap is not an artefact of one route's modelling | **315**, **326** |
+| **17** | **Proposition BR2: the floor-mismatch repair is the single integer $(-1)^{d+1}\lvert F\rvert$, at every degree and both cuts** | **proved** (constant sign of the Taylor error) | **327** |
+| **18** | **Proposition R1: $\lvert\mathrm{ND}(Y,M)\rvert$ is exactly a sum of divisor counts over a window of length $2A/M$ around $Y$** | **proved** | **325** |
+| **19** | **point 48 reduces to Hypothesis K: square-root cancellation across $k$ for $2m\sqrt{Y(nk+j)/k}$, uniformly in $Y$** | **reduction proved; the hypothesis is a conjecture** — measured at its square-root value ($Y^{0.093}$ where $Y^{1/12}$ suffices), reachable by nothing known | **324**, **328** |
+| **20** | **Proposition F1: $\lvert F\rvert = \sum\lfloor P_d\rfloor - \sum\lfloor Y/(x_0+t)\rfloor$, so modulo (H1) the mismatch count *is* the piece** | **proved** ($0$ failures of $87$ pieces) | **331** |
+| **21** | **Lemma IO: a barrier against polylog-at-every-$Y$ needs the floor at infinitely many $Y$ only; Lemma CC: $\min_M$ is concave, so ND3 and §288.3 as derived bound the mean cost from *above*** | **proved**; repaired by measured concentration, $\mathrm{CV} \asymp Y^{-1/8}$ | **329** |
+
+## The math
+
+### 1. The faces of the obstruction
+
+Exact counting below $Y$ has to deliver three things at once: the *size* of the sum, the *exactness*
+of each floor, and a statement at *every* $Y$ rather than almost every $Y$. Each face has its own
+barrier below: exactness is faces 2 and 6, size is face 3, every-$Y$ is faces 8–10. The useful lesson
+of 26 December is that these are independent — the size has been available all along (§5.4), and what
+is missing is exactness cheaply and pointwise control.
+
+27 December adds a fourth face and it subsumes the first: **rounding**. Theorem SS (§6 below) shows
+that the exceptional set exists only because the method rounds, that it is self-similar, and that the
+recursion it generates cannot terminate. The exactness face is then the only escape, and the ladder
+is the only architecture that takes it.
+
+### 2. The degree ladder, closed
+
+**Proposition 1 (model lower bound; proved, section 261).** Let $\mathcal M_d$ be the model on
+$(z, A]$ in which the integers are partitioned into consecutive pieces, each carrying one real
+polynomial $P_i$ of degree $\le d$ with $\lfloor P_i(t)\rfloor = \lfloor Y/t\rfloor$ at every integer
+of the piece, at cost one unit per piece plus $z$ for direct evaluation below $z$, the primitive
+$\sum_{t\in I}\lfloor P\rfloor$ being free. Then for $Y > Y_d = (C_d^{d+1}2^{d+2})^2$,
+
+$$E + z \;\ge\; \frac{Y^{1/(d+2)}}{W_d+1},\qquad W_d = \max(2d+3,\,4C_d+1),$$
+
+$$C_d = \left(\frac{(4(d+1))^{d+1}}{(d+1)!}\right)^{1/(d+1)} = 5.656854,\ 6.603854,\ 7.228816,\ \nearrow 4e = 10.873127 .$$
+
+The engine is the exact divided difference of $f(t) = Y/t$, $f[t_0,\dots,t_{d+1}] =
+(-1)^{d+1}Y/(t_0\cdots t_{d+1})$, verified symbolically for $d = 1,\dots,4$ and in section 261 for
+$d \le 6$ in exact rationals. Boundedness of $C_d$ keeps the constant polynomial in $d$, which is
+what makes the corollary bite: a method in $\mathcal M_d$ running in $\log^cY$ forces $d \gg \ln
+Y/((1+c)\ln\ln Y)$. **Approximation alone cannot reach polylog; it needs the arithmetic of $Y$.**
+
+What Proposition 1 does **not** say: it bounds a piece count, never a running time, since the
+primitive is free in $\mathcal M_d$; and $\mathcal M_d$ is not the uniform integer model with floor
+that point 49 asks for. It earns no point.
+
+**Proposition 2 (the piece definition; derived and measured, sections 272, 273).** If a piece is cut
+where the Taylor error first reaches $1$ then $\lfloor P(t)\rfloor \ne \lfloor
+Y/(x_0+t)\rfloor$ whenever the error straddles an integer; with error $\asymp (t/\ell)^{d+1}$ the
+expected mismatch fraction is $\int_0^1 u^{d+1}\mathrm du = 1/(d+2)$, measured $0.266, 0.247, 0.247,
+0.249$ at $d = 2$ against $0.250$ and $0.195, 0.197$ at $d = 3$ against $0.200$ (section 272),
+reproduced with a held-out $d = 4$ at ratios $0.930, 0.919$ (section 273). Such a piece carries
+$\Theta(\ell)$ floor mismatches. **Every cost computed in sections 261–270 was computed for pieces
+that do not reproduce the floor.** Cutting at error $<1/M$ gives $\ell = (x_0^{d+2}/(MY))^{1/(d+1)}$
+and makes the two correction sets the same order.
+
+*Added (§318 item 1(a)).* The cut rule is exactly "degree-$(d{+}1)$ remainder $1$", and at $d = 2$ it
+has the clean form
+
+$$\gamma\ell^3 = x_0, \qquad \gamma = Y/x_0^3,$$
+
+equivalently $Y\ell^3/x_0^4 = 1$, with the integer-rounded $\ell$ inside $1\pm4/\ell$ (0 of 70 pieces
+outside; 0 of 60 held out). This is the form used in §7 below.
+
+**Proposition 3 (the output floor and the corrected table; proved, section 273 — with a 27 December
+qualification).** With the piece definition of Proposition 2 the architecture pays $M$ harmonics,
+$\Theta(\ell/M)$ near-integer corrections, $\Theta(\ell/M)$ floor mismatches and a location cost
+$\ell^{c_L}$. Since $M + \ell/M \ge 2\sqrt\ell$ with equality at $M = \sqrt\ell$,
+
+$$C = \max(1/2,\ c_L), \qquad T(d,C) = Y^{\frac{2-C+Cd}{2(d+2-C)}},\qquad T(d,\tfrac12) = Y^{\frac{d+3}{2(2d+3)}} .$$
+
+| $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | $\infty$ |
+|---|---|---|---|---|---|---|---|---|---|
+| total at $C = 1/2$ | $2/5$ | $5/14$ | $1/3$ | $7/22$ | $4/13$ | $3/10$ | $5/17$ | $11/38$ | $1/4$ |
+| $c^{\ast\ast}(d) = \frac{2(d-1)}{3d-1}$ | $0$ | $2/5$ | $1/2$ | $6/11$ | $4/7$ | $10/17$ | $3/5$ | $14/23$ | $2/3$ |
+
+Beating $Y^{1/3}$ needs $C < c^{\ast\ast}(d)$. Against the floor $C \ge 1/2$: **degree $2$ is
+impossible**, **degree $3$ is an exact knife-edge**, **degree $4$ is the first feasible degree**,
+with slack $1/22$. An independent grid optimiser agrees with the table to $5.6\cdot10^{-17}$ at all
+eight degrees. With the only *complete* locators available — the scan and the wraps, both $c_L = 1$
+(Proposition 6) — the grid returns $T(d,1) = Y^{1/2}$ for every $d$: the ladder collapses to direct
+evaluation of the whole band at every degree.
+
+**The qualification, and it is this revision's most important correction (§§316, 326, 327).**
+Proposition 3 justifies the floor $C \ge 1/2$ by calling the term $\ell/M$ *the size of the output*.
+That is false above the balance point, and for **both** of the $\Theta(\ell/M)$ terms. The
+near-integer term collapses by Theorem BR, to the signed count $\Delta$ (§7.1). The floor-mismatch
+term collapses for a simpler reason: the degree-$d$ Taylor error
+
+$$P_d(t) - Q(t) \;=\; (-1)^d\,\frac{Y\,t^{d+1}}{x_0^{d+1}(x_0+t)}, \qquad Q(t) = \frac{Y}{x_0+t},$$
+
+has **constant sign in $t$**, so wherever it is at most $1$ in absolute value the floor difference
+lies in $\{0,(-1)^d\}$ pointwise and the total mismatch correction is exactly $(-1)^{d+1}|F|$ — one
+integer, no remainder, at the error-$1$ cut as well as at the error-$1/M$ cut, and at every degree
+(Proposition BR2, §327: verified to $d = 6$ and unaffected at a divisor-aligned $x_0$; at the $1/M$
+cut $F \subseteq S_-$ outright, $0$ exceptions in $95$ pieces). The displayed identity and the
+pointwise jump set were re-derived here (`CHECKS2.md` items 2 and 5).
+
+So the floor survives as a statement about *enumeration* — any method that resolves the points one at
+a time pays $|S|$ — but **not as an information-theoretic floor, for either term**, and that
+distinction is where points 49 and 50 now rest (§7). **No entry of the table moves.** One
+quantifier belongs with it: at the error-$1$ cut Proposition 2 independently forces per-piece exponent
+$1$, which is stronger than $1/2$, so the table's own cut is the error-$1/M$ cut and the withdrawal
+costs it nothing (§327 item 3). The correction therefore runs **against** this project: the
+withdrawal is wider than §316 and revision 1 claimed, not narrower.
+
+**Proposition 4 (the domain barrier; proved, section 270).** With $A_2 = Y/x^3$ the sub-piece method
+has $\ell' \le A_2^{-1/2}$, so $\ell' \ge 1 \iff x \ge Y^{1/3}$, and where it operates
+$(\text{pieces})\times(\text{per-piece cost}) = x\,A_2^{1/3} = Y^{1/3}$ **identically in $d$ and in
+$x$**. Hence the band total is $\asymp Y^{1/3}\log Y$ for every $d \ge 2$ and every batch strength, a
+free batch included. $Y^{1/3}$ is the scale at which the second difference of $Y/x$ reaches $1$,
+which is also where the degree-$1$ Farey cell reaches length $1$: the architecture is pinned by its
+domain, not by its cost.
+
+Two subsidiary facts kill the batch idea at its premise (section 270). Consecutive sub-piece slopes
+do form an arithmetic progression, $\alpha_i = B + i\delta$ with $\delta = 2A\ell'$ (exact, $0$
+failures on $1600$ sub-pieces), but at the optimal $M$ one has $\ell'/\delta^{-1/2} = \sqrt2$
+exactly, and the realised sharing is far below the ceiling, the median number of shared leading
+partial quotients being $1$. And merging $w$ sub-pieces leaves residual $A(w\ell')^2 = w^2/M$,
+independent of $w$.
+
+**Proposition 11 (the degree is capped twice, and the first cap is confirmed from outside; proved in
+exact rationals, section 315).** Li's published $N^{9/28+o(1)}$ algorithm for $D(N)$
+(`references/Li_2609.29949.pdf`, read verbatim) raises the degree of the **dual** phase, not of a
+primal piece, and its own curvature restriction reads, in his words: *"keeping it at most $h$
+requires $h \ge (R+3)/(4R+6)$, so even before paying for a moment table, $R = 3$ cannot improve on
+$1/3$ by this scheme."* That requirement and Proposition 3's row at the output-size floor are **the
+same rational function of the degree**:
+
+$$\frac{R+3}{4R+6} \;=\; \frac{d+3}{2(2d+3)} \qquad (4R+6 = 2(2R+3)),$$
+
+so the agreement at all nine tabulated entries is an identity once both closed forms are written, and
+the content is that **a dual curvature constraint and our primal output-size constraint produce the
+same cap** — which is what Theorem D (§303) and §310's fixed-point finding predict. His algorithm
+lands exactly in the window our table predicts for a degree-4 method:
+
+$$\tfrac{7}{22} = 0.318182 \;<\; \tfrac{9}{28} = 0.321429 \;<\; \tfrac13 .$$
+
+**No floor of this project is contradicted by a published algorithm** — checked in exact rationals,
+because a contradiction would have been the most important finding of the day.
+
+Second cap, his own: the moment table has $K^{R(R+1)/2}$ keys, **triangular** in the degree, so
+balancing table construction against block queries gives $h = T_R/(3T_R+1)$ with $T_R = R(R+1)/2$ —
+$3/10, 6/19, 10/31, 15/46, 21/64, \ldots$ — **increasing back to $1/3$**. Taking the binding
+constraint at each $R$, $\max\bigl((R+3)/(4R+6),\,T_R/(3T_R+1)\bigr)$ is $1/3$ at $R = 3$,
+$\mathbf{10/31 = 0.322581}$ at $R = 4$ and $15/46 = 0.326087$ at $R = 5$: **$R = 4$ is the unique
+integer optimum**, and his $9/28$ improves on $10/31$ only by a refinement in the fourth coordinate
+that drops one power ($K^{10} \to K^9$). *In his architecture, raising the degree asymptotically
+restores the very exponent it beats.* Status note: the general-$R$ table balance is §315's extension
+of Li's $R = 4$ argument, validated by reproducing his $10/31$; Lemma 10's construction cost and his
+Sections 3 and 6 were not read line by line.
+
+### 3. Locating the near-integer points
+
+**Proposition 5 (the gap alphabet; measured, section 272).** On one piece and one modulus the
+**linear** Taylor part has $3$ distinct integer gap lengths (the three-distance theorem; $2$ at
+degeneracies), the **quadratic** part has $\Theta(N)$ — ratios $0.989$–$1.000$ with growth slope
+$0.9998$ over $N = 64$–$32768$. Three-distance is exactly what Euclid exploits at degree $1$. *49's
+barrier in one line: the degree-$2$ near-integer set must be described in fewer than $\ell$
+operations, and its gap alphabet has size $\Theta(\ell)$.*
+
+**Proposition 6 (the square condition and the complete locator; proved and measured, sections 265,
+272).** With $s = 2At+B$ and $D = B^2-4AC$, $s^2 - D \equiv 4A((At^2+Bt+C)\bmod q) \pmod{4Aq}$, an
+exact integer identity ($4800$ of $4800$; re-verified on $3907$ cases in section 272). Locating the
+near-integer points of a degree-$2$ piece is therefore the quadratic sieve's search. Enumerating the
+quotient is a **complete** locator ($0$ misses, $0$ false positives at six scales) at cost $U = \ell
+Y/x_0^2 \ge \ell$, with equality only at $x_0 = \sqrt Y$. Both complete enumerations available are
+$\ge \ell$.
+
+Three attacks on that search are excluded at their premises (section 272): lattice reduction, because
+the determinant condition gives $N^2 \lesssim M$ while solutions exist only for $M \lesssim N$;
+class-group arithmetic, twice over, since the condition is **linear in $u$** and a ladder piece covers
+a fraction $\ell/x_0^3 \in [5\cdot10^{-17}, 5\cdot10^{-9}]$ of a period; and CRT
+meet-in-the-middle, because an interval is not a product set in CRT coordinates.
+
+One caution recorded with the data (section 272): the located set and the genuine near-divisors agree
+in *count* to $3$ % but overlap in only $0.42$–$0.58$ of their elements, Jaccard falling $0.42 \to
+0.27$. "The locator enumerates the near-divisors" would be a false claim. *Theorem SS (§6) now
+explains the discrepancy: the two sets are shells of the same shape at different tapers.*
+
+*Added (§318 item 1(b)).* At $d = 2$ the residue has an exact closed form. With $D = x_0^3$ and
+$r_t = Y(x_0^2-x_0t+t^2)\bmod D$, the factorisation $x_0^2-x_0t+t^2 = (x_0^3+t^3)/(x_0+t)$ gives
+
+$$(x_0+t)\,r_t \;\equiv\; Y\,t^3 \pmod{x_0^3} \quad\text{for every } t,$$
+
+**0 failures of $44\,950$ pairs and $0$ of $71\,409$ held out** (§318), re-verified independently here
+(`CHECKS.md`: 0 of 3600). It determines $r_t$ whenever $\gcd(x_0+t,x_0) = 1$, and it is why the
+obstruction one level down is **cubic**: the numerator is $Yt^3$.
+
+### 4. Class numbers: a barrier for point 50 (classical)
+
+**Proposition 7 (classical; verified, section 265).** For $p \equiv 3 \pmod 4$, $p > 3$, and every $a$
+coprime to $p$, with $S(a,p) = \sum_{t<p}\lfloor at^2/p\rfloor$,
+
+$$h(-p) \;=\; \chi(a)\Bigl[\,S(a,p) - \frac{a(p-1)(2p-1)}{6} + \frac{p-1}{2}\,\Bigr].$$
+
+Dirichlet's class number formula in elementary dress. Verified on $1538$ pairs with zero failures
+(section 265), $h$ computed two independent ways and re-checked against PARI, and on $156$ further
+pairs by h234. On the complementary class the sum degenerates exactly.
+
+Consequence: **a polylog full-period quadratic floor sum would give polylog class numbers**. The
+exponents are now corroborated rather than recalled (§313): Shanks and Hafner–McCurley give
+$O(|D|^{1/4+\varepsilon})$ unconditionally and $O(|D|^{1/5+\varepsilon})$ under GRH, with
+$L[1/2,\sqrt2]$ heuristic — **but the 1969/1989 papers themselves remain unread**, so the status is
+"corroborated twice from secondary sources", not "cited". This is a named barrier for point **50**,
+and not for point 49, because no full period fits inside a ladder piece (section 265, and Proposition
+6 from the other side).
+
+### 5. The every-$Y$ side
+
+#### 5.1 The null is forced
+
+**Proposition 8 (proved; sections 271, 276).** For a fragment of length $\ell$ with step $\theta$,
+$B = \sum_{h<\ell}\psi(c+h\theta)$:
+
+$$E_c[B] = 0 \text{ termwise},\qquad \int_0^1 E_c[B^2]\,\mathrm{d}\theta = \frac{\ell}{12}\quad\text{exactly, for every }\ell ,$$
+
+since $\{d\theta\}$ is equidistributed for each fixed $d \ge 1$ while $\int_0^1 B_2 = 0$; equivalently
+$E_c[B^2] = (2\pi^2)^{-1}\sum_{m\ge1}m^{-2}|\sin\pi\ell m\theta/\sin\pi m\theta|^2$, whose
+$\theta$-average is $\ell\zeta(2)/(2\pi^2) = \ell/12$ ($\zeta(2)/(2\pi^2) = 1/12$ re-verified here).
+
+**So the random-sign null measured in sections 248, 259 and 264 is an identity, not a coincidence.**
+The individual fragments are strongly coherent and increasingly so — pooled $\sum B^2/\sum(\ell/12) =
+1.626, 2.099, 2.582, 3.102$ over $10^8$–$10^{13}$ — while their $\theta$-average stays at the
+independent-signs value. **It fixes the second moment only and says nothing about signs.**
+
+#### 5.2 The coefficient-blind cap
+
+**Proposition 9 (focusing; proved, section 250).** For any real frequency set of size $N$ with spread
+$\Lambda$ and any window with $|W| \ge 1/\Lambda$, the coefficients $a_\theta = e(-\nu_\theta u_0)$
+give $|S(u_0)| = N$ and $\mathrm{Re}\,S \ge N/2$ on $|u-u_0| \le 1/(6\Lambda)$, hence
+$|W|^{-1}\int_W|S|^p \ge N^p/(2^p3\Lambda|W|)$. A mean value that uses the weights only through
+$|w_\theta|$ holds only for $p \le p^{\ast} = 2\ln(\Lambda|W|)/\ln N \to 3$, and at $p = 6$ fails by
+$N^3/(\Lambda|W|) = Y^{1/2}/\Lambda$. **Section 248's threshold $s \le 3/2$ and its $Y^{1/2}$
+sixth-moment deficit are sharp for every coefficient-blind method.** Measured: crossover at $p =
+3.318$ against $p^{\ast} = 3.474$, and section 248's near-energy excess is exactly $1/9$ of this floor
+($9\times75.00 = 675.03$).
+
+**Added — where point 48's deficit actually sits (§284).** Pointwise the matter is settled in one
+line: if $B$ bounds $|\sum_\theta w_\theta e(\nu_\theta u_0)|$ for every $(w_\theta)$ with
+$|w_\theta| = r_\theta$, then $B \ge \sum_\theta r_\theta$ — take $w_\theta = r_\theta e(-\nu_\theta
+u_0)$. **At a single $Y$ a coefficient-blind bound *is* the triangle inequality, with constant
+exactly $1$**, so no recognised hypothesis (RH, Lindelöf, exponent pairs, GLH) can give Theorem N.
+And the budget localises the deficit: against the measured narrow trivial bound $\sum|B|/\mu_{\rm
+block} = 0.62$–$0.64$, *perfect* square-root cancellation in $j$ buys the factor $0.64/0.45 =
+\mathbf{1.42}$ and nothing else, flat to three digits across four decades. **The required saving is
+entirely in the $k$-sum.**
+
+**What point 48 now rests on, with quantifiers (§§324, 328).** The non-blind input exists and is not
+computable from the index: the blind bound is stable to $3.0$ % across random $Y$ while the quantity
+it bounds varies by a factor $2350$, so the coefficients carry essentially all the information, yet
+none of six computable statistics of $k$ reaches $\mathrm{sign}(\Xi_k)$ or $\Xi_k$ above
+$\max|z| = 2.513$ against $400$ within-$Y$ shuffles with an injection floor at an $8$ % bias, and
+averaging in $Y$ buys only $1.10$ — the quantifier *every $Y$* is what makes that insufficient. What
+is left is a single statement:
+
+**Hypothesis K (§284).** *There is $\delta > 0$ such that for every integer $Y$, every top-of-band
+block and every $m \ne 0$,*
+
+$$\Bigl|\sum_{k_1 < k \le K_0}\ \sum\nolimits^{\ast}_{j \bmod k}\ \sum_n w_{m,k}(j;n)\,e\bigl(2m\sqrt{Y(nk+j)/k}\bigr)\Bigr| \;\ll\; |m|^{-\delta}\,Y^{1/3-\delta}.$$
+
+The reduction to Theorem N is by the $m$-weight, $\sum_{m\ne0}\frac1{2\pi|m|}|m|^{-\delta}Y^{1/3-\delta}
+= \frac1\pi\zeta(1+\delta)Y^{1/3-\delta}$, finite for each fixed $\delta$ with constant $\asymp1/\delta$
+($3.723$ at $\delta = 0.09$, re-derived here) — so **it is a reduction, not a standard hypothesis**, and
+it degrades smoothly as $\delta\to0$.
+
+It is **consistent with the data and reachable by nothing known** (§328). Since $|\Xi_k| \approx c_2k$,
+the trivial bound across $k$ is $S_1 \asymp Y^{1/3}$ and the square-root value is $S_2 \asymp Y^{1/4}$,
+so square-root cancellation in $k$ alone gives $\delta = 1/12$ — **enough**. Measured, $T/S_2$ has
+median $0.36, 1.13, 0.56$ at $10^9, 10^{10}, 10^{12}$ (the last held out) against a trivial $\sqrt{n_k}$
+of $7.9, 9.5, 14.4$, with $0$ of $40$ $Y$ above $3$; fitted over the three scales $S_2 \asymp
+Y^{0.2137}$ and $S_1 \asymp Y^{0.3065}$, a **measured saving of $Y^{0.093}$ where $Y^{1/12} =
+Y^{0.0833}$ suffices**. But with the phase correctly normalised, $f(k) = 2\sqrt{Y(nk+j)/k}$ has
+$|f''| \asymp 1.5\sqrt Y/k^2 \asymp Y^{1/6}$ — **not** the $Y^{1/3}$ of §284, which is the figure for
+$k\,f(k)$ — so over a $k$-range of length $K_0 \asymp Y^{1/6}$ van der Corput's second-derivative test
+returns $K_0\lambda^{1/2}+\lambda^{-1/2} \asymp Y^{1/4}$, **worse than the trivial $Y^{1/6}$ by
+$Y^{1/12}$** (re-derived, `CHECKS2.md` items 8 and 9), and the higher derivatives follow the smooth
+model exactly ($|f^{(3)}|k/|f^{(2)}| = 2.5$, $|f^{(4)}|k/|f^{(3)}| = 3.5$ at every scale). No exponent
+pair, no $A$- or $B$-process, no stationary phase. **Hypothesis K is a conjecture, not a route.** One
+clause failed and is reported: a sign-shuffle control preserving $|\Xi_k|$ puts the truth at the
+$4.5$th percentile at $10^9$ and the $99.25$th at $10^{10}$ — there is residual $(k,j)$ structure
+beyond independence, with no consistent direction, and no claim is made from it.
+
+**And the project's three square-root demands are two (§328).** The fragment law $|B_{\rm frag}| \asymp
+c_f\sqrt\ell$ (§5.4 below) and Hypothesis K are **the same demand in different variables** — a signed
+sum of sawtooth or phase terms attains its square-root value — and the middle level, across $j$ within
+one $k$, is measured at median $0.744$. **Square-root cancellation is measured at three nested levels
+and proved at none.** The third demand, that $|\Delta| \asymp \sqrt{|S|}$ be *computable* without
+enumerating its terms (§7), is different in kind. The honest summary is that the barrier case and the
+positive programme together rest on **one analytic conjecture and one computational conjecture**, not
+on three.
+
+In this frame the Farey system is one-dimensional with no curvature, so decoupling and efficient
+congruencing do not apply *by hypothesis*; and the exact energies $E_2(0) = 0.998\cdot2N^2$, $E_3(0) =
+0.994\cdot6N^3$ say the frequencies carry no rigidity a count could use. The scale $K_0 \asymp
+Y^{1/6}$ recurs as the price in three independent coordinates — the $R$-direction of the cell weights
+(234), the moment ladder after its one dispersion gain (248), and the complete coprime sum (254); the
+variance-identity form of this coincidence claimed in 251 was **retired** by 253 and the "five
+coordinates" count was refused by h234, which is why three is the honest number.
+
+#### 5.3 Decompositions cannot be the mechanism
+
+**Proposition 10 (Theorem C; proved, section 275).** With $S_A = \sum_{r\in A}B_r$, $Q_A = \sum_{r\in
+A}B_r^2$, $T_A^2 = \sum_YS_A^2/\sum_YQ_A$, $w_A = \sum_YQ_A/\sum_YQ$ and $P =
+\sum_YS_AS_{A^c}/\sum_YQ$, every partition satisfies
+
+$$w_A(T_A^2-1) + w_{A^c}(T_{A^c}^2-1) + 2P = T^2-1 ,$$
+
+from $S = S_A+S_{A^c}$ and $Q = Q_A+Q_{A^c}$ alone. The conjecture "no cut can expose cancellation the
+whole does not show" is therefore **true and vacuous**: it constrains the triple, never a member. What
+it forbids is *inferring* a bound on the whole from a sub-population. Empirically the compensation
+sits in the weights: $|2P|$ is $0.006, 0.147, 0.286$ of the deficit, so the fragment sub-null is a
+genuine internal property of a population carrying about one sixth of $\sum B^2$.
+
+#### 5.4 Size was never the obstruction
+
+Over $10^{10}$–$10^{13}$ the realised narrow sum satisfies $\mathrm{rms}(S)/\mu \approx Y^{-0.14}$
+($0.0297, 0.0180, 0.0122$, three independent data sets). **The sum is already a power below the main
+term; what is missing is a pointwise statement.** The triangle-inequality bound over the
+contiguous-run decomposition is $\Theta(\mu)$, with a held-out $10^{13}$ at $0.09379$.
+
+The elementary limit object is $\Theta(Y^{1/4})$ fragments of length $\Theta(Y^{1/6})$, with $\rho =
+\ell/k < 1$ proved for every fragment ($0$ of $238$ and $0$ of $984$), and weight tending to $1$:
+$(1-w_{\rm frag})/w_{\rm frag} = Q_{\rm bulk}/Q_{\rm frag} \asymp Y^{-1/6}$.
+
+**Status, revised by §320.** The measured input now has an error bar and the direction has a lower
+side:
+
+- the bulk bracket decays as $k_b^{-1/2}$ with fitted exponent $\mathbf{-0.5176 \pm 0.0596}$ over
+  five scales $10^8$–$10^{12}$ (bootstrap over $Y$, 2000 resamples; $-1/2$ is $0.29\sigma$ away and
+  the derived full-Raabe $-1$ is excluded at $\mathbf{8.1\sigma}$), the law holding to $3.8$ % across
+  two different $Y$-window conventions. **Correction of record:** the constant is $\mathbf{0.667 \pm
+  0.012}$, not section 276's $0.617 \pm 0.014$, because 276 divided one fork's $Q_b$ by another's
+  $N_b,\ell_b$ across different samples; and 276's "flat to $2.2$ %" should read $3.8$ % (one
+  convention) or $7.8$ % (all runs, including random $Y$).
+- the missing side of $N_{\rm frag} \asymp Y^{1/4}$, $\ell_{\rm frag} \asymp Y^{1/6}$ is the **lower**
+  one, and it is now partly proved: $|B_r| \le \ell_r/2$ termwise gives $N_f\ell_f \ge
+  2\sum_{\rm frag}|B_r| = 2s_f\mu$ (ratios $3.52$–$7.18$, held out $5.52$–$8.03$), which with the
+  proved caps sandwiches $N_f \in [\Omega(Y^{1/6}), O(Y^{1/4})]$ and $\ell_f \in [\Omega(Y^{1/12}),
+  O(Y^{1/6})]$. The remaining slack grows at $+0.0758$ per decade against $1/12 = 0.0833$, so **the
+  gap to $\Theta$ is exactly the square-root cancellation law $|B_{\rm frag}| \asymp c_f\sqrt\ell$**
+  ($c_f = 0.353, 0.361$ measured, not proved) — the same demand Theorem N makes.
+
+Even granting it, by Proposition 10 the yield is $|C_{\rm nar}| = o(\sqrt{\sum_rB_r^2})$ in mean
+square over $Y$, which gives all but $o(1)$ of $Y$ — what the companion already has. The pointwise
+upgrade still needs a moment of order $2s \ge 6$ (capped at $s \le 3/2$), or a short-window increment
+(the admissible window keeps $\rho = 0.81$ of the variance), or a structural bound the elementary
+picture does not contain. §284 now says which: **not coefficient-blind, and in the $k$-sum.**
+
+### 6. The self-similarity of the near-divisors — now a theorem
+
+Idea 50 asked for the fixed-point statement as a theorem. Section 293 found its claim **false as
+stated** (the shell is tapered); section 314 proves the corrected form. With $r = Y\bmod x$, $t(x) =
+\min(r,x-r)$, $\mathrm{ND}(Y,M) = \{x\le A: M\,t(x)<x\}$ and $\mathrm{Shell}(Y,H) = \{x\le A: t(x)\le
+H\}$:
+
+**Theorem SS (section 314).**
+
+**(i) Tapered shell identity (proved, unconditional — and it is section 293 item 3's Theorem ND2,
+stated there in the same words and proved there with $0$ failures of $104\,400$; §314 adds the
+density argument, the window-coordinate reading and the forbids/permits analysis, not the identity).** $x\in\mathrm{ND}(Y,M)$ **iff** $x \mid N$ for
+some $N$ with $|N-Y| < x/M$. *Proof.* The multiples of $x$ nearest $Y$ lie at distances $r$ and
+$x-r$, so $\min_{x\mid N}|N-Y| = t(x)$, and $M\,t(x)<x \iff t(x)<x/M$. $\square$ Hence the
+exceptional set is the shell whose half-length **at $x$** is $x/M$, growing linearly in $x$ — not the
+uniform shell of half-length $\sqrt Y/M$. ($0$ failures of $2\,879\,964$ in three implementations;
+$0$ of $13\,032\,582$ held out.)
+
+**(ii) The two densities (derived constants; exact in the mean over $Y$ only).** $\mathrm{ND}$ has
+local density $2/M$, **constant in $x$**; the shell has $2H/x$, falling like $1/x$. At the idea's
+uniform window $H = A/M$,
+
+$$\frac{\mathbb E_Y|\mathrm{Shell}(Y,A/M)|}{\mathbb E_Y|\mathrm{ND}(Y,M)|} \;=\; 1+\ln\frac M2 ,$$
+
+both size formulas being section 293 item 3's. **The expectation is over $Y$** — §314 wrote
+"exactly" without naming what its $\mathbb E$ averages over, and §325 showed the difference bites:
+the ratio relative to $1+\ln(M/2)$ has median $0.9902, 0.9853, \mathbf{0.8909}, \mathbf{0.7914}$ at
+$Y\approx10^8$ for $M = 32, 100, 316, 1000$, and $1.0040$–$1.0291$ at a held-out $10^{13}$ where the
+counts are large. Reproduced here with an independent seed: median $1.054$ (spread $0.975$–$1.158$) at
+$M = 100$ against median $0.801$ (spread $0.528$–$1.411$) at $M = 1000$, where the window $2A/M$ is
+only $20$ points (`CHECKS2.md` item 6) — so there are **two** sources of pointwise deviation, finite
+window size and divisor-richness, and the constant's real evidence is at large counts.
+
+**What (ii) actually needs, and why it is not a fixable gap (Proposition R1, §325; proved).** For
+$M \ge 2$ at most one $n$ per $x$ has $x \mid Y+n$ with $|n| < x/M$, so
+
+$$|\mathrm{ND}(Y,M)| \;=\; \sum_{|n| \le A/M}\#\{x : x \mid Y+n,\ M|n| < x \le A\} \qquad\textbf{exactly}$$
+
+($0$ failures of $6$ in §325, and $0$ of $6$ reproduced here in exact integers). The right-hand side
+is the divisor counts of the integers $Y+n$ in prescribed ranges over a window of length $2A/M$ around
+$Y$ — *the shell of a longer window, which is the very object the theorem is about*. Unconditionally
+one gets the upper bound $|\mathrm{ND}(Y,M)| \le \sum_{|n|\le A/M}d(Y+n) \ll (A/M)Y^{o(1)}$; the
+**lower** bound, which is the direction every cost floor needs, is pointwise equivalent to
+equidistribution of $Y \bmod x$ and is unavailable at an individual $Y$. Revision 1 filed this
+constant as resting on "$t(x)/x$ behaving uniformly, which is itself what Theorem N is about"; the
+sharper and correct statement is that it rests on the theorem's own object one window up.
+
+**(iii) Resolution–window duality and the fixed point.** $M\cdot H = \sqrt Y$ exactly, with $H = 1$
+at $M = A$, where the set collapses to the divisors of $Y$ — but this is **the coupling $H = A/M$ of
+(ii) restated, true by definition**, not an independently proved fact, and revision 1 listed it among
+the unconditional results as if it were one (§326, O8(b)). *Within the model*, resolving a window of
+length $h$ requires $M \ge \sqrt Y/h$: the duality is a statement about the set, and "resolving"
+imports the model's one-unit charge (§325, O4).
+
+**(iv) The two branches and the exact crossover.** In the model of §286 Prop 3, either $M \ge \sqrt
+Y/h$ and the harmonic term alone is $\ge\sqrt Y/h$, or the unresolved set is the tapered shell of a
+window of half-length $\sqrt Y/M > h$ — *a problem of the same shape on a longer window*. Their
+balance is $\min_M[M+2A/M] = 2\sqrt2\,Y^{1/4}$ at $M^{\ast} = \sqrt2\,Y^{1/4}$ (Theorem ND3), so in
+**window** coordinates the fixed point is
+
+$$H^{\ast} \;=\; \frac{A}{M^{\ast}} \;=\; \frac{Y^{1/4}}{\sqrt2},$$
+
+exactly $1/\sqrt2$ times the degree-$1$ Farey cell $\ell_1 = Y^{1/4}$ — **so the
+Coppersmith–Howgrave-Graham lattice range sits precisely at the self-similar point**. Measured on the
+full integer $M$-grid at $1.0183$ and $1.0021$ times $Y^{1/4}/\sqrt2$ ($24$ random $Y$ each), held out
+at $0.9875$. (All four displayed identities re-derived symbolically in `CHECKS.md` and again in
+`CHECKS2.md`.) **Unlike (ii), the balance point is sharp pointwise**: §325 attempted to break it on
+the full integer grid and withdrew the objection — median $1.0679$, IQR $[0.990,1.145]$ at $10^8$ and
+median $1.0071$, IQR $[0.966,1.083]$ at $10^{10}$, held out $0.976$–$1.037$, with the boundaries not
+competitive by exact count ($\mathrm{cost}(M=1) = 12540$ and $\mathrm{cost}(M=A) = 12557$ against a
+floor of $316.7$ at one $Y \approx 1.25\cdot10^8$). One caveat: the integer argmin **ties** at up to
+four values of $M$, so (iv) locates the minimum without claiming a unique minimiser.
+
+**(v) Necessity, not reduction.** Inside the approximate-and-round model the step is a necessity —
+parity at resolution $1/M$ requires resolving every element of $\mathrm{ND}(Y,M)$ at $\ge1$ unit each
+— direction *parity $\Rightarrow$ shell*. The converse (a shell oracle giving window parity in polylog
+extra) is **not** established, so this is **not a reduction between problems**; outside the model it
+is an analogy of shape only. Section 293 was bitten by exactly this distinction on idea 26's claim
+(a), and the same care is owed here.
+
+**What it forbids:** within the model, any recursion whose window length is non-decreasing — each
+branch-1 step walks *away* from its base case. **What it permits — within the approximate-and-round
+model, and for a polylogarithmic target cost — and only this: exactness, not finer approximation.**
+The qualifier is not decoration: the exclusivity is the complement of the forbidding clause, which is
+model-internal, and two further routes sit *outside* the theorem rather than being forbidden by it —
+the decision form (§304) and the parity form (§136) change the **object**, and (iv) is explicitly
+about *exact* parity. What **is** unconditional is the positive half, below. $\mathrm{ND}(Y,M)$ is *defined* by the rounding tolerance; an exact primitive has no
+tolerance and no exceptional set, so the recursion never starts. **The wall is a property of
+rounding, not of the hyperbola** — and the degree-$d$ ladder is the only architecture that takes that
+escape, priced at a class number at $d = 2$.
+
+**The bite is asymptotic, and this was a registered clause that failed.** At $h = \ln^2Y$ the branch-2
+cost $\sqrt Y/h$ exceeds the project's own $Y^{1/3}$ baseline only from $Y\approx10^{20}$: the ratio
+runs $0.0635, 0.0875, 0.1310, 0.1638, 0.3420, 1.0159$ at $Y = 10^8,10^{10},10^{12},10^{13},
+10^{16},10^{20}$. At every scale this project computes at, the "forbidden" branch is **cheaper** than
+the baseline. The same crossover appears in section 298's own failed clause, and it belongs in the
+statement.
+
+**Honest limit of the analogy, and part (v) corrected.** Idea 50's last sentence — that the
+near-divisors are the "primes" of the lattice problem and their distribution the same question one
+level down — is **an analogy, not a theorem**: the near-divisors have **constant** intensity $2/M$
+(mean gap $M/2$ to within $0.6$–$10$ % at random $Y$, confirmed at three scales), whereas the primes
+have intensity $1/\ln x$. With no logarithmic thinning, the gap-*growth* question that defines the
+prime problem does not arise one level down, which is exactly where the analogy would have had to
+hold.
+
+**But "the gaps are those of a Poisson process" is wrong, and this is a correction of record
+(§325, O5).** $\mathrm{Var}/\mathrm{mean}^2$ of the gaps is $\mathbf{1.565}$–$\mathbf{1.596}$
+overall and $\mathbf{1.853}$–$\mathbf{1.892}$ in the top octave at a held-out $Y = 10^{13}$, against
+$1$ for Poisson, and the effect is **monotone in $\gamma = Y/x^2$ wherever it appears and grows with
+$Y$ at fixed $M$** ($0.74$–$0.83$ at $10^8$, $0.93$–$1.05$ at $10^{10}$, $1.57$–$1.60$ at $10^{13}$).
+§314 saw $1.486$ at this scale and called it "located, not established"; the octave gradient settles
+it. The correct statement is **constant intensity with clustered spacings**, concentrated where
+$Y/x^2 \approx 1$ — the three-distance structure of §285 item 4 seen in the gap law. Clustering
+leaves the mean density untouched, so (ii) and (iv) stand and only (v) changes. (Different object
+from §316's per-piece $S$, which that section found Fourier-structureless; no contradiction.)
+
+### 7. Bulk repair, and the one hole in the case
+
+Sections 286 and 293 both left the same clause owed: *"ND3 assumes one unit per unresolved point; a
+method that batches them is not covered, and nothing here rules one out."* Sections 316 and 318
+settle what the hatch contains. The result is **weaker than a closed hatch and stronger than an open
+one**, and the paper should say so in that order.
+
+**7.1 Theorem BR (section 316; proved).** On the degree-$2$ piece, with $D = x_0^3$, $r_t =
+Y(x_0^2-x_0t+t^2)\bmod D$, $S_\mp$ the points within tolerance $1/M$ of each end and $S = S_-\cup
+S_+$, the quantity a bulk repair must produce is $R(S) = \sum_{t\in S}\psi(P(t))$, and
+
+$$R(S) \;=\; \frac{\Delta}{2} + E, \qquad \Delta = |S_+|-|S_-|, \qquad |E| \;\le\; \frac{|S|}{M}.$$
+
+*Proof.* On $S_-$ write $r_t/D = s'\in[0,1/M)$, so $\psi = s'-\tfrac12$; on $S_+$ write $r_t/D = 1-s$
+with $s\in(0,1/M)$, so $\psi = \tfrac12-s$. Summing gives the displayed form and each remainder sum
+lies in $[0,|S|/M)$. $\square$
+
+**The coefficient is $(1-1/M)/2$, not $1/2$ — Proposition BR4 (§333).** Revision 2 said the threshold
+$2\sqrt\ell$ "is a corollary, not a measurement", substituting $|S| = 2\ell/M\,(1+o(1))$ into the
+theorem's own bound $|E| \le |S|/M$. That step replaces an actual count by its mean, which is the very
+move Lemma CC (§329) identifies as a direction error elsewhere in this paper, and $|S|$ overshoots its
+mean by up to $1.86$ in measurement (§332). The threshold is nevertheless right, for a different and
+better reason. Write $r_t/D = u_t/M$ on $S_-$ and $1 - u'_t/M$ on $S_+$ with $u, u' \in [0,1]$, and
+centre both sums in Theorem BR:
+
+$$R(S) \;=\; \frac{\Delta}{2}\Bigl(1-\frac1M\Bigr) \;+\; E', \qquad
+E' = \frac1M\Bigl[\sum_{S_-}\bigl(u_t-\tfrac12\bigr) - \sum_{S_+}\bigl(u'_t-\tfrac12\bigr)\Bigr],
+\qquad |E'| \le \frac{|S|}{2M},$$
+
+since $\sum_{S_-}u_t = |S_-|/2 + \sum_{S_-}(u_t-\tfrac12)$ and likewise on $S_+$, so the shift is
+exactly $-\Delta/(2M)$. The systematic part of the remainder has been absorbed into the integer, and
+what is left is centred. Then $|E'| < \tfrac12$ iff $|S| < M$, i.e. $M > \sqrt{2\rho\,\ell}$ with
+$\rho = |S|M/(2\ell)$, and the measured $\max\rho = 1.86$ gives $M > 1.93\sqrt\ell$. **So
+$M \ge 2\sqrt\ell$ suffices, with one measured input in place of a mean** — where the uncorrected
+coefficient needed $4\sqrt\ell$, and where revision 2's derivation needed the mean itself.
+
+This matters beyond the constant, because the uncorrected coefficient *fails* at the operating point
+$M = \sqrt\ell$ that Proposition 3's table is computed for: there $|E| \ge \tfrac12$ on $8.0\,\%$ of
+pieces at $10^8$ and $4.0\,\%$ at $10^{10}$ (§332), while $|E'| < \tfrac12$ at $0$ of $75$ pieces over
+three scales, maximum $0.3585$ against $0.7988$ (§333). A repair must be exact at every piece, so with
+the coefficient $1/2$ the collapse was not available at the table's own $M$ at all. **So at and above
+the balance point the whole near-integer repair is the single integer $\Delta$.** The measurements remain worth quoting
+as a check of the identity rather than of the threshold: median $|E| = 0.0068, 0.0024, 0.0024$ and
+$0.00023$ held out; the identity itself $0$ failures of $352$ and $0$ of $24$ held out, and
+re-verified independently on $12$ pieces at three $Y$ in exact rationals, **0 failures, max $|E| =
+0.082$** (`CHECKS.md`).
+
+**The second term collapses too, and more simply (Proposition BR2, §327; proved).** Proposition 3
+charges two $\Theta(\ell/M)$ terms and $S$ is only the near-integer one; the floor-mismatch set $F$ is
+genuinely different at the error-$1$ cut ($|F\setminus S|$ is $96$ % of $|F|$, and $|F|/\ell =
+0.2497, 0.2506, 0.2512, 0.2504$ reproduces Proposition 2's $1/(d+2) = 1/4$ to three decimals at four
+scales), while at the error-$1/M$ cut $F \subseteq S_-$ outright ($0$ of $95$ pieces). Either way the
+constant sign of the Taylor error gives $\sum_t(\lfloor Q\rfloor-\lfloor P_d\rfloor) =
+(-1)^{d+1}|F|$: **a single integer with no remainder term, so the remainder-class count is $1$, not
+merely $O(1)$** (§2, Proposition 3; verified there to $d = 6$, at a divisor-aligned $x_0$, and here at
+$d = 2$ with $0$ failures of $11\,806$ points — jump set exactly $\{-1,0\}$ and $\sum = -|F|$ in all
+$8$ pieces, `CHECKS2.md` item 5). **But the two integers are not two problems (§331).** $\Delta$ is open as stated. $|F|$ is not: by
+
+$$|F| \;=\; \sum_{t<\ell}\bigl\lfloor P_d(t)\bigr\rfloor \;-\; \sum_{t<\ell}\Bigl\lfloor\frac{Y}{x_0+t}\Bigr\rfloor$$
+
+(**Proposition F1**, immediate from BR2's constant sign; $0$ failures of $87$ pieces, $310\,037$
+points) the second sum **is** the object the ladder exists to compute, so modulo (H1) — the quadratic
+floor-sum primitive, which §289 shows is equivalent to a class number — computing $|F|$ and computing
+the degree-$d$ piece are interreducible in $O(1)$ operations. The question "can the mismatch total be
+computed cheaply" is **the ladder's own question restated**. Its main term is free ($\sum_t\delta(t)$
+has a closed form, symbolic difference $0$, and it *derives* Proposition 2's $1/(d+2)$ as
+$\int_0^1u^{d+1}\,du$ rather than measuring it), and what remains is the difference of two sawtooth
+sums inside a window of width $\Theta(\sqrt\ell)$ — **§288's per-piece floor reached from the
+opposite direction**. So the enumeration floor stands exactly as long as (H1) and (H2) stand, and
+**the barrier case rests on two objects, not four**. No lower bound is claimed: an equivalence is not
+a $\Theta(\ell)$ proof, and nothing forbids a non-enumerative $|F|$ any more than §318 forbade one
+for $\Delta$.
+
+**The family is bounded at both ends (12/12 exact).** At $M = 1$ every $t$ qualifies, $S = [0,\ell)$
+and $R(S) = \Psi$, the whole sawtooth sum — so a bulk primitive **uniform in $M$ contains the exact
+primitive (H1)** at that end and cannot be cheap for all $M$. At $M = D$, $S$ is exactly the integer
+points. The hatch lives only in the interior, which is where the balance point sits.
+
+**7.2 Two of the three mechanisms are dead (measured, section 316).** *Telescoping*: with $F(S) =
+\max_k|\sum_{t\in S}e(kt/\ell)|/|S|$, the ratio of $F(S)$ to the same statistic on a uniformly random
+subset of equal size has median $1.0215, 1.0291, 0.9871$ and $0.9990$ held out — **$S$ is as
+structureless as a random set**, and positional uniformity holds at $\chi^2$ $p>0.05$ in
+$90.5$–$100$ % of pieces, confirming section 312 from a second implementation. *Bounded cover*: the
+number of maximal runs divided by $|S|$ has median $\mathbf{1.0000}$ (minimum $0.9756$), so every
+element is isolated and an interval cover needs $\Theta(|S|)$ pieces; section 300's "a certificate
+reaches at most one Farey cell" is the same statement in cell coordinates. **Both figures are for
+the band and not for its first piece** — see §7.2a, which this revision adds and which contradicts the
+second of them there.
+
+**7.2a The first piece of the band is not generic, and three of this paper's measurements were read
+off batches that begin with it (§§334, 335).** Every batch behind §§288, 293, 314, 316, 325, 327, 331
+and 332 tiles pieces upward from $x_0 = \lfloor\sqrt Y\rfloor$ at $Y = 10^k$. That first piece is
+special, and elementarily so. Writing $Y = x_0^2 + c$ and reducing mod $x_0^3$ — which kills $x_0^4$
+and $x_0^3t$ —
+
+$$r_t \;=\; x_0^2\,(t^2+c) \;-\; c\,x_0t \;+\; c\,t^2 \pmod{x_0^3},
+\qquad \frac{r_t}{D} \approx \frac{(t^2+c)\bmod x_0}{x_0},$$
+
+so when $c = o(x_0)$ every $t$ with $t^2 < x_0/M$ satisfies $t^2 \bmod x_0 = t^2 < x_0/M$ and lies in
+$S_-$ **by force**. The forced set is an *interval* of length $\lfloor\sqrt{x_0/M}\rfloor$ — measured
+against that formula at six scales as $27/26.7$, $61/60.9$, $139/138.7$, $317/316.2$, $720/719.8$,
+$1638/1637.4$, and making up $77$–$84\,\%$ of $|S_-|$. Hence
+
+$$\rho \;=\; \frac{|S|M}{2\ell} \;\approx\; 1 + \frac{\sqrt{x_0M}}{2\ell} \;=\; 1 + \frac{Y^{1/28}}{2},$$
+
+**unbounded**: measured $1.560, 1.856, 2.083, 2.365, 2.648, 3.037$ at $Y = 10^8 \ldots 10^{18}$, with
+the ratio to the law rising monotonically $0.794 \to 0.950$. The effect is **not** divisor richness
+($60$ divisor-aligned pieces on each of two highly composite $Y$ give $\max\rho = 1.197$ and $1.272$,
+*tamer* than random pieces) and **not** $Y$ being a square (the non-square controls agree to three
+decimals); it recurs wherever $c/x_0$ is near an integer. Three consequences, all of which this
+revision carries rather than hides:
+
+1. §7.1's threshold is **void at that piece** — $\rho$ is unbounded there — and the uncorrected
+   remainder reaches $|E'| = 0.5263, 0.6266, 0.7311$ at $Y = 10^{14}, 10^{16}, 10^{18}$.
+2. §7.2's *bounded cover* figure is **false** at that piece in its own cut and its own
+   $M = 4\sqrt\ell$: runs$/|S| = 0.429, 0.464, 0.455$ at $Y = 10^{10}, 10^{12}, 10^{14}$, longest run
+   exactly $\lfloor\sqrt{x_0/M}\rfloor = 24, 50, 108$. One interval covers half of $S$ there.
+3. But the piece costs nothing, because the forced set is an interval **known in advance** on which the
+   modulus is inactive, so $\psi(P(t))$ is a polynomial in $t$ and
+
+   $$\sum_{t<T}\psi \;=\; \frac{(T-1)T(2T-1)}{6x_0} - \frac{T}{2} + \frac{cT}{x_0}
+   - \frac{c(T-1)T}{2x_0^2} + \frac{c(T-1)T(2T-1)}{6x_0^3}, \qquad T = \lceil\sqrt{x_0/M}\,\rceil,$$
+
+   exact in $O(1)$ arithmetic operations ($0$ failures against the direct sum in exact rationals at
+   five $Y$). With the segment removed, $|E'| = 0.0019, 0.0029, 0.0010$ at the three scales where it
+   had exceeded $\tfrac12$. **No extra integer count is needed.**
+
+So the statement that survives is: *at and above the balance point the whole near-integer repair is the
+single integer $\Delta$, together with one closed-form term at the one piece of the band where an
+initial segment of $S$ is forced.* The honest reading of items 1 and 2 is not that the hatch reopens —
+one structured piece out of $\asymp\sqrt Y/\ell$ cannot carry a method, and the floor binds on the
+rest — but that **the project's standard test scale is its own worst case for these statistics**, which
+had previously been read as divisor richness and has nothing to do with $d(Y)$.
+
+**7.3 The hole: computing $\Delta$ (section 318).** The survivor is an identity for the total, and
+here the paper must be exact about what is and is not known.
+
+- **The only exact linearisation is strictly worse than enumeration, and priced.** Linearising
+  $\gamma t^2$ to tolerance $1/M$ needs $N_{\rm sub} = 2\gamma\ell^2M$ sub-pieces, which with
+  $\gamma\ell^3 = x_0$ at the operating point $M = 4\sqrt\ell$ is (the *threshold* is $2\sqrt\ell$ by
+  §7.1; $4\sqrt\ell$ is §318's chosen operating point and the constant $8$ below is tied to it)
+
+  $$\frac{N_{\rm sub}}{\ell} \;=\; \frac{2Mx_0}{\ell^2} \;=\; \frac{8\sqrt Y}{x_0} \;\ge\; 8,$$
+
+  **with equality exactly at the band top** $x_0 = \sqrt Y$ and growing as the piece moves down the
+  band (measured medians $17.1$–$17.3$, minimum $8.0$; held out median $24.2$, law to $3.2$ %;
+  reproduced here to $0.2$ %, `CHECKS.md`).
+- **No exact splitting exists (proved).** Translation preserves the quadratic coefficient, so an exact
+  reduction needs $Ys^2\bmod D$ linear in $s$, and the longest arithmetic-progression prefix of
+  $Ys^2\bmod D$ is **exactly $2$ in $24$ of $24$ pieces** — the trivial length. The same holds for the
+  cubic $Yt^3\bmod x_0^3$ that governs $|F|$: prefix exactly $2$ at **all $87$ pieces** (§331), so the
+  three-distance route fails identically on both integers. With §287's involution
+  closing the reciprocity route, the sub-piece route is the only exact one and it loses.
+- **The linear baseline is genuinely fast**, which is what makes the comparison sharp: four Euclidean
+  `floor_sum` calls, $O(\log D)$, $0$ mismatches in $2408$ cases, at most $48$ descent steps.
+- **No lower bound, and two reasons there may never be an easy one.** $\Delta$ is one integer of
+  $O(\log\ell)$ bits, so no information bound can exist, and by §307 a one-number input has no
+  combinatorial dimension along which to lay out a hard instance. **A refinement against this
+  project's own interest:** section 316's claim that $\Delta$ "is the section 285/289 object" holds
+  only at the $M = 1$ **end** of the family; at a fixed $M$ above the balance point $\Delta$ is a
+  quadratic-congruence count in a short interval, of the same *type* but **not shown equivalent**, so
+  the operating point inherits no hardness. $|\Delta| \asymp \sqrt{|S|}$ (median $|\Delta|/\sqrt{|S|}
+  = 0.7071, 0.7071, 0.5774$; held out $0.7746$) makes a polylog $\Delta$ an exact square-root
+  cancelling signed count — the same demand Theorem N makes one level up, and an analogy, not a bound.
+
+**7.4 The three non-enumerative routes, priced (section 321).** Section 318 named three routes it had
+not priced; all three fail, **and none yields a lower bound**, so the hatch stays open exactly where
+318 left it.
+
+| route | what binds it | margin | expensive or **circular** |
+|---|---|---|---|
+| Gauss-sum completion | the frequency count is $\Theta(\ell)$, **not** $\mathrm{polylog}$ | ties enumeration read generously; $\ell\cdot\mathrm{polylog}$ or $\ell^2$ read honestly | expensive — **circular only at a divisor-aligned cut point**, where no finite frequency count returns $\Delta$ at all |
+| CHG lattices on the short-interval congruence | $D/M$ targets, and the form is rank $1$ | dead twice over | expensive |
+| $\varepsilon$-accurate engine $+$ exact correction | accuracy is free, the correction **count** is everything | circular | **circular** |
+
+The distinction in the last column is §326's and it matters: *an expensive route can be rescued by a
+faster primitive, a circular one cannot*. Exactly one of the four is circular outright.
+
+Two details are worth carrying, because they sharpen rather than repeat §318. First, **the margin is a
+factor $\sqrt\ell$, not $\ell\log D$**: the registered logarithm does not exist, since the per-point
+Gibbs errors *cancel* across $t$ instead of adding, and the frequency count is governed by the closest
+approach $d_{\min}$ of $r_t$ to a window edge — $\mathrm{corr}(\log H^{\ast}, \log(D/\pi d_{\min})) =
+0.9106$, held out $0.9501$, with $d_{\min} \approx 0.149\,D/\ell$, which is *why* the law is linear.
+Median $H^{\ast}/|S| = 13.25$ ($19.00$ held out), against $|S| = \Theta(\sqrt\ell)$. Second, **at a
+divisor-aligned cut point the completion does not converge at all**: no finite frequency count returns
+$\Delta$ exactly ($0.9864, 0.9939, 0.9979$ at $H = 10^3, 10^4, 4\cdot10^4$). With **0 edge hits in 720
+random pieces** this is not generic — it is the same adversarial divisor-aligned $x_0$ that §286 item
+3, §312 and §317 each met, now reached from a third direction. Route 2's failure is worse than
+registered: roots per target are not $O(1)$ but have maximum multiplicity $480, 1000, 572$ at $x_0 =
+60, 100, 143$, with only $3.2$–$21.3$ % of residues hit at all, so $t\mapsto r_t \bmod x_0^3$ is
+massively non-injective.
+
+**7.4a What is left of the mismatch branch, read as a composition (§332).** The two halves of §7.1
+and §7.2's successor can be asked a sharper question than either was asked alone: if Proposition BR2
+says the exceptional correction is one integer, and Proposition F1 says that integer *is* the piece,
+does the mismatch branch say anything at all? It is **not** circular: BR2 bounds the correction's
+*output* — one integer, one-sided, $\le\log\ell$ bits — while F1 locates its *cost*, equal to the
+piece's given (H1). A problem with a one-integer output and unknown cost is an ordinary counting
+problem, not a contradiction. But the branch is **empty of barrier content**: BR2 withdraws an
+argument, F1 is the definition of the correction rearranged, and neither forbids anything. What
+remains is architectural and conditional — *given* (H1), no approximate-and-round decomposition at a
+cut with Taylor error $\le 1$ reduces the piece to a strictly easier correction — and since §289 makes
+(H1) at $d = 2$ class-number equivalent, the conditional is on an object nobody can compute. The
+mismatch branch therefore contributes nothing to the case in either direction, which is why §7.1's hole
+is *one* object and not two.
+
+One consistency check of the chain is worth recording, because it was not obvious and it holds. The
+cut that §7.1 and §7.2 work at, and the cut Proposition 3's table is computed for, are the **same**
+cut: at the self-consistent $C = 1/2$ cut $\ell = \ell_1^{6/7}$ the maximal Taylor error is
+$(\ell/\ell_1)^3 = \ell_1^{-3/7} = \ell^{-1/2} = 1/M$ exactly for $M = \ell^{1/2}$ (verified to five
+decimals at three scales), so "error-$1/M$ cut" and "$C = 1/2$ cut" name one object and the operating
+point is $M = \sqrt\ell$. One identification does **not** survive: a $\Theta(\sqrt\ell)$ window at the
+error-$1$ cut is $\asymp Y^{1/6}$ while the per-piece floor at the table's cut is $\asymp Y^{1/7}$ —
+different exponents, with $\ell_1/\ell_M = 2.40, 2.99, 3.73$ growing in $Y$ — so the two must not be
+quoted as the same floor from opposite directions.
+
+**Consequence, stated plainly.** Points 49 and 50 rest on one gap: *a non-enumerative exact
+evaluation of a quadratic-congruence count in a short interval* — the signed count $\Delta$, together
+with the primitives (H1)/(H2) onto which the second count $|F|$ collapses (§331). The owed clause of sections 286 and 293 does not
+hide an unexamined route — four routes have now been priced and all four fail — and the case is
+neither stronger nor weaker than it was on 26 December. **But it is not closed, and no result here
+forbids a fifth route.** A barrier paper that omitted this would be worthless.
+
+### 8. Randomness inside the computation
+
+**Proposition R (section 311; proved, two lines).** Let $A$ be randomised and always correct, and let
+$L(Y)$ be a *per-execution charge*: for each $Y$ a set of obligations every correct execution must
+discharge at cost $\ge 1$. Then $\mathrm{cost}(A(Y,r)) \ge L(Y)$ for every coin string $r$, hence
+$\mathbb E_r[\mathrm{cost}] \ge L(Y)$. **Randomness can average over an obstruction indexed by a
+choice the algorithm makes, never over one indexed by the input**, because $Y$ is quantified outside
+the coins.
+
+| floor | kind of argument | binds Las Vegas | binds Monte Carlo |
+|---|---|---|---|
+| ND3 $2\sqrt2\,Y^{1/4}$ (§293.4) | per-execution charge | **yes** | no |
+| per-piece $\ge\ell^{1/2}$ (§286.4) | ~~information / output size~~ **enumeration charge** (§§316, 327) | **yes** | ~~yes~~ **no** |
+| near-divisor $\Theta(\sqrt\ell)$ (§288.3) | per-execution charge | **yes** | no |
+| Theorem S (§302) | constraint on the *representation* | **yes**, per realisation | yes |
+| §284 Prop 1 | what a coefficient-blind *estimate* can prove | not a cost floor | — |
+| Corollary G (§104) | **upper** bound, hull-walk cost law | not a lower bound | — |
+
+**The struck row is a change revision 1 did not draw, and it goes against this project.** Revision 1
+withdrew the output-size reading of the per-piece floor in §7.1 and left this table's row calling that
+same floor "information / output size", binding Monte Carlo. Once the reading is withdrawn for both
+terms (§§316, 327) what is left is an **enumeration** charge — a per-execution charge, in the exact
+sense of Proposition R — so by this table's own classification it binds Las Vegas and **not** Monte
+Carlo, like ND3 and the near-divisor floor above it. **The withdrawal therefore costs the barrier case
+its only Monte-Carlo-proof cost floor**, leaving Theorem S as the sole entry that survives bounded
+error, and Theorem S constrains the representation rather than the computation. Two further entries
+correct the paper's own habit of calling everything a floor: §284's Proposition 1 is a statement about
+estimates, and Corollary G is an upper bound. **Yao's minimax is redundant, not
+inapplicable** — it is the tool for a floor proved only in the worst case over inputs, and there is
+none here; each holds at every $Y$. The quantifier lemma also kills the one rescue idea 44 named: a
+random query point avoids the divisors of one $Y$, but point 48 is already a $\forall Y$ statement.
+
+Where randomness does help is exactly one place and it is bounded: the cut point $x_0$. The bad set is
+thin and exact ($P(x_0\mid Y) = 8.0\cdot10^{-4}$), at a divisor-aligned $x_0$ the harmonic route fails
+for every $M$ with tail deficit **exactly $\tfrac12$ per integer point**, and the payoff is median
+rather than tail maximum — a factor $7.7$ at $10^8$, $15.2$ at $10^{10}$, and **nothing in any
+exponent**. Note also that Li's published algorithm is itself Las Vegas (§315: *"The randomization is
+isolated to the factorization of $N^{9/28+o(1)}$ integers: if their divisor counts are supplied, the
+remaining computation is deterministic"*), so the rule's admission of Las Vegas is consistent with the
+record; §311 proposes the sharper form, that a random step is admissible iff its output carries a
+certificate checkable inside the step's budget.
+
+### 9. The analytic side: what a zero-based formula cannot do
+
+**Theorem S (section 302; proved by sign counting).** Let $S:[X,2X]\to\mathbb R$ be non-decreasing,
+constant between consecutive points of a finite jump set $P$, every jump $\ge J>0$. Let $A = E+R$ be a
+zero-based formula of height $T$, size $D$ and remainder $\eta$ — $E(u) = \sum_jP_j(u)e^{\lambda_ju}$
+real-valued with $|\operatorname{Im}\lambda_j|\le T$ and $D = \sum_j(\deg P_j+1)$ — and suppose
+$|A(\ln x)-S(x)| \le \theta$ for every $x$ with $\operatorname{dist}(x,P)\ge\Delta$, where
+$\theta+\eta<J/20$. With $N^{\ast} = \#\{p\in P:\text{both adjacent gaps}>10\Delta\}$ and $\Delta\le
+X/4$,
+
+$$2N^{\ast}-1 \;\le\; D + \frac{T\ln2}{\pi}, \qquad\text{hence}\qquad T \;\ge\; \frac{\pi}{\ln2}\bigl(2N^{\ast}-1-D\bigr) .$$
+
+The coefficients are **arbitrary**, so the class covers every linear functional of the zeros of height
+$\le T$, not only the classical formula; hence $T \gg X/\log^2X$ for any resolution $\Delta \ll \log
+X$. Section 302 also shows the route idea 35 names first — Bernstein's inequality — **provably cannot
+do it**, because it converts a jump requirement into a bound on $T$ only given control of $\sup|B|$
+that the problem does not supply. ($\pi/\ln2 = 4.5323601$, re-derived here.)
+
+**The decision form does not escape it (section 304).** The decision's alternation count is exactly
+$2\#\{\text{gaps}\ge h+1\}$ and the least separating bandwidth equals the number of prime-free runs,
+so the decision form saves **exactly $e^{-h/\ln X}$** and is vacuous precisely where that factor is
+large; emptiness costs a factor $\ln Y$ more than existence. Together with the measured resolution law
+(§5, $T \approx 1.5x$) and the information rate of §308, rung D now has $\Theta(x)$ from three
+independent sides.
+
+### 10. The function-field side note
+
+Section 239 observed, exhaustively over all $Y$, that at the top of the band in $\mathbb F_q[t]$ the
+statistic $|S_1(Y)| = q^{n/2}$ for **every** $Y$ — the truncated reciprocal's $(n+1)$-th coefficient is
+a bent function. Section 319 **proves** it by a one-pass triangular cascade, and obtains the Walsh
+transform in closed form, not merely its modulus: the top-half variables occur only linearly and never
+together, the coefficients are triangular with $A_{n+1-k} = 2b_k + P_k(b_1,\dots,b_{k-1})$, and summing
+over the top $\lfloor n/2\rfloor$ variables yields that many orthogonality deltas, each worth $q$,
+which solve successively and uniquely because $\operatorname{char}\ne2$ — **odd prime powers
+included**, since the Gauss-sum step needs only $\sum_{v\in\mathbb F_q}\psi(cv) = q\cdot\mathbf
+1\{c=0\}$ together with $2$ invertible (§322, O4/O5 withdrawn). Characteristic $2$ degenerates
+totally ($A_n = 2b_1 \equiv 0$, so $\theta$ loses $b_n$ entirely); the degeneracy is confirmed at all
+five cases tested, but §319's spectral value at $(q,n) = (2,4)$ is **wrong** — the spectrum is
+$\{0,64\}$ with support $4$ of $16$, not $16$ (§322, O6; reproduced in the main session with exact
+cyclotomic reduction). **The bridge back to §239's measured statement is observed, not proved**
+(§322, O7): §239's statistic is a sum over monic $x$ of degree $n$ and the bentness is a statement
+about one coefficient map, so the identification is an empirical match, not a derivation. Section 322
+refereed the whole with an independent implementation, held out $(q,n) = (9,4)$, and returned **minor
+revision**.
+
+**It earns no point and bears on points 48–50 only negatively**, which is why it sits here rather than
+among the barriers. Idea 38 proposed $\mathbb F_q[t]$ as a test bed where circuit lower bounds might be
+provable, and §305 disproved that three times over — most sharply by the observation now in §0, that
+scanning with a polylog irreducibility test solves the function-field analogue outright. What the
+identity contributes is a mechanism for §305's reading that the structure $\mathbb F_q[t]$ has and
+$\mathbb Z$ lacks is **a rigidity, not a bound**: joint linearity of the truncated reciprocal in the
+top half of its coefficients is a feature of truncation in $\mathbb F_q[s]$, and it is why §239's
+$\mathbb Z$-analogue is false.
+
+## Corrections
+
+The method is part of the result: a retired claim is listed, not deleted. Each was caught by an
+independent re-derivation at a different scale or with a different *model*, never by re-checking
+arithmetic.
+
+**From 26 December** (five claims, unchanged from the first version of this note):
+
+| claim | retired by | what was wrong |
+|---|---|---|
+| variance identity $v = c'\ln2/(2K_0^2)$ (251) | 253 | true constant $v = 0.1604\pm0.0011$, $20.5\sigma$ away; the "match with $K_0$" was circular |
+| Erdős–Turán reduction (252) | 255 | the display bounds the first harmonic by the higher ones; counterexample $1+\cos2\pi\varphi$ |
+| the main-term constant as new (257) | 260 | it is $c'\ln2 = 0.4800343$, already in the repository |
+| between-band cancellation (262) | 263, 275 | max $\mid$corr$\mid\le0.24$: no covariance to cancel with |
+| Theorem L, "the ladder needs only $c<1$" (266) | 268, 273 | it charged every piece the length of the *shortest* piece |
+
+**From 27 December** (new to this revision):
+
+| claim | retired by | what was wrong |
+|---|---|---|
+| the factoring barrier for point 50 | **294** | a $D$-oracle does not factor: the $d$-oracle returns exactly $4\,d(s)$ on every coprime query ($0$ failures of $400$), one distinct value, so it carries no information; and the informational reading was wrong too, since $\log_2 d(Ys) = O(\log n/\log\log n)$, the same order the factorisation needs. **Withdrawn, not weakened.** *This note never asserted it* — the barrier lived in the plan and in sections 142/184 — so nothing is removed here; it is recorded so that it is not reintroduced. |
+| $\Delta$ "is the section 285/289 class-number object" (316) | **318** | true only at the $M = 1$ end of the family; at a fixed $M$ above the balance point it is of the same type but not shown equivalent, so the operating point inherits no hardness |
+| the $-3.28\sigma$ sign bias in $\Delta$ (316) | **318** | a naive-SE artefact: $\Delta$ at different $M$ on one piece is nested and correlated ($r = 0.45$–$0.74$), understating the SE by $1.47$–$1.50$; the naive $z = -2.78$ becomes $-1.89$, and across $30$ random $Y$ the per-$Y$ means scatter exactly as nominal (ratio $1.0045$). Both the section's own explanation (divisor-richness) and §318's registered one (the $r_t = 0$ asymmetry, worth $10^{-12}$) are refuted |
+| "the heavy harmonic tail is driven by divisor-aligned $x_0$" (312) | **317** | at a held-out random $Y$ with $0$ divisor-aligned $x_0$ and $0$ integer points the tail is still $\max/\mathrm{median} = 644$; the cause is **near-divisors**, and dropping divisor-aligned pieces moves the slope by $+0.01$ |
+| the bulk constant $0.617\pm0.014$ and "flat to $2.2$ %" (276) | **320** | a cross-sample quotient (one fork's $Q_b$ over another's populations); the constant is $0.667\pm0.012$ and the flatness $3.8$ % (one convention) or $7.8$ % (all runs) |
+| "no network; `references/` holds nothing on them" (this note's own closing line) | **313, 315** | `references/Li_2609.29949.pdf` is now in the repository and has been read verbatim; Hiary's Theorem 1.1 was read at the source; the class-number exponents are corroborated twice |
+
+**New in revision 2** (five, all against revision 1 itself):
+
+| claim | retired by | what was wrong |
+|---|---|---|
+| Theorem SS (ii)'s "$= 1+\ln(M/2)$ **exactly**", and revision 1's listing of (iii) among the unconditional results | **325, 326** | (ii) is exact **in the mean over $Y$** and §314 never said what its $\mathbb E$ averages over; pointwise it is $0.79$–$1.03$, and by Proposition R1 proving it needs the theorem's own object. (iii) is the coupling $H = A/M$ restated, **definitional**, not independently proved |
+| "near-divisor gaps are those of a **Poisson** process" (314, repeated in revision 1 §6) | **325** | constant intensity, **clustered** spacings: $\mathrm{Var}/\mathrm{mean}^2 = 1.60$ overall and $1.89$ in the top octave at a held-out $10^{13}$, monotone in $\gamma$ and growing with $Y$. Only part (v) is touched |
+| the threshold "$M \ge 4\sqrt\ell$ … $|E|<1/2$ in $100$ % of $127$ pairs" quoted as **evidence** (316, revision 1 §7.1) | **326**, then **332**, **333** | §326 replaced the measurement by a derivation; **that derivation substitutes the mean $|S| = 2\ell/M$ into $|E| \le |S|/M$**, which is Lemma CC's own error class and which measurement contradicts ($\max\rho = 1.86$). The threshold $2\sqrt\ell$ is right and is **re-derived in §7.1 from Proposition BR4's centred remainder**, with $\rho \le 1.86$ as one measured input. Revision 2's "with its proof" is withdrawn |
+| "above the balance point" as the collapse's range, with coefficient $1/2$ (316, revisions 1–2 §7.1) | **332**, **333** | with coefficient $1/2$ the collapse **fails at the table's own operating point** $M = \sqrt\ell$, on $8.0\,\%$ and $4.0\,\%$ of pieces. Proposition BR4's coefficient $(1-1/M)/2$ holds there ($0$ of $75$, max $0.3585$). The range is **at and above**, not above |
+| the bounded-cover figure "median runs$/|S| = 1.0000$, minimum $0.9756$" as covering the band (316, revisions 1–2 §7.2) | **334** | **false at the first piece of the band**, in that section's own cut and $M$: runs$/|S| = 0.429, 0.464, 0.455$, longest run exactly $\lfloor\sqrt{x_0/M}\rfloor$. One interval covers half of $S$ there; see §7.2a |
+| the adversarial piece identified as **divisor-aligned $x_0$** (286 item 3, 312, 316 P6, 317, 321, 324) | **334** | divisor alignment is **tamer** than a random piece ($\max\rho = 1.197, 1.272$ on two highly composite $Y$, $60$ pieces each). The adversary is the **first piece of the band**, where an initial segment of $S_-$ is forced; it has nothing to do with $d(Y)$ |
+| "the entire contribution of **the exceptional set** is one integer" (316, revision 1 §2) | **326, 327** | $S$ is only the near-integer one of Proposition 3's two $\Theta(\ell/M)$ terms. O10(b) feared the withdrawal was narrower than claimed; **it is wider**: the mismatch term also collapses, at *both* cuts and *every* degree, by the constant sign of the Taylor error (BR2) |
+| the per-piece floor listed as "**information / output size**", binding Monte Carlo (§8 table, revision 1) | **this revision, from §§316 and 327** | the same floor whose output-size reading §7.1 withdraws. With the reading gone it is an **enumeration charge**, hence per-execution, hence **not** Monte-Carlo-proof — so the case keeps no bounded-error cost floor but Theorem S. Revision 1 withdrew the reading in one section and kept its consequence in another |
+| "$\partial_k^2 g \asymp Y^{1/3}$" as the relevant second derivative (284) | **328** | that is $k\,f(k)$; the phase in $e(\cdot)$ is $f(k) = 2\sqrt{Y(nk+j)/k}$ with $\lvert f''\rvert \asymp 1.5\sqrt Y/k^2 \asymp Y^{1/6}$. The verdict is unchanged — van der Corput still returns $Y^{1/4}$, worse than trivial — but from the right phase |
+| ND3 (293.4) and the per-piece floor (288.3) **as derived** | **329** | both evaluate the balance at the **mean** count, and $\min_M$ is concave, so as derived each bounds the mean cost from *above*. A **direction** error, not the quantifier error §325 and §311 together suggest; repaired by concentration, which gives the floors pointwise with their exponents and $1-O(Y^{-1/8})$ in place of their constants |
+| "$\lvert F\rvert$ is the same open question as $\Delta$ one term over" (327, and this revision's first draft) | **331** | $\lvert F\rvert$ is **not a second unknown**: by Proposition F1 it equals the quadratic floor sum minus the piece, so modulo (H1) it *is* the piece. The case is **reduced**, not weakened — the open edge is $\Delta$ together with (H1)/(H2), two objects rather than four |
+| §319's characteristic-$2$ spectrum at $(q,n) = (2,4)$, and its bridge to §239 | **322** | the spectrum is $\{0,64\}$ with support $4$ of $16$, not $16$; and the step from the proved bentness to §239's measured statistic is **observed, not proved** |
+
+**One reconciliation rather than a retraction (§317).** Section 286 fitted the harmonic count's
+exponent at $0.981$ and section 312 measured $1.1053\pm0.0411$ on a full-band tiling, reporting it as
+$3\sigma$ above. **There is no conflict**: 286 pooled over three scales at a fixed cap in restricted
+$x_0$ windows, 312 fitted within one scale on a tiling, and the criterion formula is identical.
+Pooling alone costs $0.093$ of slope (median $M/\ell$ falls with $Y$ while $\ell$ rises, so one line
+is fitted through three offset clouds), and below $\ell\approx6$ the statistic hits its own
+discreteness floor — median $M_{\rm stable}/\ell$ is **exactly $0.500$ at $\ell\in[2,4)$** because
+$M = 1$. No cell of the $2\times2$ is $2\sigma$ above $1$. **What the barrier case should quote is
+neither fitted slope but exponent $\mathbf1$, linear, with the tail quoted separately as a level**
+($\max/\mathrm{median} = 308$–$867$ on tilings; three censored pieces at $10^{10}$; pieces with
+$x_0\mid Y$ failing at every $M$). Since §286 item 4 needs only linearity, **no verdict changes**.
+
+Two further corrections internal to this note's sources, unchanged: the run law $\ell^{1/3}$ of
+section 264 is a two-population artefact, each population obeying $\ell^{1/2}$ (267); and the $1/\ell$
+sign-bias law with constant $0.137$ (274) does not exist (275).
+
+The requirement on the per-piece exponent was misstated four times in one day (266: $c<1$; 268:
+$c<1/(d+2)$; 270: a batch factor $\ell^{1/4}$; 272: $c<(2d-1)/(3d)$), each time by reading a
+non-binding term as binding, before Proposition 3 showed it was never a free parameter — and
+Proposition 3's own justification has now been qualified in turn (§7.1).
+
+## What a polylog method would have to break
+
+| barrier | the assumption that would have to fail |
+|---|---|
+| Proposition 1 | that the method approximates $Y/x$ by bounded-degree polynomials at all; polylog forces degree $\gg \log Y/\log\log Y$, hence arithmetic input |
+| Proposition 2 | that a piece can be cut by approximation error alone; exactness, not accuracy, sets the piece |
+| Proposition 3 | that the answer can be produced without enumerating it — but note §7.1: above the balance point the output is **two integers**, $\Delta$ and $(-1)^{d+1}\lvert F\rvert$, so what remains is an enumeration floor, not an information floor, **for both $\Theta(\ell/M)$ terms** (§§316, 327); and the second integer is the piece itself modulo (H1) (§331) |
+| Proposition 4 | that the method works scale by scale; the pinning $x\,A_2^{1/3} = Y^{1/3}$ is exact at every scale |
+| Propositions 5, 6 | that the near-integer set is described by a finite gap alphabet; at degree $2$ it has $\Theta(\ell)$ gaps and the complete locators cost $\ge\ell$ |
+| Proposition 7 | nothing to break: a polylog full-period primitive would solve a recognised hard problem (point 50) |
+| Proposition 8 | that second moments suffice; the null is forced, so only a sign statement can help |
+| Proposition 9 | that the weights enter through their absolute values; and by §284 the saving must sit in the $k$-sum, the $j$-sum being worth at most $1.42$ — what is left is **Hypothesis K**, measured true and reachable by nothing known (§328) |
+| Proposition 10 | that a sub-population can carry the proof; a cut helps only in proportion to its weight |
+| **Proposition 11** | that raising the degree helps at all: our output-size cap and Li's table cap both return to $1/3$, from the primal and dual sides |
+| **Theorem SS** | that sharpening the approximation can work; the exceptional set is self-similar and only an **exact** primitive escapes it — *within the model, and for a polylog target*; part (ii) is an average over $Y$ (§325) |
+| **Theorem BR, Proposition BR2** | **nothing yet** — this is the hole. A non-enumerative exact evaluation of $\Delta$ would break the whole case; four routes are priced and all fail (§§318, 321), and no bound forbids a fifth. $\lvert F\rvert$ is **not** a second front: by Proposition F1 it reduces to (H1), and four further routes fail on it (§331) |
+| **Proposition R** | that internal randomness can help; it cannot move a charge indexed by the input |
+| **Theorem S** | that the analytic side can be truncated; $T \gg X/\log^2X$ for any usable resolution, decisions included |
+
+The two candidates left that are *not* coefficient-blind are the window parity of point 49 and the
+rank-two input; the heavy tail behind section 259's objection (p99 $= 46$–$155$, driven by $\mid
+S_{\rm tot}\mid \approx 0$) is where a pointwise break would have to come from.
+
+## The limits of this paper
+
+A barrier paper should be explicit about the reach of each of its own statements. Revision 1 graded
+them along three axes — proved/measured, unconditional/model-internal, and read/recalled. **Revision 2
+adds a fourth, forced by §325: pointwise or averaged over $Y$.** It is not a refinement but a
+load-bearing distinction, because points 48, 49 and 50 are all *every-$Y$* statements, so a floor that
+holds only in the mean does not bind them.
+
+**Unconditional, outside any model of ours:** Theorem SS (i) — the tapered shell identity, which is
+§293 item 3's; Proposition R1; Theorem S; Proposition R; Theorem BR and its $2\sqrt\ell$ threshold;
+Proposition BR2; Proposition 9's focusing construction; Proposition 8's null; Proposition 10's
+identity; Proposition 7 (classical); Proposition 11's exponent identity (exact rationals). *Removed
+from revision 1's list:* Theorem SS (iii), which is definitional (§326), and the dangling part label
+on Theorem BR, which §7.1 states as a single display with no numbered parts.
+
+**Model-internal — all inside §286 Proposition 3, which charges $\ge1$ per harmonic and $\ge1$ per
+undecidable point:** Theorem ND3's $2\sqrt2\,Y^{1/4}$; the per-piece $\Theta(\sqrt\ell)$ of §288;
+Theorem SS (iv)'s forbidding clause and the exclusivity half of the thesis; Propositions 1 and 3's cost
+tables. **These are the statements the hole of §7.3 touches**, since the charge they share is exactly
+what a non-enumerative $\Delta$ or $|F|$ would evade. They are Las-Vegas-proof but **not**
+Monte-Carlo-proof — and after §8's corrected row, *that now includes the per-piece floor as well*.
+
+**Pointwise, at every $Y$:** Theorem SS (i) and (iv) (the balance point survived §325's attempt to
+break it: median $1.007$, IQR $\pm8$ %, boundaries not competitive by exact count); Proposition R1;
+Theorem BR; Proposition BR2 ($0$ failures over $227\,000$ points, the predicate asserted inside the
+loop); Proposition F1 ($0$ failures of $87$ pieces) and with it the *derivation* of Proposition 2's
+mismatch fraction as $\int_0^1u^{d+1}du$ rather than its measurement; Proposition 2's $1/(d+2)$ ($0.2497$–$0.2512$ at four scales); Theorem S;
+Propositions 1 and 4.
+
+**Averaged over $Y$, or derived at a mean — and here the audit of §329 corrects the diagnosis this
+section would otherwise have given.** Three statements are involved and they are not the same fault.
+
+1. **Theorem SS (ii)'s constant $1+\ln(M/2)$ is genuinely an average over $Y$** (median $0.79$–$1.03$
+   pointwise, good to $3$ % only where the counts are large), and by Proposition R1 its lower bound is
+   pointwise equivalent to equidistribution of $Y\bmod x$. This is a real quantifier gap.
+2. **Theorem ND3 and the per-piece floor of §288 have a *direction* error, not a quantifier error**
+   (§329, Lemma CC). Both evaluate the balance **at the mean count**; since $\min_M$ is concave,
+   $\mathbb E_Y[\min_M(M+|\mathrm{ND}|)] \le \min_M(M+\mathbb E_Y|\mathrm{ND}|)$, so as derived each
+   bounds the mean cost from **above**, in no mode a lower bound, until a lower bound on the count
+   holding *simultaneously in $M$* is supplied.
+3. **Averaging would not have been the defect even if it were one** (§329, Lemma IO). Refuting
+   "polylog at **every** $Y$" needs the floor at **infinitely many** $Y$ — one per scale — so an
+   average lower bound is *more* than enough, and the thinness of the hard set is irrelevant under the
+   project's own exact-at-every-$Y$ rule. Revision 1 did not raise the question; a reader who raises it
+   from §325 alone will raise it in the wrong place.
+
+**What repairs items 1–2, and it repairs both: concentration.** $|\mathrm{ND}(Y,M^{\ast})|$ is a count
+of size $\sqrt2\,Y^{1/4}$, so a $\sqrt{\text{count}}$ law predicts relative spread $\asymp Y^{-1/8}$;
+measured $\mathrm{CV} = 0.1498, 0.1297, 0.0627$ at $10^8, 10^{10}, 10^{12}$ (held out) against the
+Poisson $0.0841, 0.0473, 0.0266$, with fitted decay $-0.095$ against $-1/8$ at $\approx1.5\sigma$ — the
+decay confirmed, the exponent consistent but **not pinned**, and the flat overdispersion factor
+$2$–$2.7$ being §325's clustering. **So ND3 holds pointwise as $\bigl(1-O(Y^{-1/8})\bigr)\,2\sqrt2\,
+Y^{1/4}$: the exponent $1/4$ is untouched and the *constant* is not a pointwise floor at finite $Y$**
+(realised $c(Y)$ median $0.979, 1.008, 0.993$; worst $0.848$; below $1$ at two thirds of $Y$ at $10^8$).
+§311's measured $Y^{-1/8}$ deficit and §325's "averaged" diagnosis are **the same $\sqrt{\text{count}}$
+phenomenon**, which no section had connected.
+
+**One reversal worth carrying:** the per-piece floor is the **less** concentrated of the two, not the
+more ($\mathrm{CV} = 0.2441$ over pieces against $0.1498$ for $\mathrm{ND}$ at the same scale), because
+a piece averages over $\ell$ points and $\mathrm{ND}$ over $A = \sqrt Y \gg \ell$. So where this
+paper quotes a per-piece constant it is quoting the weaker of its two concentration statements.
+
+**What all this costs the case: the exponents, nothing; the constants, everything.** No statement of
+the form "every $Y$ costs at least $2\sqrt2\,Y^{1/4}$" is available — only $\Omega(Y^{1/4})$
+pointwise, with the constant approached as $Y$ grows. Since every barrier here is an exponent claim,
+**the case is not weaker**; but a reader must not quote the constants pointwise, and §329's four
+proposed amendments to §§293 and 288 are not applied in this document.
+
+**Read off a batch that is its own worst case (§§334, 335 — a fifth axis, new in this revision).**
+Every measurement behind §§288, 293, 314, 316, 325, 327, 331 and 332 was taken on pieces tiled upward
+from $x_0 = \lfloor\sqrt Y\rfloor$ at $Y = 10^k$, and §7.2a shows that first piece is the extreme of
+every statistic involved, with a *derived and unbounded* margin $\rho \approx 1 + Y^{1/28}/2$. Two
+figures in this paper are false there and are now marked (§7.1's threshold, §7.2's bounded cover); the
+rest are safe because the piece is removable in closed form. A reader should treat **any** per-piece
+constant in this paper as conditional on which pieces were in the batch, and should note that the
+phenomenon had previously been attributed to divisor richness, which measurement now excludes. The
+general lesson is methodological and is stated against ourselves: a band's endpoint must be tested
+separately from a sample of the band, because a sampling scheme adopted to control cost can move the
+measurement off the only place a statistic is extreme — which is exactly what happened here before the
+endpoint was checked.
+
+**Measured, with no proof:** the square-root cancellation law $|B_{\rm frag}| \asymp c_f\sqrt\ell$
+($c_f = 0.353, 0.361$) — which is precisely the gap between $\Omega$ and $\Theta$ in §5.4, so the
+fragment orders are conditional on one measured law rather than open; **Hypothesis K**, which §328
+shows is the *same* law one variable up, measured at $Y^{0.093}$ against the $Y^{1/12}$ needed, and the
+middle level across $j$ within $k$ at median $0.744$ — three nested levels measured, none proved; the
+constants in Theorem SS (ii), which are averages over $Y$ whose pointwise lower bound is, by
+Proposition R1, equivalent to equidistribution of $Y\bmod x$ at an individual $Y$ — revision 1 filed
+them against "$t(x)/x$ behaving uniformly, which is itself what Theorem N is about", which names the
+wrong object; the bulk decay exponent $-0.5176\pm0.0596$; the gap alphabet of Proposition 5; the
+harmonic count's linearity (§317), where the honest quotation is "exponent $1$ within error" plus a
+tail level; the near-divisor clustering ratio $1.60$/$1.89$ (§325), measured at one held-out scale
+only.
+
+**Recall, still not read at the source:** Coppersmith 1996 and Howgrave-Graham 1997 (the $N^{1/4}$
+divisors-in-intervals range, corroborated twice from secondary sources); Shanks 1969 and
+Hafner–McCurley 1989 (the class-number exponents, likewise); Bernstein's inequality and counting SETH
+as used in §§302 and 307; Li's Sections 3, 6 and Lemma 10's proof. **No longer recall:** Li's method,
+statement and AI disclosure, and Hiary's Theorem 1.1, both read at the source (§§313, 315).
+
+**Section 321's routes are priced but not excluded**: each of the four is shown to cost $\ge|S|$, which
+is a statement about those four constructions, not about every method.
+
+**Three things a reader should not take from this paper.** First, that the barriers are about the
+difficulty of counting primes: they are about counting primes *without testing candidates and without
+error* (§0), and three sections now show the wall moves when either clause is relaxed. Second, that
+the case for points 49 and 50 is complete: it has exactly one hole, named in §7.3 and now in two
+instances, and that hole is where a polylog method would have to come through. Third, that the floors
+are pointwise where they are quoted **with their constants**: ND3 and the per-piece floor are derived
+at a mean count and hold pointwise only as $(1-O(Y^{-1/8}))$ times the stated constant, and Theorem
+SS (ii)'s constant is an average over $Y$ outright. The *exponents* are pointwise throughout, which is
+what the barriers claim — and by §329's Lemma IO an average floor would have sufficed in any case, so
+this is a caution about quotation, not a weakening of the case.
+
+## Validation
+
+Independent re-derivations for **this** revision are in [`CHECKS2.md`](CHECKS2.md), with the scripts
+[`chk1.py`](chk1.py) (symbolic identities and exact rationals: the BR threshold, Proposition BR2 at
+$d = 1\ldots6$, the taper constant, §327's exponent against $T(d,C)$, the row, $c^{\ast\ast}$, both
+degree caps, and the Hypothesis-K arithmetic) and [`chk2.py`](chk2.py) (exact integers and exact
+rationals on real data: BR2's jump set and signed total, Proposition R1, and the pointwise scatter of
+Theorem SS (ii)'s constant). Revision 1's are in [`../h279/CHECKS.md`](../h279/CHECKS.md) with
+[`../h279/chk1.py`](../h279/chk1.py) and [`../h279/chk2.py`](../h279/chk2.py); the first version's, by
+h234, are [`../h234/check.py`](../h234/check.py) and [`../h234/check2.py`](../h234/check2.py).
+
+Primary data and code for every measured number are in the fork folders cited by section:
+[`../h218`](../h218) (261), [`../h222`](../h222) (265), [`../h227`](../h227) (270),
+[`../h228`](../h228) (271), [`../h229`](../h229) (272), [`../h230`](../h230) (273),
+[`../h231`](../h231) (274), [`../h232`](../h232) (275), [`../h233`](../h233) (276),
+[`../h241`](../h241) (284), [`../h250`](../h250) (293), [`../h251`](../h251) (294),
+[`../h254`](../h254) (298), [`../h258`](../h258) (302), [`../h260`](../h260) (304),
+[`../h261`](../h261) (305), [`../h262`](../h262) (306), [`../h267`](../h267) (311),
+[`../h268`](../h268) (312), [`../h269`](../h269) (313), [`../h270`](../h270) (314),
+[`../h271`](../h271) (315), [`../h272`](../h272) (316), [`../h273`](../h273) (317),
+[`../h274`](../h274) (318), [`../h276`](../h276) (320), [`../h277`](../h277) (321),
+[`../h278`](../h278) (322), [`../h280`](../h280) (324), [`../h281`](../h281) (325),
+[`../h282`](../h282) (326), [`../h283`](../h283) (327), [`../h284`](../h284) (328),
+[`../h285`](../h285) (329), [`../h287`](../h287) (331), and this folder [`.`](.) (330).
