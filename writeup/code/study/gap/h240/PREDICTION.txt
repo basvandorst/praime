@@ -1,0 +1,36 @@
+h240 / idea 14 (extremal problem for the K_0 wall) - registered before any run
+Clock: Sun 27 Dec 2026 09:44 UTC
+
+Object. delta(b) = min_{k <= 3K_0} (k^2 gamma + ||k b||) on the circle, K_0 = 1.1447 gamma^(-1/3).
+Phi_h(b) = (e(-h delta(b)) - 1)/(2 pi i h); section 234 measured ||hat Phi_h||_1 = 0.277 (gamma=1e-6),
+0.329 (gamma=1e-4), against ||Phi_h||_inf = 1.43/K_0: the "0.2 K_0 wall".
+
+P1 (the killer, derived before any LP). For every G >= 1_[0,delta] with G >= 0,
+    ||hat G||_1 >= ||G||_inf >= 1,
+so the l^1 mass of ANY majorant, measured against the main-term scale delta, is >= 1/delta.
+Numerically 1/delta >= 1.2 K_0 at both gamma, i.e. strictly WORSE than the 0.2-0.3 K_0 that
+Phi_h itself already pays. Predicted: max_b delta * K_0 in [1.3, 1.6]; mean_b delta * K_0 in [0.7, 0.9].
+Equality in the bound is attained by G == 1, so the stated extremal problem is degenerate: its
+optimum is the constant function, which returns the trivial bound.
+
+P2 (independent recomputation of 234's load-bearing number). ||hat Phi_1||_1 computed here by my own
+FFT: in [0.25, 0.33] at gamma = 1e-6 and in [0.30, 0.36] at gamma = 1e-4.
+
+P3 (threshold). Writing the requirement of 234 (eps Y^(1/3) in total over h <= K_0, trivial
+X/K_0 = 0.88 Y^(1/3) per harmonic) against a Fourier-in-R bound ||hat G||_1 * max_R |inner|,
+and granting PERFECT square-root cancellation |inner| = X^(1/2): the route needs
+||hat G||_1 <= c eps Y^(-1/12). Predicted deficit exponent exactly 1/12.
+
+P4 (the non-degenerate variant, approximation not majorisation). The budget forces uniform
+precision eta <= delta/K_0 (else the h-sum over K_0 harmonics overruns eps Y^(1/3)). LP:
+minimise ||hat G||_1 over G with ||G - delta||_inf <= eta = delta_max/K_0. Predicted optimum
+>= 0.5 * ||hat delta||_1: the 0.3 is forced, not an artefact of the particular majorant.
+Held out at the second, larger K_0: ratio optimum/measured stays in [0.5, 1.0].
+
+P5 (control). At the useless precision eta = delta_max (approximation to within the full amplitude)
+the LP optimum collapses to <= 0.05, showing it is the roughness scale, not the sup norm, that
+forces the mass.
+
+Verdict registered in advance: idea 14 is DISPROVED - the stated majorant problem is degenerate and
+its floor 1/delta is worse than what Phi_h already achieves, and the approximation variant does not
+lower the 0.3. Any clause above that fails, including against this verdict, will be reported.
