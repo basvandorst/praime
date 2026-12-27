@@ -1,0 +1,110 @@
+h318 / section 363 — mechanism of section 359's 1/p law.
+Registered after the machinery check P0 (mach.json) and before every other run.
+Seed for the held-out draw: 318.  Held-out Y drawn by heldout.py from [1e11, 2e11]
+with numpy default_rng(318); its value is NOT inspected until VERDICT_BEFORE_HELDOUT.txt
+is written and hashed.
+
+OBJECT.  u_x is the narrow-passage phase of h280/passlib.py.  For a pair (x, x+d),
+u_x - u_{x+d} = Yd/(x(x+d)) + (best_x - best_{x+d})  (mod 1), since u = alpha - 1 + best
+and {Y/x} - {Y/(x+d)} = Yd/(x(x+d)) mod 1.  c_d = (2/(MN)) sum_x D_M(u_{x+d} - u_x),
+D_M(t) = sum_{m<=M} cos(2 pi m t).  r_d = median-detrended c_d on section 357's window
+[d*/2, 3d*/2].  All as in sections 354/357/359, reproduced in P0.
+
+DERIVATION 1 (the candidate section 359 named: a residue bias of N mod p).
+If N has n_r points in class r mod p, the number of pairs at separation d is
+sum_r n_r n_{r+d mod p}.  For p | d that is sum_r n_r^2; for p ndiv d it is a shifted
+correlation.  By Cauchy-Schwarz sum_r n_r^2 >= sum_r n_r n_{r+s} for every s, with
+equality iff the n_r are flat.  So ANY residue bias of N mod p produces a pair-count
+EXCESS for p | d, of relative size Var(n_r)/mean(n_r)^2.  Section 359 measured the
+pair count to have no class structure (npair PRIME-COMP z = +1.24, +0.99, -1.09, -0.09,
++0.39 at its five scales).  The named candidate therefore predicts an effect exactly
+where none is measured.
+
+DERIVATION 2 (quadratic residues / exact hits, the directive's item 1).
+An exact hit is x with ||Yd/(x(x+d))|| = 0, i.e. i*x(x+d) = Yd for an integer i.  With
+s = 2x + d this is s^2 = d^2 + 4Yd/i, s == d (mod 2).  Let p be odd, p ndiv Y, p || d,
+d = p d' with p ndiv d'.  If p ndiv i then v := d^2 + 4Yd/i == 0 (mod p), so p | s, so
+p^2 | v; but v = p^2 d'^2 + 4 Y p d'/i, so p^2 | v forces p | 4Yd'/i, i.e. p | Y d' --
+false.  Hence every exact hit has p | i.  As i runs over the ~3d/4 integers in
+(d/4, d], the density with p | i is 1/p.  So the QR/square mechanism predicts for
+p || d a suppression of exact hits by a FACTOR 1/p, not by 1 - kappa/p.  (For p ndiv d
+the standard count gives v a square mod p for (p+1)/(2p) of i, a factor ~1/2 with no
+p-grading.)  This is a far stronger and differently shaped p-dependence than measured.
+
+DERIVATION 3 (two candidate shapes for the law itself).
+Law A, section 359's: r_d = A (1 - kappa_rel * S(d)), S(d) = sum_{p | d, p < d} 1/p,
+kappa_rel = kappa/A measured at 1.68-2.05.
+Law M, multiplicative: r_d = A * prod_{p | d, p < d} (1 - 2/p).
+1 - 2/p is the density of x mod p with p ndiv x(x+d) when p ndiv d, i.e. a
+singular-series-type local factor.  To first order in S the two agree because
+kappa_rel ~ 2.  They separate on d with two or more distinct small primes and on even d:
+  d = 6:   A gives 1 - 1.9*(1/2+1/3) = -0.583 A;  M gives (1-1)*(1/3) = 0.
+  d even:  A gives a strictly negative value whenever d has another small factor;
+           M gives exactly 0 for every even d, and M is never negative.
+Section 359 reports the EVEN class mean at or slightly below zero at all five scales,
+which is Law M's prediction and not Law A's.
+
+DERIVATION 4 (where the class structure must sit).
+D_M(t) = M at t = 0 and is bounded by 1/(2|sin pi t|) away from it.  Pairs with
+|theta| < 1/(2M) each carry ~M; there are ~2N/M of them, total ~2N, i.e. O(1) after the
+2/(MN) normalisation.  Pairs with |theta| >> 1/M carry O(1/|theta|) with oscillating
+sign.  So if the class structure is a near-coincidence effect it must live in the
+|theta| < 1/M part.
+
+CLAUSES (bands derived above or from the stated null; "s.e." always the null's own).
+
+P1  Residue bias of N mod p is absent and the named candidate is refuted.
+    (a) For p in {2,3,5,7,11,13}, max_r |n_r/(N/p) - 1| < 4/sqrt(N/p) at every open
+        scale (4 s.e. of a flat multinomial).
+    (b) The pair-count class gap (p|d minus p ndiv d, on section 357's window) has
+        |z| < 2 for every such p at >= 2 of 3 open scales.
+    FALSIFIER: (a) breached for any p at two scales, or (b) |z| >= 2 for p = 2 or 3 at
+    all three scales.  Prior that the candidate is refuted: 0.80.
+
+P2  Exact hits.  FIRST check the class is non-empty (section 359's rule): count
+    E = #{x : (Yd) mod (x(x+d)) == 0} summed over the window.
+    If mean E per d < 0.5 at the largest open scale, P2 is UNTESTABLE and reported so.
+    If testable: the ratio E(p|d)/E(p ndiv d) for p = 3 lies in [0.15, 0.55], i.e. near
+    1/p and far from the measured 1 - 1.9/p = 0.37... (NOTE: 1/3 = 0.333 and
+    1 - 1.9/3 = 0.367 are NOT separable at p = 3; the discriminating prime is p = 2,
+    where 1/p = 0.5 and 1 - 1.9/2 = 0.05, and p = 13, where 1/p = 0.077 and
+    1 - 1.9/13 = 0.854).  So the registered test is at p = 2 and p = 13:
+    E(2|d)/E(2 ndiv d) in [0.3, 0.7] and E(13|d)/E(13 ndiv d) in [0.02, 0.2] would
+    confirm the QR mechanism; the measured r-law predicts 0.0-0.1 and 0.8-0.9.
+    Prior: 0.50 untestable, 0.10 QR confirmed, 0.40 QR refuted.
+
+P3  Full-band control: x over ALL integers in (X, 2X], u = {Y/x} (no passages).
+    The class structure persists: c_2 < c_3 < c_5 < 0 in the per-prime regression at
+    >= 2 of 3 open scales, and chi^2/dof for f = 1/p is below that for f = const at
+    >= 2 of 3.  Prior that it persists: 0.70.
+    FALSIFIER: the per-prime coefficients are consistent with zero (all |t| < 2) at
+    >= 2 of 3 scales.
+
+P4  Law A against Law M (Derivation 3), on the per-d r_d with equal weights, fitting
+    A (and kappa_rel for A) by weighted least squares:
+    (a) the EVEN-d class mean lies within 2 s.e. of Law M's prediction (0) and more
+        than 2 s.e. from Law A's (strictly negative, computed per d);
+    (b) Law M's chi^2/dof <= Law A's at >= 2 of 3 open scales.
+    Prior: 0.55 Law M, 0.30 Law A, 0.15 not separable.
+    FALSIFIER for Law M: (a) reversed, i.e. the EVEN mean more than 2 s.e. below 0.
+
+P5  The class structure lives in the near pairs: splitting c_d at |theta| < 1/M, the
+    near part carries a fraction in [0.5, 1.2] of the full PRIME-minus-EVEN gap at
+    >= 2 of 3 open scales.  (Derivation 4; band is wide because the far part is
+    oscillating and can take either sign.)  Prior 0.65.
+
+P6  Character test (directive item 4).  Regress r_d on the Legendre symbols
+    (-d | p) and (d | p) for p = 3, 5, 7 over d coprime to p.  Prediction: no symbol
+    reaches |z| = 2.5 (Bonferroni over the six symbols, two-sided 0.05 is 2.64) at
+    >= 2 of 3 open scales, so the character-sum connection is SUPERFICIAL.
+    Prior 0.75 superficial.
+
+HELD OUT (one fresh Y, drawn with seed 318, value unseen until the verdict is hashed):
+H1  P1(a) holds at the held-out Y.
+H2  The winner of P4 at the open scales also wins at the held-out Y.
+H3  Per-prime coefficients c_2 < c_3 < c_5 < 0 at the held-out Y.
+H4  P6's verdict (superficial / not) is the same as at the open scales.
+H5  The full-band control's verdict (P3) is the same as at the open scales.
+
+OPEN SCALES: Y = 1e8, 1e9, 1e10, with M = 2000 and section 357's window
+[floor(d*/2), floor(3 d*/2)] computed from my own c_d, not quoted.
