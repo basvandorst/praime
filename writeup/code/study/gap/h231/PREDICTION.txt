@@ -1,0 +1,40 @@
+h231 (point 48: the signs of the fragment sums), registered before any run.
+Time stamp: REGISTERED.sha256.
+
+OBJECTS. Block x in (X, 2X], X = isqrt(Y)//2; narrow cut k > 0.44 gamma^(-1/6); fragments = maximal
+contiguous narrow runs with npass == 1 (section 267).  For a fragment starting at column x0 with
+length ell: c = alpha_{x0} = {Y/x0 - n x0} (section 258, proved), theta = -beta'_{x0} mod 1,
+gamma = Y/x0^3, and B = sum_{0<=h<ell} psi(c + h theta + gamma h^2).
+Midpoint phase: c_mid = c + (ell-1) theta / 2 + gamma (ell-1)(2 ell-1)/6  (the m=1 phase centre).
+Dirichlet factor: D = sin(pi ell theta)/sin(pi theta).
+
+THE TAUTOLOGY, DECLARED IN ADVANCE.  B is by section 258 an exact function F(ell, theta, c, gamma).
+Therefore "sgn(B) is predictable from (ell, theta, c)" is NOT a finding: it is the definition, and a
+high accuracy in item 2(iii) of the directive carries no information, exactly as h224's
+|B|/sqrt(Q_in) = 1.000 for fragments was a tautology.  The informative question is whether the
+POPULATION of (theta, c) over the fragments at a given Y is biased, so that sum_frag F is
+systematically nonzero.  Every prediction below is therefore about the population, not the predictor.
+
+P1 (tautology check, must hold or everything else is void).  F(ell, theta, c, gamma) reproduces the
+    measured B to <= 1e-9 for >= 99.5 % of fragments at both scales (the rest from n or k changing
+    inside a run through a float tie).  If this fails the fragment definition is wrong.
+P2 (m=1 reduction).  B ~ -(1/pi) D sin(2 pi c_mid): sign agreement >= 0.85 at 1e10 and 1e12, and the
+    correlation of B with -(1/pi) D sin(2 pi c_mid) is >= 0.90.  (Registered because the whole sign
+    question then reduces to the equidistribution of c_mid, which is the point of this task.)
+P3 (is c pinned?).  c is uniform on (0,1) given theta to within a discrepancy D*(c) <= 0.06, and
+    |sum e(c)| / sqrt(N_frag) lies in [0, 3] (sign-flip/rotation null = 1).  A fragment begins where a
+    resolved cell ends, so a pinned c is a real possibility; if D*(c) > 0.2 the offset is structural.
+P4 (the decisive one: is the sign phase equidistributed?).  c_mid is equidistributed over fragments:
+    D*(c_mid) <= 0.06 and |sum e(c_mid)|/sqrt(N_frag) in [0, 3] at both scales.
+P5 (sign total).  |sum sgn(B)| / sqrt(N_frag) in [0, 3] at both scales, consistent with the sign-flip
+    null; and no (theta-class, c-bin) cell deviates beyond 3.5 sigma after a Bonferroni count of cells.
+P6 (held out at 1e13, registered now, run last and only once).  P1, P4, P5 hold at 1e13 with the same
+    thresholds, and D*(c_mid) at 1e13 lies within 0.02 of its 1e12 value.
+
+VERDICT RULE.  The signs are "predictable" in a sense useful to 48 only if the population phase
+c_mid is NOT equidistributed, i.e. P4 fails with a bias that grows with N_frag.  We predict P4 HOLDS
+(signs equidistributed to our resolution) and therefore that the sharpest statement of 48's
+elementary side is: the magnitudes obey the exact parameter-free law of 269/271, and the signs are
+equidistributed to resolution 1/sqrt(N_frag) ~ Y^(-1/8) per Y, so a bias of relative size eps needs
+eps^(-2) Y^(-1/4) samples to see.  If instead P3 fails (c pinned) while P4 holds, the pinning is
+absorbed by the drift (ell-1) theta / 2 and that is itself the finding.
