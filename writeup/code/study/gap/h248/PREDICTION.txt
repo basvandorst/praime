@@ -1,0 +1,29 @@
+h248 / idea 23 (Li's factoring trick ported to the window parity)
+Registered 27 Dec 2026, 12:05 UTC, BEFORE any measuring run.
+
+Setting. p prime near Y; G = next_prime(p) - p the true gap; candidates = integers in (p, p+G].
+Locator queries pi(y) mod 2 at y in (p, p+G]. Li's method reads D at the point y_0 where the
+smoothing weight starts to fall, and needs d(n) for the O(H) integers of the transition,
+H = Y^(9/28).
+
+P1 (placement i, transition below y: factored set = (y-H, y)).
+    min over factored N of |N - p| = 0, i.e. p ITSELF is factored, at all three scales.
+    Reason to expect: y - p <= G << H, so p lies inside (y-H, y).
+P2 (placement ii, transition above y: factored set = (y, y+H)).
+    min |N - p| = (y+1) - p <= G, so INSIDE the refined rule's forbidden zone, not outside it.
+    At the first query y = p+1 this is 2.
+P3 (scale separation). H/G in [1e2, 1e5] at Y = 1e8, and H/G grows with Y.
+    H = Y^(9/28): 238, 1151, 5559 at 1e8, 1e10, 1e12 (derived, to be confirmed as integers).
+P4 (the crux). Fraction of candidates whose integers lie in the factored set = 1.000 at every
+    scale and in BOTH placements; i.e. the method factors every integer that could be the next
+    prime. Hence idea 23's premise ("the integers factored are at distance up to Y^(9/28) from p,
+    far outside any gap bound G") is FALSE: the maximum distance is Y^(9/28), the minimum is 0.
+P5 (no safe placement; derivation, not measurement). There is no offset of the transition that
+    both determines D(y) and misses all candidates. Expect: proved in one line from
+    H >> G plus "S determines D only at the foot of the weight".
+P6 (end-to-end, point 49). Granting a rule that permits this factoring, the locator costs
+    p^(9/28+o(1)) per query and O(log p) queries, so the exponent stays 9/28 = 0.32142857 < 1/3;
+    49 would follow ARITHMETICALLY. Predict: the chain holds on exponents, and the binding
+    objection is the rule, not the arithmetic.
+P7 (held out, Y = 1e14, run only after the verdict is written).
+    P1, P2, P4 hold with the same values; min distance 0 in placement (i), candidate fraction 1.000.
