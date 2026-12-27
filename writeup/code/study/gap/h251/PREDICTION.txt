@@ -1,0 +1,65 @@
+PREDICTION — h251, idea 27 (do counting oracles factor?)
+Registered 27 Dec 2026, 12:2x UTC, before any run of this fork.
+
+All derivations below were done by hand before writing this file. The runs only
+check them. Exact integers throughout; every Y is CONSTRUCTED from known primes,
+so nothing in this fork factors anything.
+
+DERIVED BY HAND (to be confirmed):
+
+C1  Group-testing identity. For squarefree Y, squarefree s, j = |P(s) cap P(Y)|:
+        d(Y s) / (d(Y) d(s)) = (3/4)^j   exactly.
+    So one query returns j, the NUMBER of prime factors of Y inside P(s).
+    Predict: 0 failures in >= 2000 random (Y, s) pairs, exact integers.
+
+C2  Collapse identity, general. S = P(s), f_p = v_p(s), e_p = v_p(Y):
+        d(Y s) = [prod_{p in S} (e_p + f_p + 1)] * [d(Y) / prod_{p in S} (e_p + 1)].
+    Every multiplicative query is a function of {e_p : p in S} and d(Y) alone.
+    Predict: 0 failures in >= 2000 pairs, including non-squarefree Y and s.
+
+C3  Semiprime information content is ZERO. For Y = p q, p != q primes, and any s
+    with P(s) cap {p,q} = empty: d(Y s) = 4 d(s), independent of (p,q).
+    Predict: over >= 40 semiprimes at a fixed scale sharing one multiplier list,
+    the full answer vector is IDENTICAL for every Y -- 0 distinguishing pairs.
+
+C4  (registered AGAINST my own brief) The brief's information route fails.
+    The brief proposes "each query gives O(log log Y) bits, factorisation needs
+    Omega(log Y / log log Y) bits, hence an obstruction". I predict the per-query
+    bit count is log2 d(Ys), whose maximal order is 2^(O(log n / log log n)), i.e.
+    log2 d = O(log n / log log n) bits -- the SAME order as the brief's lower
+    bound, not smaller. Predict: max over a sample at n ~ 1e12 of
+    log2 d(n) / log2 log2 n >= 2.0, so the counting argument cannot close.
+    If this holds, the brief's suggested theorem does not exist and I must say so.
+
+C5  No speed-up in bit complexity. A query testing m primes needs multiplier
+    s = prod_{p in S} p with bit length >= m. Predict bits(s)/|S| >= 4 for
+    S a set of primes in [100, 10^6], so query length >= number of primes tested:
+    group testing with a d-oracle costs the same bits as trial division, up to
+    a log factor. Predict ratio in [6, 21] for the sampled ranges.
+
+C6  Prime-power leak is empty for the hard case. Every semiprime has d = 4; the
+    other integers with d(Y) = 4 are exactly p^3, distinguished by an exact
+    integer cube root, which is polylog-computable without the oracle.
+    Predict: over the sample, {Y : d(Y) = 4} splits exactly into pq and p^3 with
+    0 misclassifications by the cube-root test.
+
+C7  Contrast with phi and sigma (the control). A phi-oracle or sigma-oracle
+    factors semiprimes immediately: phi(pq) = N - (p+q) + 1 gives p+q, then one
+    quadratic. Predict: 0 failures recovering (p,q) from (N, phi(N)) and from
+    (N, sigma(N)) over >= 200 semiprimes. This is the control that shows the
+    method of C3 is not vacuous: it distinguishes functions that DO leak from d,
+    which does not.
+
+C8  HELD OUT, run only after the verdict is written and hashed: repeat C1 and C3
+    at semiprimes near 10^15. Predict 0 failures and an identical answer vector.
+
+PROPOSITION A (meta, no run): any theorem "no polylog-time algorithm with a
+D-oracle outputs a nontrivial factor of Y" implies factoring is not in P, since
+such an algorithm may ignore the oracle. Hence the negative direction cannot be
+settled unconditionally; only restricted-model collapse theorems are available.
+I expect this to be the decisive structural point of the section.
+
+VERDICT I EXPECT: the d/D-oracle does NOT give factoring in the multiplicative
+query model, so the "at least as hard as factoring" barrier is NOT available for
+point 50, and the weight falls back on Proposition 7 (class numbers) together
+with Propositions 1 and 3 of PAPER_BARRIER_27DEC.md.

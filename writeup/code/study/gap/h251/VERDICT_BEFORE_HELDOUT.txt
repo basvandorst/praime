@@ -1,0 +1,50 @@
+VERDICT — h251, idea 27, written 27 Dec 2026 ~12:30 UTC, BEFORE the held-out run.
+
+SETTLED: the NEGATIVE direction, in the multiplicative query model. A D-oracle
+does not give factoring there; the "at least as hard as factoring" barrier is
+NOT available for point 50.
+
+1. Proposition A (meta, proved): any unconditional theorem "no polylog algorithm
+   with a D-oracle factors" implies factoring not in P, since the algorithm may
+   ignore the oracle. So only restricted-model theorems are provable today, and
+   the model must be stated. This is the structural point of the section.
+
+2. Theorem D (collapse, proved + 2500/2500): every multiplicative query is a
+   function of {e_p(Y) : p in P(s)} and d(Y) alone. d is blind to the IDENTITY
+   of primes; it sees only the exponent multiset.
+
+3. Corollary (zero information, 40/40 with ONE distinct answer vector): for
+   Y = pq the oracle returns 4*d(s) for every coprime multiplier, identical
+   across all semiprimes. On the semiprime promise the oracle transmits 0 bits.
+
+4. Theorem E (the positive direction, implemented and correct, but no speed-up):
+   group testing via d(Ys)/(d(Y)d(s)) = (3/4)^j locates a factor in 11/14/17
+   queries over prime lists of size 1229/9592/78498 -- an exponential reduction
+   in QUERY COUNT -- while the query bit-length is 28256/285896/2877952, i.e.
+   1.47/1.30/1.54 times the trial-division bit cost over the same range. The
+   oracle compresses pi(B) divisions into O(log pi(B)) queries, and each query
+   costs as many bits to write as the divisions it replaces. Flat over two
+   decades. No asymptotic gain.
+
+5. C4 FAILED AGAINST THE BRIEF, as registered: the brief's information-counting
+   route does not exist. Per-query information is log2 d(Ys) = O(log n/log log n)
+   bits, the SAME order as the factorisation's requirement, not O(log log n);
+   measured ratio log2 d / log2 log2 n reaches 2.21 and grows. The obstruction is
+   structural (which primes a multiplier can name), not information-theoretic.
+
+6. pi-oracle: dead with no mechanism at all. pi(x) is a function of x alone and
+   never mentions Y, so answers depend on the factorisation only through points
+   the algorithm itself chooses; and unlike d there is no multiplicative identity
+   linking pi to divisors of Y. Asymmetry stated, not a theorem (Proposition A).
+
+7. Control (400/400): phi- and sigma-oracles DO factor semiprimes instantly
+   (p+q from N and phi or sigma, then one quadratic). So the method of item 3 is
+   not vacuous: it separates functions that leak from d, which does not.
+
+CONSEQUENCE FOR POINT 50: the factoring barrier is unavailable. The weight falls
+back on Proposition 7 of PAPER_BARRIER_27DEC.md (class numbers, the project's
+only established hardness link, section 285/265) together with Propositions 1
+and 3 (piece count, and the output-size floor C >= 1/2).
+
+HELD OUT, not yet run: C1 and C3 at semiprimes near 10^15. Predict 0 failures
+and again exactly one distinct answer vector.
