@@ -1,0 +1,42 @@
+REGISTRATION — section 333, repairing section 332's crack (h289)
+Registered before any run.  Held-out scale Y = 44 905 613 779 (random, absent from every batch).
+All arithmetic in exact integers / Fractions.
+
+CLAIM UNDER TEST — Proposition BR3.  Section 332 item 3 found that Theorem BR's collapse of the
+bulk repair to the single integer Delta fails at the table's own operating point M = sqrt(l):
+|E| >= 1/2 on 8.0 % of pieces at 1e8 and 4.0 % at 1e10.  The proposed repair: refine the
+tolerance interval.  Partition [0, D/M) into J equal subintervals and set
+
+   n_j^- = #{t in S_- : r_t in [jD/(MJ), (j+1)D/(MJ)) },
+   n_j^+ = #{t in S_+ : D - r_t in that interval },
+   Ehat  = sum_j (j + 1/2)/(MJ) * (n_j^- - n_j^+).
+
+Since r_t/D is within 1/(2MJ) of the midpoint of its subinterval,
+   |E - Ehat| <= |S| / (2 M J).
+At M = sqrt(l) the measured max |S|M/(2l) is 1.86 (section 332), so |S|/(2M) <= 1.86 and the
+bound is 1.86/J.  J = 5 gives 0.372 < 1/2; J = 4 gives 0.465, marginal.
+
+P1.  The inequality |E - Ehat| <= |S|/(2MJ) holds at every piece, every J tested, 0 failures,
+     in exact rationals.  (It is a proof, so a failure means my code is wrong.)
+P2.  With J = 5, max over all pieces at the two main scales of |E - Ehat| < 1/2.
+     Registered band for that maximum: [0.01, 0.45].  Falsifier: >= 0.5.
+     Derivation of the band: the worst case of the bound is 0.372, but the true error is a sum
+     of |S| ~ 2 sqrt(l) roundings of mean zero and half-width 1/(2MJ), so it concentrates to
+     about sqrt(|S|/12)/(MJ) ~ 0.02; the max over ~75 pieces should sit a few sd above that,
+     hence a band whose top is the deterministic bound and whose floor is 0.01.
+P3.  J_min, the least J making |E - Ehat| < 1/2 at EVERY piece of a scale, is at most 3.
+     Band: J_min in {2, 3}.  J = 1 is predicted to FAIL (then Ehat = -Delta/(2M), of size
+     ~ sqrt(|S|)/(2M) ~ 0.08, against a true |E| reaching 0.80).
+P4.  J_min does not grow with Y: the three scales give values differing by at most 1.
+P5.  Held out: P2 and P4 hold at Y = 44 905 613 779.
+
+CONSEQUENCE IF IT HOLDS, registered now so it cannot be fitted afterwards: the collapse is
+restored at the operating point at the price of 2J = 6 to 10 integer counts per piece instead
+of one, a number independent of l and Y, and each of the same type as Delta (a count of t < l
+with N_t mod D in an interval).  So section 332 item 3's crack is a defect of the STATEMENT
+"the whole bulk repair is the single integer Delta", not of the chain: the open edge stays
+Delta together with (H1)/(H2), with "Delta" read as O(1) interval counts of one primitive.
+Nothing about the barrier case gets stronger: a constant number of counts of an object nobody
+can compute is still an object nobody can compute.
+
+EXPECTED VERDICT: P1 holds, P2 holds, P3 gives J_min = 2 or 3, P4 holds, P5 holds.
