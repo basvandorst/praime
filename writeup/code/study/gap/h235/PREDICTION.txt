@@ -1,0 +1,52 @@
+h235 (idea 8: shear the tilted count into a lattice count), registered before any run.
+Time stamp: REGISTERED.sha256.
+
+OBJECTS. Top octave of the band: x in (X, 2X], X = sqrt(Y)/2, so beta' = {Y/x^2} sweeps the circle
+3 times (section 257). gamma_x = Y/x^3; K_0(x) = 1.1447 gamma_x^(-1/3); beta'_x = (Y mod x^2)/x^2 and
+alpha_x = (Y mod x)/x, both in exact integer arithmetic. Minimiser: k_x = argmin_{k>=1}(k^2 gamma + ||k beta'||),
+j_x = the nearest integer to k_x beta'_x. A SHEAR STRETCH is a maximal run of consecutive x with (k,j) constant.
+ell_s = its length. D_s = gamma * ell_s^2 (the hyperbola's deviation from its tangent across the stretch,
+up to the factor 1/2) measured in lattice units.
+
+DERIVATION BEHIND THE PREDICTIONS (to be stated as propositions in the write-up):
+(i) For n in Z the map (x,y) -> (x, y - n x) is in SL_2(Z), fixes every column, and acts trivially on the
+    summand: alpha_x = {Y/x} = {(Y - n x^2)/x} because n x^2 = 0 mod x. The integer shear does no work.
+(ii) V(Y) is a unimodular invariant of the lattice point set, so no GLOBAL g in SL_2(Z) can simplify it;
+    a gain must come from different g on different cells, and for a slope p/q with q > 1 the unimodular map
+    mixes x and y, so it does not preserve the fibration by columns on which V' is summed.
+(iii) The minimiser-k cell in beta' has width ~ gamma^(1/3)/k, and beta' advances by 2 gamma per column, so
+    ell_s ~ gamma^(-2/3)/(2k) = K_0^2/(2.62 k); at the typical k ~ K_0 this is ~ K_0/2 (section 234's K_0/3).
+(iv) Hence D_s ~ gamma K_0^2/(2.62 k)^2 ~ 1.5 K_0^(-3) K_0^4/(6.9 k^2) = 0.22 K_0/k^2: for k ~ K_0,
+    D_s ~ 0.22/K_0 << 1. A lattice-count theorem with exponent < 1 needs the arc to bend by >> 1 across the
+    region; a single-shear stretch bends by 1/K_0. The two scales (one shear: K_0^2/k; curvature of order one:
+    gamma^(-1/2) = (K_0/1.1447)^(3/2)) are equal at k ~ K_0^(1/2), so only minimisers k <~ K_0^(1/2) give
+    stretches that see curvature.
+
+P1 (shear identity, exact). Over 100000 random (Y, x, n) with Y <= 10^12, x in the top octave, |n| <= 10^3:
+    (Y mod x) = ((Y - n x^2) mod x) in integers, and {x beta'_x} = alpha_x. Prediction: 0 failures of 100000
+    in each clause. (If this fails the derivation is wrong and everything below is void.)
+P2 (implementation). My minimiser's indicator agrees with gap/h210/safe.py with ZERO differing columns at
+    Y = 10^8 and 10^10, and max|a_mine - a_safe| < 1e-12.
+P3 (stretch law). Mean ell_s over the top octave, divided by K_0 at the block foot, lies in [0.15, 0.8] at
+    both 10^8 and 10^10; and median(ell_s * k / K_0^2) lies in [0.1, 1.2].
+P4 (the decisive number: the stretches are below the curvature scale). median(D_s * K_0) lies in [0.05, 2.0]
+    at both scales, i.e. median D_s ~ 1/K_0 and not order 1; and the fraction of stretches with D_s >= 1 is
+    below 0.02 at both scales. Prediction: median(D_s * K_0) = 0.2 +- 0.15.
+P5 (where curvature is visible). Every stretch with D_s >= 1 has k <= 3 K_0^(1/2); the share of COLUMNS in
+    such stretches is below 0.05 at both scales, and the share of |B|-mass (sum of |psi(alpha)-psi(alpha-b)|
+    over those columns, as a proxy for the tilted sum's mass) is below 0.08.
+P6 (how many shears). (number of shear stretches)/Y^(1/3) lies in [0.3, 3.0] at both scales.
+P7 (non-convexity cost). For stretches of forced length L (L = 8, 16, ..., 512) at the top octave, the error
+    of the single-shear linear model against the true sum of floor(Y/x) grows with exponent 3.0 +- 0.4 in L
+    over L >= 64 at Y = 10^8, and error/(gamma L^3/6) lies in [0.2, 5] at L = 512.
+P8 (HELD OUT, registered before the run, bars included). At Y = 10^12, from 40 random Y on a 20 % window:
+    median(D_s * K_0) = (value at 10^10) +- 25 %; fraction of stretches with D_s >= 1 below 0.02;
+    mean ell_s / K_0(foot) within 20 % of the 10^10 value; (number of stretches)/Y^(1/3) in [0.3, 3.0].
+
+VERDICT RULE. Idea 8 gives Theorem N something only if a lattice-count theorem can act on a single-shear
+region, which needs D_s >~ 1 on a positive share of the mass. We predict D_s ~ 1/K_0 on the bulk of the mass,
+so the route is priced at ZERO on the narrow part (per-stretch lattice counting returns the trivial ell_s,
+and summing the ~Y^(1/3) stretches returns the trivial Y^(1/3)), while on the resolved part (k <~ K_0^(1/2))
+a single shear does span the curvature scale but those stretches carry a share below 0.08 of the mass.
+If instead P4 fails and D_s is of order 1 on a positive share, idea 8 becomes the concrete open lemma
+"Huxley's bound for the sheared arc over a single minimiser cell", which would attack 48 on that share.
