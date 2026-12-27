@@ -1,0 +1,81 @@
+Section 343 -- Does the Bombieri-Iwaniec method give Hypothesis K?
+Fork h298. Registered 27 Dec 2026 before any empirical check.
+Seed for all random draws: 20261227 (stated here, used nowhere else).
+
+SETUP (derived from GAP_25DEC.md sec.328 item 4 before registering; arithmetic only,
+no data touched).  Phase f(k) = 2m sqrt(Y(nk+j)/k).  Writing nk+j = nk(1+j/(nk)),
+  f(k) = 2m sqrt(Yn) (1 + j/(nk))^{1/2},
+so the k-dependent part has f^{(r)}(k) asymp m j sqrt(Y/n) / k^{r+1}.  On a dyadic
+block k ~ K this is F/K^r with F = m j sqrt(Y/n)/K, constant on the block.  With
+j asymp k asymp K_0 asymp Y^{1/6} and m,n = O(1): F asymp Y^{1/2}, M = K_0 asymp Y^{1/6},
+first-derivative size y = F/M asymp Y^{1/3}.
+
+CONVENTION.  Exponent pair (p,q):  sum_{m~M} e(f(m)) << (F/M)^p M^q = y^p M^q,
+when f^{(r)} asymp F/M^r.  Fixed by two checks done before registration:
+ - trivial (0,1) gives M;
+ - (1/2,1/2) gives y^{1/2}M^{1/2} = Y^{1/6+1/12} = Y^{1/4}, reproducing sec.328's
+   second-derivative figure Y^{1/4} exactly.  (The rival convention F^p M^q gives
+   Y^{1/3} here and does NOT reproduce sec.328, so it is the wrong one.)
+
+P1  Form.  At fixed (m,j,n) the k-sum is a one-variable exponential sum satisfying
+    the exponent-pair hypothesis f^{(r)} asymp F/M^r on dyadic k-blocks, with F
+    constant on the block to within a factor 2.  EXPECT UPHELD.
+    FALSIFIER: measured f^{(r)} k^{r+1} / (m j sqrt(Y/n)) varies by more than a
+    factor 4 across a dyadic block, for any r in 1..4, at any scale tested.
+
+P2  Scope of sec.328.  Section 328 item 4 tested ONLY the second-derivative test
+    (= pair (1/2,1/2)); it tested no A-process pair.  EXPECT UPHELD.
+    FALSIFIER: sec.328 names a third- or higher-derivative test or any pair other
+    than (1/2,1/2).
+
+P3  Criterion.  An exponent pair (p,q) beats the trivial bound on our sum iff
+    2p + q < 1, and then gives Hypothesis K with delta = (1 - (2p+q))/6.
+    EXPECT UPHELD (derived; to be re-checked symbolically).
+    FALSIFIER: the identity y^p M^q = Y^{(2p+q)/6} fails for y = Y^{1/3}, M = Y^{1/6}.
+
+P4  Best classical pair.  Over the A/B closure of the trivial pair to depth 8,
+    min(2p+q) = 13/14, attained at (1/14,11/14) = A A B (0,1), giving delta = 1/84.
+    EXPECT UPHELD.
+    FALSIFIER: some pair in the closure has 2p+q < 13/14.
+    (Registered band: min(2p+q) in [0.90, 0.96]; sampling error nil, the closure is
+    exact rational arithmetic.  Floor it could hit: 1/2, the conjectural value,
+    which the closure cannot reach since every A/B iterate has p > 0.)
+
+P5  Bombieri-Iwaniec itself.  The BI pair (9/56,37/56) has 2p+q = 55/56 < 1, so BI
+    DOES beat trivial, giving delta = 1/336 -- but it is WORSE for our sum than the
+    classical (1/14,11/14).  EXPECT UPHELD.  So the brief's three outcomes are all
+    wrong as posed: BI neither fails the hypotheses nor is it the right tool.
+    FALSIFIER: 2p+q >= 1 for (9/56,37/56), or 55/56 < 13/14.
+
+P6  The conjecture.  The exponent pair conjecture (eps,1/2+eps) gives
+    2p+q -> 1/2, hence delta -> 1/12, exactly sec.328's square-root value for
+    cancellation across k.  EXPECT UPHELD.  FALSIFIER: the limit is not 1/12.
+
+P7  Ordering.  measured saving Y^{0.0928} (sec.328) > conjecture 1/12 = 0.0833
+    > best classical 1/84 = 0.0119.  A proof must be weaker than the truth, so this
+    ordering is a consistency check on the whole picture.  EXPECT UPHELD.
+    FALSIFIER: any of the three out of order.
+
+P8  The obstruction I expect to be real.  The weight w_{m,k}(j;n) is (sec.324) a
+    pure phase times a real Dirichlet kernel.  Its k-dependence must be removed by
+    partial summation, which costs its total variation in k.  I expect the Dirichlet
+    kernel's variation is NOT O(Y^eps) uniformly, and that this -- not the spacing
+    problems and not the derivative law -- is where an unconditional proof of
+    Hypothesis K fails.  EXPECT UPHELD (prior 0.6; genuinely uncertain).
+    FALSIFIER: measured total variation of w in k over the block is O(log) at three
+    scales, i.e. TV / log(K_0) bounded by 10 and not growing.
+
+P9  Second spacing problem.  Irrelevant to the verdict: the A-process route uses
+    no spacing hypothesis at all (it is Weyl differencing plus the second-derivative
+    test).  The spacing problems enter only if one insists on BI.  EXPECT UPHELD.
+    FALSIFIER: the A-process derivation requires a spacing hypothesis.
+
+PRIOR ON THE BRIEF'S THREE OUTCOMES (item 3), registered:
+  (a) BI suffices: 0.55   (b) BI falls short by a stated factor: 0.15
+  (c) our sum fails BI's hypotheses: 0.30
+  I register that I expect (a), and that I expect the stronger and unregistered
+  finding that a CLASSICAL pair predating BI by sixty years already suffices --
+  i.e. that sec.328's "nothing known applies" is wrong.
+
+HELD OUT: Y = 10^14 for every derivative-law and weight measurement.  Verdict on
+P1 and P8 written to VERDICT_BEFORE_HELDOUT.txt before that scale is touched.
