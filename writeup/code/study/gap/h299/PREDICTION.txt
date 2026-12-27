@@ -1,0 +1,96 @@
+h299 / section 344 -- registered before any run
+Task: resolve section 337's super-cancellation (median Q = 0.30 vs half-normal 0.674,
+factor 2.2) against section 342's exact autocovariance r(h) = 6 B_2({h beta}), and
+section 342's owed item "long passages still cancel 2.8x better than it implies".
+
+DERIVATION DONE BEFORE REGISTERING (pen and paper, to be verified in code):
+
+(D1) Parseval form of the fixed-beta variance. With psi(t) = {t} - 1/2,
+     S_n(c) = sum_{h=0}^{n-1} psi(c + h beta), variance over c uniform mod 1:
+        Var(S_n) = (1/(2 pi^2)) sum_{m>=1} m^{-2} |D_m|^2,  D_m = sum_{h<n} e(m h beta),
+        |D_m|^2 = sin^2(pi m n beta) / sin^2(pi m beta).
+     Normalised by sigma^2 = Var psi = 1/12:
+        V(beta,n) := Var(S_n)/sigma^2 = (6/pi^2) sum_{m>=1} m^{-2} sin^2(pi m n beta)/sin^2(pi m beta).
+     Sanity: n=1 gives (6/pi^2) sum m^-2 = 1. This is IDENTICAL, by Parseval, to the
+     stationary-process form V = n + 12 sum_{d=1}^{n-1} (n-d) B_2({d beta}).
+
+(D2) General-block constant. Block x in (X, cX], X = sqrt(Y), beta = Y/x^2 in [1/c^2, 1),
+     density f(beta) = (1/2) beta^{-3/2}/(c-1). Then E beta = 1/c,
+     E beta^2 = (c^2+c+1)/(3 c^3), and since beta < 1 there is no wrap at h = 1:
+        g(c) := E r(1) = 6 E beta^2 - 6 E beta + 1 = 1 - 4/c + 2/c^2 + 2/c^3.
+     g(2) = -1/4 (reproduces Corollary B). g'(c) = (4c^2 - 4c - 6)/c^4 = 0 at
+     2c^2 - 2c - 3 = 0, c* = (1 + sqrt 7)/2 = 1.8228756..., g(c*) = -0.26226...
+     g -> 1 as c -> 1+ and as c -> infinity.
+
+PRIOR on item 1's outcome, as asked: I expect the residual NOT to dissolve into a
+Jensen gap, because V is LINEAR in the r(d), so E_beta[V] = V[E_beta r] identically and
+there is no Jensen gap in that direction at all. I expect the resolution to be that
+V(beta,n) is heavy-tailed in beta: sub-linear in n for typical beta, with spikes near
+rationals that carry the mean. Mean linear, median polylog.
+
+CLAUSES (each with falsifier; ranges derived, not assumed)
+
+P1 (exact formula). (D1) matches direct computation of Var over c by brute force to
+   relative error < 1e-9 at every tested (beta, n) with n <= 200, beta from my seed.
+   FALSIFIER: any tested pair with relative error > 1e-6.
+
+P2 (sub-linear at fixed beta). For beta drawn from the band density, the MEDIAN over
+   beta of V(beta,n)/n decays: median V/n at n = 1000 is < 0.10.
+   Derived scale: Ostrowski/three-distance gives |S_n| = O(sum of partial quotients
+   with q_i <= n) = O(log n) for badly approximable beta, so V = O(log^2 n) and
+   V/n ~ log^2(n)/n ~ 0.05 at n = 1000.
+   FALSIFIER EITHER WAY: median V/n at n=1000 in [0.5, 2.0] would mean V is linear and
+   (D1) carries no extra cancellation; > 2.0 would mean super-linear.
+
+P3 (mean is linear). E_beta[V(beta,n)]/n tends to a finite constant
+   K = 1 + 2 sum_{d>=1} E_beta[r(d)], and at n = 1000 the ratio
+   E_beta[V]/(K n) lies in [0.7, 1.5].
+   FALSIFIER: outside [0.5, 2.0], or K not convergent to 3 digits by d = 5000.
+   NOTE this is registered as the side I expect to HOLD while P2 holds too; the pair
+   is the discriminating measurement, since P2 and P3 can only both hold if the
+   distribution of V over beta is heavy-tailed. If both hold, (H-tail) below is forced.
+
+P4 (heavy tail, the mechanism). ratio R(n) := median_beta |S_n| / sqrt(E_beta[S_n^2])
+   is DECREASING in n over n = 10, 100, 1000, and R(1000) < 0.5.
+   FALSIFIER: R(1000) > 0.7, or R not monotone decreasing over the three n.
+   Consequence if it holds: section 337's Q is a MEDIAN statistic compared against a
+   MEAN-based null sqrt(n/12), so a median Q of 0.30 against half-normal median 0.674
+   is the median/mean ratio and NOT extra cancellation.
+
+P5 (does it transfer to 337's actual object?). Section 337's sequence is
+   u_t = ((t^2 + c) mod x0)/x0, a QUADRATIC sequence, not a rotation. I register in
+   advance that this is a DIFFERENT object from section 342's and that section 342's
+   identification of its 2.8 with 337's factor 2.2 is therefore unproved.
+   Test: for the quadratic sequence, median_c |S_n| / sqrt(E_c[S_n^2]) at the same n.
+   PREDICTION: also < 0.7 at n = 1000 (heavy tail present in both).
+   FALSIFIER: >= 0.7, which would mean the quadratic object is NOT heavy-tailed and
+   337's factor needs a separate explanation.
+
+P6 (where 342's 2.8 lives). Of the 2.8 over-prediction at long runs, the dominant
+   cause is NOT within-run variation of beta but the dependence between run length L
+   and beta. Test: recompute the prediction (a) with each run's own mean beta and its
+   own L, (b) with L shuffled against beta at fixed marginals. If the 2.8 is L-beta
+   dependence, (b) moves the ratio by > 30 % toward 1.
+   FALSIFIER EITHER WAY: (b) moves it < 10 % (then it is within-run beta variation or
+   something else), or (b) overshoots past 1 by more than 30 %.
+
+P7 (first-piece beta range). The first piece's beta range is NOT atypically favourable:
+   V(beta,n)/n at the first piece's beta, relative to the band median, lies in
+   [0.5, 2.0]. FALSIFIER: outside that, in either direction. (Section 334's warning:
+   the first piece is the extreme of every statistic in this project, so I register
+   the null here deliberately and will report whichever side it falls.)
+
+P8 (general block). g(c) = 1 - 4/c + 2/c^2 + 2/c^3 reproduces the measured E r(1) at a
+   non-band block to within 0.01, and min_c g(c) = g((1+sqrt7)/2) = -0.26226 > -1/2,
+   so NO block gives a constant below -1/2.
+   FALSIFIER: measured E r(1) at the test block off g(c) by > 0.02, or any c found
+   with g(c) < -0.5.
+
+HELD OUT: Y = 10^12 for every band measurement; VERDICT_BEFORE_HELDOUT.txt written and
+hashed before the held-out run. Seed: 20261227 (python random.Random(20261227)), used
+for all beta draws and shuffles.
+
+Statistic-invariance check, as required: P4's R(n) is NOT invariant under the null
+"independent terms" -- for independent terms R(n) -> median|N|/sqrt(E N^2) = 0.6745
+for all n, so a decreasing R is a genuine discriminator. P2/P3's pair is likewise not
+invariant: independent terms give V/n = 1 and R = 0.6745 at every n.

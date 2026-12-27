@@ -5773,3 +5773,199 @@ Section 339's $1+\rho\nu\ge0$ claim is correct but trivially so: it is $\operato
 **Owed.** Section 337's super-cancellation at long runs is still unexplained and is now sharper: the exact autocovariance is known, and long passages still cancel $2.8$ times better than it implies, so the excess is a genuine discrepancy-theory effect (the Ostrowski/three-distance structure of $\beta$ within a run) that Proposition R does not reach. Whether the $-1/4$ survives outside the top-of-band block is untested: Corollary B is a statement about $x\in(X,2X]$, and a different block gives a different $\beta$-range and therefore a different constant — $\mathbb E\,r(1)=-1/4$ is **not** universal, only scale-free. Score **47**, unmoved: the last elementary degree of freedom is now not merely priced but derived.
 
 **Process note, for reproducibility.** This work was done in `gap/h294` and `gap/h295` before being moved to `gap/h297`: my brief named `h294`, which already held section 339's work, and `h295`, which held a live fork's. Section 339's folder was committed and is restored intact (`git checkout --`, its `SECTION.md` is section 339 again); `h295` was untracked and I destroyed three of its files, which is recorded for its owner in [`../gap/h295/CLOBBERED_BY_h297.txt`](../gap/h295/CLOBBERED_BY_h297.txt). My own registration files were never touched and are the pre-run artefacts they claim to be, hashed in [`../gap/h297/REGISTERED.sha256`](../gap/h297/REGISTERED.sha256). Three forks collided on folder names tonight (h293/h294/h295, see also `CLOBBERED_BY_h296.txt`); **a brief should assign a folder that the fork verifies is empty before writing, and no fork should `mv` into a directory it has not listed first** — the second is my error and the costlier one, since `mv` onto an untracked file is unrecoverable where an overwrite of a committed one is not.
+
+## 344. Section 337's super-cancellation and section 342's owed factor $2.8$: **both dissolve — they are a median statistic read against a mean-scaled null, and the rotation's variance is heavy-tailed in $\beta$. Section 337's $\sum\rho \approx -0.39$ is invalid, and the first piece is the *worst* place in the band for cancellation, not the best** (h299, registered before any run, verdict hashed before the held-out $10^{12}$; [`../gap/h299/PREDICTION.txt`](../gap/h299/PREDICTION.txt), `exact.py`, `conv.py`, `tail.py`, `heldout.py`, `quad.py`, `ratio.py`, four json)
+
+Section 337 found the first-piece leftover cancelling a factor $2.2$ better than $\sqrt{n/12}$ ($Q$ median $0.30$ against the half-normal median $0.674$, eight of nine $Q_-\le0.36$, null probability $1.5\cdot10^{-4}$) and inferred $1+2\sum\rho\approx0.23$, hence $\sum\rho\approx-0.39$. Section 342 then derived the exact autocovariance and reported that it still **over-predicts $\mathbb E B^2$ by $2.8$ when long runs are included**, calling the excess "a genuine discrepancy-theory effect that Proposition R does not reach". Neither is an effect.
+
+### 1. The variance in closed form, and why $1+2\sum\rho$ is not available
+
+With $\psi(t)=\{t\}-\tfrac12$ and $S_n(c)=\sum_{h<n}\psi(c+h\beta)$, Parseval on $\psi$'s Fourier series gives, for $V:=\operatorname{Var}(S_n)/\operatorname{Var}\psi$,
+
+$$V(\beta,n)\;=\;\frac{6}{\pi^2}\sum_{m\ge1}\frac{1}{m^2}\,\frac{\sin^2(\pi mn\beta)}{\sin^2(\pi m\beta)}\;=\;n+12\sum_{d=1}^{n-1}(n-d)\,B_2(\{d\beta\}),$$
+
+the two forms being **the same number** — the second is section 342's $r(d)=6B_2(\{d\beta\})$ assembled into a block variance. At $n=1$ both give $\tfrac{6}{\pi^2}\sum m^{-2}=1$. [`exact.py`](../gap/h299/exact.py) confirms the identity; the residual is pure truncation of the $m$-sum, falling exactly like $1/M$ — $5.13\cdot10^{-4},\,1.03\cdot10^{-4},\,2.05\cdot10^{-5},\,5.13\cdot10^{-6}$ at $M=2\cdot10^5,10^6,5\cdot10^6,2\cdot10^7$ ([`conv.py`](../gap/h299/conv.py)).
+
+**The error both sections made is the same one, and it is visible in the left-hand form.** Writing $V\approx n\,(1+2\sum_d\rho_d)$ assumes $\sum_d r(d)$ converges to a constant. For a rotation it does not: $r(d)=6B_2(\{d\beta\})$ oscillates without decay, and $V$ is governed by how close $m\beta$ comes to integers, i.e. by the continued fraction of $\beta$. The classical Ostrowski bound makes $|S_n|=O\bigl(\sum_{q_i\le n}a_{i+1}\bigr)$, polylogarithmic for badly approximable $\beta$ — **sub-linear, not $\sqrt n$**. So "$\sum\rho\approx-0.39$" is not a measurement of a correlation sum; it is a linear model fitted to a quantity that is not linear.
+
+### 2. The mean is linear, the median is not: $V$ is heavy-tailed in $\beta$
+
+On the real band $\beta_x=Y/x^2$, $x\in(X,2X]$, $X=\lfloor\sqrt Y\rfloor$ ([`tail.py`](../gap/h299/tail.py), [`heldout.py`](../gap/h299/heldout.py), $3000$ drawn with seed $20261227$):
+
+| | $n=10$ | $n=100$ | $n=1000$ |
+|---|---|---|---|
+| median $V/n$, $10^{9}$ / $10^{10}$ / $10^{12}$ | $0.267$ / $0.266$ / $0.264$ | $0.0575$ / $0.0563$ / $0.0563$ | $0.0104$ / $0.0100$ / $0.0100$ |
+| mean $V/n$, same | $0.552$ / $0.582$ / $0.556$ | $0.447$ / $0.500$ / $0.539$ | $0.408$ / $0.266$ / $0.627$ |
+| **mean / median** | $2.07$ / $2.19$ / $2.11$ | $7.77$ / $8.87$ / $9.58$ | $39.3$ / $26.7$ / $62.7$ |
+
+Independent terms would give $V/n=1$ at every $n$. The median collapses like $n^{-0.7}$ while the mean stays $O(1)$: **both P2 and P3 hold, and they can only both hold if the distribution of $V$ over $\beta$ is heavy-tailed**, which the third row shows directly. The mean is carried by the rare $\beta$ close to rationals with small denominators, where the rotation nearly closes and $V$ approaches $n^2$; the typical $\beta$ gives the Ostrowski behaviour.
+
+### 3. The factor $2.8$, quantitatively
+
+$\mathbb E B^2$ is a mean; a measured typical $|B|$ is a median. The mismatch between them is $\sqrt{\text{mean}/\text{median}}$ of $V$ ([`ratio.py`](../gap/h299/ratio.py)):
+
+| $n$ | $20$ | $47$ | $100$ | $200$ | $500$ |
+|---|---|---|---|---|---|
+| $\sqrt{\text{mean}/\text{median}}$, $10^{10}$ | $1.77$ | $\mathbf{2.33}$ | $\mathbf{2.99}$ | $3.71$ | $4.78$ |
+| $\sqrt{\text{mean}/\text{median}}$, $10^{12}$ | $1.81$ | $\mathbf{2.44}$ | $\mathbf{3.24}$ | $4.34$ | $6.12$ |
+
+Section 342's runs have median length $\approx47$ and it reported agreement to $4$–$16\,\%$ *at* median run length and an over-prediction of $\mathbf{2.8}$ *when long runs are included*. The table gives $2.33$–$2.44$ at $n=47$ and $2.99$–$3.24$ at $n=100$: **$2.8$ sits exactly between them**, which is where its run-length distribution lives. Median $V$ grows only from $3.58$ to $8.58$ as $n$ goes $20\to500$ (factor $2.4$ for a factor $25$ in $n$) while mean $V$ grows $11.2\to195.8$, nearly linearly. Nothing is left over for a discrepancy-theory effect: the $2.8$ **is** the growth of mean over median.
+
+The same disposes of section 337. Real window sums of $\psi(\alpha_x)$ over the band, exact integer residues, give $Q=\text{median}|S|/\sqrt{n/12}$ of $0.213$ ($10^9$), $0.203$ ($10^{10}$), $0.206$ and $0.133$ ($10^{12}$, $n=100,1000$) — **section 337's $Q\approx0.30$, reproduced by a pure rotation sum carrying no arithmetic at all.** $R=\text{median}|S|/\sqrt{\mathbb E S^2}$ is $0.227$ and $0.159$ at the two larger scales against the half-normal $0.6745$.
+
+### 4. The two objects are not the same, and the first piece is the worst case
+
+Section 342 identified its $2.8$ with section 337's $2.2$ as "the same super-cancellation from a second direction". **That identification is false**, and P7 shows why. At the band top $\beta_{\text{first}}=Y/X^2$ is $1.000000000$, $1.000048192$, $1.000049118$, $1.000002000$ at $Y=10^{12}$, $1\,112\,743\,072$, $10^9$, $999\,999\,999\,989$: $\beta\to1$, the rotation step is $\equiv0$, consecutive terms are almost identical and $V\to n^2$ — at $Y$ a perfect square, exactly $V=n^2$, since $\{d\beta\}=0$ and $r(d)=1$ for every $d$. Relative to the band median, $V/n$ at the first piece is $37.9$, $1777$, $99\,979$ times larger at $n=10,100,1000$. **In the rotation picture the first piece has no cancellation whatever**, so section 337's super-cancellation — measured *at* the first piece, on the quadratic sequence $(t^2+c)\bmod x_0$ — cannot be this mechanism.
+
+What is true is stronger and simpler: **both sequences are heavy-tailed, so both show the same artefact.** For the quadratic sequence at $x_0=10^6,10^7$ and the primes above them ([`quad.py`](../gap/h299/quad.py)), $R=0.237,0.168,0.233,0.075,0.274,0.078,0.255,0.307$ and $Q=0.11$–$0.22$, against a rotation control at the same $n$ giving $R=0.217,0.109$. P5 holds: the quadratic object is heavy-tailed too, which is why section 337's statistic reads the same on it, and why the effect survived at prime $x_0$ — it was never about the factorisation of $x_0$, and it was never about $\psi$'s arithmetic.
+
+### 5. The block constant, and the one small theorem
+
+For a general block $x\in(X,cX]$, $\beta\in[c^{-2},1)$ with density $\tfrac12\beta^{-3/2}/(c-1)$, so $\mathbb E\beta=1/c$ and $\mathbb E\beta^2=(c^2+c+1)/(3c^3)$, and since $\beta<1$ there is no wrap at $h=1$:
+
+> **Proposition BC.** $\displaystyle g(c):=\mathbb E\,r(1)=1-\frac4c+\frac2{c^2}+\frac2{c^3}$, with $g(2)=-\tfrac14$ (Corollary B), $g(\tfrac32)=-\tfrac5{27}$, $g(\tfrac52)=-\tfrac{19}{125}$, $g(3)=-\tfrac1{27}$, and $g\to1$ as $c\to1^+$ and as $c\to\infty$. Its minimum is at $2c^2-2c-3=0$, i.e. $c^{\ast}=\tfrac{1+\sqrt7}2=1.8228757$, where $g(c^{\ast})=-0.2622606$.
+
+**No block gives a constant below $-\tfrac12$** (exact rationals plus a scan of $300\,000$ values of $c$ in $(1,31]$, minimum $-0.2622606$ at $c=1.8229$). A power saving would need $\rho\le-1/\nu=-\tfrac12$; the block parameter cannot deliver it, and the band's own $c=2$ is already within $5\,\%$ of the best any block can do. **P8 holds.** This closes the block parameter, which section 342 left open as "scale-free but not universal".
+
+### 6. What this leaves for Hypothesis K
+
+Section 328 states K as square-root cancellation in the $k$-sum at generic pieces. Section 342 called Proposition R orthogonal to K; this section says something sharper about section 337, which had been the one place a stronger-than-square-root cancellation was on record. **There is no super-cancellation to explain.** The pair and autocovariance structure of the narrow-passage sum is now fully accounted for: a two-point law that is exact (Proposition R), a band constant that is exact and optimal over blocks (Proposition BC), and a variance distribution whose heavy tail explains every statistic that looked anomalous. That is the **fifth** independent closure of the elementary degrees of freedom, after the triangle inequality at one $Y$ (284), averaging in $Y$ (324), the absence of a computable $k$-statistic above an $8\,\%$ sign bias (324), and the pair structure (339, 342). Nothing in any of them is evidence for K.
+
+### Clauses
+
+**P2, P5, P8 hold. P1, P3, P4, P7 fail as registered, and P6 is untested.**
+
+- **P1 fails on its tolerance, not its content.** I registered relative error $<10^{-6}$ without deriving the truncation error of my own evaluation; the $m$-sum converges like $1/M$ and $M=2\cdot10^5$ can only reach $5\cdot10^{-4}$. The identity itself is verified ([`conv.py`](../gap/h299/conv.py)). This is the registration fault the project keeps making — a bound asserted from the formula's shape rather than from the computation that tests it.
+- **P3 fails on its second half.** The mean is linear as predicted, but $K=1+2\sum_{d\le D}\mathbb E_\beta r(d)$ does **not** converge to three digits: $+0.4976,\,+0.5001,\,+0.5481,\,+0.5541,\,+0.4401,\,+0.3803,\,+0.2859$ at $D=1,10,50,100,500,1000,5000$. I registered convergence while the body of my own argument says the series is not absolutely convergent — I contradicted myself inside one registration.
+- **P4 fails its monotonicity clause at $10^9$** ($R=0.563,\,0.288,\,0.547$) because $n=1000$ there leaves only $31$ windows. Its size clause holds at both larger scales ($0.227$, $0.159$ against a registered $<0.5$). Registered without a sample-size derivation.
+- **P7 fails by four to five orders of magnitude, in the direction opposite to the one I guarded against.** I registered the first piece as *not atypically favourable*, expecting section 334's endpoint effect to make it favourable; $\beta_{\text{first}}\approx1$ makes it maximally **unfavourable**. The failure is the section's most useful single fact.
+- **P6 is untested.** It needs run-level $(L,\beta)$ pairs from `passlib.py`, and its premise dissolved first: the $2.8$ is fully accounted for in item 3 with no appeal to any $L$–$\beta$ dependence, so the test it specified no longer discriminates anything. Stated as untested rather than quietly dropped.
+
+**Held out ($Y=10^{12}$, verdict hashed at 18:57:54 UTC before the run).** Of four pre-stated ranges, two hold and two miss narrowly, **both toward more cancellation than I predicted**: median $V/n=0.01000$ in $[0.005,0.020]$ ✓; mean/median $=62.7$ above $15$ ✓; mean $V/n=0.627$ against $[0.20,0.60]$ ✗; real-window $Q=0.133$ against $[0.15,0.50]$ ✗.
+
+**One design fault, disclosed.** My windows tile from $x=X+1$, so at $n=10$ with $3000$ windows I cover only the first $3\,\%$ of the band — the endpoint. At $Y=10^{12}$ that corner gives $Q=1.87$ and $R=0.79$, *above* the independent null, because $\beta\approx1$ there (item 4) and $Y$ is a perfect square. The $n=10$ row of the held-out real-window table is therefore a measurement of the first piece, not of the band, and section 334's lesson applies to my design exactly as it did to the referee's.
+
+**Owed.** The decay exponent of median $V$ in $n$ is measured ($\approx n^{0.27}$–$n^{0.3}$) and not derived; the Ostrowski bound predicts polylog, and the gap between $\log^2 n$ and $n^{0.3}$ over two decades is unexplained. Whether it is the band's $\beta$-density mixing scales, or genuinely a power, is open.
+
+Score **47**, unmoved: two anomalies removed and one parameter closed, none of it moving the exponent.
+
+## 343. Does the Bombieri–Iwaniec method give Hypothesis K? **It applies, its arithmetic suffices, and the weight defeats it — but the finding is that section 328 regressed on a correction section 284 had already made**
+
+Point 48 now rests on Hypothesis K alone (§§284, 324, 339), and §328 item 4 records it as
+"reachable by nothing known: no exponent pair, no $A$- or $B$-process". The brief sent me to test
+that against the one piece of heavy machinery in the repo, on the ground that
+`references/LiYang_2308.14859.pdf` runs on Bombieri–Iwaniec. **The file claim is right** — de-hyphenated,
+it has $0$ occurrences of Voronoi, Estermann and Kloosterman against $11$ of Bombieri, $25$ of Huxley,
+$27$ of "spacing" and $4$ of "large sieve". **The premise about §328 is also right, and §328 is wrong.**
+
+**0. What was already here, which is the honest headline.** Section 284 contains, in a paragraph headed
+*Correction to Section 4.4, third bullet (exponent pairs)*, every structural point below: the convention,
+the criterion $2p+q<1$, the figure $A(1/6,2/3) = (1/14,11/14)$ with saving $Y^{1/84}$, the conjectural
+$Y^{1/12}$, and the sentence **"Exponent pairs are not inapplicable; they apply."** I derived all of it
+again without having read it, because the brief presented §328 as the live verdict. So the result is not
+that exponent pairs apply — §284 proved that — but that **§328 item 4 is a regression on §284's own
+correction**, restating the error §284 had fixed two sections earlier, and that §328's regression is what
+made K look unreachable. Registered as P3 "expect upheld"; upheld, and not mine.
+
+**1. The hypothesis is satisfied (P1).** With $f(k) = 2m\sqrt{Y(nk+j)/k}$, writing $nk+j = nk(1+j/(nk))$,
+
+$$f(k) = 2m\sqrt{Yn}\,\Bigl(1+\frac{j}{nk}\Bigr)^{1/2},\qquad
+f^{(r)}(k) \sim (-1)^r\,r!\;\frac{m\,j\sqrt{Y/n}}{k^{r+1}},$$
+
+the asymptotic constants $-1, 2, -6, 24$ confirmed symbolically ([`p1.py`](../gap/h298/p1.py)). On a dyadic
+block $k\sim K$ this is $F/k^r$ with $F = m j\sqrt{Y/n}/K$ **constant on the block**, which is exactly the
+exponent-pair admissibility hypothesis. Measured ([`p1b.py`](../gap/h298/p1b.py)): $f^{(r)}k^{r+1}/(mj\sqrt{Y/n})$
+divided by $(-1)^rr!$ lies in $[0.52,0.99]$ with no sign change at every $r\le4$, **$0$ of $108$ blocks
+violating the factor-$4$ falsifier**, including at $j\asymp k$ where the expansion parameter is not small;
+$0$ of $36$ at the held-out $Y=10^{14}$, max spread $1.272$. **So §328's measured derivative law — "the
+$r$-th derivative behaving as $(r-\frac12)!\sqrt Y/k^r$ with no decay and no hidden cancellation" — *is* the
+admissibility hypothesis, not an obstruction to it.** That is the regression in one line.
+
+**2. The criterion, and the convention that fixes it (P3, §284's).** Exponent pairs bound
+$\sum_{m\sim M}e(f(m)) \ll (F/M)^pM^q$ when $f^{(r)}\asymp F/M^r$. Here $M = K_0\asymp Y^{1/6}$ and
+$F\asymp\sqrt Y$, so the first-derivative size is $y = F/M \asymp Y^{1/3}$ and the bound is
+$Y^{(2p+q)/6}$ against the trivial $Y^{1/6}$: **a pair helps iff $2p+q<1$, and then gives Hypothesis K
+with $\delta = (1-(2p+q))/6$.** The convention is not a choice: $(1/2,1/2)$ gives $Y^{1/4}$, reproducing
+§328's second-derivative figure exactly, where the rival normalisation $F^pM^q$ gives $Y^{1/3}$ and
+reproduces nothing.
+
+**3. The table the brief asked for, in exact rationals** ([`ep.py`](../gap/h298/ep.py)):
+
+| pair | origin | $2p+q$ | bound | $\delta$ |
+|---|---|---|---|---|
+| $(0,1)$ | trivial | $1$ | $Y^{1/6}$ | — |
+| $(1/6,2/3)$ | Weyl | $1$ | $Y^{1/6}$ | — |
+| $(1/2,1/2)$ | 2nd-derivative test | $3/2$ | $Y^{1/4}$ | **worse than trivial** |
+| $(9/56,37/56)$ | **Bombieri–Iwaniec** | $55/56$ | $Y^{55/336}$ | $1/336$ |
+| $(32/205,269/410)$ | Huxley | $397/410$ | $Y^{397/2460}$ | $13/2460$ |
+| $(13/84,55/84)$ | Bourgain | $27/28$ | $Y^{9/56}$ | $1/168$ |
+| $(1/14,11/14)$ | $AAB$, classical | $13/14$ | $Y^{13/84}$ | $1/84$ |
+| $(\varepsilon,\tfrac12+\varepsilon)$ | conjecture | $\to1/2$ | $Y^{1/12}$ | $1/12$ |
+
+**So the answer to the brief's question is outcome (a) and a surprise: BI applies — $55/56<1$ — and is
+strictly *worse* for our sum than a classical van der Corput pair, as are Huxley and Bourgain.** The whole
+modern apparatus loses to $AAB$ here by a factor $4$ in $\delta$. The reason is structural: our sum sits at
+$y = M^2$, far outside the $y\asymp M$ regime BI was built for, and BI buys its gain in $p$, which the
+criterion $2p+q<1$ charges twice.
+
+**4. A correction to §284 (P4, my own failed clause).** §284 gives $(1/14,11/14)$ and $Y^{1/84}$ as the
+classical figure. It is not optimal: the $A/B$ closure of the trivial pair, to depth $14$ in exact rationals
+([`ep2.py`](../gap/h298/ep2.py)), has $\min(2p+q)$ falling $13/14 \to 37/40 \to 86/93 \to 110/119 \to 672/727
+\to 1515/1639 = 0.924344$, converging, so the best classical $\delta$ is $\approx 0.012609$, not
+$1/84 = 0.011905$. I had registered the minimum as $13/14$ attained at $(1/14,11/14)$: **that clause failed**,
+though its band $[0.90,0.96]$ held. The gain over §284 is $6$ % of a very small number and changes nothing.
+
+**5. What actually kills it (P8), measured rather than asserted.** §284 names the killer — $G_1$ "is not of
+bounded variation relative to its size (variation $\asymp k$ times its typical value), so Abel costs a factor
+$k$" — and asserts it. I registered the same expectation independently at prior $0.6$ and measured it
+([`p8.py`](../gap/h298/p8.py), [`p8b.py`](../gap/h298/p8b.py)). For $w(k) = \sum_{x\le\ell(k)}e(-mjx/k)$ with
+$\ell(k) = 0.88Y^{1/3}/k$, summed over the $k$-block at fixed $j$:
+
+| | $10^8$ | $10^{10}$ | $10^{12}$ | $10^{14}$ **held out** |
+|---|---|---|---|---|
+| $\mathrm{TV}/\max\lvert w\rvert$, $j=0.5K_0$ | $2.718$ | $3.302$ | $4.124$ | — |
+| $\mathrm{TV}/(\max\lvert w\rvert\ln K_0)$ | $0.855$ | $0.832$ | $0.871$ | — |
+| $\mathrm{TV}/\mathrm{mean}\lvert w\rvert$, $j=0.3K_0$ | $18.78$ | $36.52$ | $79.47$ | $166.28$ |
+| $\mathrm{TV}/\mathrm{mean}\lvert w\rvert$, $j=0.5K_0$ | $9.59$ | $24.23$ | $48.98$ | $125.98$ |
+
+Against $\max\lvert w\rvert$ the variation is only $\asymp\ln K_0$ (ratio flat to $0.83$–$0.87$) — the ordinary
+Dirichlet-kernel behaviour, which is why this looks survivable at first. Against the **typical** value it is a
+power: fitted exponents in $K_0$ are $0.926$ and $1.046$ over $10^8$–$10^{12}$, and $0.960$ and $1.228$ from
+$10^{12}$ to the held-out $10^{14}$, all inside the registered band $[0.7,1.3]$, with $\mathrm{TV}/\mathrm{mean}
+= 166.3$ inside the predicted $[90,200]$. **$\mathrm{TV}\asymp K\cdot\mathrm{mean}\lvert w\rvert$: Abel costs a
+factor $k$ and no $\delta$ of order $0.01$ survives it.** §284's assertion is confirmed with data at four scales.
+
+**6. §284's one escape, closed quantitatively.** §284 says the humps can be split, "on which the pair acts on
+sums of length $k/(\ell\bmod k)$ and gives almost nothing". Counting interior local maxima of $\lvert w\rvert$
+across the block: $2, 6, 13, 34$ humps at the four scales, i.e. $0.083, 0.113, 0.114, 0.138$ of $K_0$ and
+**rising**, so the length per smooth piece is $6.00, 4.50, 4.38, 3.62$ and **falling**. At length $O(1)$ no
+exponent pair acts at all. "Almost nothing" is exactly right, and the trend is the wrong way.
+
+**7. Consistency check (P7), which is the one thing that makes the picture credible.** Measured saving
+$Y^{0.0928}$ (§328) $>$ conjectural $1/12 = 0.0833$ $>$ best classical $0.0126$ $>$ BI $0.00298$. A proof must
+be weaker than the truth and the conjecture must sit between; all four are correctly ordered, which is a check
+on the convention, the criterion and §328's measurement at once.
+
+**8. Second spacing problem (P9): irrelevant, and that is the point.** The route that gives the best
+unconditional $\delta$ here is Weyl differencing plus the second-derivative test, which uses **no** spacing
+hypothesis. The first and second spacing problems enter only if one insists on BI, which is already the worse
+tool. So §339's measured neighbour anticorrelation (pooled $\rho_s = -0.1865$ at the held-out $10^{12}$)
+neither helps nor hurts: it is a statement about the signs of $\Xi_k$, while the spacing problems are about
+the phases $f(k)$ at fixed $(j,n)$ — different objects, and I register that the brief's invitation to connect
+them was a category error I should have refused rather than tested.
+
+**Verdict.** Hypothesis K is **not** reached by Bombieri–Iwaniec, and the obstruction is neither the spacing
+problems nor the phase. The phase satisfies the hypothesis exactly; the arithmetic of every known pair
+since $1920$ gives a positive $\delta$; and the weight's variation, $\asymp k$ times its typical size at four
+scales, costs a factor $k$ that no such $\delta$ survives. **The target is a weighted sum, and every tool is
+for unweighted ones.** Point 48's status line and §298 are unmoved. What this section changes is internal:
+§328 item 4's "no exponent pair, no $A$- or $B$-process" should be struck and replaced by §284's correction
+plus item 5 above, since the two sections presently contradict each other on a load-bearing point and the
+later one is wrong.
+
+**Registered clauses that failed.** **P4** on its attained pair (closure min is $1515/1639$, not $13/14$;
+band held). **P3 upheld but not mine** — §284 had it, and my brief's premise sent me to rediscover it; that is
+the ninth error of this family in the plan and the first where the duplicated work was the whole point of the
+run. My registered prior of $0.55$ on "BI suffices" was right for the wrong reason: BI's *exponent* suffices
+and its *application* does not, an outcome I had not listed. **P8 upheld**, including against my own falsifier
+($\mathrm{TV}/\ln K_0 = 3.34, 6.86, 14.94$, past the registered bound of $10$). Score **47**.

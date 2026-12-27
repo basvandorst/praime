@@ -1,0 +1,31 @@
+Verdict fixed BEFORE the held-out Y = 10^12 run.  h299 / section 344.
+
+MEASURED at 10^9 and 10^10 (tail.py, tail.json):
+  median V/n : 0.267, 0.057, 0.010  (n = 10, 100, 1000)   -- SUB-LINEAR
+  mean   V/n : 0.552, 0.447, 0.408                        -- stays ~constant, LINEAR
+  mean/median: 2.07, 7.77, 39.3                           -- heavy tail, GROWING with n
+  real-window Q = median|S|/sqrt(n/12): 0.43, 0.21, 0.44 (1e9); 0.46, 0.20, 0.22 (1e10)
+
+VERDICT, fixed now:
+ 1. P1's formula is verified; its registered 1e-6 tolerance was unreachable at my
+    truncation M -- the residual falls exactly like 1/M (5.1e-4, 1.03e-4, 2.05e-5,
+    5.13e-6 at M = 2e5, 1e6, 5e6, 2e7).  My registration fault, not a formula fault.
+ 2. P2 HOLDS and P3 HOLDS.  Both can hold only if V is heavy-tailed over beta, which
+    is what mean/median = 2.07 -> 39.3 shows directly.
+ 3. THE RESOLUTION: there is NO residual super-cancellation.  Section 337's Q and
+    section 342's 2.8 are the same artefact -- a MEDIAN statistic compared against a
+    MEAN-scaled null sqrt(n/12).  The rotation sum's variance distribution over beta is
+    heavy-tailed, so median|S| / sqrt(E S^2) falls well below the half-normal 0.6745,
+    and it falls FURTHER as n grows.  A factor 2.2 at median run length and 2.8 when
+    long runs are included is exactly the growth of mean/median with n.
+ 4. Section 337's inference "1 + 2 sum rho = 0.23, hence sum rho = -0.39" is INVALID:
+    for a rotation, sum_d r(d) is not a convergent constant and V is not n(1+2 sum rho).
+    The terms are not a stationary process with summable autocovariance.
+ 5. P8 HOLDS exactly: g(c) = 1 - 4/c + 2/c^2 + 2/c^3, min g = g((1+sqrt7)/2)
+    = -0.2622606 at c* = 1.8228757; NO block gives a constant below -1/2.
+
+PREDICTION for the held-out Y = 10^12, stated before the run:
+  median V/n at n = 1000 in [0.005, 0.020]; mean V/n at n = 1000 in [0.20, 0.60];
+  mean/median at n = 1000 above 15; real-window Q at n = 1000 in [0.15, 0.50].
+  If any of these misses, the heavy-tail explanation is wrong at the held-out scale and
+  I will say so.
