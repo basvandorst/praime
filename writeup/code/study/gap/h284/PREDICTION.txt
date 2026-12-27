@@ -1,0 +1,54 @@
+h284 — Hypothesis K: is the k-sum's saving consistent with square-root cancellation?
+Registered before any run. Seed 7281995 (my own; not h280's 48244, not 314/316's convention).
+
+OBJECT. passlib.block_passages / per_k from gap/h280 (validated below). For a top-of-band
+block x in (X,2X], X = sqrt(Y): narrow passages, B per passage, Xi_k = sum of B over narrow
+passages with that k. Three quantities:
+  T  = |sum_k Xi_k|            (the true narrow net, absolute)
+  S2 = sqrt(sum_k Xi_k^2)      (square-root cancellation ACROSS k)
+  S1 = sum_k |Xi_k|            (trivial ACROSS k)
+Hypothesis K asserts a saving of a power over S1. Since |Xi_k| ~ c2*k (284's measured j-side),
+S1 ~ c2*K0^2/2 ~ Y^(1/3) and S2 ~ c2*K0^(3/2)/sqrt(3) ~ Y^(1/4): square-root cancellation in k
+would give delta = 1/12, which SUFFICES for Hypothesis K. So the test is whether T sits at S2
+(hypothesis consistent) or at S1 (point 48 in trouble).
+
+SAMPLES. Main: 24 random Y in [1e10,1.2e10) and 12 random Y in [1e9,1.2e9), seed 7281995;
+plus the labelled control point Y = 10^10 exactly. HELD OUT: 4 random Y in [1e12,1.2e12),
+same seed stream, touched only after VERDICT_BEFORE_HELDOUT.txt is written and hashed.
+
+P1 (validation, expect HOLD). passlib at Y=1e10, Xf=1 reproduces h180/h280: npass = 961,
+narrow = 956, narrow net = -17.42 +- 0.01, sum|B| = 636.53 +- 0.01. FAIL if any differs.
+
+P2 (MAIN, expect HOLD). r2 = T/S2 over the 24 Y at 1e10: median in [0.30, 1.50].
+FLOOR AND SAMPLING ERROR: if the Xi_k signs were independent, T/S2 ~ |N(0,1)| whose median is
+0.6745; with n=24 the median's SE is ~1.2533*0.75/sqrt(24) = 0.19, so [0.30,1.50] is ~2 SE wide
+either side and cannot be hit by chance from the trivial value 1 (r2 at trivial = sqrt(n_k) ~ 7).
+FAIL if the median is outside, or if r2 > 3 for more than 4 of 24 Y.
+
+P3 (expect HOLD). r1 = T/S1 median < 0.20 at 1e10, and max over the 24 Y < 0.60.
+Trivial value is 1. FAIL otherwise.
+
+P4 (expect HOLD). Scaling: S2/Y^(1/4) has the same value within a factor 2 at 1e9 and 1e10,
+while S1/Y^(1/3) is flat to 20 % (284 measured 0.2159, 0.2167, 0.2171 for the j-side budget).
+FAIL if S2/Y^(1/4) moves by more than a factor 2, or S1/Y^(1/3) by more than 20 %.
+
+P5 (CONTROL, expect HOLD = a null). Sign-shuffle control: flip the signs of Xi_k at random
+(preserving |Xi_k| exactly, i.e. the k-marginal), 400 shuffles per Y. The true r2 median must
+lie inside the central 90 % of the shuffled r2 medians. FAIL if outside -- which would mean the
+true k-signs cancel BETTER (or worse) than independent, i.e. real (k,j) structure beyond
+square-root. Report the percentile either way.
+
+P6 (injection calibration, expect HOLD). Biasing the signs of Xi_k toward +1 with probability p
+is detected as an inflated r2: report the detection z at p = 0.05,0.10,0.15,0.20,0.30 and state
+the floor. FAIL if the floor exceeds p = 0.20 (i.e. the test is too blunt to be evidence).
+
+P7 (derivatives, expect HOLD). For g(k) = 2*sqrt(Y*k*(n*k+j)) at the measured (n,j,k) of the
+block, |d^2g/dk^2| has median in [0.1, 10] * Y^(1/3), and |d^r g/dk^r| for r = 3,4 does NOT
+decay in r relative to the van der Corput scale (so no exponent-pair applies). FAIL if
+d^2 is outside the band, or if the r-th derivatives decay like the smooth model r!/k^r * Y^(1/2).
+
+P8 (HELD OUT). At 1e12: r2 median in [0.30, 1.50] and r1 median < 0.20, same bands as P2/P3.
+
+FALSIFIER OF THE SECTION'S VERDICT. If the measured r2 median exceeds 3, or r1 exceeds 0.6,
+Hypothesis K is NOT consistent with the data and point 48's conditional fallback is unsound;
+that is to be reported as such, against my own expectation.
