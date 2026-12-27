@@ -1,0 +1,59 @@
+h276 — two owed measurement items from section 276 (h233). Registered before any run.
+Seed for all new runs: 8803 (distinct from h226's 5101, h232's 2027, h233's 3301, and from
+sections 314/316's shared convention).
+
+ORIGINATING SENTENCES (quoted, section 276):
+ (A) "The Raabe collapse is half-effective: B_bulk = (0.617 +- 0.014) k_b^{-1/2}, i.e.
+     |B_bulk| ~ sqrt(l) k^{-1/4}, for which there is no derivation here" — and, earlier in the
+     same paragraph, "against k_b the exponent is -0.518", quoted with NO standard error and
+     fitted on THREE scales (1e10, 1e12, 1e13) only.
+ (B) "The direction needs two-sided orders for N_f ~ Y^{1/4} and l_f ~ Y^{1/6}; 269 proves only
+     the caps (rho < 1 on 0 of 238 and 0 of 984 fragments, theta <= 1), which bound the rate from
+     one side (Q_b/Q_f = Omega(Y^{-1/4})) and say nothing about the direction. The matching lower
+     bounds are 269's island geometry plus rho and theta staying bounded below, monotone over
+     seven scales (0.290 -> 0.374, 0.135 -> 0.253) but not proved."
+
+KNOWN DEFECT I EXPECT TO FIND (registered as a prediction, not a result): section 276's B_bulk
+mixes two data sets — second moments Q_b from h232 (seed 2027) with populations N_b, l_b from
+h226 (seed 5101), different Y samples. My recomputation takes both from ONE pass per Y.
+
+P1 (bulk exponent, the headline). Fitting log10 B_bulk on log10 k_b over >= 4 scales, with the
+    per-scale SE from a bootstrap over Y (>= 400 resamples) and the slope SE from a bootstrap of
+    the whole fit: slope = -0.50 +- 0.10. Falsifier: slope outside [-0.60, -0.40], or SE > 0.12
+    (in which case 4 scales do not determine it and I must say so).
+P2 (Raabe excluded). The derived full-Raabe slope -1 is excluded at >= 4 sigma of P1's SE.
+    Falsifier: |slope + 1| < 4 * SE.
+P3 (constant). B_bulk * sqrt(k_b) is flat across scales to within +-8 % (sd/mean), with mean in
+    [0.55, 0.70]. Band widened from h233's +-2.2 % because a single-seed recompute changes the
+    estimand slightly and each scale carries a bootstrap SE of ~2-4 % at nY = 24.
+    Falsifier: spread > 8 % or mean outside the band.
+P4 (reproduction of h233's three points). My single-pass B_bulk at 1e10, 1e12, 1e13 agrees with
+    meas.json's 0.16924, 0.11808, 0.09166 to within 8 % each (two-seed vs one-seed estimand,
+    per-scale sampling SE 2-4 %, so 8 % = ~2 sigma). Falsifier: any scale off by > 8 %.
+    If a scale is off by more, the mixed-seed defect is material and section 276 needs amending.
+P5 (rho, re-read of h226, no sampling). rho = Lf/Kf over the seven scales 1e7..1e13 is monotone
+    nondecreasing and runs 0.290 -> 0.374, reproducing section 269 to +-0.002 (pure re-read of
+    stored numbers; no error bar needed beyond h226's own Lf_se, Kf_se).
+    Falsifier: non-monotone, or an endpoint off by > 0.002.
+P6 (theta, recomputed integral). theta = N_f l_f / (layer columns) with the layer integral
+    recomputed from section 269's formula rises monotonically 0.135 -> 0.253, reproducing h226 to
+    within 3 % per scale (quadrature differences allowed).
+    Falsifier: non-monotone, or any scale off by > 3 %.
+P7 (the missing side, PROVED not measured — my claim to establish). The missing side is the
+    LOWER bound. From (i) section 269's measured total share sum|B_run|/mu bounded below by
+    s0 > 0 (exponent -0.0045 +- 0.0073, i.e. flat), (ii) the PROVED cap l_f <= k_bar =
+    O(Y^{1/6}) (rho < 1 per fragment), and (iii) |B_r| <= l_r/2 termwise, I predict the chain
+        N_f >= 2 s0 mu / max l  =>  N_f = Omega(Y^{1/6}),
+        l_f >= 2 s0 mu / N_f    =>  l_f = Omega(Y^{1/12})  given N_f = O(Y^{1/4}),
+    both verifiable numerically at every scale. Falsifier: either inequality fails numerically at
+    any scale, or the implied exponent is weaker than stated.
+P8 (what resists). The gap between Omega(Y^{1/6}) and the claimed Theta(Y^{1/4}) for N_f is
+    EXACTLY the square-root-cancellation law |B_frag| ~ c_f sqrt(l) (measured c_f = 0.353, 0.361
+    in section 269, not proved). I predict no proof of the lower side is available today and will
+    say so rather than dress the measurement up.
+P9 (random-Y control). At a random non-power-of-ten Y near 1e11, B_bulk * sqrt(k_b) lies inside
+    P3's band. Y = 10^k is divisor-rich (measured four times on 27 Dec), so a 10^k-only check
+    would not settle the exponent.
+HELD OUT (computed last, after VERDICT_BEFORE_HELDOUT.txt is written and hashed):
+ H1. 1e13 at seed 8803, nY >= 10: B_bulk * sqrt(k_b) inside P3's band.
+ H2. The random Y of P9 at an independent seed offset: same.
