@@ -1,0 +1,96 @@
+h316 / section 361 -- K''' stated and tested.  Registered BEFORE any run of
+oct.py, track.py, curv.py, big.py, heldout.py.  Machinery (valid.py) was run
+first and is reported, as the method rules require: all six published h180/h280
+figures at Y=1e10 reproduced EXACTLY (npass 961, narrow 956, net
+-17.41970046697554, sum|B| 636.5297847669748, all 786.8358777512076, rms
+1.038876032783703), element-by-element equality with gap/h280/passlib.py on
+k,n,j,cnt,narrow,B,xc, and my closed-form |G_m|^2 agrees with my own per-x route
+to 3.73e-10 relative.  Floating-point budget: 3.7e-10 relative on |G_m|^2; for
+|T_m|^2 the direct sum of |N|<=1e6 unit phases carries <= |N|*eps ~ 2e-10
+relative, which is 5 orders below the smallest quantity reported (|T_1|^2/|N|
+~ 1e-3).
+
+STATEMENT UNDER TEST (mine, fixing the quantifiers 358 left open)
+
+  K'''(eps).  There is eps < 1/6 such that for every Y, every block (X,2X] of
+  the band, and every dyadic M with 2 <= M <= |N|,
+        sum_{m ~ M} |G_m|^2  <=  C * M * |N| * Y^eps,
+  where G_m = sum_r e(m*A_r) * e(m*th_r*(L_r-1)/2) * D(L_r, m*th_r),
+  th_r = -beta_r = -{Y/x_r^2} at the run midpoint, A_r = u at the run start,
+  D(L,t) = sin(pi L t)/sin(pi t), and r runs over the maximal x-intervals
+  inside narrow passages.
+
+Two deliberate departures from 358's display, both recorded as corrections:
+ (a) 358's displayed K''' omits the geometric sum's phase e(m th (L-1)/2).  Its
+     CODE (h313/beta.py) includes it.  A reader testing the display alone would
+     test a different object.
+ (b) 358 leaves M unquantified.  I bound it by |N|, and claim in the section
+     (derivation, not measurement) that M > |N| is free, so nothing is lost.
+
+P0 (machinery) -- above, reported not predicted.
+
+P1  r_E(beta) at the octave (1024,2048], Y = 1e8, 1e9, 1e10.
+    DERIVATION of the band: if G and T are independent at the same scale then
+    E|T-G|^2 = E|T|^2 + E|G|^2, so r_E ~ r_T + r_G.  With 358's r_T = 1.35-1.42
+    and r_G(beta) = 0.84-2.87 that is 2.2-4.3.  If instead G tracks T (G = T +
+    small) then r_E << r_T.
+    BAND: r_E(beta) in [1.6, 6.0] at >= 2 of 3 scales.
+    FALSIFIER: r_E(beta) < 1.0 at >= 2 of 3 scales  =>  G genuinely tracks T,
+    my reading is wrong and K''' is a real model.
+    PRIOR 0.80 that the band holds (i.e. that "faithful in mean square" is a
+    coincidence of normalisations, not tracking).
+
+P2  Pearson correlation of |G_m|^2 with |T_m|^2 across m within the octave
+    (1024,2048] at Y = 1e8, 1e9, 1e10, over n_m sampled m.
+    DERIVATION of the band: under independence corr has mean 0 and s.e.
+    1/sqrt(n_m); with n_m = 256, s.e. = 0.0625, so 3 s.e. = 0.19.
+    BAND: |corr| <= 0.22 at >= 2 of 3 scales.
+    FALSIFIER: corr >= 0.40 at >= 2 of 3 scales => real tracking.
+    NOT null-invariant: a tracking model gives corr -> 1.
+    PRIOR 0.75.
+
+P3  r_G(beta)/r_T at the octave (128,256], adding Y = 1e11 to 358's
+    1.21, 3.35, 5.41 at 1e8, 1e9, 1e10.
+    BAND (two-sided, both outcomes registered): ratio in [1.0, 12].
+    P3a: ratio at 1e11 > 5.41, i.e. the rise continues.  PRIOR 0.45.
+    P3b: ratio at 1e11 <= 5.41, i.e. the rise was not monotone.  PRIOR 0.55.
+    Either way the section must say which, and a ratio outside [1.0,12] is a
+    failure of this clause however it falls.
+
+P4  (curvature)  350's criterion |f''|l^2 = 1.21 m Y^(-1/6) exceeds 1 once
+    m >~ 0.85 Y^(1/6) = 18 (1e8), 28 (1e9), 39 (1e10), 55 (1e11).  If curvature
+    governs mean-square faithfulness, r_G(beta)/r_T must be WORSE above that
+    threshold than below it.
+    PREDICTION: it is worse BELOW -- the argmax over dyadic octaves of
+    r_G(beta)/r_T falls at m < 0.85 Y^(1/6) at >= 3 of 4 open scales.
+    FALSIFIER: argmax above the threshold at >= 2 of 4 scales => curvature
+    governs and my reading is wrong.
+    PRIOR 0.70.
+
+P5  r_T at (1024,2048] reproduces 358's 1.3491, 1.3702, 1.4196 at 1e8,1e9,1e10.
+    DERIVATION of the band: |T_m|^2/|N| is approximately exponential with mean
+    ~1.4, so sd ~ 1.4 and the s.e. of an n_m-sample mean is 1.4/sqrt(n_m);
+    n_m = 256 gives 0.0875.  3 s.e. = 0.26.
+    BAND: r_T in [1.15, 1.70] at all three, and within 0.26 of 358's value.
+
+P6  (K''' itself)  r_G(beta) at (1024,2048] at Y = 1e11.
+    BAND: [0.3, 8].   FALSIFIER: r_G(beta) > 20 => K''' is false at this octave
+    at this scale (358's own worry, the ratio rising with Y).
+    PRIOR 0.70 that the band holds.
+
+P7  (the M_0 range, at Y = 1e6 and 1e7 where all m <= 4|N| are reachable)
+    cumulative R(M) = sum_{m<=M}|T_m|^2/(M|N|) for M in [|N|, 4|N|].
+    BAND: R(M) in [1.00, 1.30].
+    DERIVATION: Prop SC (358) gives OD(M) = sum|T|^2 - M|N| <= sum D_M^+ ~
+    |N|^2, so R <= 1 + |N|/M, which is <= 2 at M = |N| and -> 1 above.
+    PRIOR 0.70.
+
+HELD-OUT SCALE: one Y drawn after the open scales are reported and after
+VERDICT_BEFORE_HELDOUT.txt is written.  Draw: numpy default_rng(316),
+Y = int(rng.integers(1e11, 2e11)), rejected if a perfect square.  Seed 316
+stated here before the draw.  Clauses carried to it: P1, P2, P5, P6.
+
+PRIORS ON THE THREE VERDICTS
+  (i)   K''' survives as a usable hypothesis               0.20
+  (ii)  K''' is false                                      0.10
+  (iii) K''' needs a correction term / is not a reduction  0.70
