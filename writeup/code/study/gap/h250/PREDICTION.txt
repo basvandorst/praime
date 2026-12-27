@@ -1,0 +1,37 @@
+h250 / idea 26 (hardness equivalences for the near-divisor problem)
+registered 27 Dec 2026, 12:2x UTC, BEFORE any measuring run.
+
+DEFINITIONS. A = floor(sqrt(Y)). ND(Y,M) = { x <= A : ||Y/x|| < 1/M }.
+r = Y mod x, dist(Y, xZ) = min(r, x-r). All tests in exact integers:
+||Y/x|| < 1/M  <==>  M * min(r, x-r) < x.
+Rect(Y,H) = { x <= A : exists N, x | N, |N - Y| < H } (idea 26's version, H = sqrt(Y)/M).
+
+DERIVED BEFORE MEASURING (to be tested, not assumed):
+
+T1 (collapse). For M >= A: ND(Y,M) = { x <= A : x | Y } exactly.
+   Reason: x <= A <= M gives x/M <= 1, and min(r,x-r) < 1 forces r = 0.
+T2 (tapered shell, exact iff). x in ND(Y,M) <=> x | N for some N with |N-Y| < x/M.
+   NOTE: the window is x/M, NOT sqrt(Y)/M. Idea 26's statement is therefore an
+   INCLUSION ND subset Rect, with equality of shape only at the top x asymptotic A.
+T3 (sizes). E|ND| = 2A/M + O(ln M);  E|Rect(A/M)| = (2A/M)(1 + ln(M/2)).
+T4 (global floor). If each near-divisor costs >= 1 unit to resolve and the smooth part
+   costs >= M, the total is >= min_M [M + 2A/M] = 2*sqrt(2)*Y^(1/4) = 2.8284 Y^(1/4),
+   attained at M* = sqrt(2) Y^(1/4).
+
+CLAUSES.
+C1. T1 holds with 0 failures over >= 200 random (Y, M = ceil(sqrt Y)) at 1e8..1e12.
+C2. T2 holds with 0 failures over >= 100000 (Y,x,M) triples, exact integers.
+C3. |ND(Y,M)| / (2A/M) lies in [0.90, 1.10], pooled over >= 20 random Y per scale,
+    for every M in {10, 32, 100, 316, 1000}, at Y = 1e8, 1e10, 1e12.
+C4. ( |Rect(A/M)| / |ND(Y,M)| ) / (1 + ln(M/2)) lies in [0.85, 1.15] for the same grid.
+C5. min_M [M + |ND(Y,M)|] / (2 sqrt 2 Y^(1/4)) lies in [0.90, 1.30], and the minimising
+    M* / (sqrt(2) Y^(1/4)) lies in [0.70, 1.40].
+C6 (HELD OUT, run only after the verdict is written and hashed): C3 and C5 hold at
+    Y = 1e13 with the same bars.
+C7. Band divisors of the window: sum over N in (Y-H, Y+H) of #{x in (Y^(1/3), A] : x | N}
+    equals 2H * ln(A / Y^(1/3)) * (1 + o(1)), ratio in [0.85, 1.15] at H = A/M, M = 100.
+
+VERDICT EXPECTED (registered): T1 true but TOOTHLESS as a hardness statement, because
+factoring is subexponential (L[1/3], recall), so "ND is as hard as factoring" implies no
+power lower bound at all; it bites only against polylog. T4 is the statement with teeth
+and it is unconditional. Idea 26's claim (b) is false as an equality, true as inclusion.

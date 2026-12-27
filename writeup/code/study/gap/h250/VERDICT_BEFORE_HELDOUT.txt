@@ -1,0 +1,35 @@
+VERDICT, written 27 Dec 12:2x UTC BEFORE the held-out Y = 1e13 run.
+
+1. Idea 26 claim (a) is TRUE but it is an IDENTITY, not a reduction: for M >= sqrt(Y) the
+   near-divisor set IS the set of divisors of Y below sqrt(Y) (T1: 210/210, 0 failures).
+   Both directions of the equivalence with factoring then hold up to d(Y)*polylog.
+
+2. It is TOOTHLESS as a hardness statement at every power. The induced factoring exponent
+   is c exactly, with no loss; but factoring is subexponential (NFS L[1/3], recall), i.e.
+   Y^o(1), so "as hard as factoring" implies NO power lower bound. Worse for the idea's
+   purpose, the equivalence runs the useful way for the ALGORITHM: ND(Y, M >= sqrt Y) is
+   solvable subexponentially, faster than its own trivial sqrt(Y)-division baseline.
+   The reduction bites only against polylog, i.e. only on point 50, never on 49.
+
+3. Claim (b) is FALSE as stated. The window is x/M, not sqrt(Y)/M: x is a near-divisor
+   iff x | N for some N with |N - Y| < x/M (T2: 104400 triples, 0 failures). The shell is
+   TAPERED, equal to the idea's rectangular window only at the top x ~ sqrt(Y). The
+   rectangular set is a strict superset, larger by the factor 1 + ln(M/2) in expectation
+   (measured 0.893-1.005 of that law over M = 10..1000 at three scales).
+
+4. THE STATEMENT WITH TEETH, and it is unconditional (no factoring hypothesis):
+   |ND(Y,M)| = 2 sqrt(Y)/M (measured 0.992-1.061), so any method that approximates Y/x at
+   resolution 1/M and resolves each failure at >= 1 unit pays
+        min_M [ M + 2 sqrt(Y)/M ] = 2 sqrt(2) Y^(1/4),   M* = sqrt(2) Y^(1/4)
+   measured 1.024 x that cost at M* = 1.00-1.03 x that M*. This is the GLOBAL analogue of
+   section 288's per-piece min_M[M + 2l/M] = 2 sqrt(2 l), one level up, and it is the
+   formal content of the self-similarity that PAPER_BARRIER_27DEC section 6 carries as
+   heuristic. It does NOT block point 49 (1/4 < 1/3); it blocks POLYLOG unconditionally
+   for every approximate-and-round method.
+
+5. The self-similarity law, with its constant: resolution and shell length satisfy
+   M * H = sqrt(Y) exactly, fixed point H = 1 at M = sqrt(Y). Resolving a window of
+   length h needs M >= sqrt(Y)/h.
+
+PREDICTION for the held-out scale: C3 ratio in [0.90,1.10] and C5 cost ratio in
+[0.90,1.30] with M* ratio in [0.70,1.40] at Y = 1e13, same as the three measured scales.
