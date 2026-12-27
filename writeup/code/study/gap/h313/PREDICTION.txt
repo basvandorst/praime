@@ -1,0 +1,74 @@
+h313 — can a SIGNED counting argument prove K''?   registered before any run of main.py/oct.py
+Fork: section 358. Seed for held-out Y: 20261227 (numpy default_rng).
+Date: see REGISTERED.sha256 timestamp.
+
+OBJECT. N = narrow-passage set of the top-of-band block (passlib definitions, own code pl.py).
+T_m = sum_{x in N} e(m u_x), |N| ~ Y^(1/2). Lemma PC (354): sum_{m<=M}|T_m|^2 = sum_{x,x'} D_M(u_x-u_x'),
+D_M(t) = sum_{m=1}^M cos(2 pi m t), D_M(0) = M. Diagonal = M|N| exactly; OD = sum_{m<=M}|T_m|^2 - M|N|.
+
+P0 MACHINERY (verified BEFORE writing this file; recorded, not predicted).
+   pl.py reproduces all six published h180/h280 figures at Y=1e10: npass 961, narrow 956,
+   narrow net -17.41970046697554, narrow sum|B| 636.5297847669748, all-passage 786.8358777512076,
+   narrow rms 1.038876032783703. |T_1|/sqrt|N| = 0.0243 (1e8), 0.0152 (1e10), inside 353's 1-3%.
+   Within-passage step vs -j/k: median |median step + j/k| = 5.1e-4 (1e8), 1.7e-4 (1e10);
+   78-84% of passages are x-intervals (consistent with 342: passages are not all x-intervals),
+   so the AP model below is built on x-RUNS, not on passages.
+
+P1 IDENTITY. Pair sum of D_M equals sum_{m<=M}|T_m|^2 to relative error < 1e-9 at Y=1e6 and 1e7
+   (exact identity; float budget ~1e-12 for ~1e7 terms in float64).  FALSIFIER: > 1e-6.
+
+P2 ABSOLUTE MASS. A(M) = sum_{x != x'} |D_M(u_x-u_x')|.  Derived from the equidistributed pair
+   density 2|N|^2 dt: A(M) ~ |N|^2 (1 + ln M).  Register A/(|N|^2(1+ln M)) in [0.90, 1.12] at all
+   three open scales.  FALSIFIER: outside [0.7, 1.5].   (354 confirmed this form to 5e-7, so this
+   is a reproduction clause, not a discovery clause.)
+
+P3 CANCELLATION FACTOR (item 1 of the directive).  C(M) = A(M)/|OD(M)|.
+   Derived: OD = c M|N| with c = 0.26-0.52 measured over ten Y (354, 355), so
+   C = (1/c) |N|(1+ln M)/M, i.e. C * M / (|N|(1+ln M)) = 1/c in [1.9, 3.8].
+   Register C*M/(|N|(1+ln M)) in [1.6, 4.5] at all three open scales.  FALSIFIER: outside [1.0, 8].
+   Both sides registered: a value BELOW 1.6 means OD is larger than any Y measured so far
+   (K'' constant > 1.5, a partial refutation); ABOVE 4.5 means OD is anomalously small here.
+
+P4 THE SIGN GAIN — the clause that answers the directive.  rho+ = sum_{x!=x'} max(D_M,0) / A(M).
+   For an UPPER bound on OD only the positive part of D_M is needed, so rho+ measures exactly how
+   much keeping the kernel's sign can buy over 354's absolute-value bound.
+   Derived: away from t=0 the kernel's positive and negative mass are equal; the t ~ 0 region
+   contributes the diagonal-like excess (pairs within 1/(2M), ~ |N|^2/M of them, kernel ~ M) which is
+   a fraction ~ 1/(1+ln M) of A.  Hence rho+ ~ (1 + 1/(1+ln M))/2 = 0.57 (M=200), 0.56 (M=400),
+   0.55 (M=2000).  Register rho+ in [0.45, 0.65] at all three open scales.
+   FALSIFIER (the one that matters): rho+ < 0.30 at any scale -- that would mean the positive part
+   is a small fraction of the absolute mass and sign-keeping buys a power, i.e. the signed route
+   is OPEN.  Other falsifier: rho+ > 0.80.
+   NOTE, stated so it is not read as a detection statistic: rho+ ~ 0.5 is also what the
+   equidistribution null gives.  rho+ is a deterministic property of the kernel, not a test for
+   structure; its purpose is to price the sign-keeping route, and it is NOT invariant under the
+   null in the relevant direction (a structured set could put the near-coincidences only on the
+   negative lobes, giving rho+ << 0.5).
+   Prior: 0.90 that rho+ is in [0.45,0.65]; 0.05 that the falsifier rho+ < 0.30 is met.
+
+P5 POSITIVE-PART LOSS.  Lplus(M) = sum max(D_M,0) / (M|N|).  Derived = rho+ * A/(M|N|)
+   ~ 0.56 |N|(1+ln M)/M.  Register Lplus / (0.56 |N|(1+ln M)/M) in [0.8, 1.3], and Lplus >= 5
+   at all three open scales.  FALSIFIER: Lplus < 2 at any open scale.
+
+P6 THE AP DECOMPOSITION IN MEAN SQUARE (item 2 of the directive).
+   On each maximal x-run r of a passage, u is an AP of step theta_r = -j_r/k_r (P0: to 2e-4).
+   Model G_m = sum_r e(m A_r) * sum_{i<L_r} e(m i theta_r); residual E_m = T_m - G_m.
+   Octave statistic over m in (M/2, M]:  rT = sum|T_m|^2/((M/2)|N|), rG and rE likewise.
+   Derived for rG: averaging |sum_i e(m i theta_r)|^2 over m mod k_r gives L_r^2/k_r +
+   (1/(4k_r)) sum_{s=1}^{k_r-1} 1/sin^2(pi s/k_r) = L_r^2/k_r + (k_r^2-1)/(12 k_r); with random
+   phases across runs, rG ~ sum_r (L_r^2/k_r + k_r/12) / sum_r L_r.  Since L ~ 2.06 Y^(1/6) and
+   k <= 2.29 Y^(1/6), this is SCALE-FREE and of order 2-3.
+   Register: rG in [1.2, 8] at every scale, and rG scale-free (max/min over the three open scales
+   <= 2.5).  FALSIFIER: rG > 50 at any scale (the model has spikes the truth does not, so the
+   decomposition is useless even in mean square).
+   Register rE >= 1.0 at the octave (1024,2048] at every open scale.
+   FALSIFIER: rE < 0.30 -- that would mean the AP model DOES capture T_m in mean square at
+   m ~ 1000, so K'' reduces to K in mean square, a strictly narrower target than K''.
+   Prior: 0.75 that rE >= 1.0; 0.15 that rE < 0.30.
+
+P7 HELD OUT.  One Y drawn with the stated seed in [1e9, 4e9], reported with 352's diagnostic
+   g/(x0/M) beside it: rho+ in [0.45,0.65]; rG in [1.2,8]; rE within a factor 2.5 of the open
+   scales' rE; C*M/(|N|(1+ln M)) in [1.6,4.5].
+
+VERDICT FORMS the section may reach: (i) K'' proved; (ii) K'' reduced to a named weaker statement;
+(iii) every counting route closed, signed included.  Prior: (i) 0.03, (ii) 0.25, (iii) 0.72.
