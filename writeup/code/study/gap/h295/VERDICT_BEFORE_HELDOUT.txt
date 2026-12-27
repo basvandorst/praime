@@ -1,0 +1,50 @@
+Written before any 10^12 run. Seed rng(294).
+
+VERDICT ON 10^9 AND 10^10:
+
+The mechanism is IDENTIFIED AND DERIVED, and it is not any of the three the directive offered.
+
+  psi_x = psi(alpha_x - a_x) is a sawtooth sampled along a rotation whose step is
+  beta = {Y/x^2}. For a sawtooth along a rotation the autocovariance is exactly
+      r(h) = 6 B_2({h beta}) = 6{h beta}^2 - 6{h beta} + 1,
+  from psi(t) = -sum_m sin(2 pi m t)/(pi m) and sum_m cos(2 pi m u)/m^2 = pi^2 B_2({u}).
+  In the band x in (X, 2X] we have beta = Y/x^2 in [1/4, 1) with density (1/2) beta^{-3/2},
+  whence E[beta] = 1/2, E[beta^2] = 7/24 and
+      E[r(1)] = 6(7/24) - 6(1/2) + 1 = -1/4   EXACTLY.
+  Measured: -0.2504 (1e9), -0.2497 (1e10). Lags 1-10 reproduced to 3-4 decimals at both
+  scales with NO free parameter.
+
+Consequences settled at 1e9/1e10:
+  - The coupling is NOT between passages. It is the lag-1 anticorrelation of psi in x, which a
+    partition into intervals inherits at its seams. Trimming 3 x from each run end takes
+    rho_s from -0.2478 to +0.0037.
+  - The seam is NOT special: Cov(psi_b, psi_{b+1})/sigma^2 = -0.229 at seams against -0.237 at
+    interior controls; mean|psi| 0.2444 against 0.2489. A seam is an ordinary adjacent pair
+    that the partition happens to split.
+  - Cycle continuation is dead by M4 (consecutive runs never share k) AND by P2's null.
+  - "Range exactly one" is FALSE in x: r(3) = +0.107 and r(5) = -0.073 are not noise, they are
+    predicted to 3 decimals. Range-one is an artefact of the passage scale: passages are ~47 x
+    long, so passage lag 2 is ~94 x apart where r is negligible.
+  - The same band-averaged law predicts Var(B) to 4-16% at median run length. Run-local beta
+    fails by a factor 13 (a fixed beta makes the rotation near-periodic and gives O(L^2)).
+
+PREDICTIONS FOR THE HELD-OUT 10^12 (4 Y, rng(294)):
+  H1. Measured r(1) of psi in x is -0.250 +- 0.004.
+  H2. The law reproduces measured r(h), h = 1..10, to within 0.005 at every lag.
+  H3. Trimming g = 3 leaves |rho_s| <= 0.30 |rho_s(g=0)|.
+  H4. Consecutive narrow runs share k in 0.000 of cases.
+  H5. P2's arc statistic stays null: |rho| < 3/sqrt(n_pairs).
+  H6. Passage-level rho_s(1) on runs is between -0.20 and -0.30, i.e. it does NOT drift toward
+      -1/2 with scale, because -1/4 is a scale-free constant of the band geometry.
+  H7. Var(B) predicted from the band-averaged law is within 25% of measured at median L.
+
+CLAUSES ALREADY DECIDED AT 1e9 (recorded before the held-out run):
+  P1 FAILS at 1e9: rho_s on true x-runs is -0.2478 against section 339's -0.1239 on
+     xc-ordered passages; |difference| 0.124 > 0.04. 339's R6 is not measured on adjacency.
+  P2 HOLDS (null, -0.0571 against 3/sqrt(n) = 0.1366).
+  P3 HOLDS at the passage level (lags 2,3,5,10 pooled -0.018, +0.036, -0.008, +0.009) but is
+     REFUTED as a statement about the underlying sum (see above).
+  P4 HOLDS (no Y below -1/2) and is now derived twice over.
+  P5 FAILS, falsifier met (|rho(g=3)|/|rho(0)| = 0.015 << 0.3). This is the finding.
+  P7 null at 1e9 (-0.0125 against 3/sqrt(n) = 0.1366): the crease carries nothing.
+  P8 to be read off both halves (first eighth -0.2724, rest -0.2436 at 1e9: same verdict).

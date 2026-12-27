@@ -1,0 +1,76 @@
+h294 / section 342 - mechanism for the range-one anticorrelation of section 339
+Registered before any correlation statistic is computed. Seed: numpy default_rng(294).
+Held out: Y = 10^12 (4 Y), run only after VERDICT_BEFORE_HELDOUT.txt is written.
+Scales: 10^9 and 10^10, 12 random Y each, drawn with rng(294); plus Y = 10^k as a control,
+never as a prediction (section 324's lesson).
+
+ESTABLISHED AS MACHINERY BEFORE REGISTRATION (not predictions):
+ M1. h280/passlib.py reproduces all 8 of h180's figures at Y=1e10 (961, 956, -91.0957,
+     -17.4197, 636.5298, 1.0389, -73.676, 150.3061). Verified, 8 of 8.
+ M2. The sawtooth multiplication theorem sum_{m<k} psi(c + m j/k) = psi(kc) for gcd(j,k)=1:
+     0 failures of 782 in exact rationals.
+ M3. Passages are NOT contiguous in x: 1134 x-runs against 961 distinct (k,n,j) keys at 1e10.
+     Section 339 ordered passages by mean x; true adjacency is the x-run.
+ M4. Consecutive narrow x-runs NEVER share k: same-k fraction 0.0000 at both 1e9 and 1e10.
+     The passage boundary IS the switch of the argmin k. Hence the phase step -j/k changes at
+     every boundary and no k-cycle continues across one.
+ M5. L/k has median 1.19-1.21; 45% of passages are shorter than one cycle.
+
+PREDICTIONS.
+
+P1 (adjacency object). rho_s(lag 1) computed on x-RUNS reproduces section 339's value on
+   xc-ordered passages to within +-0.04 at 1e10 (339 pooled: -0.1628). If it does not, 339's R6
+   is not a statement about adjacency and that is the finding.
+   Falsifier: |rho_runs - rho_339| > 0.04 pooled.
+
+P2 (cycle-continuation mechanism is DEAD). Because of M4 the naive "psi-mass pushed out of one
+   passage lands in its successor, completing the cycle" cannot hold: the successor steps with a
+   different j'/k'. I predict the cycle-completion signature is ABSENT, i.e. the pair product
+   shows no dependence on the incomplete-arc length r_p = L_p mod k_p.
+   Test: Spearman rho between (B_p * B_{p+1}) and min(r_p, k_p - r_p)/k_p.
+   Falsifier (would REVIVE the mechanism): |rho| > 3/sqrt(n_pairs) at a majority of Y.
+   I expect this to be upheld, i.e. a null. Registering a null I have derived, not assumed.
+
+P3 (MA(1) / range exactly one). rho_s(h) for h = 2,3,5,10 lies within +-3/sqrt(n_pairs) of 0
+   at a majority of Y at each scale. (Section 339 measured this; I re-measure on runs.)
+   Falsifier: |rho_s(h)| > 3/sqrt(n_pairs) for h>=2 at a majority of Y.
+
+P4 (the bound is Var >= 0, not a coincidence). For ANY stationary sequence with rho(h)=0 for
+   h>=2, non-negativity of Var(sum over a window) forces 1 + 2 rho(1) >= 0, i.e. rho(1) >= -1/2,
+   with equality iff the sum over every window is a bounded boundary term (pure difference).
+   Derivation to be given in the section. Numerical check: no Y at any scale has rho_1 < -1/2.
+   Falsifier: any Y with rho_1 < -0.5 (would refute the derivation or the MA(1) reading).
+
+P5 (is the coupling local in x?). Trim g values of x from each end of every run and recompute B.
+   If the coupling is carried by a bounded boundary term, trimming moves the boundary but does not
+   remove it, so rho survives. Registered: |rho_1(g=3)| >= 0.6 |rho_1(g=0)| at a majority of Y.
+   Falsifier: |rho_1(g=3)| < 0.3 |rho_1(g=0)| - which would say the coupling is carried by a few
+   x at the seam and is therefore literally boundary-local.
+   Scale derived, not assumed: the cycle is k ~ 40 long and L ~ 47, so g=3 removes 6/47 = 13% of a
+   passage and 3/40 = 7.5% of a cycle; a seam effect confined to O(1) x dies, a cycle-split or
+   boundary-value effect does not.
+
+P6 (MA(1) with no free parameter). Var(sum of ell consecutive B)/gamma_0 = ell(1+2rho_1) - 2rho_1,
+   with rho_1 taken from lag 1 alone. Predicted within +-15% at ell = 2,4,8,16,32.
+   Falsifier: relative error > 15% at a majority of (Y, ell) with ell >= 4.
+   15% is the sampling spread of a variance on ~n/ell independent windows with n ~ 1000,
+   ell = 32: sqrt(2 ell/n) = 25%; so the band is tight at small ell and loose at ell=32 - I
+   register the band as applying to ell = 2,4,8,16 and treat ell=32 as descriptive.
+
+P7 (what the boundary term is: the crease). At every boundary the argmin switches k -> k', so
+   f_k(b) = f_k'(b) to within one step: a is continuous with a kink. If the boundary term is the
+   crease, the pair product B_p B_{p+1} depends on the tie gap
+   T = |f_k(b) - f_k'(b)| / (k^2 gamma), small T = sharper tie.
+   Test: Spearman rho between B_p B_{p+1} and T.
+   Falsifier: |rho| < 3/sqrt(n_pairs) at a majority of Y - the crease carries nothing.
+   I do NOT predict a direction; I have no derivation of one, and section 339 lost P5 by
+   registering a direction its own reasoning did not support.
+
+P8 (first eighth split, section 334). Report the first eighth of the block separately from the
+   rest at every scale. Registered: the mechanism verdicts P2, P3, P5, P7 agree in sign and in
+   null/non-null status between the two halves.
+   Falsifier: any of the four flips its null/non-null verdict between halves.
+
+WHAT WOULD COUNT AS FINDING THE MECHANISM: a boundary term F, computable from the state at the
+seam, with B_p = F_{p+1} - F_p + G_p, G white, and 2 Var(F)/Var(B) = -2 rho_1 = 0.37 +- 0.05
+reproduced at all three scales. Anything less is a measurement with a story attached.
