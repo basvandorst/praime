@@ -1,0 +1,84 @@
+h312 / section 357 -- the arithmetic behind d* ~ 0.74 l, the carrier of the +40% off-diagonal
+Registered before any run other than the machinery check P0.
+
+P0 (MACHINERY, verified BEFORE registering, not a prediction).
+  pl.py reproduces all six published h180/h280 figures at Y=1e10: npass 961, narrow 956,
+  narrow net -17.41970046697554, narrow sum|B| 636.5297847669748, all-passage 786.8358777512076,
+  narrow rms 1.038876032783703.  And od.py reproduces s354 at Y=1e8, M=2000: R=1.4170757...
+  (s354: 1.4171), OD=0.41708 (s354: 0.4171), d*=31 (s354: 31), P=208, mean l=44.35 (s350: 44.35).
+  Lemma PC closes: sum_d c_d = 0.41492 vs OD = 0.41708, residual = d>150.
+  The object is therefore reproduced before anything below is registered.
+
+DERIVED SCALES at Y=1e8, Xf=1, M=2000: l=44.35, W=51, Y^(1/6)=21.544, d*=31.
+  d*/l = 0.699, d*/W = 0.608, d*/Y^(1/6) = 1.439.
+  Derivation of the equidistribution baseline for clo(d): for t uniform on [0,1),
+  P(||t||<1/M) = 2/M; and the count of x in the WHOLE band with ||d beta_x||<1/M is
+  (3d/4)*(1/(M d gamma)) = 3/(4 M gamma), independent of d, since beta = Y/x^2 sweeps (1/4,1)
+  monotonically with |d beta/dx| = 2 gamma, giving 3d/4 integer crossings each of x-width
+  1/(M d gamma).  With gamma*X = 0.296 at mid-band this is 2.53/M of the band -- the measured
+  median clo of 2/M (s354).  So the BASELINE is derived; the 8-16x spike is what needs a cause.
+
+P1  M-INDEPENDENCE OF d*.  d* is claimed to be a structural scale of N; the only M-dependence of
+    c_d is the width 1/M of the near-coincidence window, which rescales every d alike.  So at
+    Y=1e8, d* at M = 500, 1000, 4000 all lie in [23,39] (31 +- 25%).
+    FALSIFIER: d* moves monotonically with M by more than a factor 1.5 across that range.
+    If falsified the peak is a kernel-resolution artefact and every "Farey scale" reading of it,
+    including my own below, is wrong.
+
+P2  BLOCK SCALING (the decisive scale test).  At fixed Y=1e8, blocks (cX,2cX] for c = 1,2,4.
+    gamma ~ c^-3 so W ~ c, while Y^(1/6) is FIXED.  Predict d*(c)/W(c) stays in [0.35,0.95] for
+    all three, i.e. d* grows ~ c.
+    FALSIFIER: d* constant in c to within 25%.  Then d* tracks Y^(1/6) as a global scale and NOT
+    the local Farey denominator, and item 2's arithmetic cannot be about k at all.
+    Noted in advance: l and W are expected to scale the SAME way under block change (both ~ c), so
+    this test separates local-Farey from global-Y^(1/6) but does NOT separate l from W.  I know of
+    no block probe that separates l from W and say so rather than claiming one.
+
+P3  SURROGATE S1 (cross-passage phase destroyed, within-passage structure exact).
+    u'_x = u_x + theta_p(x) mod 1, theta_p ~ U[0,1) i.i.d. per passage.
+    Predict OD'(2000) consistent with the same-passage share at 4 sigma, sigma taken from 20 seeds
+    and REPORTED before the comparison; and max_d c'_d < (1/3) * c_{d*} = 0.0101 at Y=1e8.
+    FALSIFIER: |OD'| > 0.20, i.e. most of the excess survives.  Then the excess is within-passage
+    and s354's cross-passage identification is wrong.
+    NOTE ON THE BRIEF: the directive's literal surrogate ("tile the x-range with passages of the
+    same length distribution placed at random") is VACUOUS for this statistic -- c_d depends only
+    on the sequence u, not on passage labels or positions, so relabelling changes c_d by exactly 0.
+    S1 and S2 are what the question requires.
+
+P4  SURROGATE S2 (the geometric test proper).  Synthetic u'_x = theta_p + s_p*(x - x_p0) mod 1
+    with the REAL passage lengths and the REAL per-passage mean slope s_p, theta_p random.
+    Predict: if the bump is geometric (lengths + slopes only), S2 reproduces a maximum at
+    d'*/l within [0.55,0.95] on at least 2 of 3 seeds at Y=1e8.
+    FALSIFIER: S2's c'_d has no maximum above 1/3 of c_{d*} anywhere in d <= 150.
+    Prior: 0.35 that S2 reproduces the bump.  Both outcomes are informative and I state both:
+    reproduction => the bump is the passage geometry and NOT arithmetic in the positions;
+    failure => the bump needs the true cross-passage phases, i.e. it is arithmetic.
+
+P5  PRIME STRUCTURE (motivated post hoc at Y=1e8, registered for the OTHER scales).
+    At Y=1e8 the top five c_d are at d = 31,29,37,41,23 -- all prime.  This was SEEN before
+    registering and so is not evidence; the clause is registered for Y=1e9, 1e10 and held out.
+    Predict ratio rho_p = mean(c_d | d prime)/mean(c_d | d composite) over the window
+    d in [round(0.5 d*), round(1.5 d*)] exceeds 1.15 at 2 of the 3 scales 1e9, 1e10, held out.
+    FALSIFIER: rho_p <= 1.00 at 2 of those 3.  Then 1e8's top-five-prime pattern is a coincidence
+    of a smooth bump and must be withdrawn.
+
+P6  SPIKE CO-LOCATION (is c_d's bump a near-coincidence effect at all?).
+    With clo(d) = #{x: x,x+d in N, ||u_{x+d}-u_x|| < 1/M} / #{x: x,x+d in N}, predict
+    |argmax_d clo(d) - argmax_d c_d| <= 3 at 2 of 3 open scales.
+    FALSIFIER: the two argmaxes differ by more than 10 at 2 of 3.  Then c_d's bump is driven by
+    the oscillating tail of the Dirichlet kernel, not by near-coincidences, and no statement about
+    "near-coincidence density" may be attached to d*.
+
+P7  RATIO STABILITY (weak, and explicitly NOT decisive).  d*/l in [0.55,0.95] and d*/W in
+    [0.35,0.95] at all four scales.  Both are expected to hold and neither discriminates, since
+    l/W is near-constant across Y; recorded so that the section cannot claim d* "tracks l" on the
+    strength of a ratio alone.  The discriminating clause is P2.
+
+HELD-OUT SCALE: one Y with 1e12 < Y < 1e13, c/x0 of order x0 (not a perfect square), chosen by
+  seed 20261227 as Y = 3_000_000_000_000 + (seed*7919 mod 10^6)*1_000_003.  VERDICT_BEFORE_HELDOUT.txt
+  is written and hashed before that Y is touched.
+
+PRIORS: P1 upheld 0.75; P2 upheld (d* ~ c) 0.70; P3 upheld 0.80; P4 upheld 0.35; P5 upheld 0.45;
+  P6 upheld 0.65; P7 upheld 0.90.
+  On the question itself: 0.45 that the bump is geometric (lengths/slopes), 0.35 that it is
+  arithmetic at the Farey scale, 0.20 that it is neither cleanly.

@@ -1,0 +1,46 @@
+Verdict recorded BEFORE touching the held-out Y = 3656614969839 (seed 20261227, formula in
+PREDICTION.txt).  Open scales used: 1e8, 1e9, 1e10, plus blocks c=1,2,4 at 1e8.
+
+P1 M-independence: UPHELD, decisively.  d* = 31 at M = 500,1000,2000,4000 at 1e8 and
+   d* = 49 at all four M at 1e9.  Zero movement.  The peak is not a kernel artefact.
+
+P2 block scaling: UPHELD, and it is the decisive clause.  At fixed Y=1e8, c = 1,2,4 give
+   d* = 31, 61, 113 with W = 51, 100, 199: d*/W = 0.608, 0.610, 0.568 (stable to 7%), while
+   d*/Y^(1/6) = 1.439, 2.831, 5.245 varies by 3.6x.  So d* tracks the LOCAL Farey denominator
+   scale gamma^(-1/3), not the global Y^(1/6); on the standard band the two coincide, which is
+   why s354 read it as Y^(1/6).  d*/gamma_min^(-1/3) = 0.719, 0.708, 0.655.
+   d*/l = 0.699, 0.631, 0.627 is less stable than d*/W, so d* tracks W better than l.
+
+P3 surrogate S1: UPHELD.  OD' = 0.00129 +- 0.00396 (20 seeds) against the true same-passage
+   share 0.00180 -- 0.13 sigma.  max_d c'_d <= 0.00185 against the registered bound 0.0101.
+   The entire +40% excess is cross-passage phase, confirming s354 independently.
+
+P4 surrogate S2 (the geometric test): FAILS as registered, and the failure is the answer.
+   Synthetic ramps with the REAL lengths and REAL per-passage slopes give OD' = 0.2539, 0.2542,
+   0.2534 -- 61% of the true 0.4155 -- but with argmax at d = 4 on all three seeds,
+   d/l = 0.090, far outside my registered [0.55,0.95].  So lengths+slopes DO generate an
+   off-diagonal excess, but at small d, where the true excess is absent (s354: share of OD from
+   d<=20 is 0.0001, -0.0193, -0.0185).  The bump at d* is therefore NOT geometric; it requires
+   the true cross-passage phases.  My prior of 0.35 on "S2 reproduces the bump" was right.
+
+P5 prime structure: rho_p = 1.740 at 1e8 (post hoc, not evidence) and 1.604 at 1e9 (registered).
+   Expect upheld; 1e10 and held out still to come.
+
+P6 spike co-location: UPHELD.  argmax clo = argmax c_d exactly (gap 0) at 1e8 and 1e9; spike
+   16.38x and 11.06x over the derived 2/M baseline, reproducing s354's 0.01638 and 0.01106.
+
+P7 ratios: d*/l = 0.699, 0.751 and d*/W = 0.608, 0.662 at 1e8, 1e9 -- both inside, non-decisive
+   as registered.
+
+MECHANISM, established and NOT what my directive proposed:  k plays no role (mean k of close
+   pairs 14.73 vs 14.18 for all pairs at 1e8; 21.56 vs 20.86 at 1e9; k | d* for only 1.3% and
+   2.5%).  ||d beta|| is NOT small for close pairs (median 0.0327, 0.0205).  What IS small is the
+   EXACT first-order difference ||Y d/(x(x+d))||: median 0.0084 and 0.0061 for close pairs against
+   0.2434 and 0.2547 for all pairs at the same d -- a 29x and 41x concentration.  The
+   d^2 gamma term cancels the d beta residual; dropping it, as my brief's algebra did, hides the
+   whole effect.  Only 5-6% of close pairs have that difference inside 1/M, so the remainder is
+   supplied by the best-differences, which are functions of the same beta and gamma and hence
+   correlated with it by construction.
+
+HELD-OUT EXPECTATIONS (recorded now): d*/W in [0.50,0.72]; argmax clo = argmax c_d within 3;
+   rho_p > 1.15; OD in [0.25,0.55].
