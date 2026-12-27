@@ -1,0 +1,72 @@
+h309 / section 354 — pre-registration
+Task: prove K'' (sum_{m~M}|T_m|^2 << M|N|Y^eps) via the pair count, and explain the constant 1.4.
+Seed: 309_27122026 (used for every random-Y draw below).
+Written before any measurement other than P1's machinery check, which the directive requires first.
+
+OBJECT.  T_m = sum_{x in N} e(m u_x), N the narrow-passage x in (X,2X], X=isqrt(Y),
+u_x = {Y/x} - 1 + min_k (k^2 Y/x^3 + ||k{Y/x^2}||), narrowness k > 0.44 (Y/x_c^3)^(-1/6).
+|N| = nN.  R(M) = sum_{m<=M}|T_m|^2 / (M|N|).   R_dy(M) = sum_{M<m<=2M}|T_m|^2 / (M|N|).
+Npair(d) = #{(x,x') in N^2, x != x', ||u_x - u_x'|| <= d}.
+L(M) = sum_{x != x'} min(M, 1/(2||u_x-u_x'||)).
+
+P1 MACHINERY (verified before writing this file, not a prediction).  My pl.py reproduces
+passlib's published Y=1e10 figures exactly: npass 961, narrow 956, narrow net
+-17.41970046697554, narrow sum|B| 636.5297847669748, all-passage sum|B| 786.8358777512076.
+
+P2 IDENTITY.  sum_{m=1}^{M}|T_m|^2 = sum_{x,x'} D_M(u_x-u_x'),
+D_M(t) = sum_{m=1}^M cos(2 pi m t) = sin((2M+1) pi t)/(2 sin(pi t)) - 1/2.
+Both sides are the same algebraic object, so only float error separates them.
+Predict relative difference < 1e-9 at two small Y where all pairs can be formed.
+FALSIFIER: > 1e-6.
+
+P3 PIGEONHOLE AND EQUIDISTRIBUTION.  Proved lower bound (Cauchy-Schwarz on M bins of
+length 1/M): Npair(1/M) >= |N|^2/M - |N|.  Equidistribution gives Npair(d) ~ 2d|N|^2.
+Register Q3 = Npair(1/M)*M/(2|N|^2) at M=2000.
+Derived spread: Npair is a sum of |N| near-binomial counts of mean 2|N|/M, so the relative
+s.e. is sqrt(M/2)/|N| = 0.0035 at Y=1e8 -- negligible, hence any departure from 1 is
+arithmetic, not noise.  Predict Q3 in [0.6, 1.6].  FALSIFIER: outside [0.3, 3.0].
+
+P4 THE ABSOLUTE-VALUE ROUTE CANNOT WORK (the directive's central hope).  With pair density
+2|N|^2 dt, L(M) ~ integral_0^{1/(2M)} M*2|N|^2 dt + integral_{1/(2M)}^{1/2} (1/(2t))*2|N|^2 dt
+       = |N|^2 + |N|^2 ln M = |N|^2 (1 + ln M).
+So L(M)/(M|N|) ~ |N|(1+ln M)/M, which is 39.6 at Y=1e8, M=2000 -- far above 1.
+Register Q4 = L(M)*M/(|N|^2 (1+ln M)) in [0.6, 1.6]; FALSIFIER outside [0.3, 3.0].
+Register also: L(M)/(M|N|) >= 10 at every (Y,M) tested with M <= |N|/10.
+CONSEQUENCE IF UPHELD: bounding the pair sum by absolute values IS the large sieve and dies
+for the same reason; any proof of K'' must use cancellation in D_M, i.e. the arithmetic of
+u_x - u_x', not the distribution of the differences.  My directive's claim that a pair count
+is a weaker demand than well-spacing would then be FALSE.
+
+P5 THE 1.4 IS 1 + OFF-DIAGONAL.  R(M) = 1 + OD(M) exactly, OD = off-diagonal/(M|N|).
+Predict OD(2000) > 0 at every Y, and OD(2000) in [0.25, 0.55] -- from 350's measured R
+(1.417, 1.360, 1.404; OD 0.417, 0.360, 0.404) plus the derived s.e. 1.4/sqrt(M) = 0.031 and
+Y-to-Y spread.  FALSIFIER: outside [0.05, 1.0].
+NOTE the exact null needs no model: E|T_m|^2 = |N| exactly for independent phases (diagonal
+only), so OD is a genuine excess over the null, not a Rayleigh bookkeeping artefact; 350's
+"it is not an excess, it IS 347's floor" is self-consistency of median with mean square, a
+different statement.
+
+P6 M-DEPENDENCE (decides whether K'' is true).  Fit OD(M) ~ M^a over M = 125,250,500,1000,2000
+at fixed Y.  Predict a in [-0.10, 0.25], consistent with constant or logarithmic growth.
+FALSIFIER: a > 0.45.  If a ~ 0.5 then sum_{m<=M}|T_m|^2 ~ M^{3/2}|N| and K'' IS REFUTED.
+Prior on a < 0.25: 0.55.  (350's held-out R=1.221 at M=600 against 1.36-1.42 at M=2000 reads
+as a=0.47, but those are different Y and different M and the comparison is confounded; that
+is exactly why this clause is registered at fixed Y.)
+
+P7 WHICH PAIRS CARRY THE EXCESS.  Decompose OD by d = |x - x'|.  Predict the fraction of OD
+from d <= 20 lies in [0.5, 1.0]: by 342, u_{x+1} - u_x = -{Y/x^2} (mod 1), so small-d
+differences are structured, while large-d differences equidistribute and D_M averages to
+O(1) per pair with random sign.  FALSIFIER: < 0.2.
+
+P8 THE LONG-PASSAGE HYPOTHESIS (the directive's candidate).  Removing passages with
+|f''| l^2 > 1 at m=1 (350: 1.5-6.3 % of passages, 13-29 % of the x's) leaves OD essentially
+unchanged: OD_trim/OD_full in [0.6, 1.4].  FALSIFIER: outside [0.3, 3.0], which would mean
+the excess IS the long-passage tail and the 1.4 is a fourth face of 347's m* and 353's phase
+threshold.  Prior that the long-passage hypothesis is WRONG: 0.60 -- OD is an off-diagonal
+pair effect between passages, whereas |f''|l^2 is within-passage curvature.
+
+P9 K'' AT STRUCTURED Y.  R_dy(1000) stays in [0.8, 2.5] at Y a perfect square, Y highly
+composite, and three random Y.  FALSIFIER: R_dy > 4.0 at any tested Y.
+
+HELD OUT (verdict hashed before it is run): one random 13-digit Y from the stated seed,
+tested on P3, P5, P6 (reduced M range), P9.
