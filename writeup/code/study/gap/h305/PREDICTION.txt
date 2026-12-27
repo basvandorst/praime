@@ -1,0 +1,73 @@
+h305 / section 350 — Is K' provable?
+Registered BEFORE any run.  Seed for all random Y: 20261227 (python random.Random(20261227)).
+Held-out scale: Y near 10^12, NOT touched until VERDICT_BEFORE_HELDOUT.txt is written.
+Open scales: Y near 10^8, 10^9, 10^10.
+
+OBJECT.  T_m = sum_{x in N} e(m u_x), N = narrow-passage x's in the block x in (X,2X],
+X = isqrt(Y), u_x as in h280/passlib.py (u = alpha - a, a = 1 - min_k(k^2 gamma + ||k beta||)).
+K' : |T_m| << Y^(1/4+eps) uniformly in Y, block, m.
+
+DERIVED SCALES (derived here, before measuring, so the bands below are not guesses):
+ (D1) On a passage with fixed (k,n,j), beta = Y/x^2 - n and k beta - j is smooth, so
+      u_x = {Y/x} - 1 + k^2 Y/x^3 + s(k Y/x^2 - kn - j), s = +-1: the phase is a Laurent
+      polynomial in 1/x with leading term Y/x.  Hence for f(x) = m u_x on a passage,
+      f'  ~ -m Y/x^2 ~ -m           (x ~ sqrt Y)
+      f'' ~  2m Y/x^3 ~ 2m Y^(-1/2)
+      the k^2 Y/x^3 and k Y/x^2 terms contributing O(k gamma) = O(Y^(1/6-1/2)) = O(Y^(-1/3)).
+ (D2) Number of narrow passages P ~ sum_{k<=K0} phi(k) ~ (3/pi^2) K0^2 with K0 = 1.1447 Y^(1/6),
+      so P ~ 0.398 Y^(1/3).
+ (D3) Mean narrow passage length l = |N|/P ~ Y^(1/2)/(0.398 Y^(1/3)) ~ 2.5 Y^(1/6).
+ (D4) Second-derivative (van der Corput) test on one passage:
+      |sum| << |f''|^(1/2) l + |f''|^(-1/2) = sqrt(2m) Y^(-1/4) l + Y^(1/4)/sqrt(2m).
+      The second term alone exceeds the trivial bound l iff m <= Y^(1/6)/2 (using D3).
+ (D5) Total phase variation of f' across a passage: f'' l^2 ~ 2m Y^(-1/2) * 6.25 Y^(1/3)
+      = 12.5 m Y^(-1/6).  Less than 1 for m < Y^(1/6)/12.5.
+ (D6) Large sieve (Montgomery, dual form): sum_{m<=M} |T_m|^2 <= (M + delta^{-1}) |N|,
+      delta = min_{x != x'} ||u_x - u_{x'}||.  |N| points in [0,1) force delta^{-1} >= |N|.
+
+CLAUSES.
+P1 (passage count).  P / Y^(1/3) in [0.25, 0.70] at each open scale, AND the consecutive-decade
+   exponent of P in [0.28, 0.39].  Falsifier: exponent outside [0.25, 0.42] at any consecutive pair.
+   Expect: upheld (D2).
+P2 (passage length).  mean narrow l / Y^(1/6) in [1.2, 4.0] at each open scale; consecutive-decade
+   exponent of l in [0.12, 0.21].  Falsifier: exponent outside [0.10, 0.24].  Expect: upheld (D3).
+P3 (curvature is inactive within a passage).  At m = 1, the median over narrow passages of
+   |f''| l_pass^2 is BELOW 0.5 at every open scale, and the ratio of that median to 12.5 Y^(-1/6)
+   lies in [0.02, 4.0].  BOTH SIDES REGISTERED: if the median is >= 1 at any scale the curvature
+   IS active on a passage and route (1) is not blocked the way D4/D5 say.
+   Expect: upheld, median far below 0.5 (D5).
+P4 (the interval sum does attain square-root cancellation).  For the FULL interval (no narrow
+   restriction), I_m = |sum_{X<x<=2X} e(m Y/x)|.  Prediction, derived from D4 with l = X:
+   median over m in [1,64] of I_m / (sqrt(m) Y^(1/4)) lies in [0.10, 4.0] at every open scale,
+   AND the fitted exponent of I_m in m over m in [1,64] lies in [0.3, 0.7].
+   Falsifier: median outside [0.03, 12] or exponent outside [0.15, 0.85].
+   NOTE both sides matter: if I_m does NOT grow like sqrt(m), the second-derivative test is not
+   attained and my reading of D4 is wrong.  Expect: upheld.
+P5 (spacing).  delta^{-1}/|N| >= 3 at every open scale (min gap much smaller than mean gap), and
+   delta^{-1}/|N|^2 in [1e-4, 2].  BOTH SIDES REGISTERED: delta^{-1}/|N| < 3 would mean the u_x are
+   near-perfectly spaced and the large sieve is as strong as it can be, which would HELP route (2).
+   Expect: upheld (generic points have min gap ~ |N|^{-2}).
+P6 (diagonal dominance).  R_diag = sum_{m<=2000}|T_m|^2 / (2000 |N|) in [0.7, 1.4] at every open
+   scale.  Falsifier: outside [0.4, 2.5].  Expect: upheld (347 measured |T_m| ~ sqrt|N| flat).
+P7 (the large sieve is lossy at M = 2000).  LS = (2000 + delta^{-1})|N| / sum_{m<=2000}|T_m|^2
+   is >= 5 at every open scale.  BOTH SIDES REGISTERED: LS < 5 would mean the large sieve is
+   near-sharp here and route (2) is much stronger than I expect.  Expect: upheld, LS >> 5.
+P8 (does the mean square give point 48?).  Registered as a derivation to be checked, not measured:
+   Cauchy-Schwarz on a dyadic block gives sum_{m~M}|T_m|/m << sqrt(|N|(1 + delta^{-1}/M)), so with
+   delta^{-1} ~ c|N| the bound is sqrt|N| only for M >= |N| ~ Y^(1/2), and is |N|/sqrt(M) below it;
+   summed over dyadic M the total is dominated by M = O(1) and is ~ |N| = Y^(1/2), NOT o(Y^(1/3)).
+   PREDICTION: the mean square alone does NOT give point 48, and the largest range it does settle
+   is m >> Y^(1/3).  Falsifier: a correct derivation giving o(Y^(1/3)) from the mean square alone.
+
+VERDICT PRIORS (registered):
+  K' provable unconditionally by route (1) exponent pairs / vdC:              0.08
+  mean square (route 2) alone suffices for point 48:                         0.15
+  neither route works and the obstruction is the passage structure:          0.72
+  something else entirely:                                                   0.05
+
+HELD-OUT PREDICTIONS (to be checked only after VERDICT_BEFORE_HELDOUT.txt):
+H1 P at 10^12 / Y^(1/3) in [0.25, 0.70].
+H2 median |f''| l^2 at m=1, Y=10^12, below 0.5.
+H3 median I_m/(sqrt m Y^(1/4)) at 10^12 in [0.10, 4.0].
+H4 delta^{-1}/|N| at 10^12 >= 3.
+H5 R_diag at 10^12 in [0.7, 1.4].
