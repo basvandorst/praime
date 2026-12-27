@@ -1,0 +1,34 @@
+VERDICT, written 27 Dec 12:58 UTC, BEFORE the held-out run (P6).
+
+IDEA 34: TRUE, with one correction to its phrasing, and worth exactly one paragraph.
+ - Lemma (proved, exact): for r >= 3 and k >= 1, every k*P#_r + j with 2 <= |j| <= p_{r+1}-1
+   is composite. Side condition P#_r > 2(p_{r+1}-1) is NEEDED and idea 34 omits it: at r = 2
+   the claim is FALSE, 6-3 = 3 and 6-4 = 2 are prime (2 failures of P1, exactly the two
+   degenerate cases where |k P# + j| equals the prime factor q itself).
+ - The zone is TWO flanking intervals of radius p_{r+1}-1, not one of width 2p_{r+1}:
+   k*P# +- 1 is prime in 10-28 of 40 sampled cases per r. Radius/log(P#) = 1.55, 1.55,
+   1.37, 1.37 at r = 5..8, decreasing towards 1 (theta(p_r) ~ p_r).
+ - Trade confirmed: Delta << log Y loglog Y gives T ~ x/(log x loglog x) = x^{1-o(1)}.
+   No power saving. The uncertainty principle is the whole obstacle.
+
+IDEA 35: the theorem IS provable, but NOT by the route idea 35 names first.
+ - Bernstein FAILS and the reason is structural: it needs sup|B| over the whole interval,
+   while the hypothesis constrains the formula only OFF the Delta-neighbourhoods of the
+   primes -- which is exactly where a band-limited function's overshoot (Gibbs) lives.
+   Converting "bounded off a small set" to "bounded everywhere" needs a Remez-type
+   inequality whose loss is exp(T * |excluded|) = exp(X/log X): vacuous.
+   So the parenthetical alternative (counting sign changes) is the ONLY route that works.
+ - THEOREM S, proved below in the section, derivative-free so that bounded remainders are
+   covered:  2 N*(Delta) - 1 <= D + T log2/pi,  hence  T >= (pi/log 2)(2N* - 1 - D).
+   With the classical D ~ (T/pi) log T this gives T >> N*/log X, and with the measured gap
+   supply N* >> X/log X it gives T >> X/log^2 X, hence T*Delta >> X^(1-o(1)).
+ - This is a log^2 WEAKER than the measured law of log section 5 (T ~ 1.5x, w = 2.5x/T).
+   I claim no more than the proof gives.
+ - Consequence: 50, if true, is arithmetic, not analytic. Excluded: every formula that is
+   an exponential polynomial in log x over zeros of height <= T plus a bounded remainder,
+   with ARBITRARY coefficients. NOT excluded: exact-arithmetic routes such as (H1) of
+   section 298; band-limited zero sums evaluated without the individual zeros; and methods
+   that query counts at the window edges.
+
+P6 (held out, not yet run): X = 1e8 gap fraction in [0.30,0.42]; P5 ratio T/N at N = 48
+in [0.5,3.0].
