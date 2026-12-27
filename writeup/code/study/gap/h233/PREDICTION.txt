@@ -1,0 +1,41 @@
+h233 (does w_frag -> 1? derived, not fitted), registered before any run.
+Time stamp: REGISTERED.sha256. Objects exactly as section 275 / h232 NOTE.md s1:
+top octave X < x <= 2X, X = floor(sqrt Y)/2; psi_x = {alpha_x - a_x} - 1/2; narrow = {k_x > 0.44 gamma^(-1/6)};
+runs = maximal blocks of consecutive narrow x; fragment = run with exactly one (k,n,j) passage;
+B_r = sum_{x in r} psi_x; Q_A = sum_r B_r^2; w_frag = sum_Y Q_frag / sum_Y Q.
+
+THE DERIVATION I WILL TEST (written out in full in NOTE.md before any number is read):
+(D1) Exact, from 271's identity by Fourier: E_c[B^2] = (1/2pi^2) sum_{m>=1} m^(-2) |D_l(m theta)|^2,
+     D_l(phi) = sin(pi l phi)/sin(pi phi).  Define the bracket Bk = E[B^2]/(l/12), so Bk = 1 for generic theta.
+(D2) Fragment: theta = j0/k0 + delta with |delta| ~ gamma^(1/3)/k0 (269's transition layer) and l ~ gamma^(-1/3),
+     so tau := k0 delta l ~ 1 and the m = r k0 terms dominate:
+       Bk_frag ~ 1 + (6 l / (pi^2 k0^2)) S(tau),  S(tau) = sum_{r>=1} sinc^2(pi r tau)/r^2.
+     Hence Bk_frag ~ l: LINEAR coherence, class weight 1/k0^2.
+(D3) Bulk: a bulk run holds q = l/k complete periods; Raabe sum_{h<k} psi(c+h/k) = psi(kc) collapses each
+     complete period to one O(1) term (the collapse proved to 1.5e-9 in 255), so B_bulk is a sum of ~ q
+     terms of size O(1): E[B^2] ~ q/12 and Bk_bulk ~ 12/k_b, DECAYING.
+(D4) Hence (1-w)/w = Q_b/Q_f = (N_b l_b Bk_b)/(N_f l_f Bk_f) ~ (n_nar/k_b)/(N_f l_f^2)
+     ~ Y^(1/2 - 1/6 - 1/4 - 1/3) = Y^(-1/4), using n_nar ~ Y^(1/2), k_b ~ Y^(1/6) and 269's PROVED caps
+     N_f = O(Y^(1/4)), l_f = Theta(Y^(1/6)).  With an O(1) bulk bracket instead of (D3) the same accounting
+     gives Y^(-1/12).  Either way the exponent is strictly negative:  w_frag -> 1.
+
+PREDICTIONS.
+Q1 (the decisive derived clause). The measured bulk bracket Bk_b = 12 Q_b/(N_b l_b) DECAYS, with exponent
+   -1/6 = -0.167 +- 0.06 per decade over 1e10 -> 1e13, and its value is within a factor 3 of 12/k_b.
+   (If Bk_b is flat or rising, (D3) is wrong and the rate is (D4)'s Y^(-1/12) fallback or worse.)
+Q2. The measured fragment bracket Bk_f = 12 Q_f/(N_f l_f) agrees within +-25 % with 271's pooled
+   kappa = sum B^2 / sum(l/12): 2.582 at 1e12 and 3.102 at 1e13.
+Q3. The derived ratio (D4) evaluated with the MEASURED (N_f, l_f, N_b, l_b, k_b) of h226 and the two derived
+   brackets reproduces the measured w_frag within a factor 3 at 1e10, 1e12, 1e13 (I expect it LOW, by 2-3x,
+   because S(tau) and the class average are left as O(1) constants).
+Q4. The measured decay of Q_b/Q_f over 1e10-1e13 is -0.099 +- 0.03 per decade - SLOWER than every derived
+   rate - so the measured range is pre-asymptotic and the derived limit is not contradicted by it.
+   Both the measured and the derived exponent are negative.
+Q5 (HELD OUT, computed last, after Q1-Q4 are written up). At Y = 1e11, w_frag = 0.13 +- 0.035,
+   and the per-Y rms(S_frag/sqrt(Q_frag)) lies in [0.35, 0.52].
+VERDICT RULE. "w_frag -> 1" is answered YES if Q1 holds (or fails only on its rate, with Bk_b not rising)
+AND Q3 holds; the RATE is then reported as derived, with the measured range declared pre-asymptotic by Q4.
+If Bk_b rises with Y, the answer is NO and the constant is reported instead.
+What I expect to still be owed either way: T^2 -> 0 is a SECOND-MOMENT statement over Y; 48 needs every Y,
+and 259's objection (heavy tail, p99 of sum|S_c|/|S_tot|) blocks the pointwise upgrade. I predict the
+honest conclusion is "the elementary side gives o(sqrt Q) in mean square, pointwise still owed".
