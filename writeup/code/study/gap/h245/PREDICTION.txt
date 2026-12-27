@@ -1,0 +1,76 @@
+h245 / idea 20 (the near-divisor correction) — PRE-REGISTRATION
+Written 11:5x UTC 27 Dec 2026, BEFORE any measuring run.
+
+SETTING. Degree-2 piece at x0, t = 0..l-1, l = (x0^4/Y)^(1/3), as in section 286:
+P(t) = Y(x0^2 - x0 t + t^2)/x0^3 = N_t/D, exact integers. ||u|| = distance to Z.
+All divisibility and floor tests in exact Python integers, never floats.
+
+DERIVATIONS MADE BEFORE THE RUNS (to be tested, not assumed)
+
+D1. Idea 20's "eps-accurate harmonic sum" is a mis-identification of the tolerance.
+    Section 286 proved per-harmonic PRECISION is free (order one absolute, log(1/eps)
+    = O(log log l)). The quantity that actually limits an M-harmonic truncation is the
+    RESOLUTION: the partial sum of psi at u has error O(min(ln M, 1/(M||u||))), so the
+    unreliable points are exactly those with ||P(t)|| <~ 1/M. Hence eps := c/M, and
+    idea 20's eps is 1/M, not a precision budget.
+
+D2. COUNT. By equidistribution of {P(t)} the number of exceptional points is
+        n_exc(eps) = #{t < l : ||P(t)|| < eps} ~ 2 eps l,  so n_exc(1/M) ~ 2 l / M.
+    This is a POSITIVE-DENSITY set, not a divisor set.
+
+D3. Lemma E1 (section 240) bounds only the eps = 0 case (exact integer points, i.e.
+    x | Y-type divisor conditions), whose count per piece is O(1) and generically 0.
+    So E1 does NOT bound the exceptional set of idea 20; idea 20's sentence
+    "Lemma E1 already bounds their number by a divisor set" is false for every eps > 0,
+    and understates the count by a factor ~ eps l.
+
+D4. BALANCE (the kill, if D2 holds). Charging >= 1 unit per harmonic (section 286,
+    Prop 3) and >= 0 per exceptional point,
+        cost(M) >= M + n_exc(1/M) ~ M + 2l/M >= 2 sqrt(2 l),
+    exponent 1/2 in l for ANY per-exception cost, including free. So a perfect locator
+    cannot move the exponent. This is a different mechanism from 286 item 4 (there the
+    l/M term was output size; here it is the near-divisor count) with the same exponent.
+
+D5. COPPERSMITH RANGE, single N (recall: Coppersmith 1996 / Howgrave-Graham 1997 find
+    all divisors of N in an interval of length ~ N^(1/4) in time poly(log N); I assume
+    that form and flag every conclusion that uses it).
+        degree-1 Farey cell  l_1 = (x0^3/Y)^(1/2) = Y^(1/6) at x0 ~ sqrt(Y)  -> INSIDE
+        degree-2 piece       l_2 = (x0^4/Y)^(1/3) = Y^(1/3) at x0 ~ sqrt(Y)  -> OUTSIDE
+    i.e. the lattice range covers the pieces that do not need it and fails on the ones
+    that do.
+
+D6. UNION OVER N. delta = eps*x0 = x0/M, so the number of target integers N is
+    2 delta + 1 ~ 2 x0 / M, and the union costs (2 delta + 1) * poly(log Y). Break-even
+    against l is M* = 2 x0 / l; with x0 ~ sqrt(Y), l ~ Y^(1/3) this is M* ~ 2 Y^(1/6),
+    far above polylog, so the union over N sinks the route by a power.
+
+D7. ELEMENTARY BASELINE. For each x in [x0, x0+l] a single division decides the
+    condition: a multiple of x lies within delta of Y iff (Y mod x) <= delta or
+    x - (Y mod x) <= delta. So ALL exceptional x are located in l divisions, i.e.
+    l*poly(log Y) — cheaper than the lattice union by the factor of D6, and exactly the
+    cost the scheme set out to avoid. Expected verdict: idea 20 is TRUE but USELESS
+    (unnecessary at our parameters) AND insufficient (D6), with D4 the fundamental kill.
+
+REGISTERED CLAUSES (Y = 1e8, 1e10, 1e12; held-out Y = 1e13 run only at the end)
+
+C1 (D5). For degree-2 pieces at x0 ~ sqrt(Y): l / Y^(1/4) > 1 at all three scales, and
+   the ratio grows, fitted exponent in Y in [0.06, 0.12] (predicted 1/12 = 0.0833).
+C2 (D2). For M in {8, 16, 32, 64}: n_exc(1/M) / (2 l / M) in [0.75, 1.35] at every scale
+   and every M, pooled over >= 30 pieces per scale.
+C3 (D3). Mean exact-integer points per piece < 0.2 over random pieces, and at least 10x
+   smaller than n_exc(1/M) at M = ceil(ln^2 l).
+C4 (D4). min_M [M + n_exc(1/M)] over M = 1..l has fitted exponent in l of 0.50 +- 0.08,
+   and the minimising M divided by sqrt(l) lies in [0.5, 3.0].
+C5 (D6). Break-even M* = 2 x0 / l exceeds 50 at Y = 1e10 and 100 at Y = 1e12.
+C6 (D7). Elementary location reproduces the brute-force exceptional set exactly
+   (0 mismatches) on every tested piece, using one division per x.
+C7 (mechanism soundness, registered so the verdict does not rest on it). Correcting the
+   contribution of every point with ||P(t)|| < c/M exactly, c = 2, restores exactness
+   (|Psi_M^corrected - Psi| < 1/2) at some M <= 4 sqrt(l) on >= 80 % of pieces — i.e.
+   idea 20's MECHANISM works and only its accounting fails.
+C8 (held out, Y = 1e13). C2's ratio in [0.75, 1.35] and C4's exponent in [0.42, 0.58].
+
+VERDICT REGISTERED IN ADVANCE: idea 20 DISPROVED as a route to 49/50 — mechanism sound
+(C7), accounting fatal (D2/D4), lattice route both unnecessary (D7) and insufficient (D6).
+The clause whose failure would overturn this is C2/C4: if n_exc were O(d(Y)) rather than
+2l/M, the balance would not hold and the idea would be alive.
