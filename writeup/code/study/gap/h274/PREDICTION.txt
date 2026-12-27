@@ -1,0 +1,74 @@
+h274 - section 318. Is Delta computable without enumerating S?
+Registered 27 Dec 2026 before any run. Fork h274. Seed convention: 20261227 (mine; NOT
+section 314's or 316's seed, which collided with each other).
+
+OBJECT (section 316, h272/bulk.py): piece at x0, l = round((x0^4/Y)^(1/3)), D = x0^3,
+N_t = Y(x0^2 - x0 t + t^2), r_t = N_t mod D, S_- = {t<l : M r_t < D},
+S_+ = {t<l : M(D - r_t) < D}, Delta = |S_+| - |S_-|.
+Equivalently P(t) = r_t/D + integer = gamma t^2 - gamma x0 t + gamma x0^2, gamma = Y/x0^3.
+
+--- STRUCTURE CLAIMS (exact, deterministic; falsifier = one counterexample) ---
+
+P1. The cut rule is exactly "Taylor remainder 1": Y l^3 / x0^4 = 1 for the real-valued
+    l = (x0^4/Y)^(1/3), hence gamma*l^3 = x0 exactly. With l rounded to an integer the
+    ratio Y l^3 / x0^4 lies within 1 +- 4/l for every piece with l >= 12.
+    FALSIFIER: any piece with l >= 12 outside that band.
+
+P2. P(t) is the degree-2 Taylor polynomial of Y/(x0+t) at t=0, and the exact congruence
+    (x0 + t) * r_t == Y t^3  (mod x0^3)
+    holds for every t. FALSIFIER: one failure in >= 20000 (piece,t) pairs.
+
+P3. LINEAR CASE IS FAST. For the linear sequence {beta t + c} the two-sided signed count
+    is computable exactly by Euclidean (Ostrowski) descent, agreeing with enumeration with
+    0 failures in >= 2000 cases, using at most 2.5*log2(D) + 10 descent steps.
+    FALSIFIER: any mismatch, or a case exceeding the step bound.
+
+--- THE BREAKAGE (the question the directive asks to price) ---
+
+P4. Reinstating the quadratic term breaks the descent, and linearising to the tolerance
+    1/M costs N_sub = 2*gamma*l^2*M = 2*M*x0/l sub-pieces (derivative variation over the
+    piece divided by the tolerance). PREDICTION: N_sub/l = 2*M*x0/l^2 >= 10 for every
+    piece with l >= 12 at Y >= 1e8 in the project's band, i.e. linearisation is strictly
+    WORSE than enumerating S. Floor noted: at l <= 4 the integer M >= 1 can make the ratio
+    O(1), so the clause is restricted to l >= 12 by construction.
+    FALSIFIER: any piece with l >= 12 and N_sub/l < 10.
+    I EXPECT THIS TO HOLD, i.e. I expect Delta NOT to be fast by linearisation.
+
+P5. No sub-piece route survives at all: the quadratic coefficient is invariant under
+    translation (Y(t0+s)^2 has the same leading coefficient Y s^2), so splitting never
+    reduces the quadratic term; the only exact linear reduction needs Y s^2 = 0, i.e. s = 0.
+    FALSIFIER: an exact splitting with sub-pieces whose count is below l.
+
+--- THE SIGN BIAS (section 316's unexplained -3.28 sigma) ---
+
+P6. MECHANISM: r_t = 0 is counted in S_- (M*0 < D always) but never in S_+
+    (M*D < D is false), so every EXACT integer point of P biases Delta by -1, with no
+    mirror. Integer points are not uniform and d(Y) is the wrong proxy, which is why
+    section 316's control failed. PREDICTION: with n_int = #{t<l : r_t = 0}, the corrected
+    statistic Delta + n_int has mean within 2 SE of 0 at each scale (SE = sd/sqrt(n_pieces),
+    stated per scale), while the raw Delta mean is negative wherever n_int > 0.
+    Expected residual window asymmetry from uniformity, computed exactly and separately:
+    E[Delta] = l*(w_+ - w_-)/D with w_- = floor((D-1)/M)+1, w_+ = D-1-floor(D - D/M),
+    predicted |E[Delta]| < 0.01 and therefore NOT the explanation.
+    FALSIFIER: Delta + n_int more than 2 SE from 0 at any scale, or n_int = 0 at a scale
+    whose raw mean Delta is below -2 SE.
+
+P7. |Delta| is of square-root size: median |Delta|/sqrt(|S|) in [0.45, 1.35] at each scale
+    (band set to cover section 316's 0.6325, 0.6014, 1.1547 plus its held-out 0.5286;
+    spread between scales is the dominant error, not sampling).
+    FALSIFIER: a scale outside the band.
+
+--- LOWER BOUND (registered expectations, to be scored) ---
+
+P8. No information-theoretic lower bound exists: Delta is a single integer of size
+    O(sqrt(l)), so O(log l) bits, and by section 307 a one-number input has no
+    combinatorial dimension. I expect to find NO information bound. FALSIFIER: a derived
+    information bound above Omega(log l).
+
+P9. The class-number reduction in the HARD direction (fast Delta => fast class numbers)
+    is NOT established in this run. I register that I expect to be unable to prove it and
+    will report it as unproved rather than assert it. FALSIFIER: I prove it (reported as
+    such), or I assert it without proof (a registration fault against me).
+
+HELD OUT until VERDICT_BEFORE_HELDOUT.txt is written: one random Y near 1e11 drawn with
+seed 20261227, tested on P1, P2, P4, P6, P7.

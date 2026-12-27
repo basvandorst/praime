@@ -1,0 +1,50 @@
+h274 verdict, written before the held-out run (seed 20261227, Y drawn near 1e11).
+
+DELTA IS NOT FAST BY ANY ROUTE TRIED, AND NO LOWER BOUND IS OBTAINED. The hatch stays
+open exactly where section 316 left it; what is added is the exact price of the step that
+breaks, a proof that no exact splitting exists, and the mechanism of the sign bias.
+
+1. LINEAR CASE IS FAST AND EXACT (P3 holds): the two-sided signed count for a linear
+   residue is 4 Euclidean floor_sum calls, 0 mismatches in 2408 cases against enumeration,
+   max 48 descent steps against a bound of 2.5*log2(D)+10 (>= 130 at these D).
+
+2. THE STEP THAT BREAKS, PRICED EXACTLY. Linearising the quadratic term to the tolerance
+   1/M needs sub-pieces of length 1/(2*gamma*l*M), hence
+       N_sub / l = 2*M*x0/l^2 = 8*sqrt(Y)/x0   at M = 4*sqrt(l),
+   using l^(3/2) = x0^2/sqrt(Y). This is >= 8 for every piece, with equality exactly at the
+   band top x0 = sqrt(Y). So linearisation is WORSE than enumerating S by a factor
+   8*sqrt(Y)/x0, never better. Measured median 17.1-17.3, minimum 8.0.
+   NOTE AGAINST MY REGISTRATION: P4 registered this ratio as >= 10 and the true floor is 8
+   (attained at the band top). P4 FAILS as registered; the corrected statement is exact.
+
+3. NO EXACT SPLITTING EXISTS (P5 holds, exact): Y(t0+s)^2 has leading coefficient Y in s
+   for every t0, so translation never reduces the quadratic term; the longest prefix on
+   which Y*s^2 mod D is an arithmetic progression is exactly 2, in 24 of 24 pieces.
+
+4. LOWER BOUND: NONE OBTAINED, and I do not claim one.
+   - Information: Delta is one integer of size O(sqrt l) = O(log l) bits; no bound (P8).
+   - Class numbers in the hard direction: NOT proved (P9 as registered). Refinement of
+     section 316: the containment of (H1) holds at the M = 1 end of the family
+     (Theorem BR(ii)), so hardness transfers there; at a FIXED M above the balance point
+     Delta is only of the same TYPE as the section 285/289 object, not shown equivalent.
+     Section 316's "it is the object we already have" is therefore too strong at the
+     operating point.
+   - Square-root cancellation: |Delta| ~ sqrt|S| is an analogy with Theorem N, not a bound.
+
+5. SIGN BIAS: my registered mechanism (P6, exact integer points r_t = 0 sitting in S_- with
+   no mirror) is REFUTED as the explanation - 0 of 30 random Y carry any integer point at
+   all, yet the per-Y mean of Delta still scatters by +-0.43. The window asymmetry is
+   exactly one residue (w_- = W+1, w_+ = W), giving E[Delta] = -l/D ~ 1e-12 under
+   uniformity: provably not the explanation either, as registered.
+   THE ACTUAL MECHANISM, found during the work and NOT registered: (a) Delta at different
+   M on the same piece is strongly correlated (r = 0.45-0.74, windows are nested), so
+   treating (piece, M) pairs as independent understates the SE by 1.47-1.50 - at 1e9 the
+   naive z is -2.78 and the cluster-corrected z is -1.89; (b) across 30 random Y the per-Y
+   means have sd 0.431 against mean nominal SE 0.429 (ratio 1.0045, so pieces within a Y
+   ARE independent) and mean of means -0.090, z = -1.15. So there is no Y-dependent sign
+   bias: section 316's -3.28 sigma is a naive-SE artefact of about 1.5 plus a
+   look-elsewhere effect over the few Y it examined.
+
+HELD OUT: P1, P2, P4, P6(window asymmetry), P7 at one random Y near 1e11, seed 20261227.
+Expected: P1 within 1 +- 4/l; P2 0 failures; P4 ratio >= 8 with minimum near 8*sqrt(Y)/x0;
+P7 median |Delta|/sqrt|S| in [0.45, 1.35].
