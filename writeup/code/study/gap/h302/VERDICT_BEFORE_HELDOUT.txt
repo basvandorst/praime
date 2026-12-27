@@ -1,0 +1,57 @@
+h302 / section 347 -- verdict written BEFORE the held-out Y = 1e12 run. Seed 4410271.
+
+RESULTS AT THE OPEN SCALES (1e9, 1e10; three random Y each, plus blocks and special Y).
+ P1 HOLDS. passlib reproduces ALL EIGHT of h180's figures (my two apparent misses were my own
+   labels: 636.5298 and 1.038876 are the NARROW sum|B| and NARROW rms, confirmed exactly).
+   My own x-level code reproduces passlib's npass=961, narrow=956, narrow net -17.41970046697554
+   and sum|B| 786.8358777512076 exactly.
+ P2 HOLDS. median |T_m|/sqrt(|N|) over generic m in [1000,2000] = 0.981..1.054 (band [0.3,3.0]).
+   The true harmonics sit exactly ON the random-phase noise floor sqrt(|N|) ~ Y^{1/4}.
+ P3 HOLDS. ratio med[1000,2000]/med[200,400] = 0.902, 1.025, 1.012, 1.119, 1.177, 1.241 -- FLAT.
+   There is NO decay in m. K's |m|^{-delta} factor is false for the true object.
+ P4 FAILS, and in the direction opposite to the one I registered. S/G = 0.655..0.849, i.e. m
+   divisible by a narrow k give SMALLER |T_m|, never a spike. My mechanism reasoning was wrong:
+   mech.py shows the geometric-sum model (K's own weight w) tracks the true passage sums to 4-6 %
+   at m = 1,2,3 and COLLAPSES at m >= 4 (worst per-passage error 624..915 against passage lengths
+   ~100; aggregate ratio falls to 0.52). So k|m cannot spike, because w stops representing the
+   truth before any k|m matters. ALSO a registration fault: my literal P4 wording ("m in [k1,K0]
+   with no divisor in the narrow range") is an EMPTY set, since every such m divides itself; I
+   tested the repaired form (special = divisible by some narrow k, generic = by none).
+ P5 HOLDS. W = sum_{m<=2000}|T_m|/(pi m) gives W/Y^{1/3} = 0.337,0.302,0.319 (1e9) and
+   0.251,0.248,0.253 (1e10); band [0.05,0.8]. What Theorem N needs is comfortably true.
+ P6 FAILS by its letter (factor 27.52 >= 5) and the fault is my statistic, not the blocks:
+   T1/Y^{1/3} is 0.00250, 0.000091, 0.00081 at Xf = 1.0, 1.3, 1.6 -- all essentially ZERO, so
+   their max/min ratio measures only how near zero each landed. The meaningful block statistic,
+   the floor med/sqrt(|N|), is 0.992, 0.974, 0.917: stable to 8 %. No block breaks K's size.
+ P7 HOLDS. Perfect square 0.631x, square+1 0.631x, highly composite 0.779x the random-Y median of
+   T1/Y^{1/3}; floors 0.977, 0.976, 1.095. No special Y breaks it. (Note 1e10 = (1e5)^2 is itself
+   a perfect square, so 328's control point was already in this class.)
+
+UNREGISTERED FINDINGS, labelled as such.
+ (a) |T_1|, |T_2|, |T_3| are O(1) -- 5.6, 6.4, 2.2 at one Y; T1 = 1.0..7.6 over six Y -- against a
+     floor of 177..316. A factor 30-300 BELOW square root at the lowest harmonics, not growing
+     with Y. The u_x are a low-discrepancy set: cancellation at low frequency only.
+ (b) m* (where w stops representing the truth, 15 % aggregate tolerance) = 2, 2, 3 at Y = 1e8, 1e9,
+     1e10. My derived m* ~ Y^{1/6} (21.5, 31.6, 46.4) is NOT confirmed; values of 2 and 3 cannot
+     determine an exponent, and I record the derivation as unsupported rather than as measured.
+
+VERDICT: (ii) -- K is REFUTED AS STATED but the repair is natural and point 48 survives it.
+ Refuted twice over: (1) its |m|^{-delta} decay is false, the true harmonics being flat at a
+ sqrt(|N|) ~ Y^{1/4} floor for every m >= 4, so for any fixed delta the bound fails once
+ |m|^{-delta} Y^{1/3-delta} drops below Y^{1/4}; (2) its weight w, in which the LHS is written,
+ represents the truth only for |m| <= 2-3.
+ REPAIRED STATEMENT (K'): there is eps >= 0 with |T_m| << Y^{1/4+eps} uniformly in Y, block and m,
+ where T_m = sum_{x in N} e(m u_x) is the true m-th harmonic. 48 SURVIVES: Theorem N needs
+ sum_m |T_m|/(pi m) = o(Y^{1/3}), and K' gives Y^{1/4+eps} log M, which is o(Y^{1/3}) for any
+ M polynomial in Y -- measured at 0.25-0.34 of Y^{1/3} already. K' is square-root cancellation
+ in x, NOT decay in m, and it is what the data actually show.
+
+PREDICTIONS FOR THE HELD-OUT Y = 1e12 (three random Y):
+ H1 P3's flatness ratio lands in [0.5, 2.0].                      (expect ~1.0)
+ H2 P2's floor ratio med/sqrt(|N|) lands in [0.7, 1.4].           (expect ~1.0)
+ H3 P4's S/G lands BELOW 1 again -- i.e. it fails my registered band [2,100] a second time.
+    I record this as my expectation NOW, having registered the opposite.
+ H4 W/Y^{1/3} lands in [0.13, 0.22]. Derived: W ~ Y^{1/4}, so W/Y^{1/3} scales as Y^{-1/12};
+    0.251 at 1e10 times 100^{-1/12} = 0.681 gives 0.171.
+ H5 |T_1| stays O(1): below 30 at all three Y, against a floor of 1000.
+ H6 m* at 1e12 is in [2, 6] -- i.e. still O(1), not the derived Y^{1/6} = 100.

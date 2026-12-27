@@ -1,0 +1,57 @@
+h302 / section 347 -- Is Hypothesis K true?
+Registered before any run. Seed 4410271 (my own, stated).
+
+STATEMENT UNDER TEST (quoted from 328 item 1):
+  "There is delta > 0 such that for EVERY integer Y, EVERY top-of-band block and EVERY m != 0,
+   | sum_{k1<k<=K0} sum*_{j mod k} sum_n w_{m,k}(j;n) e(2m sqrt(Y(nk+j)/k)) | << |m|^{-delta} Y^{1/3-delta}."
+Quantifiers: exists delta; for all Y; for all block; for all m != 0. Implied constant uniform.
+
+OBJECT. By 324's mechanism paragraph w_{m,k}(j) = sum_{x in I} e(-m j x / k) (geometric sum over the
+passage's x-interval) and B = sum_m (-1/(2 pi i m)) e(m c0) G_m. Hence the m-th harmonic of the
+narrow-passage sum is, exactly and implementation-independently,
+        T_m = sum_{x in N} e(m u_x),     N = the narrow-passage x's, u_x the sawtooth argument.
+I test T_m. This is the LHS with w and the phase recombined, and it avoids reconstructing the jet
+approximation separately.
+
+DERIVED SCALES (used to set every band below; |N| ~ X = sqrt(Y) at Xf=1).
+ - Generic m (no divisor of m inside the narrow k-range): |D_m| <= 1/(2||mj/k||) <= k/2, phases
+   effectively random, so |T_m| ~ noise floor sqrt(|N|) ~ Y^{1/4}, INDEPENDENT of m.
+ - k | m (possible only if k | m, since gcd(j,k)=1): D_m = |I| exactly, the full passage length,
+   NO weight cancellation. One such k contributes ~ l_k sqrt(phi(k)) ~ gamma^{-2/3}/sqrt(k)
+   ~ Y^{1/3}/sqrt(k); with k >= k1 ~ 0.44 Y^{1/12} that is >= Y^{1/3 - 1/24}.
+ - Rayleigh: |sum of n random unit vectors| has median sqrt(n ln 2) = 0.833 sqrt(n).
+
+CLAUSES.
+P1 (machinery, required before anything). (a) h280/passlib.py reproduces at least two of h180's eight
+   published figures at Y=1e10, Xf=1 (npass=961, narrow=956, Ctilt=-91.0957, narrow net=-17.4197,
+   sum|B|=636.5298, rms=1.038876, resolved net=-73.6760, resolved sum|B|=150.3061).
+   (b) MY OWN x-level code reproduces passlib's npass, narrow count, narrow net and sum|B| to 1e-9.
+P2 (noise floor). For m prime in [200,2000] (no divisor in the narrow range), median of
+   |T_m|/sqrt(|N|) lies in [0.3, 3.0]. FALSIFIER: median outside that band.
+P3 (NO decay in m, generic). ratio = median_{m in [1000,2000]} |T_m| / median_{m in [200,400]} |T_m|
+   lies in [0.5, 2.0] (both at the floor). FALSIFIER: ratio < 0.5, which would be real m-decay and
+   would SUPPORT K. I register both sides: < 0.5 supports K, > 2.0 is growth I do not expect.
+P4 (the spike at k | m). Let G = median |T_m| over m in [k1, K0] having NO divisor in the narrow
+   k-range, and S = median |T_m| over m equal to a narrow k. Then S/G > 2.0, and I band it
+   [2, 100] from l_k sqrt(phi(k)) against sqrt(|N|). FALSIFIER: S/G <= 2.0.
+P5 (what Theorem N actually needs survives the spikes). W = sum_{m=1}^{2000} |T_m|/(pi m) satisfies
+   W / Y^{1/3} in [0.05, 0.8]. Derived: ~ Y^{1/4} ln(2000)/pi / Y^{1/3} = 0.36 at Y=1e10.
+   FALSIFIER: W/Y^{1/3} > 0.8.
+P6 (block quantifier). |T_1|/Y^{1/3} across blocks Xf = 1.0, 1.3, 1.6 varies by a factor < 5.
+   FALSIFIER: factor >= 5. (344 found V/n at the first piece up to 1e5x the band median, so I am
+   deliberately registering the side I do NOT expect to be safe.)
+P7 (Y quantifier). For Y a perfect square, a square plus one, and highly composite, |T_1|/Y^{1/3} is
+   at most 3x the median over random Y at the same scale. FALSIFIER: any exceeds 3x.
+   NOTE registered in advance: 328's own control point Y=1e10 IS a perfect square (1e5)^2.
+P8 (held out, Y=1e12, verdict hashed first). P3's ratio and P4's S/G both land inside their bands.
+
+PRIORS on the three verdicts (registered):
+  (i)  refuted fatally, point 48 collapses .......................... 0.10
+  (ii) refuted as stated but repairable, 48 survives the repair ..... 0.65
+  (iii) survives every attack I can mount .......................... 0.25
+Specific prior: P3's ratio near 1 (no m-decay) at 0.75; P4 spike present at 0.70.
+
+NOT CLAIMED. I am testing T_m, not re-deriving the jet expansion; if my T_m disagrees with
+passlib's B when summed over m with the 1/(2 pi i m) weight, P1(b) fails and nothing else is read.
+INVARIANCE CHECK (required by the brief): T_m is NOT invariant under my nulls -- a random
+reshuffle of u_x changes every T_m, and the k|m structure is destroyed by shuffling j within k.
