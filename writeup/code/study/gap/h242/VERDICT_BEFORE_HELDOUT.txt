@@ -1,0 +1,33 @@
+h242 / idea 17 -- verdict fixed 12:05 UTC 27 Dec 2026, BEFORE the held-out runs.
+
+VERDICT: option (c). The primitive is neither solved nor impossible: it is EQUIVALENT, in O(1)
+arithmetic operations and in both directions, to computing the class number h(-q) of the
+imaginary quadratic field -- a recognised open problem.
+
+  Identity (derived by hand, then checked against independently computed class numbers):
+      sum_{t=0}^{q-1} floor(t^2/q) = h(-q) - (q-1)/2 + (q-1)(2q-1)/6,  q prime, q = 3 mod 4.
+  0 failures over 154 primes <= 2000; h(-q) from counting reduced forms, never from a character
+  sum or a floor sum.  Both directions follow from the single identity, so this is an
+  equivalence, not a one-way reduction.
+
+Consequences I will NOT revise after the held-out runs:
+ 1. A poly(log q) algorithm for the exact degree-2 floor sum computes h(-q) in poly(log q).
+    No such classical algorithm is known (recall: Shanks baby-step giant-step O(q^(1/4+eps));
+    subexponential L[1/2] under GRH, Hafner-McCurley; polynomial only quantumly, Hallgren).
+ 2. Conversely the full-period sum is O(1) arithmetic given h(-q), so the best known cost for
+    the primitive is q^(1/4+eps) -- EXACTLY the ladder's break-even exponent 1/(d+2) = 1/4 at
+    d = 2, which the balance needs strictly.  Even granting Shanks, degree 2 buys nothing.
+ 3. The Fourier route cannot be the engine: the least number of harmonics for exactness grows
+    LINEARLY in the piece length (fitted 1.0105, against my registered 0.50 +- 0.10, which is
+    refuted), because the truncation error is dominated by near-integer points (1/(M||x||))
+    and not by Weyl cancellation.  This confirms idea 18's own stated killer with an exponent.
+ 4. A bounded-alphabet analogue of the three-distance theorem DOES exist one order up: the
+    SECOND differences of floor(alpha t^2) take at most 4 values (max 4 at every l and every
+    one of 100 alphas), while the first differences grow linearly (fitted 1.0028).  So the
+    earlier sections' "degree-2 alphabet is Theta(l)" is about first differences only.  The
+    bounded second alphabet still yields no descent, because the state that must contract is
+    the class group, by item 1.
+
+Held-out runs still to come: P1 at primes in [1e4, 2e4]; the tail-error law |T - psi_M| ~ l/M
+at fixed M across l up to 1e5 (the registered l = 1e5 run of P5 itself is infeasible BECAUSE
+M ~ l makes its cost ~ l^2 -- that infeasibility is itself a consequence of the refutation).

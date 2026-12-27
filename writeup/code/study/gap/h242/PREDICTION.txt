@@ -1,0 +1,50 @@
+h242 / idea 17: the one primitive of the degree-d ladder
+Registered 11:40 UTC 27 Dec 2026, BEFORE any measuring run.
+
+TARGET. The exact sum F(N) = sum_{t<=N} floor(P(t)) for deg P = d, in time poly(d, log N).
+d = 1 known (Euclid / Dedekind-Rademacher). d = 2 is the question.
+
+DERIVED BY HAND BEFORE ANY RUN (algebra only, checked at p = 7 and p = 11 on paper):
+  as t runs over 0..q-1, t^2 mod q hits 0 once and each quadratic residue twice (q prime),
+  so sum_{t=0}^{q-1} (t^2 mod q) = 2R, and with R + Nn = q(q-1)/2, R - Nn = sum_n chi(n) n,
+  and the Dirichlet class-number relation sum_{n=1}^{q-1} chi(n) n = -q h(-q) for q = 3 mod 4,
+  one gets   sum_{t=0}^{q-1} floor(t^2/q) = h(-q) - (q-1)/2 + (q-1)(2q-1)/6.
+Equivalently H(q) := F(q) + (q-1)/2 - (q-1)(2q-1)/6 should BE the class number h(-q).
+
+P1 (identity). H(q) = h(-q) exactly, 0 failures, for every prime q = 3 mod 4 with 7 <= q <= 2000,
+    where h(-q) is computed INDEPENDENTLY by counting reduced binary quadratic forms of
+    discriminant -q (not by any character sum or floor sum). Exact integer arithmetic only.
+P2 (specificity). The identity FAILS for primes q = 1 mod 4 (wrong discriminant):
+    H(q) != h(-q) for at least 90 % of primes q = 1 mod 4 in [5, 2000].
+    Registered as an expected failure; it shows the identity is not an accident of arithmetic size.
+P3 (composites). H(q) is a non-negative integer for every odd q in [3, 2000] (not only primes),
+    and H(q) != h(-q) for at least half of the composite q = 3 mod 4 tested, because t^2 mod q
+    then has 2^omega(q) roots per residue. Prediction: for composite squarefree q = 3 mod 4,
+    H(q) is a positive-integer combination of class numbers h(-d) over divisors d | q,
+    which I will test by exact linear fit over the divisors.
+P4 (alphabet, degree 2 vs degree 1). For 100 random alpha and lengths l up to 1e4:
+    (a) the number of distinct FIRST differences of floor(alpha t^2) grows linearly in l
+        (fitted exponent 1.00 +- 0.10);
+    (b) the number of distinct SECOND differences is <= 5 at every l and every alpha
+        (bounded alphabet, because Delta^2 floor = 2 alpha - Delta^2 {alpha t^2} and the
+        fractional part lives in [0,1)); typical value 2 or 3.
+    So the "alphabet is Theta(l)" statement of the earlier sections is about first differences
+    only, and a bounded-alphabet analogue of the three-distance theorem DOES exist one order up.
+P5 (harmonics needed for exactness). Let T(l) = sum_{t<=l} psi(alpha t^2) (exact rational) and
+    psi_M its M-harmonic truncation. The least M with |T - psi_M| < 1/2 (and staying below up to 4M)
+    scales as l^0.5, fitted exponent 0.50 +- 0.10 over l = 1e2..1e4, median over random alpha.
+    Reason to expect it: square-root cancellation in each Weyl sum gives tail ~ sqrt(l)/M.
+    Consequence if true: Fourier + a polylog-per-harmonic engine gives the exact degree-2 sum in
+    l^(1/2+o(1)), i.e. c = 1/2 -- sublinear, but the ladder needs c < 1/(d+2) = 1/4 at d = 2.
+P6 (near-divisor blow-up). M is not uniform in alpha: for alpha within 1/l of a rational with
+    denominator <= 10, the least M is at least 3x the median at the same l.
+HELD OUT (run only after the verdict is written): l = 1e5 for P5, and primes q in [1e4, 2e4]
+    for P1. Registered expectations: P5 exponent still 0.50 +- 0.10 including the l = 1e5 point;
+    P1 still 0 failures.
+
+VERDICT I EXPECT TO REACH (registered so it can be held against me): the primitive is NOT solved
+and NOT impossible, but REDUCIBLE: an algorithm polynomial in log q for the d = 2 exact sum
+computes h(-q) in time polynomial in log q, which is a recognised open problem (best known
+classical: subexponential L[1/2], Hafner-McCurley, under GRH; polynomial only quantumly,
+Hallgren). So idea 17's "one primitive" is class-number-hard, hence factoring-adjacent, which is
+the project's own excluded resource. That is option (c), reducible to a recognised open problem.
