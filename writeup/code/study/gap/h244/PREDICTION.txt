@@ -1,0 +1,28 @@
+h244 / idea 19 — quadratic floor sums: is there a bounded-term reciprocity?
+Registered 11:58 UTC 27 Dec 2026, BEFORE any run.
+
+Object: Q(a,b,c,q;N) = sum_{t=0}^{N-1} floor((a t^2 + b t + c)/q), a,b,c >= 0, q >= 1, exact integers.
+Candidate reciprocity: the parabola transpose (count the lattice points under the parabola by rows
+instead of columns):
+   Q = sum_{y=1}^{Y} ( N - g(y) ),   g(y) = #{0<=t<N : a t^2+b t+c < q y},   Y = floor((a(N-1)^2+b(N-1)+c)/q).
+Define u := a N / q = alpha N (alpha = a/q), the ratio (max quadratic value)/(length).
+
+P1  IDENTITY. The transpose identity holds exactly on >= 2000 random instances. 0 failures.
+P2  DUAL LENGTH. Y/N agrees with u to within 5 % for N >= 200 and b,c <= N.
+P3  CLASS-NUMBER INSTANCE. For a=1,b=c=0,N=q, every prime q=3 mod 4 in [7,2000]: Y = q-2 EXACTLY,
+    so Y/N = 1 - 2/q -> 1. The transpose is neutral there.
+P4  INVOLUTION (the clause that decides idea 19). Transposing the dual back returns the original
+    width: stage-2 length X = floor(sqrt(A + B*Y)) obeys |X - (N-1)| <= 2 on every instance.
+    PREDICTED TRUE => the composite is the IDENTITY, not a contraction, and idea 19 is dead.
+    If FALSE (X < N/2 on a positive fraction) the reciprocity contracts and idea 19 is ALIVE.
+P5  NO REDUCTION. The stage-2 quadratic has leading coefficient 1 and modulus exactly q, on 100 %
+    of instances with a=1 — i.e. no Euclidean reduction step exists in the quadratic family.
+P6  ACHIEVABLE COST. The only saving from one swap is min(N,Y) = N*min(1,u): for 100 instances with
+    u <= 1/4 the dual is shorter (Y < N) and reproduces the direct value exactly.
+P7  NAIVE SPLIT. Splitting t = k*q + s leaves a remainder that is again a quadratic floor sum with
+    modulus q: no modulus reduction. Predicted TRUE.
+P8  LADDER PIECES. For real degree-2 band pieces (alpha = Y/x0^3, l = (x0^4/Y)^(1/3), x0 ~ sqrt Y)
+    at Y = 1e8, 1e10, 1e12: u = alpha*l < 1 and u is within a factor 2 of Y^(-1/6).
+    [Decides whether the class-number instance u=1 is relevant to the ladder at all.]
+P9  HELD OUT, run last, after the verdict is written: q ~ 1e6 prime, q=3 mod 4, a=1, N=q:
+    identity holds, Y = q-2, |X-(N-1)| <= 2.

@@ -1,0 +1,25 @@
+Verdict fixed 12:34 UTC 27 Dec 2026, before the held-out q ~ 1e6 run.
+
+IDEA 19: the reciprocity EXISTS, with O(1) terms, exact in both directions - and it is an
+INVOLUTION, so it is a single swap and not a recursion. No polylog algorithm follows.
+
+  parabola -> sqrt-curve  (stage 1, 0 failures / 2200)
+  sqrt-curve -> parabola  (stage 2, 0 failures / 600), leading coefficient forced to 1,
+                          modulus unchanged at q
+  composite = identity up to a rounding term (N-1) - X = q/(2(N-1)) (measured ratio 0.95)
+
+Consequences:
+ * the only gain is one swap: cost min(N, Y) = N min(1,u), u = alpha N;
+ * the class-number instance (a=1, N=q) sits exactly at u = 1, where the swap gains nothing
+   (Y = q-2 exactly, X = q-2): it is the fixed point of the involution;
+ * no Euclidean reduction exists in the quadratic family: the dual of a line is a line of slope
+   q/a > 1, which reduces mod a and contracts (that is Euclid); the dual of a parabola has
+   leading coefficient exactly 1 and modulus q, already reduced, so there is nothing to iterate;
+ * the naive residue split t = kq+s leaves K copies of the same period sum (0 failures / 200):
+   the full-period sum is the irreducible kernel, and by h242 that kernel is h(-q).
+
+Not registered in advance, found on the way: the real degree-2 ladder pieces sit at
+u = alpha*l = Y^(-1/6) EXACTLY (ratio 1.0000 at 1e8/1e10/1e12), i.e. deep in the contracting
+region and nowhere near u = 1. So idea 21's premise "if the pieces are full periods" is FALSE
+for the band's own pieces; the per-piece cost by one swap is alpha l^2 = (Y/x)^(1/3), which is
+Y^(1/6) at the top of the band instead of l = Y^(1/3). Flagged for the idea-21 fork; not my scope.
