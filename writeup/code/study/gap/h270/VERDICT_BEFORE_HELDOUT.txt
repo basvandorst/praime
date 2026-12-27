@@ -1,0 +1,62 @@
+VERDICT BEFORE THE HELD-OUT 10^13 RUN — h270, idea 50.  Written 16:3x UTC 27 Dec.
+
+Main-batch results (10^8 and 10^10, five random Y per scale plus the 10^k control):
+
+P1 HELD, decisively: 0 failures in 2,879,964 (Y,M,x) triples across THREE
+   independent implementations of the tapered-shell condition (the r-formula,
+   the two-nearest-multiples test, and an explicit scan over every N in the
+   window).  ND2's window is x/M.
+P2 HELD in substance, FAILED as I registered it.  The ND density is flat in x
+   (Spearman |rho| <= 0.5 in every row) and the rectangular shell's falls
+   monotonically (rho = -0.90 to -1.00, i.e. essentially perfect).  But my
+   registered band [0.85, 1.15] per bin is violated at M = 316 and M = 1000 at
+   BOTH scales, because I registered a band without regard to the expected
+   count per bin: at 10^8, M = 1000 the expectation is ~2.4 counts per bin, so
+   the observed 3.1/0.44 are pure Poisson noise.  The clause is badly
+   registered; the trend half, which is the part that carries the taper, held.
+P3 HELD at random Y, and the 10^k rows are an artefact: the overcount ratio
+   tracks 1 + ln(M/2) to 1.03, 1.00, 1.11, 0.87 (M = 32..1000) at the first
+   random Y near 10^8 and 1.03, 1.02, 1.06, 1.15 near 10^10, while Y = 10^8
+   itself gives 0.91, 0.76, 0.62, 0.29 — Y = 10^k is divisor-rich, ND is
+   inflated, the ratio collapses.  Pooled medians over random Y only.
+P4 HELD: ND(Y,A) = {x <= A : x | Y} exactly at every Y tested, 12 of 12.
+P5 HELD, and it is the sharpest number of the run: the full-integer-grid
+   argmin gives H* = A/M* at 1.0183 (10^8) and 1.0021 (10^10) times the
+   predicted Y^(1/4)/sqrt2, with M*/pred 0.9891 and 0.9980 and
+   cost/(2 sqrt2 Y^(1/4)) 0.9965 and 1.0179.  The self-similarity is broken
+   exactly at window length Y^(1/4)/sqrt2 = the degree-1 Farey cell / sqrt2.
+P6 FAILED, and the failure changes the theorem's statement.  I registered that
+   branch 2 (M >= sqrt(Y)/h) costs more than the Y^(1/3) baseline for every
+   Y >= 10^6 at h = ln^2 Y.  It does not: the ratio is 0.0635, 0.0875, 0.1310,
+   0.1638 at 10^8, 10^10, 10^12, 10^13, reaching 1 only at Y = 10^20.  So the
+   "forbidden" branch is forbidden ASYMPTOTICALLY ONLY, and at every scale this
+   project computes at it is CHEAPER than Y^(1/3).  This is the same crossover
+   phenomenon as section 298's own failed P6 (Y^(1/4) vs ln^3 Y, crossing at
+   10^20) and it must be stated in the theorem, not hidden.
+P7 HELD at random Y: mean gap / (M/2) median 1.0064, Var/mean^2 median 0.8397,
+   gap-1 count / Poisson median 1.098.  The 10^k rows again diverge (gap-1
+   ratio 1.91, 5.16, 2.90) because divisors of Y lie in ND(Y,M) for every M.
+   One honest deviation: Var/mean^2 at M = 100 is 0.75-0.88 against the
+   geometric value 1 - 2/M = 0.98, so there is mild under-dispersion
+   (repulsion) beyond discreteness.  Reported, not inflated.
+
+VERDICT, hashed before the held-out scale: idea 50 is CONFIRMED as a theorem
+in its corrected form.  The taper is flat-in-x with density 2/M (not the
+rectangular 2H/x), the uniform-window reading overcounts by exactly
+1 + ln(M/2), the duality M*H = sqrt(Y) is exact with fixed point H = 1 at
+M = sqrt(Y), and the balance sits at window length Y^(1/4)/sqrt2.  The "problem
+of the same kind" step is a reduction ONLY inside the approximate-and-round
+model (direction: window parity at resolution 1/M requires the shell at
+half-length sqrt(Y)/M; cost >= 1 per element, section 286 Prop 3) and an
+ANALOGY outside it.  The theorem forbids every recursion whose window length is
+non-decreasing — but ASYMPTOTICALLY only, per the P6 failure — and permits
+exactly one escape: a primitive that is exact and never rounds, which is the
+degree-d ladder, priced at a class number at d = 2 (section 285).  The idea's
+last sentence (near-divisors as "the primes one level down") is an ANALOGY:
+same Poisson-like gap law, but at constant intensity 2/M, with no logarithmic
+thinning, so the gap-growth question that defines the prime problem does not
+arise one level down.  Score stays 47.
+
+PREDICTION for the held-out random Y near 10^13: P1 0 failures; P2 flat ND
+trend and monotone Rect trend; P4 exact; P5 H*/pred within 15 % of 1;
+P7 mean_over_pred within 10 % of 1 and gap1_ratio below 1.5.

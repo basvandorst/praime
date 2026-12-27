@@ -1,0 +1,75 @@
+IDEA 50 — self-similarity of the obstruction, as a theorem.  h270.
+Registered BEFORE any run.  Exact integers everywhere; A = isqrt(Y),
+ND(Y,M) = {x <= A : M*min(r, x-r) < x, r = Y mod x},
+Rect(Y,H) = {x <= A : min(r, x-r) <= H}  (uniform window, half-length H).
+
+P1 (ND2 containment, both directions, exact).  x in ND(Y,M)  <=>  exists N,
+    x | N and |N - Y| < x/M.  Tested as an exact rational condition
+    (M*min(r,x-r) < x) against an explicit search for N over the two nearest
+    multiples of x.  Predict 0 failures in >= 10^5 (Y,M,x) triples, both
+    directions, at two scales plus a random non-power-of-ten Y.
+    FALSIFIER: any failure.
+
+P2 (the taper is a FLAT density in x; this is the corrected profile).
+    The local density of ND(Y,M) in x is 2/M, UNIFORM in x, while the local
+    density of Rect(Y,H) is 2H/x, falling like 1/x.  Predict: binning x in
+    [z, A] into 8 equal bins, the per-bin count of ND divided by
+    (bin width)*2/M lies in [0.90, 1.10] in every bin at M >= 32, and shows
+    no monotone trend in x (|Spearman rho| <= 0.6); the same statistic for
+    Rect(Y, A/M) falls monotonically (rho <= -0.8).
+    FALSIFIER: an ND bin outside [0.85, 1.15], or a monotone ND trend with
+    |rho| > 0.8 reproduced at both scales.
+
+P3 (overcount factor, exact constant).  E|Rect(Y, A/M)| / E|ND(Y,M)| =
+    1 + ln(M/2).  Predict measured ratio within 5 % of 1 + ln(M/2) for
+    M in {32, 100, 316, 1000}, pooled over >= 8 random Y per scale.
+    FALSIFIER: outside 10 % at both scales for the same M.
+
+P4 (resolution-window duality, exact).  M*H = sqrt(Y) with H the shell
+    half-length at the top of the band, so resolving a window of length h
+    needs M >= sqrt(Y)/h; the fixed point H = 1 sits at M = A, where
+    ND(Y,M) = {x <= A : x | Y} exactly (ND1).  Predict: ND(Y,A) equals the
+    divisor list of Y below A, 0 failures over >= 40 random Y per scale.
+    FALSIFIER: any failure.
+
+P5 (the balance point in window language).  ND3's minimum M* = sqrt2 Y^(1/4)
+    corresponds to window half-length H* = sqrt(Y)/M* = Y^(1/4)/sqrt2, i.e.
+    the self-similarity is broken exactly at window length ~ the degree-1
+    Farey cell Y^(1/4) (section 288 item 5).  Predict: the measured argmin of
+    M + |ND(Y,M)| over the FULL integer grid gives H* = A/M* within 15 % of
+    Y^(1/4)/sqrt2, median over >= 20 random Y per scale.
+    FALSIFIER: median outside 25 % at both scales.
+
+P6 (what the recursion costs — the forbidden branch).  For h = polylog(Y),
+    branch 2 (M >= sqrt(Y)/h) costs at least sqrt(Y)/h, which EXCEEDS the
+    project's Y^(1/3) baseline for every Y >= 10^6 when h = ln^2 Y.
+    Predict: sqrt(Y)/ln^2(Y) / Y^(1/3) > 1 at Y = 10^8, 10^10, 10^12, 10^13
+    and growing like Y^(1/6)/ln^2 Y.
+    FALSIFIER: ratio <= 1 at any tested scale.
+
+P7 (near-divisors as "primes one level down" — the idea's last sentence).
+    The gaps between consecutive elements of ND(Y,M) in x are those of a
+    Poisson process of CONSTANT intensity 2/M (mean gap M/2), not of
+    intensity 1/ln x.  Predict: mean gap within 10 % of M/2; the gap
+    distribution is exponential with Var/mean^2 within [0.8, 1.2]; and the
+    count of gaps of size 1 is within 25 % of the Poisson prediction.
+    FALSIFIER: Var/mean^2 outside [0.7, 1.3] at both scales, or a small-gap
+    excess above 2x Poisson (which would be real structure and would make the
+    analogy to primes substantive rather than superficial).
+
+P8 (verdict registered in advance).  The corrected theorem will be TRUE and
+    provable, with the taper (density 2/M flat in x, window x/M not A/M) in
+    the statement; the "problem of the same kind" step will be a reduction
+    only INSIDE the approximate-and-round model (direction: parity at
+    resolution 1/M requires the shell at half-length sqrt(Y)/M, cost >= 1 per
+    element by section 286 Prop 3) and an ANALOGY outside it; and the only
+    recursion the theorem permits is one that avoids rounding altogether —
+    the exact-primitive ladder, which section 285 prices at a class number
+    (q^(1/4+eps)) at d = 2.  So idea 50 is CONFIRMED as a theorem and the
+    score stays 47.
+    FALSIFIER: the taper is not flat in x; or the model-relative step turns
+    out to be a genuine unconditional reduction; or some window-shrinking
+    recursion other than the exact primitive survives.
+
+HELD OUT until VERDICT_BEFORE_HELDOUT.txt is written: a random
+non-power-of-ten Y near 10^13 for P1, P2, P4, P5, P7.
