@@ -1,0 +1,40 @@
+VERDICT BEFORE THE HELD-OUT RUN (idea 43, fork h266)
+Written before dual.py was run at Y = 10^12 or at a random Y near 10^10 (P7).
+Hash of PREDICTION.txt: d189a42252bdd60422c28e95efc8f43e2e1584218757f582fba1bc599802a7f0
+
+VERDICT: DISPROVED, by two independent quantitative mechanisms, and the idea's own
+stated killer is WRONG on two counts.
+
+Settled so far (main batch):
+ P2 HELD: 0 failures in 12232 (a,q) pairs; every orbit of a -> -abar has length 1 or 2.
+   The exchange is an INVOLUTION, not a Euclid: q is invariant, so the iteration has
+   period exactly 2 and "iterating with changing a/q" does not exist for an exact
+   rational twist. This is section 287's finding (idea 19) in a second frame.
+ P4 HELD, exactly: dual/primal = q^2/c^3 on the band, INDEPENDENT OF Y, because
+   H = N^(1/3) is exactly the fixed point of H -> N/H^2. Contraction needs
+   q^2 < c^3 = 2.248091, i.e. q <= 1.4994: only q = 1 survives, and q = 1 is neutral
+   (ratio 1/c^3 = 0.4448, no power of Y). Every twist with q >= 2 EXPANDS.
+ P5 FAILED as registered, in the direction that strengthens the kill: the branching
+   factor is not ~K_0 = 1.1447 Y^(1/6) but ~0.39 Y^(1/3) (201, 397, 831 distinct cells
+   per block at 10^8, 10^9, 10^10; 8.0, 11.0, 16.0 times K_0, the ratio itself growing
+   like K_0). Random Y = 14460546197 gives 965 = 17.2 K_0, same exponent: no 10^k
+   artefact. So the branching is the SQUARE of what I registered.
+ P3 FAILED as registered: the least truncation K* with residual < 1 is 881, 1770, 16188
+   at 10^8, 10^9, 10^10 -> fitted exponent 0.632 over the range (0.961 on the last leg),
+   outside the registered [0.28, 0.39]. Diagnosis: I registered a FIRST-CROSSING
+   statistic of a fluctuating residual, which is noisy, and I conflated two different
+   lengths - the cancellation threshold q^2 N/(2 pi H)^2 (theory, = Y^(1/3)/67.75 at
+   q=1, c=1.31) with the truncation needed for numerical exactness. The measurement
+   still carries the verdict the other way: K*/H = 1.45, 1.35, 5.74 >= 1 at all three
+   scales, i.e. the exchange needs MORE dual terms than the primal sum has.
+ P1 pending (voronoi.py running).
+
+Expected from the held-out run: K* at 10^12 continues to exceed H, and the random-Y
+control gives the same picture; neither can change the verdict, which rests on P2, P4
+and P5.
+
+P6 (circularity) assessed as WEAK, not strong, and this is a correction to the idea:
+choosing a/q needs only the continued-fraction expansion of Y/x^2 at a single x
+(Fraction(Y mod x^2, x^2).limit_denominator(K_0), O(log Y) work, no divisor information
+whatever) - branch.py does exactly this. What costs is not knowing the rational but
+ENUMERATING the cells: 0.39 Y^(1/3) of them per block, which is the project's own wall.

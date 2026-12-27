@@ -1,0 +1,50 @@
+IDEA 43 - Estermann/Voronoi-Jutila iteration for the band-divisor count
+Fork h266, registered 27 Dec 2026 before any computation.
+
+Order of work, stated honestly: the functional equation's STATEMENT was obtained first
+(grep of references/LiYang_2308.14859.txt, which turns out NOT to use Voronoi at all, and
+a web search that confirmed the Estermann FE exchanges a with its inverse mod q). No
+clause below had been computed when this file was hashed.
+
+THE STATEMENT TO BE TESTED (twisted Voronoi summation, (a,q)=1, a*abar = 1 mod q):
+  sum_n d(n) e(an/q) f(n)
+    = (1/q) int_0^inf (log(x/q^2) + 2*gamma) f(x) dx
+    + (1/q) sum_n d(n) e(-abar n/q) int_0^inf f(x) * (-2*pi*Y_0(4*pi*sqrt(nx)/q)) dx
+    + (4/q) sum_n d(n) e(+abar n/q) int_0^inf f(x) * K_0(4*pi*sqrt(nx)/q) dx
+
+P1. That identity is correct as written. Test: f a Gaussian centred at N, three pairs
+    (a,q) with q in {5,7,12}, mpmath. PASS if relative error <= 1e-6 at every pair.
+    FALSIFIER: relative error > 1e-6 at any pair, or a missing/incorrect prefactor.
+
+P2. The denominator q is INVARIANT under one exchange (only a -> -abar), so the
+    iteration is period 2, not a Euclid: -(-abar)^{-1} = a mod q.
+    Test exactly for every q <= 200 and every a coprime to q. PASS if 0 failures.
+    FALSIFIER: any (a,q) where two steps do not return a.
+
+P3. The dual length for a SHORT interval of length H at N is K_eff = q^2 * N / (2 pi H)^2,
+    not the idea's q^2/N (which is the H ~ N case). On the band H = c Y^(1/3), q = 1,
+    this is Y^(1/3)/(2 pi c)^2. Test: the least dual truncation K* at which the truncated
+    Voronoi series reproduces the exact band count sum_{Y<n<=Y+H} d(n) to within 1 and
+    stays there on [K*, 4K*]. PASS if the fitted exponent of K* in Y lies in [0.28, 0.39].
+    FALSIFIER: fitted exponent outside that range.
+
+P4. CONTRACTION FACTOR on the band: rho = (dual length)/(primal length) = q^2 exactly,
+    because H = N^(1/3) is the fixed point of H -> N/H^2. So rho = 1 at q = 1 (exactly
+    neutral) and rho > 1 for every q > 1 (expansion). No step contracts, ever.
+    FALSIFIER: any admissible (q, H) in the band regime with dual length < primal length.
+
+P5. BRANCHING FACTOR per step = the number of Farey cells per block, ~ K_0 = 1.1447 Y^(1/6),
+    measured within 20 % at two scales. A power of Y, so the tree width explodes and
+    polylog termination is impossible even if a step did contract.
+    FALSIFIER: branching factor O(1) or bounded by a polylog.
+
+P6. The circularity of the idea's own killer is WEAK, not strong: the Farey choice at a
+    single x needs only the continued-fraction expansion of Y/x (O(log Y) work, no divisor
+    information). FALSIFIER: a demonstration that choosing a/q needs the band count itself.
+
+P7. HELD OUT (not to be run until VERDICT_BEFORE_HELDOUT.txt is written): Y = 10^12,
+    K* consistent with P3's exponent band, and a random Y near 10^10 as artefact control
+    giving the same exponent to within 25 %.
+
+Predicted verdict: DISPROVED, by two independent mechanisms (P4 no contraction, P5
+branching), with the idea's own stated killer downgraded to weak circularity (P6).
