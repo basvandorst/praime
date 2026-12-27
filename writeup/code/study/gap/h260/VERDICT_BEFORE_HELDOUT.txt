@@ -1,0 +1,35 @@
+VERDICT (written before the held-out X = 1e8 run), 27 Dec 2026.
+
+Idea 37 is DISPROVED, and it fails BY Theorem S's mechanism (sign counting), not by a new one.
+Theorem S's hypothesis does not literally cover a decision - it demands pointwise resolution at
+every point away from a jump, while a decision answers one bit per window - but the decision
+analogue holds and is sharper than I expected:
+
+1. A_h = 2 * #{gaps >= h+1} exactly (measured difference 0, 1 or 2 over 16 (X,h) pairs at
+   X = 1e6, 1e7; the deficit of 30 in the first run was my own bookkeeping, a gap list running
+   past the scan window, not a failure of the identity).
+
+2. The least bandwidth that SEPARATES the decision equals the number of zero-runs: T/runs =
+   1.000 in 5 of 8 LP instances, range 0.889-1.000. Section 302's resolution LP gave T/N =
+   0.50-0.77 per step. Hence the decision form's ENTIRE saving over resolution is the factor
+   runs/N = Prob(gap >= h+1) ~ e^{-h/ln X}: a constant at h ~ ln X, and large only where the
+   decision becomes vacuous.
+
+3. The large-h end is vacuous: no prime-free window longer than the maximal gap exists, measured
+   0 zero-runs at h = 256 at both scales against max gap 132 and 180 (0.692, 0.693 ln^2 X).
+   So the top dyadic scales of the bisection carry no information at all.
+
+4. Certificates. Existence needs T ~ Y (1e8, 1e10, 1e12), agreeing with section 5's measured
+   T ~ 1.5x; emptiness needs T ~ Y ln Y, a factor ln Y = 18.4, 23.0, 27.6 worse, because the
+   window's main term h exceeds the threshold J = log p and the zero sum must cancel it. The
+   asymmetry the idea hoped for is real and runs the WRONG way; bisection needs both answers, so
+   emptiness binds.
+
+5. The two claimed freedoms are not freedoms. Window choice: p is the input, not a choice, so
+   only the right endpoint moves; and the prime-start subfamily is not even representative
+   (alternations 0 at h = 1 against 1.2e6 over all y). Asymmetric smoothing: the extremal
+   majorant costs exactly 2.000x the two-sided error at every bandwidth tested (T = 10,20,30,40)
+   - Beurling-Selberg's factor, a constant and never a power.
+
+NEW CONTENT beyond section 302: the alternation identity (1), the e^{-h/ln X} saving law (2),
+the vacuity of the large-h end (3), and the existence/emptiness asymmetry (4).

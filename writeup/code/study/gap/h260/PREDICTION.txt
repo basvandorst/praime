@@ -1,0 +1,57 @@
+h260 / idea 37 (the decision form) - registered 27 Dec 2026, 12:5x UTC, before any measuring run.
+
+DERIVED FIRST (algebra done on paper, recorded here before the runs):
+
+(A) The decision object. For window length h the decision is
+    Dec_h(y) = 1  iff  (y, y+h] contains a prime.
+    (y, y+h] is prime-free iff the next prime after y exceeds y+h. For consecutive primes
+    p_i <= y < p_{i+1} with gap g = p_{i+1} - p_i this holds iff y <= p_{i+1} - h - 1, so the
+    zero-set of Dec_h is a union of integer runs [p_i, p_{i+1} - h - 1], non-empty iff g >= h+1.
+    Hence  #{maximal zero-runs} = #{gaps >= h+1}  and the number of alternations of Dec_h is
+    A_h = 2 * #{gaps >= h+1}  up to a boundary correction of at most 2.
+
+(B) Certificate costs. Truncated explicit formula error on a window is ~ x log^2 x / T (recall).
+    Existence needs the lower bound to be positive against main term ~ h:  T_ex ~ x log^2 x / h.
+    Emptiness needs an upper bound below J = log p, and the main term h EXCEEDS J whenever
+    h > log p, so the zero sum must cancel the main term to within J:  T_emp ~ x log^2 x / log x.
+    Therefore T_emp / T_ex = h / log x: emptiness is the expensive half, by a factor log x at
+    h ~ log^2 x. Bisection needs both answers certified, so the binding cost is T_emp.
+
+(C) Dichotomy for the difference. With u = ln y, (y+h)^rho - y^rho = y^rho((1+h/y)^rho - 1) and
+    (1+h/y)^rho - 1 = rho h / y + O((|rho| h / y)^2), so the linearisation is valid once
+    |gamma| h / y <= 1/10, i.e. T <= X/(10h). Either T >= X/(10h) already, or the window
+    difference is (h/y) times an exponential polynomial of height T and size D and the sign
+    counting of Theorem S applies to it.
+
+CLAUSES (any numeric interval below is a prediction, not a measurement):
+
+C1. A_h / #{gaps >= h+1} = 2 exactly, up to an additive boundary correction of at most 2, for
+    every h tested and both scales X = 1e6, 1e7.
+C2. The fraction of gaps in [X, 2X] exceeding ln X is e^{-1} = 0.3679 +- 0.04 (Cramer, recall).
+C3. The least h with #{gaps >= h+1} = 0 on [X, 2X] (i.e. the maximal gap) lies in
+    [0.5, 1.5] * ln^2 X at both scales.
+C4. The least bandwidth T_dec that SEPARATES Dec_h (band-limited F with F >= c+m on the
+    one-set and F <= c-m on the zero-set) satisfies T_dec / #{zero-runs} in [0.4, 1.5] -
+    bounded away from 0 - so the decision form needs bandwidth proportional to the number of
+    prime-free runs and gains nothing over resolution. Tested at small synthetic N by exact LP.
+C5. T_emp / T_ex = h / ln x, giving 18.42, 23.03, 27.63 at Y = 1e8, 1e10, 1e12 with h = ln^2 Y.
+C6. Both branches of the dichotomy (C) give T >> X / ln^2 X at h ~ ln^2 X: specifically
+    X/(10h) = X/(10 ln^2 X) is within a factor 10 of Theorem S's X/ln^2 X.
+C7. Window choice is NOT a real freedom: the left endpoint of every bisection window is the
+    given p, so at most the right endpoint moves, and A_h is unchanged by an O(1) shift.
+    Predicted: A_h computed on the sub-family {windows starting at a prime} is within 1% of
+    A_h on all y, at both scales.
+C8. Asymmetric smoothing does not beat symmetric in ORDER. Predicted: the one-sided
+    (majorant/minorant) extremal error is within a factor 4 of the two-sided one at equal
+    bandwidth, i.e. a constant, not a power. Tested by exact LP on the sawtooth at small
+    bandwidth.
+
+HELD OUT (run only after the verdict is written and hashed):
+C9. At X = 1e8: C1 holds (ratio 2 up to boundary 2); the fraction of gaps above ln X is
+    0.3679 +- 0.04; and the maximal gap lies in [0.5, 1.5] * ln^2 X.
+
+VERDICT EXPECTED (stated before measuring): idea 37 fails, and it fails BY Theorem S rather
+than by a new mechanism - but with three pieces of new content: the alternation count
+A_h = 2#{gaps >= h+1}, the existence/emptiness asymmetry of (B) running the WRONG way, and the
+vacuity of the large-h end (no prime-free window of length >> ln^2 X exists, so the top of the
+bisection carries no information at all).
