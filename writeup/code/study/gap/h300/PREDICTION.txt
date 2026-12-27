@@ -1,0 +1,86 @@
+Section 345 — adversarial referee of the five propositions of 27 Dec 2026 evening.
+Registered BEFORE any computation. Fork h300. Seed for all random draws: 20261227 (stated here, used nowhere else).
+Held-out scale: Y = 3 331 667 999 977 (a non-power-of-ten, ~3.3e12), examined only after
+VERDICT_BEFORE_HELDOUT.txt is written and hashed.
+
+O1 (Prop R, scope — the rotation step). Section 342 writes the step as beta = {Y/x^2}, but the exact
+  increment is alpha_{x+1}-alpha_x = -Y/(x(x+1)) = -(Y/x^2) + Y/(x^2(x+1)). On the band the
+  discrepancy per step is ~1/x.
+  REGISTERED EXPECTATION: harmless. |r_measured(1) - 6B2({beta})| stays below 3e-3 at every scale
+  tested, i.e. the substitution of Y/x^2 for Y/(x(x+1)) does not move the law.
+  FALSIFIER: a systematic gap above 3e-3 that shrinks like 1/x (which would mean the law should be
+  stated with the exact step).
+
+O2 (Cor B, scope — WHICH range). Corollary B is derived for the dyadic block x in (X,2X], X=floor(sqrt Y),
+  where beta sweeps [1/4,1) with density (1/2)beta^{-3/2}. The narrow passages of 324/328/339 are
+  objects of the hull BAND. If the passages occupy a range where gamma = Y/x^2 is near 1 throughout
+  (e.g. a top piece of width Y^(1/3)), then 6B2({beta}) -> +1, not -1/4, and Corollary B would be
+  describing a different population from the one 339 measured.
+  REGISTERED EXPECTATION: the two ranges COINCIDE — passlib's passage range is the dyadic block, so
+  Corollary B's population is 339's population. I expect this to be upheld (the measured passage rho
+  is negative, which a gamma-near-1 population could not produce).
+  FALSIFIER: the passage x-range has gamma confined to within 0.1 of a single integer, or spans less
+  than half of [1/4,1).
+
+O3 (Prop RL, the "integer-valued" step). "The matching polynomial is forced integer-valued" is
+  stronger than what the run supplies: Q agrees with floor(Y/x) at Lambda integer points, so Q is
+  integral AT THOSE POINTS only.
+  REGISTERED EXPECTATION: wording defect, not a gap — the proof uses only Delta^d Q in Z, which is a
+  signed sum of the run's own integer values and so is forced. I expect the mathematics to stand and
+  the phrase to need narrowing.
+  FALSIFIER: some step of 340 item 2 needs integrality strictly between the run's points.
+
+O4 (Prop RL, gamma an integer). The linear branch gives Lambda <= 1 + 1/||gamma||, vacuous when
+  ||gamma|| = 0, which happens whenever x^2 | Y — frequent at Y = 10^k (e.g. x = 100, Y = 10^8).
+  REGISTERED EXPECTATION: covered by the stated min(.., sqrt(2x/gamma)), which is small exactly there.
+  I expect 0 runs longer than the max(...) bound at such x once the sqrt entry is included.
+  FALSIFIER: a run at x^2 | Y exceeding the full bound.
+
+O5 (340's owed item (b) — the constant). 340 derives zeta(3/2)/8 = 0.3266 for K_1/sqrt(Y) and measures
+  0.2462-0.2501, calling the gap unexplained.
+  REGISTERED EXPECTATION: THE DERIVATION IS WRONG AND THE TRUE CONSTANT IS EXACTLY 1/4. The total
+  x-length carrying gamma >= 1 telescopes to sqrt(Y) exactly (sum_n [n^{-1/2} - (n+1)^{-1/2}] = 1),
+  not to zeta(3/2)/2 = 1.306, which is the sum of the LARGE-n APPROXIMATION (1/2)n^{-3/2} and
+  overshoots because that approximation is bad at n = 1 (0.5 against 0.2929). With mean ||gamma|| = 1/4
+  over each unit sweep, sum_x ||gamma|| = sqrt(Y)/4.
+  PREDICTION, quantitative: sum_{x<=A} ||Y/x^2|| / sqrt(Y) lies in [0.240, 0.252] at every scale and
+  converges upward to 0.25; and the exact integral (1/2)*int_1^inf ||g||*g^{-3/2} dg = 1/4 to 4 decimals.
+  FALSIFIER: that integral differs from 0.25 by more than 0.002, or the measured ratio sits outside
+  [0.240,0.252] at two scales.
+
+O6 (Prop F1, scope). Verified by its author at d arbitrary, by the main session at d = 2.
+  REGISTERED EXPECTATION: holds at d = 1 and d = 3 and at a second cut, 0 failures.
+  FALSIFIER: any failure at a cut whose Taylor error is <= 1.
+
+O7 (342's price, against 342's own measurement). Section 342 states Proposition R "prices to a factor
+  sqrt 2" from sqrt(1+rho*nu) with rho=-1/4, nu=2, while its own pred.py reports the same law
+  OVER-predicts E B^2 by 2.8 at long runs and 1.35 held out.
+  REGISTERED EXPECTATION: INCONSISTENT. If the exact autocovariance over-predicts the realised
+  variance, the realised amplitude is SMALLER than the law's, so sqrt 2 is not the price of the pair
+  structure but a lower bound on the saving; the honest figure is larger. I expect the section's own
+  numbers to imply a factor above 1.41 and I expect the qualitative conclusion ("a constant, not a
+  power") to survive unharmed.
+  FALSIFIER: 1+2*sum_{h>=1} E[6B2({h beta})] over the block, truncated at the run length, reproduces
+  the measured block variance to within 15 %, which would make sqrt 2 the right price after all.
+
+O8 (THE COMPOSITION — the night's headline). "Every elementary degree of freedom in the narrow-passage
+  sum is priced, and each is a constant", resting on 284 (triangle inequality), 324 (1.10 from
+  averaging in Y; no computable k-statistic above an 8 % sign bias), 339 (1.26 from pair structure)
+  and 342 (Proposition R, sqrt 2).
+  REGISTERED EXPECTATIONS, both halves:
+  (a) 339's 1.26 and 342's sqrt2 = 1.41 ARE THE SAME EFFECT, not two — 342 says so in its own words
+      ("339's 1.15-1.26 measured on passages, now derived and slightly larger"). So the list has at
+      most three independent entries, and 342 SUPERSEDES 339 rather than adding to it. I expect to
+      find no place in the log where 1.26 and 1.41 are multiplied together; if one exists the
+      headline is wrong.
+  (b) 324's "no computable k-statistic above an 8 % sign bias" is A NULL RESULT, not a priced
+      constant. I expect the four-way list to be, on inspection, three constants and one null.
+  FALSIFIER for (a): the log multiplies them, or 342's effect is shown to act on a different
+  quantity from 339's.
+
+O9 (338 item 4 scope, after 340). 340 showed 338's formula is exact at the top piece and undercounts
+  by 7.2-43.8 away from it.
+  REGISTERED EXPECTATION: already repaired in the log — 338's Owed paragraph carries a dated
+  "[Answered ... section 340]" banner. I expect NO further amendment is needed here, and I register
+  this so that an unnecessary edit is not made.
+  FALSIFIER: 338 item 4's own body still asserts the band-wide Y^(1/3) without the scope.
