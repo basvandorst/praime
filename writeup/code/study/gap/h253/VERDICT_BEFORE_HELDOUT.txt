@@ -1,0 +1,19 @@
+# Verdict fixed 27 Dec 2026 ~12:45 UTC, BEFORE the held-out p = 999983 run.
+
+VERDICT: idea 30's claim "the unit-cost arithmetic model makes 50 trivial" is FALSE AS STATED,
+and the rule statement it asks for is still needed, for a different reason than it gives.
+
+1. Theorem F holds (P1, 0/13 failures): N! in O(log^2 N) unit-cost operations by
+   F(2m) = C(2m,m) F(m)^2 with C(2m,m) read as a base-2^(N+1) digit of (1+2^(N+1))^N.
+   Measured 51..318 ops for N = 8..600, all under the registered bound.
+2. Theorem P holds (P5, 0 failures 2..20000): n prime iff gcd(n, floor(sqrt n)!) = 1.
+   So primality is O(log^2 n) unit-cost ops and the gap is O(G log^2 p).
+3. BUT both routes test the candidate for divisibility or primality, which the plan's scale
+   line forbids outright. So what the unit-cost model trivialises is exactly the route the rule
+   already excludes. The model does NOT make 50 trivial within the rule.
+4. The bit audit is where the difficulty sits: the largest operand has
+   L = N^2 + N + 1 bits (Wilson route, argument n) or M^2 + M + 1 with M = floor(sqrt n)
+   (gcd route), i.e. ~p^2 and ~p bits. Against the p^(1/3) wall the operand length alone
+   costs a factor p^(5/3) resp. p^(2/3). Operand LENGTH, not operation COUNT, carries it.
+5. I expect to find no polylog-operation route to an analytic quantity (D(Y), pi(Y)) in the
+   unit-cost model, and I do not expect to be able to prove none exists.

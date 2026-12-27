@@ -1,0 +1,33 @@
+# h253, idea 30 (unit-cost arithmetic model; fix bit complexity)
+# Registered 27 Dec 2026, 12:3x UTC, BEFORE any measuring run.
+
+CONSTRUCTION TO BE TESTED (mine, not Shamir's; Shamir 1979 is recall only and nothing below depends on it):
+  binomial extraction: for k = N+1, B = 2^k, X = (1+B)^N = sum_i C(N,i) B^i has non-overlapping
+  base-B digits since C(N,i) < 2^N <= B, so C(N,i) = (X >> k*i) mod 2^k.
+  factorial doubling:  F(2m) = C(2m,m) * F(m)^2 ;  F(2m+1) = (2m+1) * F(2m) ;  F(0)=F(1)=1.
+  primality:           n is prime iff gcd(n, F(floor(sqrt(n)))) = 1.
+  gap:                 g(p) = min{ g>0 : p+g prime } by the above test on successive candidates.
+
+COST MODEL: unit cost = each +,-,*,//,% ,gcd, comparison on an arbitrarily large integer costs 1.
+  Powers 2^k are NOT free: counted as the repeated-squaring chain that builds them.
+
+P1. F(N) = N! exactly, 0 failures, for all N in [0,600].
+P2. The operation count of F(N) is O(log^2 N): fitted exponent of log(ops) against log(log N)
+    lies in [1.6, 2.4], and ops <= 60*(log2 N)^2 + 200 at every N tested.
+P3. The largest integer the construction holds has bit length L(N) ~ N^2:
+    fitted exponent of log L against log N lies in [1.8, 2.2], and L(N)/N^2 in [0.5, 8].
+P4. Total bit cost is dominated by operand length, not by operation count: ops(N) * L(N)
+    exceeds N^(1/3) by a factor >= 10^3 at every N >= 100.
+P5. gcd(n, F(floor(sqrt n))) = 1 iff n prime: 0 failures for 2 <= n <= 20000.
+P6. The gap search returns the correct gap (checked against sympy.nextprime) for the first
+    200 primes above 10^4, and for 200 primes below 10^5: 0 failures.
+P7 (HELD OUT, run only after the verdict is written and this file hashed):
+    at p = 999983 the search returns the correct gap, and L(M) for M = floor(sqrt(p+G))
+    satisfies the P3 band.
+
+VERDICT I EXPECT (registered): point 50 is TRUE in the unit-cost model for the
+candidate-testing route, FALSE as a route within the plan's rule (the construction tests
+candidates for divisibility), and the bit blow-up is quadratic in p, i.e. ~p^2 bits, which is
+worse than the p^(1/3) wall by a power. I also expect to find NO polylog-operation route to an
+analytic quantity (D(Y) or pi(Y)) in the unit-cost model; if that is right the loophole covers
+only the route the rule already forbids.
