@@ -1,0 +1,43 @@
+h273 verdict, written BEFORE the held-out random-Y run (sha256 of this file appended to REGISTERED.sha256).
+
+VERDICT: the conflict is NOT super-linearity and NOT a cap mismatch. It is (a) a pooled-across-scales
+fit compared against a within-scale fit -- two different estimands -- and (b) the lower end of the
+ell-range, where M_stable hits its own discreteness floor. The true law is LINEAR; every honest cell
+is consistent with exponent exactly 1.
+
+Evidence in hand (main runs, Y = 1e8 / 1e10 / 1e12):
+  - My bet (P1, the cap) is FALSIFIED. cap=20000 and cap=6*ell give the same M_stable on all but
+    0-3 pieces of 30-204; slope differences -0.1230, 0.0000, 0.0000, -0.0389, +0.0110, no systematic
+    sign. Beyond ~6*ell the error essentially never re-crosses 1/2, so the caps are equivalent.
+  - 286 reproduced: pooled over its own three windows, cap 20000, slope = +0.9667 +- 0.0960
+    against its 0.981.  (P5 holds.)
+  - 312's direction reproduced: mean of the within-scale slopes = +1.0599 against pooled +0.9667,
+    a drop of 0.093 from pooling alone.  (P3 holds.)
+  - The short-piece floor is the rest: median M_stable/ell by ell-octave is 0.500 at [2,4) and
+    0.250 at [4,8) -- these are M=1 and M=1..2, arithmetic, not a law -- and flat 0.15-0.28 from
+    ell >= 8 upward with no trend. Hence the full tilings (ell from 2) fit +0.8414 +- 0.0402 and
+    +0.9285 +- 0.0416, while the same tilings at ell >= 6 fit +0.9916 +- 0.0730 and +1.0654 +- 0.0637
+    -- both consistent with 1.
+  - Design is NOT the culprit (P2 holds): at matched criterion and matched ell-range, tiling vs
+    sample differ by -0.0210 (Y=1e8) and -0.0976 (Y=1e10) against 2*combined SE of 1.0578 and 0.3736.
+  - The tail does NOT drive the slope (P9 holds): dropping divisor-aligned x0 moves it by +0.0108
+    and +0.0065. The tail is real and large in LEVEL (max/median M_stable = 308.5 and 866.7 on
+    tilings against 11.9-33.1 on samples) but it does not tilt the line.
+  - M_first is a different statistic (P7 holds): slopes +0.32/+0.47 on tilings, +0.13..+0.70 on
+    samples, and median M_first/ell = 0.024-0.159 against M_stable's 0.20-0.32.
+
+Failed so far: P1 outright (my own mechanism). P4 fails at ell>=2 (+0.9285 against 1.10 +- 0.08) and
+holds at ell>=6 (+1.0654). P6 fails on the full tilings (median M/ell 0.2673, 0.3167 outside
+[0.15,0.26]) and holds at ell >= 6 (0.1953, 0.2000) -- I registered that band without allowing for
+the short-piece floor, which is a registration fault of the same kind as today's other three.
+
+Which number the barrier case should quote: NEITHER fitted slope. The floors need the harmonic count
+a correct algorithm must pay on the WORST piece, which is the tail (max/median 308-867 on a tiling,
+and pieces that never reach exactness at any M when x0 | Y), not a median-fit exponent. The exponent
+to quote is 1 (linear), with the tail quoted separately as a level, not an exponent.
+
+PREDICTION for the held-out random Y near 1e10 (tiling, stride 5, cap 6*ell):
+  H1: slope at ell >= 2 lands in [0.85, 1.00] (near the 1e10 value +0.9285, flattened by short pieces).
+  H2: slope at ell >= 6 lands in [0.95, 1.15], i.e. consistent with 1.
+  H3: median M_stable/ell at ell >= 6 lands in [0.15, 0.26].
+  H4: median M/ell at octave [2,4) is exactly 0.500 again (the floor is arithmetic, not statistical).

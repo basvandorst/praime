@@ -1,0 +1,45 @@
+h273 / section 317 -- registered BEFORE any run
+Task: settle the harmonic-count exponent conflict, 286 (0.981) vs 312 (1.1053 +- 0.0411, 1.0844 +- 0.0346).
+
+What I established by READING the two scripts before registering (not a prediction, a fact):
+  h243/mine.py (sec 286):  Mcap = 20000, a FIXED absolute cap for every piece;
+                           M_stable = last_bad + 2 over M in [1, 20000];
+                           x0 sampled log-uniform in a RESTRICTED window per scale
+                           ((1e8, 2600..10000), (1e10, 2600..76000), (1e12, 12000..240000)), 30 each,
+                           fit POOLED over the three scales.
+  h268/pilot.py (sec 312): cap = max(200, 6*ell), PROPORTIONAL to ell;
+                           M_stable = bad[-1] + 2 over M in [1, cap];
+                           full TILING of the band at one Y, fit WITHIN scale.
+  The criterion formula is identical; the cap, the x0 design, the ell-range and the pooling all differ.
+
+Mechanism I am betting on: M_stable is non-decreasing in the cap (a larger cap can only reveal a
+later bad M). A fixed cap inflates M_stable MORE for short pieces (cap/ell = 1052 at ell=19 against
+13.6 at ell=1475), and inflating the small-ell end lifts the left of the log-log line, which LOWERS
+the fitted slope. Predicted direction: cap-20000 slope < cap-6ell slope on the SAME pieces.
+
+All slopes below are OLS of log M on log ell with the standard error of the slope; "agree" means
+within 2 combined SEs. Expected SEs at n ~ 60-90: 0.03-0.06. Bands are stated WITH that error.
+
+P1  (cap is the culprit) On the same pieces, slope(M_stable, cap=20000) < slope(M_stable, cap=6ell)
+    by at least 0.05.  FALSIFIED if the difference is < 0.05 or has the opposite sign, both fits'
+    SEs taken into account.
+P2  (design is not the culprit) At matched criterion (cap=6ell) and matched ell-range, the tiling
+    slope and the random-sample slope agree within 2 combined SEs (expect |diff| < 0.10).
+P3  (pooling) The slope pooled across scales is lower than the mean of the within-scale slopes
+    by at least 0.03.
+P4  (reproduce 312) Tiling, cap=6ell, Y=1e10: slope = 1.10 +- 0.08.
+P5  (reproduce 286) Random sample in 286's own x0 windows, cap=20000, pooled over the scales run:
+    slope = 0.98 +- 0.10.
+P6  (median invariance) Median M_stable/ell lies in [0.15, 0.26] in EVERY cell, bootstrap SE ~ 0.02.
+    (286: 0.194-0.208; 312: 0.178-0.217.)
+P7  (M_first is a different statistic) slope(M_first) differs from slope(M_stable, cap=6ell) by at
+    least 0.05, AND median M_first/ell < median M_stable/ell.
+P8  (HELD OUT, random Y) At a random non-power-of-ten Y near 1e10, the cap=6ell tiling slope agrees
+    with the Y=1e10 value within 2 combined SEs.
+P9  (10^k control / tail) Dropping the divisor-aligned x0 (x0 | Y) changes the cap=6ell slope by
+    less than 0.05, i.e. the heavy tail does NOT drive the slope.
+
+Verdict I expect to write: the conflict is a CAP/CRITERION mismatch plus pooling, not super-linearity;
+the true law is linear; the barrier case should quote the adversarial/tail quantity and 286's 0.981
+should be labelled a pooled, fixed-cap, restricted-window fit.
+A clause whose band I registered without its sampling error counts as a registration fault.
