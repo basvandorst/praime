@@ -1,0 +1,85 @@
+REFEREE OF THEOREM SS (section 314).  h281, adversarial referee.
+Registered BEFORE any check is run.  Own implementation only; no h270 code.
+Own seed: 31415926.  Scales 10^8 and 10^10 main; HELD OUT: a random Y near
+10^13 drawn with seed 31415926 (distinct from h270's 18872027948494 and from
+h272's Y, by construction: different seed and I state it here).
+Exact integer counts throughout; floats only in reported ratios.
+
+Objects (my own definitions, matching the section):
+  A = isqrt(Y); r = Y mod x; t(x) = min(r, x-r);
+  ND(Y,M)    = {x <= A : M*t(x) < x}
+  Shell(Y,H) = {x <= A : t(x) <= H}
+
+OBJECTIONS, each with the disposition I expect.
+
+O1 (part (ii) is not a theorem, and the expectation is undefined).
+  I expect UPHELD.  Prediction: (a) the section never says what E[.] is an
+  expectation OVER; (b) the constant 1+ln(M/2) is NOT exact for an individual
+  Y -- the section's own 10^k control shows the ratio collapsing to 0.29 at
+  Y=10^8, M=1000; (c) the honest input is not generic "equidistribution" but a
+  statement about the DIVISOR COUNTS of the integers near Y, i.e. the object
+  the project is trying to compute.  Quantitative prediction: at a random Y the
+  pointwise ratio |Shell(Y,A//M)|/|ND(Y,M)| divided by 1+ln(M/2) lies in
+  [0.85,1.15] for M in {32,100,316,1000} at both scales, while at Y=10^k the
+  same quantity falls below 0.80 for at least one M at both scales.
+  FALSIFIER of (b): 10^k inside [0.85,1.15] at every tested M and scale.
+
+O2 (the crossover is the unique INTERIOR minimum of an AVERAGED cost; the
+  phrase "and nowhere else" overreaches).  I expect UPHELD.  Prediction:
+  min_M[M+|ND(Y,M)|] on the full integer grid has its argmin spread over a
+  wide range at individual Y (predicted interquartile range of
+  H*/(Y^{1/4}/sqrt2) wider than +-15 % at 10^8), and the boundary values
+  M=1 and M=A are never competitive (cost at M=1 is A+1, at M=A is
+  A + d_{<=A}(Y), both >> 2 sqrt2 Y^{1/4}): so "nowhere else" is true for the
+  boundary but the interior point is not sharp pointwise.
+  FALSIFIER: IQR within +-15 % at both scales (then the claim is sharp
+  pointwise and O2 is withdrawn).
+
+O3 ("permits exactly one escape: exactness" is false as literally stated).
+  I expect UPHELD.  Prediction: branch 2 (pay M >= sqrt(Y)/h harmonics) is a
+  SECOND escape permitted by the theorem, and by the section's own failed P6 it
+  is CHEAPER than the Y^{1/3} baseline at every Y below ~10^20; so the correct
+  sentence is model- and asymptotics-qualified.  Further: the decision form
+  (304) and the parity form (136) change the object rather than the window, and
+  section 316's Theorem BR removes the output-size justification for the
+  one-unit-per-point charge that branch 1 rests on.
+  FALSIFIER: branch 2 is not an escape, i.e. sqrt(Y)/h exceeds Y^{1/3} at the
+  scales the project computes at (contradicting P6's measured ratios).
+
+O4 (reduction-vs-necessity stated consistently?).  I expect WITHDRAWN.
+  Prediction: (v), the headline and the proposed paper text all carry the
+  qualifier; I expect to find at most one unqualified sentence, and I name in
+  advance the candidate: (iii)'s "Resolving a window of length h therefore
+  requires M >= sqrt(Y)/h", which is stated with no model qualifier.
+  FALSIFIER: two or more unqualified upgrades.
+
+O5 (top-octave over-dispersion).  I expect UPHELD IN PART: real at gamma ~ 1,
+  monotone in gamma, and it touches only part (v)/the Poisson analogy, no
+  claim of (i)-(iv).  Prediction: Var/mean^2 > 1.2 at the top octave at
+  M = 32 at one of my scales, and < 1.0 at the band foot.
+  FALSIFIER: no octave trend at either scale.
+
+O6 (constant intensity 2/M).  I expect WITHDRAWN: mean gap M/2 within 10 % at
+  random Y, no intensity drift in x.  But I predict the EXPONENTIALITY is the
+  weaker half: a gap-1 excess at 10^k (divisors of Y sit in ND for every M).
+  FALSIFIER of the withdrawal: mean gap outside 10 % of M/2 at random Y.
+
+O7 (NEW -- priority inside the project's own log).  I expect UPHELD.
+  Prediction: part (i) is section 293 item 3's Theorem ND2 verbatim, and BOTH
+  size formulas of part (ii), including 1+ln(M/2) "confirmed to 1 %", are
+  already in section 293 item 3; so "here derived rather than fitted"
+  misdescribes section 293, which says "derived and then measured".
+  FALSIFIER: section 293 states only a measured constant with no formula.
+
+O8 (NEW -- an exact identity exists, so (ii) need not be heuristic at all).
+  I expect UPHELD.  Prediction: for M >= 2 at most one n per x qualifies, so
+  |ND(Y,M)| = sum over |n| <= A/M of #{x : x | Y+n, M|n| < x <= A}, EXACTLY,
+  and I predict 0 failures of >= 2000 (Y,M) pairs.  This replaces the
+  heuristic by an exact divisor identity and shows what (ii) really needs.
+  FALSIFIER: any failure of the identity at M >= 2.
+
+Hit-rate registration: I expect UPHELD for O1, O2, O3, O5(part), O7, O8 and
+WITHDRAWN for O4, O6.  Verdict I expect to reach: MINOR REVISION (parts (i),
+(iii) solid and already partly in 293; (ii) needs its status and its
+expectation named; (iv)'s "nowhere else" and the "one escape" sentence need
+qualifying).  If (i) or (iii) fails, MAJOR REVISION.
