@@ -5451,3 +5451,27 @@ A byte-for-byte copy of revision 2 ($1045$ lines) with eight changes, each liste
 **Owed, unchanged by a drafting pass:** section 310 has no source for the Estermann functional equation; Coppersmith 1996, Howgrave-Graham 1997 and Shanks 1969 are unread to primary standard; Hypothesis K and the $c_f\sqrt\ell$ law are the same unproved demand; and section 335 item 3's super-cancellation is in no part of the paper, deliberately.
 
 Score **47**, unmoved: a drafting pass applies results and does not produce them.
+
+## 337. Section 335's unexplained super-cancellation: **not an artefact of the test scale — it survives at prime $x_0$, so my registered expectation is refuted — but it is a factor $2$–$3$, not the $5$–$25$ that one measurement suggested** (h293, registered before any run; [`../gap/h293/PREDICTION.txt`](../gap/h293/PREDICTION.txt), `prime.py`, one json)
+
+Section 335 item 3 reported, without predicting it, that after the forced segment is removed the leftover's centred sums are $5$–$25$ times smaller than a random set of the same size would give, and declined to use it. The deciding test: at the first piece the sequence is $(t^2+c)\bmod x_0$, and every scale measured so far had $x_0 = 10^k = 2^k5^k$, so squares mod $x_0$ are CRT-structured across two prime powers. **If the cancellation is that structure it must die at prime $x_0$.** Statistic $Q = \lvert\sum_{S_-}(u-\tfrac12)\rvert/\sqrt{\lvert S_-\rvert/12}$, the ratio to the random-set scale; $Q\approx1$ is ordinary square-root cancellation. Three sizes $\times$ three kinds of $x_0$ ($10^k$, prime, $2\times$prime), $Y = x_0^2+1$ throughout.
+
+| $x_0$ size | $Q_-$ at $10^k$ | $Q_-$ at prime | $Q_-$ at $2p$ | $Q_+$ at $10^k$ | $Q_+$ at prime | $Q_+$ at $2p$ |
+|---|---|---|---|---|---|---|
+| $10^6$ | $0.236$ | $0.324$ | $0.548$ | $0.184$ | $0.715$ | $0.659$ |
+| $10^7$ | $0.355$ | $0.331$ | $0.327$ | $0.268$ | $0.102$ | $0.089$ |
+| $10^8$ | $0.234$ | $0.185$ | $0.172$ | $0.077$ | $0.493$ | $0.481$ |
+
+**1. P2 is refuted by my own falsifier.** I registered that $Q$ would land in $[0.5,2.5]$ at prime $x_0$ and wrote the falsifier as "$Q\le0.45$ at two of three". At prime $x_0$, $Q_- = 0.324, 0.331, 0.185$ — **all three**. P3 fails the same way ($0.327$, $0.172$ at $2p$). So **the cancellation does not depend on the factorisation of $x_0$**, and by P4's registered consequence it is a statement about squares in short intervals rather than about our test scale. P1 holds ($Q\le0.4$ at every $10^k$).
+
+**2. And the size was overstated, by me, from one draw.** Pooling all $18$ measurements the median $Q$ is $\mathbf{0.30}$, against the half-normal median $0.674$ expected under the random-set null — a typical factor of about $2.2$, not $5$–$25$. Section 335's largest figure, $0.19/5.1 = 0.037$, was **one value at one scale**, and quoting it as the size of the effect was the same fault as registering a band from an assumed scale. Eight of nine $Q_-$ are at most $0.36$, which under the null has probability $\approx1.5\cdot10^{-4}$, so the effect is real at a factor $2$–$3$ and nothing larger is established. The $S_+$ side is noisier than the $S_-$ side ($4$ of $9$ above $0.45$) and no asymmetry is claimed from that.
+
+**3. What it is not.** Not evidence for Hypothesis K or the $c_f\sqrt\ell$ law: those ask for square-root cancellation *at generic pieces* in a different sum, and this is a factor-two improvement *on* square root at one non-generic piece. Not a route to $\Delta$: the quantity that super-cancels is the remainder $E'$, which Proposition BR4 already bounds, and section 335 showed the piece is free anyway. **A factor $2$ where the demand is a factor $Y^{1/12}$.**
+
+### Clauses
+
+**P1 holds. P2 and P3 are refuted by their own registered falsifiers, in the direction I named in advance as the interesting one (P4).** So of tonight's registrations this is the first whose failure *adds* something rather than removing a claim of mine — and its own headline figure had to be cut by an order of magnitude in the same pass.
+
+**Owed.** Nine sizes is a small sample and $Y = x_0^2+1$ fixes $c = 1$ throughout, so nothing is known about $c\asymp x_0$; no mechanism is offered, and the natural one — negative correlation between consecutive terms of a quadratic sequence — is untested. The null $\sqrt{n/12}$ assumes $u$ uniform on $[0,1]$, which is verified only through the mean ($0.4945$–$0.5118$ in section 335) and not in its second moment, so part of the factor $2$ could be a wrong null rather than cancellation; that is the first thing to check and it is not checked here.
+
+Score **47**, unmoved.
