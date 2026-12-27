@@ -5411,3 +5411,31 @@ Measured $\rho$ at the first piece: $1.560,\ 1.856,\ 2.083,\ 2.365,\ 2.648,\ \ma
 **Owed.** The law $1+Y^{1/28}/2$ is fitted-free but its *constant* is approached from below and not derived; the overlap correction between the forced segment and the generic count is not computed. The claim that section 316's batch excluded the first piece is an inference from its reported minimum $0.9756$ against my $0.455$, not a reading of `h272`'s code, which I did not open. $\lvert E'\rvert>\tfrac12$ is exhibited at $10^{14}, 10^{16}, 10^{18}$ at the first piece only; I did not check whether a *second* integer count repairs it there, which is the obvious next question and is exactly the BR3 refinement h289 registered and found unnecessary elsewhere. And every number here is at $c=0$ or $c/x_0$ a near-integer; the measure of that family in $Y$ is $O(x_0^{-1})$ per integer and I have not estimated how many pieces of a single band meet it.
 
 Score **47**, unmoved: three verdicts are narrowed, none is replaced, and nothing here makes a method or a bound.
+
+## 335. Section 334's forced segment: **not an obstruction — it has a closed form, the collapse is restored at the first piece for free, and what is left over cancels an order of magnitude better than square root** (h291, registered before any run; [`../gap/h291/NOTE.md`](../gap/h291/NOTE.md), `closed.py`, `diag.py`, one json)
+
+Section 334 showed that at $x_0=\lfloor\sqrt Y\rfloor$ with $c=Y-x_0^2 = o(x_0)$ an initial segment $t<T=\lceil\sqrt{x_0/M}\,\rceil$ of $S_-$ is forced, that $\rho\approx1+Y^{1/28}/2$ is unbounded, and that Proposition BR4's collapse fails there from $Y=10^{14}$ up ($\lvert E'\rvert = 0.5263, 0.6266, 0.7311$). Its own Owed asked whether a bounded repair restores it. It does, and the repair is not a count.
+
+**1. The forced part is a polynomial sum (P1, P2).** The exact residue formula of section 334,
+$$r_t \;=\; x_0^2(t^2+c)\;-\;c\,x_0t\;+\;c\,t^2 \pmod{x_0^3},$$
+is verified with **$0$ failures** on the whole forced segment at five $Y$. On it the modulus is inactive, so $\psi(P(t)) = r_t/D - \tfrac12$ is a *polynomial* in $t$ and
+$$\sum_{t<T}\psi \;=\; \frac{(T-1)T(2T-1)}{6x_0} - \frac{T}{2} \;+\; \frac{cT}{x_0} - \frac{c(T-1)T}{2x_0^2} + \frac{c(T-1)T(2T-1)}{6x_0^3}$$
+exactly — **$0$ failures against the direct sum in exact rationals** at $Y = 10^{14}, 10^{16}, 10^{18}, 10^{16}+12345, 10^{16}+1$ (values $-157.4432$, $-358.7584$, $-817.5364$, $-358.6695$, $-358.7584$). $O(1)$ arithmetic operations. P5 holds: the $c\ne0$ corrections are the two extra polynomial terms and nothing else changes.
+
+**2. The collapse is restored, at zero cost in counts (P3, P4).** With the forced segment removed, BR4's centred remainder on $S_{\rm rest}$ is
+$$\lvert E''\rvert \;=\; 0.0019,\quad 0.0029,\quad 0.0010 \qquad (Y=10^{14},10^{16},10^{18}),$$
+and $0.0088$, $0.0029$ at the two $c\ne0$ scales — against $0.5263$, $0.6266$, $0.7311$ before removal. **So section 334 item 4 narrows:** BR4's collapse does not fail at the first piece; its *statement* needs one closed-form term there, and the price is $O(1)$ arithmetic and the same single $\Delta$ as every other piece, not an extra integer. $\lvert S_{\rm rest}\rvert = 156, 303, 625$ against the generic $2\ell/M = 200, 386, 745$.
+
+**3. What the leftover does, which I did not predict.** Writing $u$ for the scaled residues, the two centred sums are
+$$\textstyle\sum_{S_-}(u-\tfrac12) = 0.89,\ -0.84,\ 0.19, \qquad \sum_{S_+}(u'-\tfrac12) = 0.70,\ -0.27,\ -0.19,$$
+with mean $u$ of $0.5118, 0.4945, 0.5006$ and $\lvert S_-\rvert$ within one of $\lvert S_+\rvert$ at the top two scales ($312$ against $313$ at $10^{18}$). A random set of that size would give $\sqrt{\lvert S\rvert/12} = 2.5, 3.6, 5.1$; the measured sums are **$5$ to $25$ times smaller**. This is square-root cancellation *beaten*, at three scales, on the one piece of the band whose residue sequence is $(t^2\bmod x_0)/x_0$. It is reported and **not used**: it is one structured piece of one family, no mechanism is offered, and the project's standing demand (Hypothesis K, the $c_f\sqrt\ell$ law) is for square-root cancellation at *generic* pieces, which this is not.
+
+**4. Net effect on the case: none, and the reason matters.** Three sections have now moved this one statement back and forth — 332 found the collapse failing on a few percent of pieces, 333 traced that to the coefficient and fixed it, 334 found it failing absolutely at one piece, 335 fixes that with a closed form. The object at the end is the one at the start: the bulk repair is $\Delta$, an interval count of a quadratic congruence, class-number equivalent by sections 285/289. **What the four sections did was remove three spurious obstructions of our own making**, two of them artefacts of measuring at $x_0=\lfloor\sqrt Y\rfloor$ and $Y=10^k$.
+
+### Clauses
+
+P1, P2, P4, P5 hold with $0$ failures. **P3 holds but its band failed on the low side**: I registered $\max\lvert E''\rvert\in[0.02,0.45]$ and measured $0.0019$–$0.0088$, a floor violation by a factor $10$, because my derivation used the generic scatter $\sqrt{\lvert S\rvert/12}/M$ and the truth is item 3's super-cancellation. **Fourth registration fault in three sections, and the fourth of the same kind** — a band whose scale I assumed instead of deriving, where the derivation needed a property of the sequence I had not checked.
+
+**Owed.** Item 3's super-cancellation has no explanation and is measured at three scales on one family; nothing here says whether it survives at $c\asymp x_0$ or anywhere else in the band, and it should not be cited as evidence for Hypothesis K, which concerns a different sum. The closed form is for the *forced* segment only — $T$ itself must be known, which costs one square root, and the boundary term at $t\approx\sqrt{x_0}$ where the modulus switches on was not examined separately. And the removal is legitimate only because the forced set is an interval known in advance; nothing here extends to a structured set that must first be found.
+
+Score **47**, unmoved — three obstructions removed, all three of our own making.

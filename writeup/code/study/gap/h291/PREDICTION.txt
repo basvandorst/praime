@@ -1,0 +1,31 @@
+REGISTRATION — section 335 (h291).  Registered before any run.
+Section 334 left this as the obvious next question: at the first piece of the band, where an
+initial segment t < T = ceil(sqrt(x0/M)) of S_- is FORCED, does a bounded repair restore the
+collapse?  My claim is that the forced segment is not an obstruction at all, because it has a
+CLOSED FORM.
+
+For Y = x0^2 (c = 0) and t < sqrt(x0), t^2 mod x0 = t^2, so r_t = x0^2 t^2 exactly and
+psi(P(t)) = t^2/x0 - 1/2.  Hence
+
+    sum_{t < T} psi  =  (T-1)T(2T-1)/(6 x0)  -  T/2      [exact, O(1) arithmetic]
+
+P1.  r_t = x0^2 t^2 for every t < min(T, sqrt(x0)) at the first piece: 0 failures, exact ints.
+P2.  The closed form above equals sum_{t<T} psi exactly, 0 failures, exact rationals, at
+     Y = 10^14, 10^16, 10^18 (the three scales where section 334 shows |E'| > 1/2).
+P3.  With the forced segment removed, the corrected collapse is restored: writing
+     S_rest = S \ [0,T) and E'' for BR4's centred remainder on S_rest,
+     |E''| < 1/2 at all three scales.  Registered band for max |E''|: [0.02, 0.45].
+     Derivation: S_rest has the generic size 2l/M minus overlap, so sd(E'') ~ sqrt(|S_rest|/12)/M
+     ~ 0.08 as everywhere else, and the three scales give three draws, so ~0.1-0.3 expected;
+     floor 0.02 because it cannot be far below the generic scatter.  FALSIFIER: >= 0.5.
+P4.  The number of extra integers needed is ZERO, not one: the forced part is a closed form, not
+     a count.  Operationally: predicted total repair cost at the first piece = O(1) arithmetic
+     plus the same single Delta as every other piece.
+P5.  For c != 0 but c = o(x0) the same holds with t^2 replaced by t^2 + c, i.e. r_t = x0^2(t^2+c)
+     - c x0 t + c t^2 and the closed form gains sum_{t<T} of the two correction terms, both
+     polynomial.  Tested at Y = 10^16 + 12345 and 10^16 + 1.
+
+EXPECTED VERDICT: all five hold, and section 334's item 4 therefore narrows from "BR4 fails at
+the first piece" to "BR4's statement needs one closed-form term there, costing nothing".
+What this does NOT do: it removes an anomaly from our own measurements, it does not make the
+piece computable, and Delta on S_rest is the same uncomputable object as before.
