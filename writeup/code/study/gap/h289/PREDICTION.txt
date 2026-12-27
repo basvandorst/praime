@@ -1,58 +1,81 @@
-REGISTRATION — section 333, repairing section 332's crack (h289)
-Registered before any run.  Held-out scale Y = 44 905 613 779 (random, absent from every batch).
-All arithmetic in exact integers / Fractions.
+h289 / section 333 -- does the PARITY primitive escape what the VALUE primitive cannot?
+Registered before any run. Seed for all random draws: 20261227289 (stated, mine, not shared
+with 314/316/318/328 which collided or reused conventions).
 
-CLAIM UNDER TEST — Proposition BR3.  Section 332 item 3 found that Theorem BR's collapse of the
-bulk repair to the single integer Delta fails at the table's own operating point M = sqrt(l):
-|E| >= 1/2 on 8.0 % of pieces at 1e8 and 4.0 % at 1e10.  The proposed repair: refine the
-tolerance interval.  Partition [0, D/M) into J equal subintervals and set
+SCOPE CORRECTION I EXPECT TO HAVE TO MAKE (registered as a prediction so it is scoreable):
+P0. My directive says "section 289 makes the exact degree-2 floor sum class-number equivalent"
+    and treats that as a live barrier on (H1). I predict section 289 ALREADY DENIES THIS for
+    point 49: its own headline says the barrier "cannot bind point 49", item 2 measures the
+    full-period hypothesis as unsatisfiable inside a ladder piece (q_zero > l at 100 % of
+    pieces), and item 3 says "class numbers are not what kills the rung". If so the directive's
+    premise is wrong and the parity question must be re-aimed at what DOES kill degree 2
+    (Propositions 2-4: Theta(l) floor mismatches, output floor C = max(1/2,c_L), domain pinning).
+    Falsifier: section 289 contains no such denial, or it binds 49 after all.
 
-   n_j^- = #{t in S_- : r_t in [jD/(MJ), (j+1)D/(MJ)) },
-   n_j^+ = #{t in S_+ : D - r_t in that interval },
-   Ehat  = sum_j (j + 1/2)/(MJ) * (n_j^- - n_j^+).
+ARCHITECTURE (item 1 of the directive)
+P1. The locator needs only the PARITY of each piece sum, not its value. Chain: D(Y) = 2*D_half(Y)
+    - floor(sqrt Y)^2 with D_half = sum_{a<=sqrt Y} floor(Y/a), so D(Y) mod 4 is fixed by
+    D_half mod 2 together with floor(sqrt Y)^2 mod 4; and D_half is a sum of INTEGER piece sums,
+    so its parity is the XOR of the piece parities. Verify the identity in exact integers at
+    >= 200 Y across three scales, 0 failures required, AND verify the XOR composition on a real
+    piece decomposition. Falsifier: any failure, or a correction term that is not an integer
+    piece sum.
+P2. BUT the decomposition's correction terms must also be known mod 2. By tonight's BR2 the
+    per-piece correction total is exactly +-|F|, so the architecture needs |F| mod 2 as well.
+    I predict this is CIRCULAR by section 331's Proposition F1 (|F| = sum floor(P_d) - sum
+    floor(Y/(x0+t)), so |F| mod 2 is the XOR of the two parities the primitive was to supply).
+    Falsifier: |F| mod 2 obtainable from one side alone.
 
-Since r_t/D is within 1/(2MJ) of the midpoint of its subinterval,
-   |E - Ehat| <= |S| / (2 M J).
-At M = sqrt(l) the measured max |S|M/(2l) is 1.86 (section 332), so |S|/(2M) <= 1.86 and the
-bound is 1.86/J.  J = 5 gives 0.372 < 1/2; J = 4 gives 0.465, marginal.
+THE CLASS-NUMBER QUESTION (item 2)
+P3. h(-q) is ODD for every prime q = 3 mod 4, q > 3 (genus theory: 2-rank = t-1 = 0).
+    Verify by counting reduced binary quadratic forms -- independent of any library and of the
+    floor-sum algebra -- for all such primes q <= 2000 (154 primes). Required: 0 even values.
+    NOTE the main session's caveat: h mod 2 in general needs the discriminant's FACTORISATION.
+    I predict that caveat does NOT apply here, because Theorem CN's hypothesis already stipulates
+    q PRIME, so t = 1 is given, not computed. Falsifier: any even h, or a need to factor.
+P4. Therefore section 289's reduction CONSUMES THE FULL h and is VACUOUS mod 2: read mod 2 the
+    identity returns h(-q) mod 2 == 1, a constant carrying zero bits. Concretely I predict the
+    full-period parity is POLYLOG-computable from the elementary terms alone, for EVERY a
+    coprime to q, because chi(a)*h = +-h = 1 mod 2:
+      sum_{t<q} floor(a t^2 / q)  ==  1 + a(q-1)(2q-1)/6 - (q-1)/2   (mod 2).
+    Verify in exact integers on >= 120 primes q = 3 mod 4 and >= 8 values of a each.
+    Required: 0 failures. Falsifier: any failure, or dependence on chi(a).
+    If this holds it is a genuine SEPARATION: parity polylog where the value is class-number
+    equivalent, at exactly the instance carrying the arithmetic content.
+P5. The trap in my directive ("a parity primitive must still locate each floor's parity") is
+    FALSE, and P4 is the counterexample: the parity of the SUM comes out with no individual
+    floor's parity ever determined. Falsifier: P4 fails, or its route secretly computes them.
+P6. The separation does NOT transfer to a ladder piece, because section 289 item 2 already
+    measured q_zero > l at 100 % of pieces. I predict I will reproduce q_zero/l > 1 at >= 95 %
+    of >= 30 fresh pieces at two scales (point estimate, binomial SE ~ 4 % at n = 30, so the
+    registered band is >= 0.95 with a floor at 1.00 -- a 100 % reading is consistent).
+    Falsifier: any scale with < 95 %.
 
-P1.  The inequality |E - Ehat| <= |S|/(2MJ) holds at every piece, every J tested, 0 failures,
-     in exact rationals.  (It is a proof, so a failure means my code is wrong.)
-P2.  With J = 5, max over all pieces at the two main scales of |E - Ehat| < 1/2.
-     Registered band for that maximum: [0.01, 0.45].  Falsifier: >= 0.5.
-     Derivation of the band: the worst case of the bound is 0.372, but the true error is a sum
-     of |S| ~ 2 sqrt(l) roundings of mean zero and half-width 1/(2MJ), so it concentrates to
-     about sqrt(|S|/12)/(MJ) ~ 0.02; the max over ~75 pieces should sit a few sd above that,
-     hence a band whose top is the deterministic bound and whose floor is 0.01.
-P3.  J_min, the least J making |E - Ehat| < 1/2 at EVERY piece of a scale, is at most 3.
-     Band: J_min in {2, 3}.  J = 1 is predicted to FAIL (then Ehat = -Delta/(2M), of size
-     ~ sqrt(|S|)/(2M) ~ 0.08, against a true |E| reaching 0.80).
-P4.  J_min does not grow with Y: the three scales give values differing by at most 1.
-P5.  Held out: P2 and P4 hold at Y = 44 905 613 779.
+ROUTE (b): A PARITY ROUTE THAT NEVER FORMS A DISCRIMINANT (the main session's priority)
+P7. For PARTIAL sums (the real piece) there is no cheap parity law. Test: is
+    sum_{t<N} floor(a t^2/q) mod 2 predictable from polylog data? I take the hyperbola's own
+    mechanism as the template -- D(Y) = floor(sqrt Y) mod 2 holds because the involution
+    (x,y)->(y,x) has the squares as fixed points -- and ask whether the parabola region admits
+    an involution with a polylog fixed-point set. Prediction: NO, and the measurable symptom is
+    that the piece parity behaves as a fair coin against every polylog statistic I can form.
+    Registered statistics (6): N mod 2, floor(a N^2/q) mod 2, floor(sqrt(aN^2/q)) mod 2,
+    q mod 8, (a*N) mod 2, floor(aN^2/(2q)) mod 2. Registered band: bit mean in
+    0.5 +- 2*sqrt(0.25/n) and max |z| over the six statistics < 3.0 with the SAME shuffled-null
+    calibration section 324 used; injection calibration included so the null has a floor.
+    Falsifier: any statistic at |z| >= 3 reproducing held out.
+P8. The section 287 transpose does not contract mod 2 either: the dual length is
+    Y = floor(a(N-1)^2/q), and on the band a/q = Y_band/x^3 with N = l gives Y_dual/N >= 1.
+    Verify Y_dual >= N at >= 95 % of real pieces. Reducing mod 2 cannot shorten a sum.
 
-CONSEQUENCE IF IT HOLDS, registered now so it cannot be fitted afterwards: the collapse is
-restored at the operating point at the price of 2J = 6 to 10 integer counts per piece instead
-of one, a number independent of l and Y, and each of the same type as Delta (a count of t < l
-with N_t mod D in an interval).  So section 332 item 3's crack is a defect of the STATEMENT
-"the whole bulk repair is the single integer Delta", not of the chain: the open edge stays
-Delta together with (H1)/(H2), with "Delta" read as O(1) interval counts of one primitive.
-Nothing about the barrier case gets stronger: a constant number of counts of an object nobody
-can compute is still an object nobody can compute.
+HELD OUT (not touched until VERDICT_BEFORE_HELDOUT.txt is written):
+H1. P4 at primes 10^4 < q < 1.1*10^4, all a in a fixed set: 0 failures.
+H2. P7 at a random non-power-of-ten Y near 10^11 (seed above): bit mean in band, max |z| < 3.
+H3. P6 at that same held-out Y: q_zero/l > 1 at >= 95 % of pieces.
 
-EXPECTED VERDICT: P1 holds, P2 holds, P3 gives J_min = 2 or 3, P4 holds, P5 holds.
-
-=== ADDENDUM, registered after section 333 was written and before the adversarial run ===
-Section 333 item 4's threshold rests on rho = |S|M/(2l) <= 1.86, an observation on 75 pieces.
-Adversarial scan: >= 500 pieces, five Y (two of them 10^k, divisor-rich; one with x0 | Y forced).
-A1. max rho over >= 500 pieces EXCEEDS 1.86.  Band [1.9, 3.5], floor 1.86.  Derivation: rho is
-    |S| over its mean 2l/M ~ 2 sqrt(l) ~ 30-90, Poisson CV ~ 0.18 with the project's measured
-    overdispersion ~2 giving ~0.26, and the max of 500 draws sits ~3.3 sd up, i.e. ~1.9; the
-    small-l pieces have smaller means and larger CV, which is what pushes the top of the band.
-A2. SOME piece has |E'| >= 1/2 once there are enough of them.  Registered fraction band
-    [0.0 %, 1.5 %], and I expect it to be NON-ZERO, i.e. the corrected collapse fails rarely
-    rather than never.  Derivation: sd(E') ~ sqrt(|S|/12)/M ~ 0.08 and the 25-piece maximum was
-    0.36 ~ 4.5 sd, so at 500 pieces the max should reach ~5.5 sd ~ 0.44 and crossing 0.5 is a
-    coin toss.  Falsifier for the band: > 1.5 %.
-A3. Divisor-aligned x0 (x0 | Y) does not inflate rho or |E'| relative to non-aligned pieces at
-    the same Y — the pattern section 327 found for one-sidedness.  Falsifier: aligned pieces'
-    max of either statistic exceeds the non-aligned max by more than 25 %.
+VERDICT I EXPECT (hashed so it cannot be revised): the parity primitive DOES escape the
+class-number barrier -- cleanly and provably, by P4 -- but the escape is WORTHLESS for the
+ladder, because (i) section 289 had already removed that barrier from point 49's path (P0),
+(ii) the escape lives only at the full period, which a piece never is (P6), and (iii) what
+actually kills degree 2 is the mismatch/output-floor branch, which parity does not touch and
+which tonight's F1 makes circular (P2). Net: a hatch is CLOSED, not opened, and one real
+separation is recorded. Score stays 47.
