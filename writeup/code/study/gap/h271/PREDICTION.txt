@@ -1,0 +1,74 @@
+PREDICTION — h271, Li 2609.29949 Section 5 / Lemma 9 / table construction, priced against point 50
+Registered 2026-12-27 ~16:26 UTC, BEFORE reading Section 5, Lemma 9, or the table construction.
+What I have seen so far: the abstract, and the five anchor sentences quoted in my brief. Nothing else.
+
+P1. Table size as a function of degree R (the central quantitative claim).
+P1a. The unrestricted table for a degree-R phase has K^(R(R+1)/2) entries, i.e. the exponent is
+     TRIANGULAR in the degree, not linear. Evidence anchor: R = 4 gives K^10 and 1+2+3+4 = 10.
+     FALSIFIER: the unrestricted exponent at R = 4 is 10 for a different stated reason, or the
+     construction's coordinate j ranges over K^j for a reason that does not generalise as
+     sum_{j=1..R} j.
+P1b. The refined table K.K^2.K^3.K^3 = K^9 saves exactly one power of K, in the TOP coordinate
+     only (4th), by a restriction of the form CM = N^(-1/28) bounding the top coefficient's range
+     to O(K^3) instead of O(K^4). FALSIFIER: the saving is in a lower coordinate, or is more than
+     one power of K.
+P1c. Hence at degree d the table costs K^(Theta(d^2)) and growing d is self-defeating in Li's
+     architecture: the table exceeds the band (Y^(1/3) objects, or even Y itself) at some d = O(1).
+     I predict the crossover is at single-digit d. FALSIFIER: the table's exponent is linear in d,
+     so that d can grow without the table exceeding the band.
+
+P2. Lemma 9's mechanism (why degree 3 fails, degree 4 suffices).
+P2a. The mechanism is a two-sided balance: a degree-R Taylor approximation is valid on a block of
+     length B_R governed by a curvature restriction of the shape N.a.K^(R+6)/B^(R+5) = O(1)
+     (anchor: at R = 4 the brief quotes 2^20.N.a.K^10 <= B^9, and 10 = 4+6, 9 = 4+5), the number
+     of blocks is M/K, and the total is (table build) + (blocks x query). Degree 3 fails because
+     the admissible block is too SHORT, forcing too many blocks, exactly as the quoted sentence
+     says ("degree three forces too many blocks to improve on 1/3").
+     FALSIFIER: degree 3 fails for a reason other than block count, e.g. the table is too large at
+     R = 3, or the error term does not close.
+P2b. The binding exponent 9/28 arises from balancing table construction against block queries at
+     R = 4, and is a rational solution of a linear system in the exponents of K, M, N; I predict
+     the quoted "K = N^(1/28)" and "M/K = N^(9/28)" are exactly that balance, so the 28 in the
+     denominator comes from the R = 4 admissibility exponents (9 and 10) and not from Voronoi.
+     FALSIFIER: 28 traces to the Voronoi/smoothing step instead.
+
+P3. The rule question (where the divisor counts enter).
+P3a. The O(H) divisor counts near N are used ONLY in the correction term that repairs the smoothed
+     count to the sharp count, i.e. at the foot of the smoothing weight, and NOT inside the
+     exponential-sum evaluation. FALSIFIER: the factorisations are needed inside the sum.
+P3b. The dependence on integers near the evaluation point is ESSENTIAL to the smoothing-correction
+     architecture, not an artefact: any sharp count obtained from a smooth one pays the difference
+     on the transition, which is adjacent to the evaluation point. This re-confirms section 184's
+     placement argument at the source. FALSIFIER: the transition can be placed away from N, or the
+     correction can be taken over a set not adjacent to N.
+
+P4. Does Li violate a floor of ours?
+P4a. NO floor of ours is contradicted. Reason I expect: our floors (sections 286 Prop 3 output
+     size >= 1/2 per piece; 288's Theta(sqrt(l)); 293's ND3 2sqrt2 Y^(1/4); 285's Y^(1/(d+2)))
+     are all stated INSIDE the piecewise-polynomial / approximate-and-round model, and Li is
+     explicitly outside it ("dropping the hyperbola in favor of summing the divisor function"),
+     so they do not apply to him. 9/28 = 0.3214... < 1/3 = 0.3333... is consistent with every one
+     of them because none of them is a floor on D(N) as a whole.
+     FALSIFIER: some floor of ours is stated for ANY algorithm computing D(N) exactly, in which
+     case 9/28 < 1/3 contradicts it and that is today's most important finding.
+P4b. Specifically I predict Li does NOT evaluate any exact sum_{t<=T} floor(P(t)) with deg P >= 2,
+     so (H1)/(H2) of section 298 are untouched by his paper: his degree is on the DUAL phase, not
+     on a floor-sum primitive. FALSIFIER: he does evaluate such a primitive exactly.
+
+P5. Our sections needing amendment.
+P5a. At least one sentence in sections 142, 184 or 291 must be amended now that the source is in
+     the repo (they were written from the abstract). I predict the amendments are provenance-only
+     (labels "recall" -> citation) and that no CONCLUSION of 142/184/291 changes.
+     FALSIFIER: a conclusion changes.
+P5b. Section 285 item 7's claim that a degree ladder is "not found in the literature" is already
+     reported false by section 313; I predict Li's ladder is nonetheless NOT our primitive (dual
+     phase + moment tables, not exact polynomial floor sums), so 285's conclusion stands with the
+     provenance sentence replaced. FALSIFIER: Li's ladder is our primitive.
+
+P6. Degree 4 is a TERMINATION, not a step in a ladder: I predict the paper gives no suggestion
+    that degree 5+ helps, and that the table cost is why. FALSIFIER: the paper proposes higher
+    degree as a route to a better exponent.
+
+Held out until last: P1c's crossover degree computed from the paper's own exponents, and the
+check of whether 9/28 contradicts any floor of ours in exact rationals (P4a). I will write
+VERDICT_BEFORE_HELDOUT.txt before computing either.
