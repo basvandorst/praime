@@ -1,0 +1,48 @@
+h249 - idea 25 (depth-restricted computation trees with floor)
+Registered 12:12 UTC 27 Dec 2026, BEFORE any run.
+
+MODEL (fixed here, before measuring).
+Input: the integer Y. A depth-one program is
+    f(Y) = F(Y, floor(P_1(Y)), ..., floor(P_k(Y)))
+with P_i in Q[Y] of degree <= d, F in Z[y_0..y_k] of degree <= D.
+q_i = lcm of the denominators of P_i's coefficients; Q = lcm(q_1..q_k).
+Cost measures considered: (i) k, the number of floor gates; (ii) k together
+with the number of monomials of F and the bit size of the constants.
+Target: D(Y) = sum_{n<=Y} d(n), the divisor summatory function - what the
+hull actually outputs - and pi(Y) as a secondary target.
+
+P1 (structure). f is a quasi-polynomial: on each residue class mod Q it
+agrees with a single polynomial in Y of degree <= dD. Test instance
+f = floor(Y/3)^2 + Y*floor(Y/4): degree <= 2, so third finite differences
+along each class mod 12 vanish identically. Predicted: 0 nonzero third
+differences mod 12 on [0,1200); and NOT all zero for the smaller moduli
+4 and 6 (12 is minimal) - predicted at least one nonzero third difference
+for each of Q' = 4, 6.
+
+P2 (bit extraction is depth one). b_j(Y) = floor(Y/2^j) - 2*floor(Y/2^(j+1))
+lies in {0,1} for every Y in [0,2^n) and every j < n. Predicted: 0 failures
+at n = 8 and n = 12.
+
+P3 (collapse at depth one). The multilinear extension of pi over the n bits,
+evaluated at b_0..b_(n-1), reproduces pi(Y) exactly for every Y in [0,2^n).
+Predicted: 0 failures at n = 8; monomials <= 2^n; outer degree <= n; gates
+= n+1. Same for D(Y) in place of pi.
+
+P4 (the period of the collapse). Q for the bit-extraction program equals
+lcm(1,2,4,...,2^n) = 2^n = N exactly, i.e. it sits at the table bound.
+
+P5 (lower bound, m = 1). No quasi-polynomial of period Q <= sqrt(N)/2 with
+degree <= 1 on each class agrees with D(Y) on [1,N]. Predicted at N = 10000:
+every Q in 1..50 fails, i.e. for each such Q some class carries a nonzero
+second difference. Stronger clause: every Q in 1..200 fails as well.
+
+P6 (held out, run only after the verdict is written). The multilinear
+extension at n = 10 reproduces pi exactly on [0,1024) with 0 failures, and
+the minimal degree-<=1 quasi-period for D on [1,40000] exceeds 200.
+
+VERDICT EXPECTED (registered): the depth-one lower bound of the idea is TRUE
+in the form "Q must be of order N", but the gate-count model is VACUOUS
+because bit extraction plus a multilinear outer polynomial computes any
+function with n+1 gates at depth one. So the collapse happens at depth ONE,
+not depth two, and the idea's own killer fires one level early. What survives
+is a trade-off: small Q forces the outer polynomial to be dense.
