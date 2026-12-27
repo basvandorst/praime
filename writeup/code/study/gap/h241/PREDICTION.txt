@@ -1,0 +1,40 @@
+h241 / idea 15 (conditional 48 under a named hypothesis)
+Registered 27 Dec 2026, 11:52 UTC, before any run.
+
+This is a derivation task. The only computation is an exact check of the
+Fourier-weight norms that the budget argument rests on; predictions below.
+
+Object: G_ell(j) = sum_{x=1}^{ell} e(-jx/k), the m=1 passage weight of
+Prop 4.2 of THEOREM_N_26DEC.md, over j coprime to k. Tested at
+k in {37, 101, 211} (primes) and ell in {2k, 10k, 100k}, exact rationals
+where feasible, else float with an exact Parseval cross-check.
+
+P1. l2 norm: sqrt(sum_j* |G|^2) = c2 * k with c2 in [0.30, 1.00] at every
+    (k, ell), and c2 varies by less than 20 % as ell runs over the three
+    values at fixed k. (Reason: Parseval gives sum over ALL j of |G|^2
+    = k * sum_rho n_rho^2 = ell^2 + O(k^2), and the j = 0 class carries
+    ell^2 exactly, so the coprime classes carry O(k^2) only.)
+
+P2. l1/l2 ratio: (sum_j* |G|) / sqrt(sum_j* |G|^2) lies in
+    [0.40 ln k, 1.60 ln k]. So square-root cancellation in j is worth a
+    LOGARITHM over the triangle inequality in j, not a power.
+
+P3. Parseval cross-check: | k * sum_rho n_rho^2 - sum_{all j} |G|^2 | < 1e-6
+    relative, at every (k, ell).
+
+P4. The budget: with per-k value c2*k, the narrow range contributes
+    c2*(K_0^2 - k_1^2)/2 with K_0 = 1.1447 Y^(1/6), k_1 = 0.44 Y^(1/12).
+    Predict this equals (0.60 to 1.00)*c2*Y^(1/3), hence within a constant
+    factor of mu_block = 0.48 Y^(1/3): square-root cancellation in j plus
+    the triangle inequality in k returns the TRIVIAL bound, to a constant.
+    Clause: the ratio [c2*(K_0^2-k_1^2)/2] / (0.48 Y^(1/3)) lies in
+    [0.4, 1.6] at Y = 1e8, 1e10, 1e12 for the measured c2.
+
+P5. Verdict registered before the check: no chain from a recognised
+    hypothesis completes. Three of the four candidates (Estermann Lindelof,
+    Kloosterman fractions, Hooley R*) die because they bound sums with
+    Y-independent coefficients, so applying them needs our weights outside;
+    the fourth (exponent pairs beyond the known region) attaches to the
+    j-sum but is worth only P2's logarithm. The weakest sufficient
+    hypothesis is cancellation in the k-aggregate, which is Theorem N
+    restricted and is not standard.
